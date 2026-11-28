@@ -1,7 +1,7 @@
 {
   "name": "leapmotor-car-expert-workbuddy",
-  "version": "0.5.3",
-  "description": "Answers Leapmotor questions on models, trims and version differences, with dated traceable sources: on-road cost including purchase tax, budget-constrained shortlists, and warranty/service/data-plan/ordering terms with applicability and validity.",
+  "version": "0.5.249",
+  "description": "Guide first-time buyers through China-market Leapmotor models, trims, options, promotions and installment quotes using dated public sources.",
   "author": {
     "name": "EnderZhou",
     "email": "8674537+EnderZhou@users.noreply.github.com"
@@ -15,8 +15,8 @@
     "en": "Vehicle Guide"
   },
   "displayDescription": {
-    "zh": "查零跑车型与配置，比较版本差异，按预算整理候选，估算含税落地成本，并说明质保与订车条款。",
-    "en": "Research Leapmotor trims, compare versions, shortlist by budget and charging needs, estimate on-road cost, and explain warranty and ordering terms with dates and sources."
+    "zh": "按预算、座位和充电条件选零跑，对比版型和选装，核对购车权益、落地价和分期报价。基于公开资料，非零跑官方服务。",
+    "en": "Shortlist China-market Leapmotor models, compare trims and options, and check promotions, on-road costs and financing quotes against dated public sources. Unofficial."
   },
   "categoryId": "12-IndustryConsultant",
   "license": "MIT",
@@ -36,16 +36,16 @@
   ],
   "quickPrompts": [
     {
-      "zh": "按我的预算和充电条件，比较合适的零跑车型。",
-      "en": "Compare Leapmotor models for my budget and charging needs."
+      "zh": "第一次买车，按我的预算、座位需求和充电条件，帮我比较零跑车型。",
+      "en": "I'm buying my first car. Compare Leapmotor models for my budget, seats and charging access."
     },
     {
-      "zh": "核对这两个年款和配置有什么关键差异。",
-      "en": "Check the key differences between these model years and trims."
+      "zh": "帮我核对这个版型的套装和选配，加完多少钱，哪些权益已算进报价？",
+      "en": "Check this trim's options and packages. What do they cost, and which benefits are already included?"
     },
     {
-      "zh": "这项功能是全系标配还是选装？请给出来源。",
-      "en": "Is this feature standard or optional? Please cite sources."
+      "zh": "我拿到了全款和分期报价。提车当天要付多少，全部付完哪种更省？",
+      "en": "Compare my cash and finance quotes. What is due at delivery, and which costs less overall?"
     }
   ]
 }

@@ -127,10 +127,6 @@ def q2(x):
     return Decimal(x).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-def q4(x):
-    return Decimal(x).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
-
-
 def compute_tax(inclusive_yuan):
     """含增值税车价 → 不含税计税价、原税额、减税额、实缴税额（元）。
 
@@ -172,14 +168,28 @@ def budget_gap(budget_yuan, price_yuan):
                 balance=Decimal(budget_yuan) - total)
 
 
-def charge_stops(distance_km, usable_km):
+def max_price_for_budget(budget_yuan):
+    """按分反推最大裸车价，只扣车价与实际计算的购置税。"""
+    budget = Decimal(str(budget_yuan))
+    lo, hi = 0, int(budget * 100)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        price = Decimal(mid) / 100
+        if price + compute_tax(price)["due"] <= budget:
+            lo = mid
+        else:
+            hi = mid - 1
+    return Decimal(lo) / 100
+
+
+def charge_stops(distance_km, usable_km, *, initial_km=None):
     """按可用续航估算需要的中途补能次数，至少为 0。"""
     d, u = Decimal(str(distance_km)), Decimal(str(usable_km))
-    if u <= 0:
-        raise ValueError("可用续航必须为正")
-    if d <= u:
-        return 0
-    return int((d / u).to_integral_value(rounding="ROUND_CEILING")) - 1
+    first = u if initial_km is None else Decimal(str(initial_km))
+    if not all(n.is_finite() for n in (d, u, first)) or min(d, first) < 0 or u <= 0:
+        raise ValueError("行程与起步可用里程须非负，每次补充里程须为正")
+    remaining = max(Decimal(0), d - first)
+    return int((remaining / u).to_integral_value(rounding="ROUND_CEILING"))
 
 
 def parse_date(s):
@@ -212,7 +222,7 @@ def load(root=ROOT):
 
 
 def src_map(sources):
-    return {s["id"]: s for s in sources["sources"]}
+    return {s["id"]: s for s in sources["sources"] if isinstance(s.get("id"), str)}
 
 
 def glob_match(pattern, value):
@@ -275,6 +285,8 @@ def validate(facts, sources):
         if sid in seen_sid:
             e.append("来源 id 重复：%s" % sid)
         seen_sid.add(sid)
+        if s.get("read_status") not in ("full-text", "partial", "shell-only", "blocked"):
+            e.append("来源 %s 的 read_status 非法" % sid)
         if s.get("evidence_max") not in EVIDENCE_RANK:
             e.append("来源 %s 的 evidence_max 非法：%r" % (sid, s.get("evidence_max")))
         # 文档类来源的"适用年款是否已核实"必须显式声明，避免把旧版 PDF 当现行条款
@@ -355,7 +367,7 @@ def validate(facts, sources):
             if f in NUMERIC_RANGE:
                 d = _num(v)
                 lo, hi, is_int = NUMERIC_RANGE[f]
-                if d is None:
+                if d is None or not d.is_finite() or not isinstance(v, (int, float)):
                     e.append("%s 字段 %s 必须是数值，实际 %r" % (tag, f, v))
                 else:
                     if d < lo or d > hi:
@@ -377,6 +389,8 @@ def validate(facts, sources):
         for sid in sids:
             if sid not in smap:
                 e.append("%s 引用不存在的来源 ID：%s" % (tag, sid))
+            elif smap[sid].get("read_status") in ("blocked", "shell-only"):
+                e.append("%s 引用了没有可读内容的来源 %s" % (tag, sid))
 
         need_evidence = st in PRICE_STATUS or st in ("confirmed", "media")
         if need_evidence and not sids:
@@ -391,8 +405,9 @@ def validate(facts, sources):
             if need_evidence and not covering:
                 e.append("%s 的来源 %s 均未声明覆盖该版本该字段（适用范围越界）"
                          % (tag, ",".join(sids)))
-            ranks = [EVIDENCE_RANK[smap[s]["evidence_max"]] for s in covering]
-            if ranks and EVIDENCE_RANK[r["evidence"]] > max(ranks):
+            ranks = [EVIDENCE_RANK[smap[s]["evidence_max"]] for s in covering
+                     if smap[s].get("evidence_max") in EVIDENCE_RANK]
+            if ranks and EVIDENCE_RANK.get(r.get("evidence"), 0) > max(ranks):
                 best = max(ranks)
                 label = [k for k, v in EVIDENCE_RANK.items() if v == best][0]
                 e.append("%s 证据等级 %s 高于覆盖该字段的来源上限 %s（无关来源不能抬等级）"
@@ -556,6 +571,8 @@ def validate_budget(cases, facts):
                 e.append("预算用例 %s 标为 branch，但缺少 fallback_case（撤销过滤后的基线用例）" % cid)
             elif fb not in by_id:
                 e.append("预算用例 %s 的 fallback_case %r 不存在" % (cid, fb))
+            elif by_id[fb].get("scope", "open") != "open":
+                e.append("预算用例 %s 的 fallback 必须指向无过滤基线" % cid)
             elif c.get("kind") != "price_ceiling":
                 base = by_id[fb]
                 if base.get("basis") != c.get("basis") or base.get("budget_yuan") != c.get("budget_yuan"):
@@ -574,8 +591,7 @@ def validate_budget(cases, facts):
 
         if c.get("kind") == "price_ceiling":
             exp = Decimal(str(c.get("expected_max_price_yuan")))
-            got = q2(Decimal(c["budget_yuan"]) * (1 + TAX_RULES["vat"]) /
-                     (1 + TAX_RULES["vat"] + TAX_RULES["rate"] / 2))
+            got = max_price_for_budget(c["budget_yuan"])
             if got != exp:
                 e.append("用例 %s 裸车上限应为 %s，算得 %s" % (cid, exp, got))
             continue
@@ -707,30 +723,32 @@ CASHFLOW_CASES = [
 
 
 def cashflow(price, down_total, deposit_paid=0, store_fee_today=0, lender_fee_today=0,
-             monthly=0, months=0, balloon=0, loan_principal=None):
+             monthly=0, months=0, balloon=0, loan_principal=None, other_future=0):
     """按付款时点分栏的现金流（不含税费保险与补贴）。单位元。
 
     ① paid_before  此前已付（定金等）
     ② today        提车当天尚需（首付余款 + 门店当日费 + 贷款方当日费）
        cumulative  截至提车累计自付 = ①+②
-    ③ future       未来各期（月供×期数 + 尾款）
-       lender_total ⑤ 对贷款方累计付款 = 贷款方当日费 + ③（另一视角，不得与②③相加）
+    ③ future       后续还贷（月供×期数 + 另付尾款）及其他后续自付
+       lender_total ⑤ 对贷款方累计付款 = 贷款方当日费 + 后续还贷
        total        全期总支出 = ①+②+③
     """
-    D = Decimal
-    price, down_total = D(str(price)), D(str(down_total))
-    before = D(str(deposit_paid))
-    if before < 0:
-        raise ValueError("已付定金不能为负")
-    if before > down_total:
-        raise ValueError("已付定金不能大于首付合计")
-    today = (down_total - before) + D(str(store_fee_today)) + D(str(lender_fee_today))
-    future = D(str(monthly)) * int(months) + D(str(balloon))
-    if loan_principal is not None and down_total + D(str(loan_principal)) != price:
+    amounts = [Decimal(str(v)) for v in (price, down_total, deposit_paid, store_fee_today,
+                                         lender_fee_today, monthly, months, balloon, other_future)]
+    if any(not v.is_finite() or v < 0 for v in amounts):
+        raise ValueError("现金流金额与期数须为非负有限数")
+    price, down, before, store_fee, lender_fee, monthly, months, balloon, other_future = amounts
+    if months != months.to_integral_value():
+        raise ValueError("期数必须是整数")
+    if not before <= down <= price:
+        raise ValueError("已付定金、首付合计与车价不匹配")
+    if loan_principal is not None and down + Decimal(str(loan_principal)) != price:
         raise ValueError("首付合计 + 贷款本金 应等于车价")
-    return dict(paid_before=q2(before), today=q2(today),
-                cumulative=q2(before + today), future=q2(future),
-                lender_total=q2(D(str(lender_fee_today)) + future),
+    today = down - before + store_fee + lender_fee
+    repayments = monthly * months + balloon
+    future = repayments + other_future
+    return dict(paid_before=q2(before), today=q2(today), cumulative=q2(before + today),
+                future=q2(future), lender_total=q2(lender_fee + repayments),
                 total=q2(before + today + future))
 
 
@@ -801,13 +819,13 @@ def price_list(facts):
 
 def render_tax(facts):
     out = [TAX_BEGIN,
-           "| 指导价（万元） | 不含税计税价 | 原应纳税额 | 减税额 | 实缴购置税 | 是否触及减税上限 |",
+           "| 指导价（万元） | 不含税计税价（元） | 原应纳税额（元） | 减税额（元） | 实缴购置税（元） | 是否触及减税上限 |",
            "|---:|---:|---:|---:|---:|---|"]
     for p in price_list(facts):
         t = compute_tax(Decimal(str(p)) * 10000)
         out.append("| %.2f | %s | %s | %s | %s | %s |" % (
-            p, q4(t["base"] / 10000), q4(t["original"] / 10000),
-            q4(t["reduction"] / 10000), q4(t["due"] / 10000), CAP_LABEL[t["cap_state"]]))
+            p, t["base"], t["original"],
+            t["reduction"], t["due"], CAP_LABEL[t["cap_state"]]))
     out.append(TAX_END)
     return "\n".join(out)
 
@@ -947,40 +965,42 @@ def render_matrix(facts):
             "| 未确认 | %d 条 |" % len(unknown),
             "| 争议未决 | %d 条（%d 组冲突） |" % (len(conflicted), len(conflicts)),
             "| 非直读证据 | %d 条 |" % sum(1 for r in facts["records"] if r["evidence"] != "direct"),
-            ""]
+            "", MATRIX_END]
     return "\n".join(out)
 
 
 def patch_region(text, begin, end, block):
-    i, j = text.find(begin), text.find(end)
-    if i < 0 or j < 0:
-        raise SystemExit("找不到区块标记 %s / %s" % (begin, end))
-    return text[:i] + block + text[j + len(end):]
+    start, stop = region_bounds(text, begin, end)
+    return text[:start] + block + text[stop:]
+
+
+def region_bounds(text, begin, end):
+    if text.count(begin) != 1 or text.count(end) != 1 or text.index(end) < text.index(begin):
+        raise ValueError("生成区块缺失、重复或顺序错误：" + begin)
+    return text.index(begin), text.index(end) + len(end)
 
 
 def write_views(facts, budget, root=ROOT):
     ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
     mat = render_matrix(facts)
-    (ref / "trim-comparison.md").write_text(
+    matrix = (
         "# 17 版本配置矩阵\n\n"
         "**用法**：只放能追到来源的字段。写“未确认”是“资料未写”，不是“没有”。\n\n"
         "**标记**：`†` 间接证据，`*` 媒体口径。带标记的值引用时必须一并说明，"
         "逐字段来源、状态与证据等级见 [`fact-records.json`](fact-records.json)。\n\n"
         "**冲突**：数值冲突不在本表裁决，见 fact-records.json 的 `conflicts`。\n\n"
         "**级别只作用于价格**，电池、芯片等字段各有独立状态，不继承价格级别。\n\n"
-        + mat + "\n", encoding="utf-8", newline="\n")
+        + mat + "\n")
 
     cost = (ref / "purchase-cost.md").read_text(encoding="utf-8")
     cost = patch_region(cost, TAX_BEGIN, TAX_END, render_tax(facts))
-    if CASHFLOW_BEGIN in cost:
-        cost = patch_region(cost, CASHFLOW_BEGIN, CASHFLOW_END, render_cashflow())
-    (ref / "purchase-cost.md").write_text(cost, encoding="utf-8", newline="\n")
-
+    cost = patch_region(cost, CASHFLOW_BEGIN, CASHFLOW_END, render_cashflow())
     tc = Path(root) / "test-cases.md"
-    if tc.exists():
-        text = tc.read_text(encoding="utf-8")
-        (tc).write_text(patch_region(text, BUDGET_BEGIN, BUDGET_END, render_budget(facts, budget)),
-                        encoding="utf-8", newline="\n")
+    cases = patch_region(tc.read_text(encoding="utf-8"), BUDGET_BEGIN, BUDGET_END,
+                         render_budget(facts, budget))
+    for path, content in ((ref / "trim-comparison.md", matrix), (ref / "purchase-cost.md", cost),
+                          (tc, cases)):
+        path.write_text(content, encoding="utf-8", newline="\n")
     return mat
 
 
@@ -988,38 +1008,25 @@ def write_views(facts, budget, root=ROOT):
 
 
 def cmd_check(root=ROOT):
-    facts, sources, budget = load(root)
-    ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
-    errs = validate(facts, sources) + validate_budget(budget, facts) + validate_cashflow()
-
-    for name in ("trim-comparison.md", "purchase-cost.md", "budget-cases.json"):
-        if not (ref / name).exists():
-            errs.append("必需文件缺失：%s" % name)
-    if not TESTCASES.exists():
-        errs.append("必需视图缺失：test-cases.md")
-
-    if (ref / "trim-comparison.md").exists():
-        cur = (ref / "trim-comparison.md").read_text(encoding="utf-8")
-        if MATRIX_BEGIN not in cur:
-            errs.append("trim-comparison.md 缺少生成区块标记")
-        elif render_matrix(facts) not in cur:
-            errs.append("trim-comparison.md 与事实数据不同步，运行 render 重新生成")
-    if (ref / "purchase-cost.md").exists():
-        cur = (ref / "purchase-cost.md").read_text(encoding="utf-8")
-        if TAX_BEGIN not in cur:
-            errs.append("purchase-cost.md 缺少税表区块标记")
-        elif render_tax(facts) not in cur:
-            errs.append("purchase-cost.md 税表与算法输出不同步，运行 render 重新生成")
-        if CASHFLOW_BEGIN not in cur:
-            errs.append("purchase-cost.md 缺分区块标记")
-        elif render_cashflow() not in cur:
-            errs.append("purchase-cost.md 分期算例与 cashflow() 输出不同步，运行 render 重新生成")
-    if TESTCASES.exists():
-        cur = TESTCASES.read_text(encoding="utf-8")
-        if BUDGET_BEGIN not in cur:
-            errs.append("test-cases.md 缺少预算用例区块标记")
-        elif render_budget(facts, budget) not in cur:
-            errs.append("test-cases.md 预算表与预算用例不同步，运行 render 重新生成")
+    try:
+        facts, sources, budget = load(root)
+        errs = validate(facts, sources)
+        if not errs:
+            errs.extend(validate_budget(budget, facts))
+        errs.extend(validate_cashflow())
+        ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
+        if not errs:
+            views = [(ref / "trim-comparison.md", MATRIX_BEGIN, MATRIX_END, render_matrix(facts)),
+                     (ref / "purchase-cost.md", TAX_BEGIN, TAX_END, render_tax(facts)),
+                     (ref / "purchase-cost.md", CASHFLOW_BEGIN, CASHFLOW_END, render_cashflow()),
+                     (Path(root) / "test-cases.md", BUDGET_BEGIN, BUDGET_END, render_budget(facts, budget))]
+            for path, begin, end, expected in views:
+                content = path.read_text(encoding="utf-8")
+                start, stop = region_bounds(content, begin, end)
+                if content[start:stop] != expected:
+                    errs.append("%s %s 与计算结果不同步" % (path.name, begin))
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
+        errs = ["无法检查输入或视图：%s" % exc]
 
     if errs:
         for x in errs:
@@ -1040,9 +1047,8 @@ def cmd_tax(root=ROOT):
     facts, _, _ = load(root)
     for p in price_list(facts):
         t = compute_tax(Decimal(str(p)) * 10000)
-        print("指导价 %6.2f 万 → 不含税 %8.4f 万，原税 %7.4f 万，减 %7.4f 万，实缴 %7.4f 万"
-              % (p, t["base"] / 10000, t["original"] / 10000,
-                 t["reduction"] / 10000, t["due"] / 10000))
+        print("指导价 %.2f 万 → 不含税 %s 元，原税 %s 元，减 %s 元，实缴 %s 元"
+              % (p, t["base"], t["original"], t["reduction"], t["due"]))
     return 0
 
 
@@ -1262,8 +1268,7 @@ def cmd_atest(root=ROOT):
     for c in budget["cases"]:
         cid = c["id"]
         if c.get("kind") == "price_ceiling":
-            got = q2(Decimal(c["budget_yuan"]) * (1 + TAX_RULES["vat"]) /
-                     (1 + TAX_RULES["vat"] + TAX_RULES["rate"] / 2))
+            got = max_price_for_budget(c["budget_yuan"])
             chk("%s 裸车上限(元)" % cid, got, Decimal(c["expected_max_price_yuan"]),
                 "13 万落地 → 裸车约 12.45 万")
             continue
@@ -1305,9 +1310,9 @@ def cmd_atest(root=ROOT):
                 "①先前已付／②当天／A累计／③未来／⑤贷款方／B全期")
         if c.get("expected"):
             chk("%s ⑤已含当日费" % c["id"],
-                got["lender_total"] - got["future"],
+                got["lender_total"] - got["future"] + Decimal(str(c["inputs"].get("other_future", 0))),
                 Decimal(str(c["inputs"].get("lender_fee_today", 0))),
-                "⑤ = 当日贷款方费用 + ③")
+                "⑤ = 贷款方收费 + 后续还贷")
 
     # —— 税费上限与跨年
     chk("A05 含税33.9万 实缴(元)", compute_tax(Decimal("339000"))["due"], Decimal("15000"))

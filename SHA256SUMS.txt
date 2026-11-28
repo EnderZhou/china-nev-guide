@@ -1,35 +1,44 @@
-# 校验清单
-# 在仓库根目录执行：sha256sum -c SHA256SUMS.txt
-# 只校验某版本时：grep "packages/v0.3.0/" SHA256SUMS.txt | sha256sum -c -
-# v0.1.0 — 2026-11-06（历史版本，保留原样，未重新打包）
+# v0.1.0 ? 2026-11-06?????????????????
 e44c9fb33e850734c491b8bfd5b3c109edf247659c411a0ab9a10831ec690744  packages/leapmotor-car-expert.zip
 8ee348eaf058479b855a09b535bd486e4823b7e697c600bb11b156c77b84954f  packages/leapmotor-car-expert-workbuddy-skill.zip
 bd58b89c4aa175db9c7dcc511431a1f025a0a34332bd371540822e4622c25042  packages/leapmotor-car-expert-workbuddy.zip
-# v0.2.0 — 2026-11-11
+
+# v0.2.0 ? 2026-11-11
 a66f6734e9221da336c07a86a245f6ba5cd2d221360013738f390252d5eee797  packages/v0.2.0/leapmotor-car-expert.zip
 bb055313663e03f6aae10a9061f8c2d98c2e67afad9ceb2c3b2e37a8b41e436a  packages/v0.2.0/leapmotor-car-expert-workbuddy-skill.zip
 29940642be9fb253ecb109b07b409bf12aa8fdf63a35e17b9b0b38690dd43feb  packages/v0.2.0/leapmotor-car-expert-workbuddy.zip
-# v0.3.0 — 2026-11-11
+
+# v0.3.0 ? 2026-11-11
 b4c2d2b6d58f12b1ff656482a5a8b369ee84f83e49a5c373f7d5e627b0c06b72  packages/v0.3.0/leapmotor-car-expert.zip
 d9cb42ed92e1df4da6c603a6fff9e41a61e620b79101a45695e4621f2fe81d1c  packages/v0.3.0/leapmotor-car-expert-workbuddy-skill.zip
 65eb688c66d78e89eeb3e12a0ef0c2fb95d2b59c009195beb850b8b0605eb969  packages/v0.3.0/leapmotor-car-expert-workbuddy.zip
-# v0.4.0 — 2026-11-11
+
+# v0.4.0 ? 2026-11-11
 f8fea3cf8712f833063945a73e3253bb4703091b721e7e888503384824ba90b4  packages/v0.4.0/leapmotor-car-expert.zip
 51296270a37b180ab00eb356b938ce0bf7e4f6f92cb7f8eeae4b8a1456448b14  packages/v0.4.0/leapmotor-car-expert-workbuddy-skill.zip
 22696c4ea66e947dfd0f18738a952de9bd4bd3066f0b560b2e484ca8a034b901  packages/v0.4.0/leapmotor-car-expert-workbuddy.zip
-# v0.5.0 — 2026-11-11
+
+# v0.5.0 ? 2026-11-11
 2d7c27d23a094a073a876d4a71caeae2ac3b6c9192e44593f6492cfe9d14e07a  packages/v0.5.0/leapmotor-car-expert.zip
 0f5755918eba3b91f113542f440a2ce80f287516b8774be0f86bae0dbc76f8c6  packages/v0.5.0/leapmotor-car-expert-workbuddy-skill.zip
 f2d159561b00233dea6fb7f5cd70ad14a5747309573aa8566b9201bb4a705a65  packages/v0.5.0/leapmotor-car-expert-workbuddy.zip
-# v0.5.1 — 2026-11-11（**已作废**：包内正文按 2026-11-11 复核意见做过四处校正，请改用 v0.5.2；本段哈希仅用于识别旧产物）
+
+# v0.5.1 ? 2026-11-11?**???**?????? 2026-11-11 ?????????????? v0.5.2??????????????
 0fe0c47bb4c91890d85c07cdad148deb59de981ecdd8206877da75d62677c901  packages/v0.5.1/leapmotor-car-expert.zip
 f9dca2b0e175082dfc08c66b49d4acd3928589727485ed6726148e8b863be8fb  packages/v0.5.1/leapmotor-car-expert-workbuddy-skill.zip
 698b3bdd4c4e4bf01914bff232a23adc6910d412c1915119f677a19add464e6f  packages/v0.5.1/leapmotor-car-expert-workbuddy.zip
-# v0.5.2 — 2026-11-11（**已作废**：包内正文按 v0.5.2 复核意见做过三处校正与一处删除，请改用 v0.5.3；本段哈希仅用于识别旧产物）
+
+# v0.5.2 ? 2026-11-11?**???**?????? v0.5.2 ??????????????????? v0.5.3??????????????
 ec937506ffe95caef6d022d33507e46ce4f37d7552c66c92cab0d9127e4543d1  packages/v0.5.2/leapmotor-car-expert.zip
 84dc680c4c4315b4c545d9044a8369ebee25624c2cd1642dca857f4ce0e0ced3  packages/v0.5.2/leapmotor-car-expert-workbuddy-skill.zip
 81dd4a3f0a2303a72fce0d5cb47a3d38a88f0ff741c00754928ba294f4aa25bc  packages/v0.5.2/leapmotor-car-expert-workbuddy.zip
-# v0.5.3 — 2026-11-11（当前版本）
+
+# v0.5.3 ? 2026-11-11
 cd68532c576e41002e5149799059c72614d2968f4627f4c33d7b6c8b3e55e8d9  packages/v0.5.3/leapmotor-car-expert.zip
 7342fe37ab754ca548471a8f8b252762c0d797c0f7ed1335e444f8c8cbf9fef3  packages/v0.5.3/leapmotor-car-expert-workbuddy-skill.zip
 225281bc62417cc6fbc7a3ab9abf4a6d5e9d4c91597b42fd5c6fed6223a46eb6  packages/v0.5.3/leapmotor-car-expert-workbuddy.zip
+
+# v0.5.249
+3a1df3a14fbd491f674642312113f65fed217a649b752a7a887cfce45a622685  packages/v0.5.249/leapmotor-car-expert-workbuddy-skill.zip
+513f947e55a9a7d7aecc972d2b2192426a2b584dc3dccae9203ffb484d2f76b1  packages/v0.5.249/leapmotor-car-expert-workbuddy.zip
+16762d2926aeada312725d4b9fe10f2a5683744a98c271bcd3ce6123b8dbcf73  packages/v0.5.249/leapmotor-car-expert.zip

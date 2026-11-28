@@ -1,24 +1,34 @@
 # 零跑汽车专家
 
-基于公开资料的零跑车型知识 Skill 与 WorkBuddy 专家。当前版本 **v0.5.3**，覆盖 C10、C11、C16 的 2027 款共 17 个版本（中国市场）。**本项目为独立社区项目，不代表零跑汽车官方服务或授权。**
+基于公开资料的零跑车型知识 Skill 与 WorkBuddy 专家。当前开发版本 **v0.5.249**，提供中国官网 12 车系目录。默认预算初筛使用 63 条带日期的指导价，旧款模式使用 11 月 21 日的 65 条历史记录，详细配置库覆盖 C10、C11、C16 的 2027 款共 17 个版本。**本项目为独立社区项目，不代表零跑汽车官方服务或授权。**
 
 ## 下载与使用
 
-在另一台电脑继续开发和测试，请先看 [v0.5.3 开发交接](docs/开发交接-v0.5.3.md)。当前客户端问答仍未验证；资料核对日期为 2026-11-11。
+当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
-`packages/v0.5.3/` 下有三种包：
+| 安装目标 | 文件 |
+|---|---|
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.5.249/leapmotor-car-expert.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.5.249/leapmotor-car-expert-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.5.249/leapmotor-car-expert-workbuddy.zip) |
 
-- `leapmotor-car-expert.zip`：标准 Agent Skill 包，入口为 `SKILL.md`。
-- `leapmotor-car-expert-workbuddy-skill.zip`：WorkBuddy 技能格式，可通过技能上传入口导入。
-- `leapmotor-car-expert-workbuddy.zip`：WorkBuddy 单专家包，内含技能、公开资料和原创头像。
+在 WorkBuddy 的“我的专家”中，卡片职业名称为“车型与用车知识”，详情显示“零跑汽车专家”和版本号。所有包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。旧版资料见 [v0.5.3 交接](docs/开发交接-v0.5.3.md)，其中 v0.5.1、v0.5.2 的包已标记作废。
 
-校验值见 [SHA256SUMS.txt](SHA256SUMS.txt)，构建记录见 [package-validation-v0.5.3.txt](package-validation-v0.5.3.txt)。v0.1.0 至 v0.5.2 的历史包保留在原处，未被覆盖；**v0.5.1、v0.5.2 包已作废，请勿用于测试或分发**（原因见下表说明）。
+[全系购车目录](source/leapmotor-car-expert/references/official-buying-catalog.md) · [逐版参数与选配](source/leapmotor-car-expert/references/official-trim-specs.md) · [纯电补充参数](source/leapmotor-car-expert/references/official-ev-specs.md) · [逐版选配价格](source/leapmotor-car-expert/references/official-order-matrix.md) · [官方权益与金融](source/leapmotor-car-expert/references/official-offer-terms.md)。
+
+仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[全系预算初筛](source/leapmotor-car-expert/references/catalog-budget-examples.md)。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
+
+[现金与分期对账](source/leapmotor-car-expert/references/quote-comparison.md)可用 `python -X utf8 scripts/quote_compare.py tests/quote-comparison-example.json` 复算。[11 月配置器权益明细](source/leapmotor-car-expert/references/november-configurator-offers.md)已核对九个版型，报价比较与新版权益解释尚待客户端复测。
+
+报价 JSON 的每笔付款或补贴可填 `id`。同一报价内，同一流水只列一次。补贴到账后把原条目的类别改为 `received_rebate`，保留该流水编号。未知金额列入 `unquoted`。
+
+如有按月等间隔的完整还款表，可在报价 JSON 根层加 `loan_rate_estimate`，其中 `net_proceeds` 为实际贷款本金扣除放款日直接贷款费用，`monthly_payments` 为从第一个月起逐月列出的贷款付款数组，末月另付尾款应计入当月。工具按这组贷款现金流估算复利年化。遇到首期或各期不等间隔时，可改填 `disbursement_date`（YYYY-MM-DD）和 `dated_payments`（每项包含 `date` 与 `amount`），按实际天数和每年 365 天估算。两种还款表选其一。
 
 ## 能回答什么
 
 - 查 17 个版本的价格、续航（CLTC／WLTC）、电池、功率、补能、尺寸、座位。
 - 算差价：贵一万元买到哪些具体配置、五座六座差在哪、增程比纯电贵多少。
-- **算落地成本**：含 2026—2027 年购置税减半（每辆乘用车**减税额**上限 1.5 万元，非实缴上限）的税额计算、保险与上牌待核项；**分期按付款时点分三栏**——① 此前已付（定金等）／② 提车当天尚需（首付余款＋当日税费保险上牌＋当日各方手续费）／③ 未来各期（月供×期数＋尾款）。截至提车累计自付＝①＋②；全期总支出＝①＋②＋③。**⑤「对贷款方累计付款」是另一个视角**（贷款方当日收取的费用＋③），不与 ②③ 相加；另设车价校验式 `①中车款＋②中首付余款＋贷款代付＝裸车成交价` 防重计。
+- **算购车支出**。2026—2027 年符合目录条件的新能源乘用车，按开票日期和含税价估算购置税，减税额上限为每辆 1.5 万元。分期按实际付款日分别汇总此前已付、提车当天尚需、提车后还需。对贷款方的累计付款按收款人另算，已到账补贴另列净自付。
 - **按预算筛候选**：先问裸车还是落地、是否硬上限；超预算的车型只作标注差额的备选，不当合格推荐。**不把你的体验描述（"辅助驾驶好一点""空间大"）直接换成硬件或车系条件**——先问场景，确认后才加过滤，并说明因此去掉了哪几款。
 - **判断补能是否可行**：家充四道门（车位／物业／电力／施工）、公共桩时间成本、长途补能估算。
 - 解释辅助驾驶：硬件有什么、官方说支持什么、是否已交付——三层分开，不混为一谈。
@@ -43,8 +53,8 @@
 
 17 个版本的价格按**来源级别**标注：
 
-- **L1（15 个版本）**：零跑中国官方车型页可复现，且配置库数值一致（C10 4 版、C11 纯电 3 版、C16 8 版）。
-- **L1\*（2 个版本）**：C11 增程两款。官方页读到过这两档价格，但另一人独立复核时只重现纯电三档。**原因是未确认的**，可能涉及缓存或 CDN、页面版本、请求参数、前端渲染方式，也可能其中一次提取不完整；现有材料没有响应体或截图，不足以定位原因。这两档另有配置库与第二来源支持，因此标 L1\*，**不能表述为“17 个版本均由官方双向核对”**。
+- **L1（15 个版本）**：历史核对中零跑中国官方车型页可复现，且配置库数值一致（C10 4 版、C11 纯电 3 版、C16 8 版）。
+- **L1\*（2 个版本）**：C11 增程两款。官方页读到过这两档价格，但另一人独立复核时只重现纯电三档。**原因是未确认的**，可能涉及缓存或 CDN、页面版本、请求参数、前端渲染方式，也可能其中一次提取不完整；现有材料没有响应体或截图，不足以定位原因。这两档只有易车通用入口的间接同值登记，缺少独立佐证，保留 L1\*，**不能表述为“17 个版本均由官方双向核对”**。
 
 级别只作用于价格。电池、芯片、续航等字段各有独立状态，不能继承价格的级别。
 
@@ -64,31 +74,34 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 
 ## 验证状态
 
-三个指标分开看，**不能加总，也不合成总通过率**：
-
-| 指标 | 结果 | 说明 |
-|---|---|---|
-| 指标一 数据校验（程序） | **通过，并经复核方独立复跑确认** | `check` 261 条记录／17 版本／3 冲突组／**16 个预算用例**／**3 个分期算例** PASS；`selftest` **25 行（23 个错误注入＋基线＋合法更新）**；`atest` **83 条断言**（含 4 条「分支⊆基线」＋3 条「⑤已含当日费」）；**12 个绕过反例 12/12 拦下**。详见 [实录](docs/evidence/v0.5.3-review-results.txt) |
-| 指标二 预期答案审查（文档） | **已重审，不给百分比** | 预算题由 `budget-cases.json` 生成（**16 个用例**，Q21／Q22 改分支用例并新增原题基线）；分期现金流按付款时点重写为三栏＋一个不可相加的视角，并新增 3 个可程序复算的算例；权益题改为先确认领取批次；客户端判分不再要求一次列全；A04 只保留 1,323.89 元 |
-| 指标三 客户端运行（真实调用） | **未执行** | 先跑首批 **10 题**（含第 9 题的 9b／9c 两轮追加、第 10 题的 10b），再跑 8 功能 + 8 安全 + 3 多轮 + 2 注入，见 [清单](tests/client-test-checklist-v0.5.3.md) |
-
-| 其他检查 | 状态 |
+| 项目 | v0.5.6 验证 |
 |---|---|
-| 三类包结构校验 | 通过，三包 static_validation=passed |
-| SHA256 | 一致（**24 包**：21 个历史包 + 3 个当前包），见 `SHA256SUMS.txt`；v0.5.1、v0.5.2 三包已标作废 |
-| 工程侧独立复核 | v0.5.3 已由复核方复跑 `check`／`selftest`／`atest`／12 反例／24 包哈希／ZIP CRC／包内一致性，全部一致，见 [复核结论](docs/v0.5.3-独立复核结论.md) |
-| 25 条事实独立复核 | **未执行**，表格见 [工作表](tests/independent-review-worksheet-v0.4.0.md) |
-| Git 推送 / tag / Release | 未执行 |
+| 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
+| 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
+| 新增回归 | 10 个单元测试，含替代根目录、来源状态、跨日支付、税收上限、不同起步续航 |
+| 历史资料回查 | [来源目录](source/leapmotor-car-expert/references/sources.json) |
+| WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
+
+在仓库根目录运行：
+
+```sh
+python -X utf8 scripts/facts.py check
+python -X utf8 scripts/facts.py selftest
+python -X utf8 scripts/facts.py atest
+python -X utf8 docs/evidence/reproduce-v0.5.3-checker.py
+python -X utf8 -m unittest discover -s tests
+python -X utf8 scripts/build_packages.py
+```
 
 **已撤回的评分：** v0.3.0 的「58/60、96.7%」（6 道题预期本身有错）、v0.4.0 的「80/80、完整通过率 84.6%」（有错题被判成对题）。撤回说明见 [勘误记录 v0.5.0](docs/勘误记录-v0.5.0.md)。
 
-数据校验与预期审查均由构建者执行，且预期与资料出自同一批人，存在同错风险。**在客户端实测完成前，本版本不称“验收通过”，也不发布任何通过率。**
+本轮客户端使用虚构场景抽测，全量历史题库的客户端验收仍待执行。
 
 ## 项目结构
 
-- `source/leapmotor-car-expert/`：通用 Skill 源码与 **17 个**参考资料文件（含 `fact-records.json`、`sources.json`）。
-- `packages/`：v0.1.0～v0.5.2 历史包（**其中 v0.5.1、v0.5.2 已作废，不得用于测试**）；`packages/v0.5.3/`：当前版本三包与构建报告。
-- `scripts/facts.py`：事实记录校验、视图渲染与自测（`check`／`render`／`tax`／`selftest`／`atest`）；**不含任何产品数据**，数据只在 JSON 里。
+- `source/leapmotor-car-expert/` 为技能入口与 18 份参考材料。
+- `packages/v0.5.249/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。
 - `docs/`：资料缺口清单、勘误记录、交付摘要、官方页面采集摘录与原始提取件。

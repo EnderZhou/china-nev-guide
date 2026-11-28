@@ -1,8 +1,8 @@
 {
   "display_name": "零跑汽车专家 Skill",
   "display_name_en": "Leapmotor Expert Skill",
-  "description_zh": "查零跑车型与配置，比较年款版本差异与差价构成，按预算和补能条件整理选车候选，估算含购置税的落地成本，并说明质保、保养、流量与订车交付条款及其实效。覆盖 C10、C11、C16 的 2027 款共 17 个版本。基于公开信息，非官方服务。",
-  "description_en": "Look up Leapmotor models and trims, compare versions, shortlist by budget and charging needs, estimate on-road cost including purchase tax, and explain warranty, service, data-plan and ordering terms with validity dates. Covers 17 China-market 2027 trims across C10, C11 and C16. Unofficial public information assistant.",
-  "version": "0.5.3",
+  "description_zh": "基于公开资料查询零跑中国市场车型、版型和选配，按预算、座位与补能条件筛选。核对购车权益、落地价与分期报价。非零跑官方服务。",
+  "description_en": "Unofficial guide to China-market Leapmotor models, trims and options. Shortlist by budget, seats and charging needs, and verify benefits, on-road costs and financing quotes against dated public sources.",
+  "version": "0.5.249",
   "author": "EnderZhou"
 }

@@ -1,0 +1,9 @@
+{
+  "version": "0.5.249",
+  "zip": "leapmotor-car-expert.zip",
+  "entry": "SKILL.md",
+  "files": 65,
+  "bytes": 234754,
+  "sha256": "16762d2926aeada312725d4b9fe10f2a5683744a98c271bcd3ce6123b8dbcf73",
+  "zip_readback": "passed"
+}
