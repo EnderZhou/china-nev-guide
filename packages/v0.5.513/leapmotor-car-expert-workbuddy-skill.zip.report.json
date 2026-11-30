@@ -1,0 +1,9 @@
+{
+  "version": "0.5.513",
+  "zip": "leapmotor-car-expert-workbuddy-skill.zip",
+  "entry": "SKILL.md",
+  "files": 68,
+  "bytes": 1320184,
+  "sha256": "494f8c6f25fca6f7b4947c17f61328e590a64cc9baf93124ca7a181ddd7a58d4",
+  "zip_readback": "passed"
+}

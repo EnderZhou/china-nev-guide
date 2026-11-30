@@ -2,10 +2,11 @@
 
 import argparse
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import re
 
-from facts import ROOT, compute_tax, tax_applicable
+from facts import ROOT, compute_tax, parse_date, tax_applicable
 
 REF = ROOT / "references" if (ROOT / "SKILL.md").is_file() else ROOT / "source/leapmotor-car-expert/references"
 TAX_MODES = {
@@ -13,6 +14,9 @@ TAX_MODES = {
     "half_2026_2027": ("假设 2026–2027 年开票且符合目录减半", "due"),
     "full": ("假设按全额计算、无减免", "original"),
 }
+LAFA5_LAUNCH_START = date(2026, 11, 27)
+LAFA5_LAUNCH_END = date(2026, 12, 31)
+LAFA5_ORDER_TERMS = "https://www.leapmotor.cn/LAFA5-subscribe-rules.html?platform=web"
 
 
 @dataclass(frozen=True)
@@ -82,8 +86,14 @@ def load_catalog(ref=REF):
                        "提供选配入口" in status, source, "公开配置预览" in status)
 
 
-def load_budget_catalog(ref=REF, *, historical_lafa5=False):
+def load_budget_catalog(ref=REF, *, historical_lafa5=False, lafa5_order_date=None):
     """Use the November launch matrix for new-car screening."""
+    if lafa5_order_date is not None:
+        if historical_lafa5:
+            raise ValueError("旧款 Lafa5 不能使用 2027 款上市优惠")
+        order_date = parse_date(lafa5_order_date)
+        if not LAFA5_LAUNCH_START <= order_date <= LAFA5_LAUNCH_END:
+            raise ValueError("下定日期不在 2027 款 Lafa5 上市优惠记录的窗口内，请按指导价或实际开票价试算")
     for trim in load_catalog(ref):
         if historical_lafa5 or trim.model != "Lafa5":
             yield trim
@@ -91,12 +101,17 @@ def load_budget_catalog(ref=REF, *, historical_lafa5=False):
         return
     details = (ref / "order-lafa5.md").read_text(encoding="utf-8")
     table = details.split("### 上市五款价格与门店权益", 1)[1].split("## ", 1)[0]
-    rows = re.findall(r"^\| (\d+ (?:Pro|Max|Ultra)) \| ([\d,]+) \| [\d,]+ \|$", table, re.MULTILINE)
-    if not rows:
-        raise ValueError("无法读取全新 Lafa5 上市版型")
-    for name, price in rows:
-        yield Trim("Lafa5", f"2027 款 {name}", int(price.replace(",", "")), 5, True,
-                   "https://www.leapmotor.cn/parameter-pk-web.html?platform=web&carTypeId=18")
+    rows = re.findall(r"^\| (\d+ (?:Pro|Max|Ultra)) \| ([\d,]+) \| ([\d,]+) \|$", table, re.MULTILINE)
+    if len(rows) != 5 or len({name for name, _, _ in rows}) != 5:
+        raise ValueError("无法读取全新 Lafa5 五个上市版型")
+    for name, guide_price, launch_price in rows:
+        if lafa5_order_date is None:
+            price = guide_price
+            source = "https://www.leapmotor.cn/parameter-pk-web.html?platform=web&carTypeId=18"
+        else:
+            price = launch_price
+            source = LAFA5_ORDER_TERMS
+        yield Trim("Lafa5", f"2027 款 {name}", int(price.replace(",", "")), 5, True, source)
 
 
 def validate_budget(budget, reserve, tax_mode, invoice_date):
@@ -112,8 +127,8 @@ def validate_budget(budget, reserve, tax_mode, invoice_date):
     return budget, reserve
 
 
-def shortlist(trims, budget, reserve=0, min_seats=None, tax_mode="none", *, invoice_date=None, powertrain=None, exact_seats=None):
-    """Return affordable guidance-price rows with an explicit confidence label."""
+def shortlist(trims, budget, reserve=0, min_seats=None, tax_mode="none", *, invoice_date=None, powertrain=None, exact_seats=None, include_over_budget=False):
+    """Return guidance-price rows with an explicit confidence label."""
     budget, reserve = validate_budget(budget, reserve, tax_mode, invoice_date)
     if min_seats is not None and exact_seats is not None:
         raise ValueError("至少座位数与指定座位数只能选一个")
@@ -132,7 +147,8 @@ def shortlist(trims, budget, reserve=0, min_seats=None, tax_mode="none", *, invo
             if min_seats is not None and trim.seats < min_seats:
                 continue
         tax = compute_tax(trim.price)[tax_field] if tax_field else Decimal(0)
-        if (balance := budget - trim.price - reserve - tax) < 0:
+        balance = budget - trim.price - reserve - tax
+        if balance < 0 and not include_over_budget:
             continue
         pending = []
         if not trim.has_configurator:
@@ -164,7 +180,10 @@ def main():
     seat_filter = parser.add_mutually_exclusive_group()
     seat_filter.add_argument("--seats", type=int, help="至少几座")
     seat_filter.add_argument("--exact-seats", type=int, help="只看指定座位数")
-    parser.add_argument("--historical-lafa5", action="store_true", help="改用 11 月 21 日旧款及旧 Ultra 快照")
+    parser.add_argument("--confirmed-only", action="store_true", help="只展示已核座位且有官网选配入口的结果")
+    lafa5_price = parser.add_mutually_exclusive_group()
+    lafa5_price.add_argument("--historical-lafa5", action="store_true", help="改用 11 月 21 日旧款及旧 Ultra 快照")
+    lafa5_price.add_argument("--lafa5-order-date", help="假设符合 2027 款 Lafa5 上市车价优惠的官方下定日 YYYY-MM-DD")
     parser.add_argument("--powertrain", choices=("纯电", "增程"), help="只看指定动力")
     parser.add_argument("--tax", choices=TAX_MODES, default="none")
     parser.add_argument("--invoice-date", help="预计开票日期 YYYY-MM-DD，用于检查减半假设的日期范围")
@@ -173,8 +192,12 @@ def main():
     invoice.add_argument("--invoice-ceiling", action="store_true", help="反推预算内的最高含税开票价（整元）")
     args = parser.parse_args()
     seat_filter_active = args.seats is not None or args.exact_seats is not None
-    if (args.invoice_ceiling or args.invoice_price is not None) and (seat_filter_active or args.powertrain is not None or args.historical_lafa5):
-        parser.error("单笔开票价试算不支持座位或动力筛选")
+    if args.confirmed_only and not seat_filter_active:
+        parser.error("--confirmed-only 需要指定座位条件")
+    if (args.invoice_ceiling or args.invoice_price is not None) and (
+        seat_filter_active or args.powertrain is not None or args.historical_lafa5 or args.lafa5_order_date is not None
+    ):
+        parser.error("单笔开票价试算不支持座位、动力或 Lafa5 车型价格筛选")
     if args.invoice_ceiling:
         try:
             ceiling = invoice_price_ceiling(args.budget, args.reserve, args.tax, invoice_date=args.invoice_date)
@@ -196,24 +219,32 @@ def main():
         total = price + reserve + tax
         difference = budget - total
         print(f"单笔开票价假设试算，税口径：{tax_label}。")
-        print(f"含税开票价 ￥{price:,.2f}，购置税 ￥{tax:,.2f}，预留费用 ￥{reserve:,.2f}，合计 ￥{total:,.2f}。")
+        tax_output = "未计购置税" if args.tax == "none" else f"估算购置税 ￥{tax:,.2f}"
+        print(f"含税开票价 ￥{price:,.2f}，{tax_output}，预留费用 ￥{reserve:,.2f}，合计 ￥{total:,.2f}。")
         status = "剩余" if difference >= 0 else "超出"
         print(f"预算 ￥{budget:,.2f}，{status} ￥{abs(difference):,.2f}。")
         return
     try:
-        rows = list(shortlist(load_budget_catalog(historical_lafa5=args.historical_lafa5), args.budget, args.reserve, args.seats, args.tax,
+        catalog = list(load_budget_catalog(historical_lafa5=args.historical_lafa5, lafa5_order_date=args.lafa5_order_date))
+        rows = list(shortlist(catalog, args.budget, args.reserve, args.seats, args.tax,
                               invoice_date=args.invoice_date, powertrain=args.powertrain,
                               exact_seats=args.exact_seats))
     except (ValueError, InvalidOperation) as exc:
         parser.error(str(exc))
-    print("指导价初筛。配置器入口与本地可交付性需分别核对。")
+    promotional = args.lafa5_order_date is not None
+    price_basis = "车价" if promotional else "指导价"
+    print(f"按{len(catalog)}条版型{price_basis}记录初筛。厂家新单、当地可交付现车与实际成交价需分别核对。")
     if args.historical_lafa5:
         print("Lafa5 使用 2026-11-21 旧款快照。")
+    elif promotional:
+        print(f"Lafa5 按 {args.lafa5_order_date} 官方下定、符合上市车价优惠且最终提车的假设试算。"
+              "五款均按 3,000 元尾款券已抵扣计算，其他车系沿用 2026-11-21 指导价。")
+        print("选装、券资格和实际含税开票价按订单确认；如计税，以所列车价假设开票。")
     else:
         print("Lafa5 使用 2026-11-27 上市版指导价；其他车系使用 2026-11-21 官网快照。")
     print(f"预算 ￥{args.budget:,.2f}，预留费用 ￥{args.reserve:,.2f}。")
     print(f"税口径：{TAX_MODES[args.tax][0]}。")
-    print("预算余额已扣指导价、估算税额和预留费用；实际订单的选装与费用需另行核对。")
+    print("预算余额已扣所列车价、估算税额和预留费用；实际订单的选装与费用需另行核对。")
     if args.exact_seats is not None:
         print(f"座位筛选：仅 {args.exact_seats} 座。")
     elif args.seats is not None:
@@ -222,7 +253,7 @@ def main():
         print(f"动力筛选：{args.powertrain}。")
     if args.invoice_date:
         print(f"预计开票日期：{args.invoice_date}。目录资格与电子减免税标识须另核。")
-    confirmed = []
+    with_configurator = []
     order_pending = []
     unresolved = []
     for row in rows:
@@ -230,23 +261,36 @@ def main():
         if seat_filter_active and trim.seats is None:
             unresolved.append(row)
         elif trim.has_configurator:
-            confirmed.append(row)
+            with_configurator.append(row)
         else:
             order_pending.append(row)
     for heading, group in (
-        ("有官网选配入口，符合预算初筛（按指导价）", confirmed),
+        ("有官网选配入口，符合预算初筛" if promotional else "有官网选配入口，符合预算初筛（按指导价）", with_configurator),
         ("预算内但订购待核（按历史指导价）", order_pending),
         ("预算内但座位待核", unresolved),
     ):
-        if not group:
+        if not group or (args.confirmed_only and group is not with_configurator):
             continue
         print(heading)
         for trim, tax, balance, status in group:
             estimated_total = args.budget - balance
+            if promotional and trim.model == "Lafa5":
+                status = "符合上市价假设，优惠资格及实际订单待核"
             print(f"{trim.model}\t{trim.name}\t车价 ￥{trim.price:,}\t税 ￥{tax:,.2f}\t"
                   f"合计 ￥{estimated_total:,.2f}\t剩余 ￥{balance:,.2f}\t{status}\t{trim.source}")
-    if not confirmed:
+    if not with_configurator:
         print("本次预算内没有同时满足已核筛选条件且有官网选配入口的版型。")
+        if seat_filter_active:
+            confirmed_trims = (trim for trim in catalog if trim.has_configurator and trim.seats is not None)
+            closest = next(shortlist(confirmed_trims, args.budget, args.reserve, args.seats, args.tax,
+                                     invoice_date=args.invoice_date, powertrain=args.powertrain,
+                                     exact_seats=args.exact_seats, include_over_budget=True), None)
+            if closest is not None:
+                trim, _, balance, _ = closest
+                print(f"满足已核座位及动力条件的最低价版型：{trim.model} {trim.name}（{trim.seats} 座）。")
+                print(f"{price_basis} ￥{trim.price:,.2f}，按本次口径合计 ￥{args.budget - balance:,.2f}，"
+                      f"超预算 ￥{-balance:,.2f}。预算上限仍为 ￥{args.budget:,.2f}。")
+                print(f"实际接单与成交待核。来源：{trim.source}")
 
 
 

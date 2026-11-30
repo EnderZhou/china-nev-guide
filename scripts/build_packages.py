@@ -67,9 +67,14 @@ def build(output=None):
     inputs = [src / name for name in ("SKILL.md", "README.md", "avatar.png", "LICENSE")]
     for pattern in ("*.md", "*.json"):
         inputs.extend(sorted((src / "references").glob(pattern)))
-    standard = {p.relative_to(src).as_posix(): p.read_bytes() for p in inputs}
+    standard = {
+        path.relative_to(src).as_posix(): (
+            path.read_bytes() if path.suffix == ".png" else path.read_text(encoding="utf-8").encode("utf-8")
+        )
+        for path in inputs
+    }
     for name in ("catalog_budget.py", "facts.py", "quote_compare.py"):
-        standard[f"scripts/{name}"] = (ROOT / "scripts" / name).read_bytes()
+        standard[f"scripts/{name}"] = (ROOT / "scripts" / name).read_text(encoding="utf-8").encode("utf-8")
     check_reference_links(standard)
     entry = (src / "SKILL.md").read_text(encoding="utf-8")
     header, body = entry.split("\n---\n", 1)

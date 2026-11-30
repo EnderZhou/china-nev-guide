@@ -1,0 +1,9 @@
+{
+  "version": "0.5.513",
+  "zip": "leapmotor-car-expert-workbuddy.zip",
+  "entry": ".codebuddy-plugin/plugin.json",
+  "files": 72,
+  "bytes": 2407441,
+  "sha256": "3c5061133bade89617a5fc2006d17d4540f659b4d3c10420a98e91a7891c9de2",
+  "zip_readback": "passed"
+}

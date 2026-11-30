@@ -109,6 +109,12 @@ class PackageTests(unittest.TestCase):
                         else:
                             self.assertTrue(all("ev-lafa5.md" in row[-1] for row in rows))
                             self.assertTrue(all("carTypeId=18" not in row[-1] for row in rows))
+                launch_budget = subprocess.run(
+                    [*budget_command, "110000", "--lafa5-order-date", "2026-11-28"],
+                    cwd=extracted, capture_output=True, encoding="utf-8", check=True,
+                ).stdout
+                self.assertIn("2027 款 640 Pro\t车价 ￥108,800", launch_budget)
+                self.assertIn("优惠资格及实际订单待核", launch_budget)
                 quoted = subprocess.run(
                     [sys.executable, "-X", "utf8", str(skill / "scripts/catalog_budget.py"),
                      "125000", "--invoice-price", "121100", "--reserve", "4000",
@@ -117,6 +123,13 @@ class PackageTests(unittest.TestCase):
                 )
                 self.assertIn("合计 ￥130,458.41", quoted.stdout)
                 self.assertIn("超出 ￥5,458.41", quoted.stdout)
+                for tax, expected in (("half_2026_2027", "2,650.44"), ("full", "5,300.88")):
+                    stock_tax = subprocess.run(
+                        [*budget_command, "70000", "--invoice-price", "59900", "--tax", tax,
+                         "--invoice-date", "2026-11-28"],
+                        cwd=extracted, capture_output=True, encoding="utf-8", check=True,
+                    ).stdout
+                    self.assertIn(f"购置税 ￥{expected}", stock_tax)
                 for tax, expected in (("half_2026_2027", "139,813"), ("full", "134,130")):
                     cap = subprocess.run(
                         [sys.executable, "-X", "utf8", str(skill / "scripts/catalog_budget.py"),
@@ -421,7 +434,24 @@ class PackageTests(unittest.TestCase):
                                                "B10 610 悦享 | 115,800 | 10,000 | 1,300 | 127,100 | 本次未显示",
                                                "121,100", "当前应付金额待报价",
                                                 "B10 540 悦享版样本没有显示下定截止", "111,100 元条件算例", "才可试算为 156,850 元"),
-            "trade-in.md": ("新车登记日期超出该批材料窗口", "购置税减半仍按新车发票日期"),
+            "trade-in.md": (
+                "新车登记日期超出该批材料窗口", "购置税减半仍按新车发票日期",
+                "上海开票后才能摇号吗", "9,688 元", "广州购新补贴和置换怎么选",
+                "不可同车叠加", "5,584 元", "福州先买车后卖旧车行吗",
+            ),
+            "charging-and-range.md": (
+                "lp_charge_instruction.pdf", "2019-10-31", "工程", "自付 **920 元**",
+                "设备不含安装", "济南充电桩报装服务指南",
+            ),
+            "purchase-cost.md": (
+                "| 原应纳税额（元） | 减税额（元） | 估算购置税（元） | 是否触及减税上限 |",
+                "| 12.58 | 111327.43 | 11132.74 | 5566.37 | 5566.37 | 否（估算税额＝原税×50%） |",
+                "第二十六批第三部分第 1258 项", "FZ7000BEV09", "第二十七至第三十七批",
+                "FZ7000BEVC01R、FZ7000BEVC01S", "FZ6450BEVB10P", "5,300.88 元", "电子减免税标识",
+                "2027 年之前已经购买的车也适用新规", "纯电动乘用车仍不征车船税", "150 元",
+                "仅凭 C11 增程的零售名称，2026 年免税资格待核", "20251013090258979.shtml",
+                "本节车船税资料核对日为 2026-11-28", "当年应缴与已代收金额",
+            ),
             "quote-comparison.md": ("报价仅列 76,666.67 元", "暂缓判断全款或分期哪个更省", "157,200 元", "148,000 元", "2.38%",
                                     "最后一期实付替换原先估算的当期月供",
                                     "2026 年 8 月 1 日", "综合融资成本明示表", "docId=1251645"),
@@ -431,7 +461,9 @@ class PackageTests(unittest.TestCase):
             "order-c10.md": ("136,350", "130,350", "20 英寸运动轮毂", "18 英寸低风阻轮毂",
                              "10 点按摩", "基础座椅配置按未选套装"),
             "order-c16.md": ("158,350", "153,350", "carCode=2027C16"),
-            "order-d19.md": ("248,300", "259,300", "carCode=D19V4", "14,000 元选装基金的例外", "243,300 元 | 249,300 元"),
+            "order-d19.md": ("248,300", "259,300", "carCode=D19V4", "14,000 元选装基金的例外", "10,500 元优惠"),
+            "order-d19-seven-seats.md": ("243,300 元 | 249,300 元", "253,300 元 | 259,300 元",
+                                         "七座两套的选装原价及各自减让也待核"),
             "order-d99.md": ("299,800", "2026-11-30 24:00", "芯片显示“价格已包含”", "299,800 元已含双芯片，芯片额外加价为 0 元",
                              "carCode=2026D99", "57,379 元综合权益", "255,800 元",
                              "21.4 英寸 3K 电动娱乐屏", "11.4 L 冷暖冰箱", "10,000 元卡片标价未再计入"),

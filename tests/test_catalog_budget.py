@@ -15,6 +15,23 @@ class CatalogBudgetTests(unittest.TestCase):
     def setUp(self):
         self.trims = list(load_catalog())
 
+    def test_single_invoice_distinguishes_estimated_and_excluded_tax(self):
+        cases = (
+            ("none", "未计购置税", "140,300.00", "15,300.00"),
+            ("half_2026_2027", "估算购置税 ￥6,053.10", "146,353.10", "21,353.10"),
+            ("full", "估算购置税 ￥12,106.19", "152,406.19", "27,406.19"),
+        )
+        for mode, tax_label, total, overage in cases:
+            with self.subTest(mode=mode):
+                output = StringIO()
+                args = ["catalog_budget.py", "125000", "--invoice-price", "136800",
+                        "--reserve", "3500", "--tax", mode, "--invoice-date", "2026-11-29"]
+                with patch.object(sys, "argv", args), redirect_stdout(output):
+                    main()
+                self.assertIn(tax_label, output.getvalue())
+                self.assertIn(f"合计 ￥{total}", output.getvalue())
+                self.assertIn(f"超出 ￥{overage}", output.getvalue())
+
     def test_new_lafa5_budget_excludes_older_preview_prices(self):
         rows = list(shortlist(load_budget_catalog(), 110000, powertrain="纯电"))
         self.assertEqual([(trim.name, trim.price) for trim, *_ in rows if trim.model == "Lafa5"],
@@ -22,6 +39,31 @@ class CatalogBudgetTests(unittest.TestCase):
         old = [trim.name for trim in load_budget_catalog(historical_lafa5=True) if trim.model == "Lafa5"]
         self.assertIn("515Pro", old)
         self.assertIn("500Ultra", old)
+
+    def test_lafa5_launch_price_applies_only_to_listed_window_and_model(self):
+        baseline = list(load_budget_catalog())
+        for order_date in ("2026-11-27", "2026-12-31"):
+            with self.subTest(order_date=order_date):
+                catalog = list(load_budget_catalog(lafa5_order_date=order_date))
+                self.assertEqual([trim for trim in catalog if trim.model != "Lafa5"],
+                                 [trim for trim in baseline if trim.model != "Lafa5"])
+                rows = list(shortlist(catalog, 110000, powertrain="纯电"))
+                self.assertEqual([(trim.name, trim.price, balance) for trim, _, balance, _ in rows
+                                  if trim.model == "Lafa5"],
+                                 [("2027 款 560 Pro", 102800, 7200), ("2027 款 640 Pro", 108800, 1200)])
+        for order_date in ("2026-11-26", "2027-01-01"):
+            with self.subTest(order_date=order_date), self.assertRaisesRegex(ValueError, "优惠记录的窗口"):
+                list(load_budget_catalog(lafa5_order_date=order_date))
+
+    def test_lafa5_launch_trial_output_discloses_eligibility_and_invoice_assumptions(self):
+        stdout = StringIO()
+        with patch.object(sys, "argv", ["catalog_budget.py", "110000", "--lafa5-order-date", "2026-12-31",
+                                         "--invoice-date", "2027-01-02"]), redirect_stdout(stdout):
+            main()
+        self.assertIn("2026-12-31 官方下定", stdout.getvalue())
+        self.assertIn("预计开票日期：2027-01-02", stdout.getvalue())
+        self.assertIn("640 Pro\t车价 ￥108,800", stdout.getvalue())
+        self.assertIn("优惠资格及实际订单待核", stdout.getvalue())
 
     def test_b_series_option_quotes_match_catalog_and_price_components(self):
         evidence = (REF / "november-configurator-offers.md").read_text(encoding="utf-8")
@@ -124,6 +166,17 @@ class CatalogBudgetTests(unittest.TestCase):
             main()
         self.assertIn("座位筛选：仅 6 座", output.getvalue())
         self.assertIn("预算内但座位待核", output.getvalue())
+
+    def test_confirmed_only_reports_one_budget_gap_without_unverified_trims(self):
+        output = StringIO()
+        args = ["catalog_budget.py", "140000", "--exact-seats", "6", "--confirmed-only"]
+        with patch("sys.argv", args), redirect_stdout(output):
+            main()
+        result = output.getvalue()
+        self.assertIn("C16 从容六座 增程 280尊享版", result)
+        self.assertIn("超预算 ￥8,800.00。预算上限仍为 ￥140,000.00", result)
+        for model in ("T03", "C01", "D19"):
+            self.assertNotIn(model, result)
 
     def test_seventy_thousand_price_and_landing_budget(self):
         price_rows = list(shortlist(self.trims, 70000))
@@ -359,7 +412,7 @@ class CatalogBudgetTests(unittest.TestCase):
     def test_d19_seven_seat_option_landing_shortfall(self):
         from facts import compute_tax
 
-        doc = (REF / "order-d19.md").read_text(encoding="utf-8")
+        doc = (REF / "order-d19-seven-seats.md").read_text(encoding="utf-8")
         for price, total in (
             (249300, Decimal("264330.97")),
             (248300, Decimal("263286.73")),
