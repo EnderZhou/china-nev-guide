@@ -42,6 +42,1457 @@ cd68532c576e41002e5149799059c72614d2968f4627f4c33d7b6c8b3e55e8d9  packages/v0.5.
 3a1df3a14fbd491f674642312113f65fed217a649b752a7a887cfce45a622685  packages/v0.5.249/leapmotor-car-expert-workbuddy-skill.zip
 513f947e55a9a7d7aecc972d2b2192426a2b584dc3dccae9203ffb484d2f76b1  packages/v0.5.249/leapmotor-car-expert-workbuddy.zip
 16762d2926aeada312725d4b9fe10f2a5683744a98c271bcd3ce6123b8dbcf73  packages/v0.5.249/leapmotor-car-expert.zip
+
+# v0.5.250
+de74a0a6cf4a2ea281bd692f05202702a7ddc1f89bafe1419198cd196f7500f6  packages/v0.5.250/leapmotor-car-expert-workbuddy-skill.zip
+2b4022c7b4f6650ffe3c7c933648a4c7def28af804aecf70b96bff30c3298399  packages/v0.5.250/leapmotor-car-expert-workbuddy.zip
+d32844b22c9a0da81d96179a3773547ab369a991c45985bc9179090511d19b0b  packages/v0.5.250/leapmotor-car-expert.zip
+
+# v0.5.251
+3a3197918f22931d2e21decdec53dcb351a0d938b8f1bcc13902760faec02d6b  packages/v0.5.251/leapmotor-car-expert-workbuddy-skill.zip
+d5a86678c967450292f22e70838782030f79ed12797f89f7e9a2c3ae31c6660b  packages/v0.5.251/leapmotor-car-expert-workbuddy.zip
+b50fdb0f9f3142a0d75c1dfdc04a6cd18004789046867c5465ced0ffc47c128e  packages/v0.5.251/leapmotor-car-expert.zip
+
+# v0.5.252
+844cc5bd20896c80462494519ed355515aa6bf4bf7f3c1d46ffb4707cbdfee34  packages/v0.5.252/leapmotor-car-expert-workbuddy-skill.zip
+638934b4d0ca098f5659a003728350687ccd0400daa5d4437fa62e9120f73549  packages/v0.5.252/leapmotor-car-expert-workbuddy.zip
+1c2de975471010892b15cd073d0ea56bd1d9f1ffdc5f53127413d162429c5793  packages/v0.5.252/leapmotor-car-expert.zip
+
+# v0.5.253
+d320b03e083ed439864ddaac2db69d539fc302aa191acf71a67c19133e564558  packages/v0.5.253/leapmotor-car-expert-workbuddy-skill.zip
+1647dce6a6f1c4a61c0103762e961946a91e32eb03ff19e3609f5c03eb13c97d  packages/v0.5.253/leapmotor-car-expert-workbuddy.zip
+117c336068f9b4fc5c74d5c645df98d6e7124296a4eb8153d952f4e28cfd4135  packages/v0.5.253/leapmotor-car-expert.zip
+
+# v0.5.254
+e25f368579a01f641e71f50d1096919d78d6297c781a8ed1d144608d1419b192  packages/v0.5.254/leapmotor-car-expert-workbuddy-skill.zip
+1b702e631bb8e189d24cb81f2e651d92e39a9cdd445a797e0dc8ccb1d10e1020  packages/v0.5.254/leapmotor-car-expert-workbuddy.zip
+76b88c9fc3a1d65e4eaca0a0d690c2ad09b77b960f1f9d525b9321950d31523b  packages/v0.5.254/leapmotor-car-expert.zip
+
+# v0.5.255
+998beef8a7fb29317ffac1ae6e79c897b54746e130451f386437bcc646d11859  packages/v0.5.255/leapmotor-car-expert-workbuddy-skill.zip
+334273459688662d0deaba1caac7a972d0895feb92adca8e699c7614e55449e4  packages/v0.5.255/leapmotor-car-expert-workbuddy.zip
+1e7e83eb0e0aae2264cf5dcf6ad0a30da243a0862becc33532f126c2df36bd34  packages/v0.5.255/leapmotor-car-expert.zip
+
+# v0.5.256
+c2b81b9a6aa2176506dffac559d0e2afedb220a75da97b5f32feadbc2d105fc3  packages/v0.5.256/leapmotor-car-expert-workbuddy-skill.zip
+40e9b3bec84e85d3e0f61c250e375fef0324e5a9ede7cc0f87978bc0592e490e  packages/v0.5.256/leapmotor-car-expert-workbuddy.zip
+7da18c79df8e5eb91cd0ae79decf87b3c026962363a987e7263e0d725427b3ac  packages/v0.5.256/leapmotor-car-expert.zip
+
+# v0.5.257
+4f64ccb1839da42a9b37e41c4f1dc183dd40de21ecad544e901a7063dfe7c9d8  packages/v0.5.257/leapmotor-car-expert-workbuddy-skill.zip
+8023d678a5026aa90dd90b7594a71c297d347bb1a64bac4720864c785fbec483  packages/v0.5.257/leapmotor-car-expert-workbuddy.zip
+bb0ef6f8abe82b39b88729e1e67e0c069176588e0cdd2802393cd8236c016866  packages/v0.5.257/leapmotor-car-expert.zip
+
+# v0.5.258
+3d0f0296e06636c6e67293b481dd4adeaf009a1358ef3ead02f3deebaaab13b8  packages/v0.5.258/leapmotor-car-expert-workbuddy-skill.zip
+7766f188b0f227552c32d21fe12459b46c6e13fab23f48aead19bf5945c16238  packages/v0.5.258/leapmotor-car-expert-workbuddy.zip
+1348c650227223dccbfbd3c7514369081810518caa826ea408f6ce3f4c8ae347  packages/v0.5.258/leapmotor-car-expert.zip
+
+# v0.5.259
+0ce3c5cdae6fa24ae8e5870cff3943a34ec589972c8f48fb3f91ca010867a3aa  packages/v0.5.259/leapmotor-car-expert-workbuddy-skill.zip
+2af6bce1c268ad4afc4004d07a63aa3a9952f711fc6501824e7b74e7dbf38e11  packages/v0.5.259/leapmotor-car-expert-workbuddy.zip
+77e60806f2528d36ebe89b6549af22c81b87908d9d1302c0b2905972c2fb46ad  packages/v0.5.259/leapmotor-car-expert.zip
+
+# v0.5.260
+a88ad8f77cdc7b5a5d37fbc616261701bcdd3422cd459141a7f0bae1c6a6eebd  packages/v0.5.260/leapmotor-car-expert-workbuddy-skill.zip
+ee7b9fa09a48b4af98b62beb117a94994c6edb22a9a130292260780e23593e94  packages/v0.5.260/leapmotor-car-expert-workbuddy.zip
+d5a81c0ccf54caf62cd1408450db5837711a0c9c83cc87bd8baf4b2cc0e68946  packages/v0.5.260/leapmotor-car-expert.zip
+
+# v0.5.261
+8d4adc0436f5374d25a520b236e4511d47afd9e1296cfc2c2734db0565b86f0b  packages/v0.5.261/leapmotor-car-expert-workbuddy-skill.zip
+78c78d88003af0fbb6ba46c20823c7c906bde396901db85f7dd9e15eaa6b7e5d  packages/v0.5.261/leapmotor-car-expert-workbuddy.zip
+ff6047c89604a19a3365cb15e111ad72db66370e1bc70e259e1e930ba07651ff  packages/v0.5.261/leapmotor-car-expert.zip
+
+# v0.5.262
+d5b97aaa6e5817e7f856e774089eb8b43d316b0e61caa89751ada1f6fd3f775f  packages/v0.5.262/leapmotor-car-expert-workbuddy-skill.zip
+b935857e1fc9bd537ff4551740d72604b2002fe84098e1ad2ba61ee87714d9ff  packages/v0.5.262/leapmotor-car-expert-workbuddy.zip
+120e965d721a50f20b1df6ff1ecc0c16b3c80ff06d8f67d8d3277df7821796e9  packages/v0.5.262/leapmotor-car-expert.zip
+
+# v0.5.263
+87d33362a295e1d8b7dba58b6f50908dac72027f4decde7cc83c51254c28ef17  packages/v0.5.263/leapmotor-car-expert-workbuddy-skill.zip
+c1fc9427c16e47306cf6ef4cf07e6ca81c72afc43994ff46a933c510549ea178  packages/v0.5.263/leapmotor-car-expert-workbuddy.zip
+b9af1baf6e1961b45040feadf945f3b05a7c80a9883d6951ca8dbb618e250f1a  packages/v0.5.263/leapmotor-car-expert.zip
+
+# v0.5.264
+d19d166b10b61d0c262af24738bb76f6bff961956ba256914b36d28e12d61e73  packages/v0.5.264/leapmotor-car-expert-workbuddy-skill.zip
+feb45c9620dc5df0be5a4d380c24842756313648e01a510c4722cd67b78a1dbe  packages/v0.5.264/leapmotor-car-expert-workbuddy.zip
+87d0b3d0d700d99baac5e9ada64158bd24ef9ed6fb58d88bed13b8b4e4f30a03  packages/v0.5.264/leapmotor-car-expert.zip
+
+# v0.5.265
+fce0bdd74a1186a7ee507fb2121c7759426ff8848557fdbbdc3dd0cba534a639  packages/v0.5.265/leapmotor-car-expert-workbuddy-skill.zip
+4b7f47bc279c780ed263457bed9c7190a16401647dc0d9c4f802d551641f6fae  packages/v0.5.265/leapmotor-car-expert-workbuddy.zip
+4d7e58f4558f131d2b6388898144090b26cd4d6288befa7891735e3592bbec06  packages/v0.5.265/leapmotor-car-expert.zip
+
+# v0.5.266
+16b8c61931032eacf8e16ff5cf78713273c39d120d8892c834775140c20fc8f9  packages/v0.5.266/leapmotor-car-expert-workbuddy-skill.zip
+7c9726c93c5fe8fcc3c3491f43dcd86a2104c20f28abac09814a6ca3192aac99  packages/v0.5.266/leapmotor-car-expert-workbuddy.zip
+43c659100e14ff8fe10049ca39a3fe0b96ad3e07a0b4d03bb336a90bc52aaf6b  packages/v0.5.266/leapmotor-car-expert.zip
+
+# v0.5.267
+d07df33ba5ca00617c1be5d437f54c47a292184a0c641b6af50e9a3044e037d2  packages/v0.5.267/leapmotor-car-expert-workbuddy-skill.zip
+c654d7b548d3e07dc605591536f423531570234b4a869fb80d5801382a7455ed  packages/v0.5.267/leapmotor-car-expert-workbuddy.zip
+974af29b8ec1141d146c731d4fd98284a82401592a61995a0c06297d7b4927b8  packages/v0.5.267/leapmotor-car-expert.zip
+
+# v0.5.268
+942e0a65946cab6f424b6457989d861b415ab7cd496659cb18b861147364f2af  packages/v0.5.268/leapmotor-car-expert-workbuddy-skill.zip
+93dc89a31593cc80daee519da0c52adab5c0f7c9d91933461552ca319baf2e33  packages/v0.5.268/leapmotor-car-expert-workbuddy.zip
+1b0811a8ee073033492064b662488c529a31d9d24e368f0ed012b4799f829e0a  packages/v0.5.268/leapmotor-car-expert.zip
+
+# v0.5.269
+52302170a8ce828b0d52544679547b19b5e7589305dd7ffadf8a835923130c03  packages/v0.5.269/leapmotor-car-expert-workbuddy-skill.zip
+9c40f78990ee4e6875daf947581927ea13d27640c311e358e2849ca2326d6b31  packages/v0.5.269/leapmotor-car-expert-workbuddy.zip
+dec7de291de5c2bfc40cad1cc56e023e5fe845c1266686ea0c4f4baaf36bdbd7  packages/v0.5.269/leapmotor-car-expert.zip
+
+# v0.5.270
+979ab8fdca7b2c5297727ee7bc8ab381230778fa3d28c055909e01a19e34548c  packages/v0.5.270/leapmotor-car-expert-workbuddy-skill.zip
+0b385dbeca992b6b4eeb9a4a5c43d335c1a94a35bdc0ba325190ecc33329d969  packages/v0.5.270/leapmotor-car-expert-workbuddy.zip
+fcb8a91e5b49f8d81ef64410a01a609887fa6704e1775a211b88a590c55e1fa0  packages/v0.5.270/leapmotor-car-expert.zip
+
+# v0.5.271
+4a8b2d80277aaafcbefd71a4c8c95a293ec865d88e5d6eb79ff99263ca4948cf  packages/v0.5.271/leapmotor-car-expert-workbuddy-skill.zip
+2472a548da5c380a2b230e8ed47420e2260c2648889918e31690faf1a9004669  packages/v0.5.271/leapmotor-car-expert-workbuddy.zip
+ef1d057656f0bd97104bf40dc8eedf8d83663c65fafd9cef0db4424d3f70e7ab  packages/v0.5.271/leapmotor-car-expert.zip
+
+# v0.5.272
+40ebbd02a08e4dbb7d66631ddee023fa62c88dece78877528bf0d5d76654bc78  packages/v0.5.272/leapmotor-car-expert-workbuddy-skill.zip
+61a0b9938a61ef8c7db1b277a431b33c068dd66ec4d2d5a6ad04dfb28ba79d33  packages/v0.5.272/leapmotor-car-expert-workbuddy.zip
+6efb413018ad908e3b84f1516a60a52e2dd5dcc2710aa206d09572d2439f6e3c  packages/v0.5.272/leapmotor-car-expert.zip
+
+# v0.5.273
+17b1cf8f12f7c6ee6f01e013d013607dad95d8fb172c267fe6d5d50815c6d7cd  packages/v0.5.273/leapmotor-car-expert-workbuddy-skill.zip
+39b588abeb5a2c47688fe577bf75659af53de56cfd8b284f34a65f4b3fc6d1b2  packages/v0.5.273/leapmotor-car-expert-workbuddy.zip
+7e6d87d7bdaad1a4a25a3d825c0ab4ea352fcb1801d0015b858cbf202440869f  packages/v0.5.273/leapmotor-car-expert.zip
+
+# v0.5.274
+6aad5c7a308fa699496e4658291444f1afbfa2e320b7b60dd219c8552ecc3db4  packages/v0.5.274/leapmotor-car-expert-workbuddy-skill.zip
+e4873d6f7a29e2b954f85409a3ce18958d8a5b9e2fb79bb40a57eca37a0fda8b  packages/v0.5.274/leapmotor-car-expert-workbuddy.zip
+3f01e9dac1182011f381a25e28d878bc0a3d7b0bda149d7237143cb64dfb490a  packages/v0.5.274/leapmotor-car-expert.zip
+
+# v0.5.275
+12af3930654402fb44692809bcb97d4e63dbba8a23005b4df5171aa2c57af610  packages/v0.5.275/leapmotor-car-expert-workbuddy-skill.zip
+74d8e740a656a1e83510fd9914da676b3b2dc6cba62bfae257be0c5526f7b0ae  packages/v0.5.275/leapmotor-car-expert-workbuddy.zip
+e94f35b0129319bc90959e3fafaf4a70027f74297e0cc48490c512aeb19cc43f  packages/v0.5.275/leapmotor-car-expert.zip
+
+# v0.5.276
+5b479faeb6ad00b115da84f93d932806fdf5ab406d75b3a3137c8ad8789238b5  packages/v0.5.276/leapmotor-car-expert-workbuddy-skill.zip
+8ca4bb15461b6e8877b240e78c95fd6d534fe5c5da7e187df1d11b3e987dd489  packages/v0.5.276/leapmotor-car-expert-workbuddy.zip
+94c51edce0205cc0c6c4ba76180509cff29ff68248bcf74fc01307729effbfda  packages/v0.5.276/leapmotor-car-expert.zip
+
+# v0.5.277
+e14a869f38607691d8c0e7c5764e5b650156bdb83e338fda9a095bb73786df06  packages/v0.5.277/leapmotor-car-expert-workbuddy-skill.zip
+e186789bbb38d02711d94daa863266aae85439278eab5145231413b5e3b766c4  packages/v0.5.277/leapmotor-car-expert-workbuddy.zip
+a3fe5d4cf2a4a5755dad1650b80739da213922f1f99a6d68a63e6ad243d5f545  packages/v0.5.277/leapmotor-car-expert.zip
+
+# v0.5.278
+0dd2895c55fdbc40463b4a268bd2dbfc851c5f401f1c62568d064673e81bf9d3  packages/v0.5.278/leapmotor-car-expert-workbuddy-skill.zip
+97125e67117e280a272ab90db491c52d1e9ffa442c12c159466c3a9960bc69c2  packages/v0.5.278/leapmotor-car-expert-workbuddy.zip
+30856821bda8873d7d62c0640e5f7b2fb0f5e51c4f3cf00876465d00f57487e7  packages/v0.5.278/leapmotor-car-expert.zip
+
+# v0.5.279
+e7949927a46d10a546c99e38d824fe17cdab5015843fda4e7cdd6f505817f504  packages/v0.5.279/leapmotor-car-expert-workbuddy-skill.zip
+f4b1853ad1e4c8cb0446bff14e60ad71ca0a103c0887d19adb20fcabe1cb586f  packages/v0.5.279/leapmotor-car-expert-workbuddy.zip
+c7a3710a4351254405b6f3ed3f063906cdb81dfc959bb76ffbac0bef4525f839  packages/v0.5.279/leapmotor-car-expert.zip
+
+# v0.5.280
+51b6393c1d744c9c38444aa316d9080e1493e0fe6039f148f083bb3db5969e7b  packages/v0.5.280/leapmotor-car-expert-workbuddy-skill.zip
+d231b1fea4a59c6d2aff032ba56cf6cc4ddb8336435992cb41358beaef590798  packages/v0.5.280/leapmotor-car-expert-workbuddy.zip
+87c4ac89475d715883ceb2842335eb0b7c29bd8d34ce49547a967545687f7265  packages/v0.5.280/leapmotor-car-expert.zip
+
+# v0.5.281
+9fb45b1ef6c3de8f10bc86f953e8a270a5abb315446f7ff0f6c2b80e809fbe9d  packages/v0.5.281/leapmotor-car-expert-workbuddy-skill.zip
+640969ffeacc079e660cababa1b0049b8081644014d95d93e578f1d0c81213fa  packages/v0.5.281/leapmotor-car-expert-workbuddy.zip
+57b1add43d03da6a22099c0e5906931aefb737f887f18fcac0e581388d891aff  packages/v0.5.281/leapmotor-car-expert.zip
+
+# v0.5.282
+85b3e2f8eed903413e45ca338254735b191c72e5c19e3f8084208a6b2b96c855  packages/v0.5.282/leapmotor-car-expert-workbuddy-skill.zip
+4c843fedd94ba499f3f10336d170ab154892813640d0f7d6214ce2b8ca229135  packages/v0.5.282/leapmotor-car-expert-workbuddy.zip
+cf25524314ce6bcdbe34eef70628e1893a4cc5efcc9050a5945cb43b1fa4b2fd  packages/v0.5.282/leapmotor-car-expert.zip
+
+# v0.5.283
+24053d6e09712dcb0eeca76982761f3cd5b4d4d8fe5e7a415542396533d47abc  packages/v0.5.283/leapmotor-car-expert-workbuddy-skill.zip
+1b3a4ba27f685c40fc931266395e42b4aac8a58c6b79e761df28ca1780795d44  packages/v0.5.283/leapmotor-car-expert-workbuddy.zip
+046e1a512d29d66057901a97ac4b1af3dffa61bbc2d3dcf31d0e21df60abd492  packages/v0.5.283/leapmotor-car-expert.zip
+
+# v0.5.284
+6db777c7477ab9f517a87e4a34b4f6cb56f842d333a8172a80432f7b976ca74a  packages/v0.5.284/leapmotor-car-expert-workbuddy-skill.zip
+b95db92765f11ba1ede29c77544102730a94e1f660feb22a57a22365482f852a  packages/v0.5.284/leapmotor-car-expert-workbuddy.zip
+d28436589a97d36bb6b1887ac42e5ad34b5129078210bbd1bfbaa3b22c10655e  packages/v0.5.284/leapmotor-car-expert.zip
+
+# v0.5.285
+7c90c224a4cd7323eb110f60965751c7c67360d1bb12599448bcbc217e37b8d8  packages/v0.5.285/leapmotor-car-expert-workbuddy-skill.zip
+964b55c3293766f6cfe9f62ea694f3008ad911f9a19e9722994346e5dd4af3f4  packages/v0.5.285/leapmotor-car-expert-workbuddy.zip
+a286102146737edcc8773da1978a91a9cb516e9b54d8a6da53d3b864712dd96c  packages/v0.5.285/leapmotor-car-expert.zip
+
+# v0.5.286
+66631d0a46b1fd2011f323cc48aac87a6884cb8ccea9b57e95ac1994dfb10c01  packages/v0.5.286/leapmotor-car-expert-workbuddy-skill.zip
+1299b6f69f8720b0efd75d9cb0aefbcc040be028f938b5d7d759fa1b727fbcf9  packages/v0.5.286/leapmotor-car-expert-workbuddy.zip
+91a7eb1bbec942f8bf99cd7240b170fae289b423f68bdf583a2b2d94497ed4a0  packages/v0.5.286/leapmotor-car-expert.zip
+
+# v0.5.287
+8f247631a1d2157558ee4cf6242e2d8639d672b3fbc3a754cd75ccaa0f31ae36  packages/v0.5.287/leapmotor-car-expert-workbuddy-skill.zip
+6b8ff55f767d75595b23740c01708d120f1ecbea7ac2ba6018749db63013e902  packages/v0.5.287/leapmotor-car-expert-workbuddy.zip
+a792b5ac806593a4c3aa1891b29761cf92b41f06f64f14c11e07c3388cb9e71e  packages/v0.5.287/leapmotor-car-expert.zip
+
+# v0.5.288
+b7a62c8f0fa0443e9094bbcdc5ba2da04a9d5c3f1128ad83978aa08b1c5bd8c2  packages/v0.5.288/leapmotor-car-expert-workbuddy-skill.zip
+ff44163f164967d40c3a7c5478ccb5d56af4137431d0b5871ee0467ba9c0d96f  packages/v0.5.288/leapmotor-car-expert-workbuddy.zip
+4b83379a2bb077249cbb8583197bfba8113e21bcdf539f9985446dc852aa6f2e  packages/v0.5.288/leapmotor-car-expert.zip
+
+# v0.5.289
+8ca3cb7a9d7148b51b805cbfd4f36639974aac91f443779417e1592614303e05  packages/v0.5.289/leapmotor-car-expert-workbuddy-skill.zip
+1b5251f649cd470f77fd4bfd2194521a6f23495558389ddadd219b8554e94d49  packages/v0.5.289/leapmotor-car-expert-workbuddy.zip
+e9dfc3b370ace7257ee30d54040204f0f3a9c5cf45f21047de5ae1be374ba11d  packages/v0.5.289/leapmotor-car-expert.zip
+
+# v0.5.290
+1667e257ad2ceecb93472798e7e7777457f0229a6c3356ad40e39c95956d75e9  packages/v0.5.290/leapmotor-car-expert-workbuddy-skill.zip
+1d76d7934fb010e09250c0d0ab7b050bfe971c2be1e5c179c2c2953eb9285867  packages/v0.5.290/leapmotor-car-expert-workbuddy.zip
+86c7569f71d17b822a1e00a2e4b58ca53466e230b379768b321808314c5d6b6d  packages/v0.5.290/leapmotor-car-expert.zip
+
+# v0.5.291
+ab720c81672c4128d052ccf083e6ca2614bec7b282b2d181e9087ce08f667564  packages/v0.5.291/leapmotor-car-expert-workbuddy-skill.zip
+4f98306126429007a1fdbff9b88655694a660c8c4c3e9f47549e6f5f8f221717  packages/v0.5.291/leapmotor-car-expert-workbuddy.zip
+2f820e6a740404159075ea48dd5f007d2d2bc85be560cfd1bb5af77abc97600b  packages/v0.5.291/leapmotor-car-expert.zip
+
+# v0.5.292
+d12615901633e61ff89f8e4750809597529cb8f33ba1e930b0a5c31646c1a18e  packages/v0.5.292/leapmotor-car-expert-workbuddy-skill.zip
+fe0b45b4c56ae01f8b97017fe4864230806ee8a87e15aa2ab7f47edb3ff1389a  packages/v0.5.292/leapmotor-car-expert-workbuddy.zip
+f3fbdaac3140cea332393d7df8862cfda75e22f7f0176ab26b6dc47346ba5f4c  packages/v0.5.292/leapmotor-car-expert.zip
+
+# v0.5.293
+0150a714d9284fa5c2de0186305adf20446d9db1b10b0e83e4db1c4713531434  packages/v0.5.293/leapmotor-car-expert-workbuddy-skill.zip
+07efdb44ec12530f0e5793f7125b8d28bfdaccdce2fdc9b82f0ed53729156ff3  packages/v0.5.293/leapmotor-car-expert-workbuddy.zip
+e3746bb12369fbebd81de8a6bfa3143f4f31e56b34eb102c212015efa757ca82  packages/v0.5.293/leapmotor-car-expert.zip
+
+# v0.5.294
+3d91f03dccaf102ec12ae6feaf4386ef0a193cd08ece0af8865bcef22b20a1ae  packages/v0.5.294/leapmotor-car-expert-workbuddy-skill.zip
+d48d6cab41f8d4f9f3a51154c7a55b283929a8ae42e188d6abb295b97e482583  packages/v0.5.294/leapmotor-car-expert-workbuddy.zip
+58c68a72a3ef5ac6ecebc6422933763b2811f275bf0eb1d5da43c9e4e540bf4d  packages/v0.5.294/leapmotor-car-expert.zip
+
+# v0.5.295
+a35fc1237df96a8435b77b5e65249186ef03fd7381073cb212cf16a7332ebeae  packages/v0.5.295/leapmotor-car-expert-workbuddy-skill.zip
+8adfbe6c392089af00ef970ed4a33490fa48e4a0672d66851107c43290fba89c  packages/v0.5.295/leapmotor-car-expert-workbuddy.zip
+55de38a7684eed14f086890201af5388010c18c0e005c5c07f02d7c759741172  packages/v0.5.295/leapmotor-car-expert.zip
+
+# v0.5.296
+94a0fc4eeafbeb69f318e5384f6151ce6954efc773f433858735c3aef7586af7  packages/v0.5.296/leapmotor-car-expert-workbuddy-skill.zip
+8553daa7da658f47035d289ebdaed9926521b7e01ac316ee44879f3569e27f20  packages/v0.5.296/leapmotor-car-expert-workbuddy.zip
+3d6046d12347970c49bd4592de667f8e7b9fcdc7250776dd9baa549d2bd8bdb2  packages/v0.5.296/leapmotor-car-expert.zip
+
+# v0.5.297
+c755f62a47939dac4847964b913a4ad519915b085e8466919e0fbc1dc686597e  packages/v0.5.297/leapmotor-car-expert-workbuddy-skill.zip
+1d19aa0039511560f37954946954e1513a0d6c3e2d4b20059592c05401e80481  packages/v0.5.297/leapmotor-car-expert-workbuddy.zip
+cd7560297fe5545a8896894449778309c88548abf68346d8557451cfc86df6e1  packages/v0.5.297/leapmotor-car-expert.zip
+
+# v0.5.298
+89e7f8dd8f6413c1cf8027c9114b51ae82e0365c0eca1f7a383efc1b8f19dd83  packages/v0.5.298/leapmotor-car-expert-workbuddy-skill.zip
+bdb70c85841939b6aee0c5fd1f9bf503a1d430cd91aad82a3caa855e3487c1ca  packages/v0.5.298/leapmotor-car-expert-workbuddy.zip
+a6df394d9a357f41cbef28c91c9114f242a256cb733bd994ad0e603ecefd608f  packages/v0.5.298/leapmotor-car-expert.zip
+
+# v0.5.299
+f4077568ce395c18b366209e580b90ec58ea265964620b3c8330912d3783f96f  packages/v0.5.299/leapmotor-car-expert-workbuddy-skill.zip
+5d23ddc14da647c1609a87053b63d9b1971d1dcbf3b808d504a58345dbbec2ba  packages/v0.5.299/leapmotor-car-expert-workbuddy.zip
+5c0a6d89dc7c538b6355e79aa8c894e8d3028e8ae80701aee765f78dc09025a8  packages/v0.5.299/leapmotor-car-expert.zip
+
+# v0.5.300
+309a374ec527cfeeb4145ed08af984b1c193141dfa212bfee33d216588d68332  packages/v0.5.300/leapmotor-car-expert-workbuddy-skill.zip
+7d96ae73de3510d67164b718b29cd2c1f118c0687a623bddbba52c98ce5fcd8e  packages/v0.5.300/leapmotor-car-expert-workbuddy.zip
+d488d7065310d7657945c1557219893caf7d2975923dcfe6631d15b61c82e57e  packages/v0.5.300/leapmotor-car-expert.zip
+
+# v0.5.301
+6b8f1af4c15cb561fa11bd76879fdc30e8c800fbf6e5a485c1576d49547c4235  packages/v0.5.301/leapmotor-car-expert-workbuddy-skill.zip
+a7ce5ea3522e8cc54ebc97bb712220b669ae33b782bd66d0a82f45d5d0663b44  packages/v0.5.301/leapmotor-car-expert-workbuddy.zip
+b8d12ec06c70ad3ff5fad6975b452b342f77738def7cdabcb5ddd16dc4d4ddf3  packages/v0.5.301/leapmotor-car-expert.zip
+
+# v0.5.302
+b5008adf9872c7dd1109836965aedb9a7010e093bfde3454345bf96769f9b12d  packages/v0.5.302/leapmotor-car-expert-workbuddy-skill.zip
+cc73b503e2a6489c770deaeb4483e9a4e90ffe32a1533628cd6b3c4c2edce425  packages/v0.5.302/leapmotor-car-expert-workbuddy.zip
+0521d4ffdee9a3aedd8275ea7f2002d38ee9048b6f41fc4b06b76b4ea7d831bf  packages/v0.5.302/leapmotor-car-expert.zip
+
+# v0.5.303
+7e02f64a207f3f74b79c1eccf3221b9d8326a9d218b0899544fa582142e8a64a  packages/v0.5.303/leapmotor-car-expert-workbuddy-skill.zip
+79da7258a19a6f56d1da28e900d40e05f4981fde66f2d8a9a558faf35438dd33  packages/v0.5.303/leapmotor-car-expert-workbuddy.zip
+49833928950f77a14836b40bbd96938e7d5beb1ba3fc3a6bd4d4240773289f13  packages/v0.5.303/leapmotor-car-expert.zip
+
+# v0.5.304
+03ac6c1f0ad95a152f1e6259858e160f1054618a298706927bc929ea002f8a56  packages/v0.5.304/leapmotor-car-expert-workbuddy-skill.zip
+6ca31d4ac23f4a3ae5b473c98cd5e6cf2b2a39966b3e18372c1ebf776a462ed2  packages/v0.5.304/leapmotor-car-expert-workbuddy.zip
+d6ec0fcdd94585ee89c8aa5a976ab8af8d91dcc2b970245aecebdd0b1815b224  packages/v0.5.304/leapmotor-car-expert.zip
+
+# v0.5.305
+878852f153beb3c6f8ea33b7ad8e41e14ab53e697ce7ea23898912ffc68307a5  packages/v0.5.305/leapmotor-car-expert-workbuddy-skill.zip
+f55e17bb6eb672c2651ae917befb866d670c5ee5b852f8eb08652ae8ee7d096b  packages/v0.5.305/leapmotor-car-expert-workbuddy.zip
+1b1b30d9b65ae68a8c4b81e600721f8823c7c7cfac4648ca2c00302cbeae459e  packages/v0.5.305/leapmotor-car-expert.zip
+
+# v0.5.306
+ea80f18a8f18a0ffdf260ade1172ddf6a1ca1b90826a29a0659e8b9025411b0d  packages/v0.5.306/leapmotor-car-expert-workbuddy-skill.zip
+ab0985753a465ff33825f850f8d7f589105c98237a8c0caffa06891cb90a1c4e  packages/v0.5.306/leapmotor-car-expert-workbuddy.zip
+fbb787b53aa5ec06a9a265e03e1210c2efe481aa8319f6909557ced9797360fc  packages/v0.5.306/leapmotor-car-expert.zip
+
+# v0.5.307
+93d99dc455cd82fdce0f5f8826c5f4fa50939b894e0f42420877e91f3ab19721  packages/v0.5.307/leapmotor-car-expert-workbuddy-skill.zip
+f23f74024b3f0db96b16ac9e89367a889c957be5ec126d4a63eade0d6955a480  packages/v0.5.307/leapmotor-car-expert-workbuddy.zip
+a3cc9f0cb30d5d27481be88b65cca89b3b86c29afaf697dcb65cf4574ba2f138  packages/v0.5.307/leapmotor-car-expert.zip
+
+# v0.5.308
+e2d7708fbbcdce034041bea89dffbc4a27a36e5164c6d4fa011da4f7c212c1da  packages/v0.5.308/leapmotor-car-expert-workbuddy-skill.zip
+54d9c2798af12e2fc6d63082708abcc2730cfecd0f09c78c9cecf256dc56455a  packages/v0.5.308/leapmotor-car-expert-workbuddy.zip
+af786f382d518fbb356cc9e0cd15f7c1bc411aa8bfb371cae817a9f82db1476c  packages/v0.5.308/leapmotor-car-expert.zip
+
+# v0.5.309
+f0aa9b0ccc6a7e80a65b2584f49a4b12ca3ff5ff39c8444cfbb9abdf8b2dca8e  packages/v0.5.309/leapmotor-car-expert-workbuddy-skill.zip
+670693d4ac258afd23ee61371ea4e7d38123ed130fdd2087e264ad9b1d16dff0  packages/v0.5.309/leapmotor-car-expert-workbuddy.zip
+27c5faa5055865e2daa1efa0a6d20a4fe8e27b7b460cd5335fbbba6f8b5bd7fc  packages/v0.5.309/leapmotor-car-expert.zip
+
+# v0.5.310
+d2397290ee52f167578ea3ceaf452b417e50402ef3cd82f32c61f1b2ebcdcdcd  packages/v0.5.310/leapmotor-car-expert-workbuddy-skill.zip
+4a37c86ee0f9ff85a58e763145d38fa73ccac13477348e7837d52235ad6dac41  packages/v0.5.310/leapmotor-car-expert-workbuddy.zip
+3e353dfd9a91324c300859e65664541b21403f798147ac274853118f57df0d7e  packages/v0.5.310/leapmotor-car-expert.zip
+
+# v0.5.311
+57f55112dc0fbea360ce9ec0d21b2d5f6be556cf2b2755134e9fbacc21cd10c6  packages/v0.5.311/leapmotor-car-expert-workbuddy-skill.zip
+719ea9764f480a0a24cca05d195b65e52a8b82be9d7d2b0621cbf6b6d34050f7  packages/v0.5.311/leapmotor-car-expert-workbuddy.zip
+3ac39a846fe55ba6ff057ee1251f8cb266fe7e44b83b83293063e1e2336d03bb  packages/v0.5.311/leapmotor-car-expert.zip
+
+# v0.5.312
+4eca80b08c417d3ef1dc3886343bffbad28afaa760e9808226313dccf8f3eefb  packages/v0.5.312/leapmotor-car-expert-workbuddy-skill.zip
+a2cbe24e7397da70cbc95c04b83e2014bbbd027e45b47cbd3b2d86a9e6acae6c  packages/v0.5.312/leapmotor-car-expert-workbuddy.zip
+394bb7d8d63575dc493056d19b785c9a6adfcf01e4d1bfbed25cbedb4081ef62  packages/v0.5.312/leapmotor-car-expert.zip
+
+# v0.5.313
+c9a684cfb6c038f52bb060d546525a1294b66d3939fa18ef1e3c5524d90ef3e7  packages/v0.5.313/leapmotor-car-expert-workbuddy-skill.zip
+8da3c034bdea31235f7bf4ec382ba9ca88a2360c36659a19c0d539fd70504a05  packages/v0.5.313/leapmotor-car-expert-workbuddy.zip
+9fbee8ccd40f803694d135b65e5c338db5031532cadaa91e49ca23c033f6cc90  packages/v0.5.313/leapmotor-car-expert.zip
+4915904f43537622bedadee3d7eda353ff5cc2f5ef83fd911cb8acfb7d251d1a  packages/v0.5.314/leapmotor-car-expert-workbuddy-skill.zip
+813453791924477299d2bde39b6f1c9ef60d86183da9b437ff93f69a537586f9  packages/v0.5.314/leapmotor-car-expert-workbuddy.zip
+90a3175d0082495b8a4fe2af86737b7fb5f8a547921ea6e88b5f3802f223de00  packages/v0.5.314/leapmotor-car-expert.zip
+c7596ae580c7b27912450f97c9f759b68ba5e7f62dff23d663c96a1073724dd7  packages/v0.5.315/leapmotor-car-expert-workbuddy-skill.zip
+9fa17d648b2b71d50826bbb526c1525d0273b66d626a545f99c33498a707d81d  packages/v0.5.315/leapmotor-car-expert-workbuddy.zip
+1764595807683b6b3e53b04a28e9d8eeb49209d528a01619c26763608bbda2d7  packages/v0.5.315/leapmotor-car-expert.zip
+f735ec5d924bd25399c4f0fa29b75a4d1ce24e2f7a9afc962be99dccec14928d  packages/v0.5.316/leapmotor-car-expert-workbuddy-skill.zip
+3f3d7a71d00b06faa44a38def0c23eca5432e6048e1835d91f06ff8004b0d260  packages/v0.5.316/leapmotor-car-expert-workbuddy.zip
+377f6eecaa06eea16564312e61b87b0d4c221506ec87e516331587a22b7583c1  packages/v0.5.316/leapmotor-car-expert.zip
+226778869391df6a01a87be27b9ddcb23f18dffe208359b027778bf2702dfc94  packages/v0.5.317/leapmotor-car-expert-workbuddy-skill.zip
+dba681b6e70b509ce1281b5ac27415d0a00cc1c35ef0f0c81d4ec0f4e8b1e915  packages/v0.5.317/leapmotor-car-expert-workbuddy.zip
+b1a2ed1dcc681951781f67edef1820bfe5dfc861aa7e1eb4efd81f602118a981  packages/v0.5.317/leapmotor-car-expert.zip
+7ce38546b2a340a875a3314cb6b942cd242e354b2dc253eb50b6d57347309c1c  packages/v0.5.318/leapmotor-car-expert-workbuddy-skill.zip
+5ee93e8d403948c71fcc480c85c14313e7eed0606a18d176f560de03fcada99d  packages/v0.5.318/leapmotor-car-expert-workbuddy.zip
+147360c6c47b866519cf81ce0bb8b8f0ec452023c13b900fcdcb5cc2bc6b97d4  packages/v0.5.318/leapmotor-car-expert.zip
+ea0ca4df709391e66380ad764a28fef1a6d01fc1bf9908138fb79bd1c10d6e4e  packages/v0.5.319/leapmotor-car-expert-workbuddy-skill.zip
+a91192b28373bf44286d0881a28f03273392a81edf84a13346e5bafb31712fa2  packages/v0.5.319/leapmotor-car-expert-workbuddy.zip
+83a08dd0bb957c934f275392732f3df5234f509185e6f100cd7f06e0349f59a4  packages/v0.5.319/leapmotor-car-expert.zip
+d64864f446f8f345a3d2d50acb33b28b355fddc63745edb7dc20a116eb956113  packages/v0.5.320/leapmotor-car-expert-workbuddy-skill.zip
+b7ad3062d00db474910de43fd1e387ee90aa58754a495f5ed2b7b64983b7e4a3  packages/v0.5.320/leapmotor-car-expert-workbuddy.zip
+ca403605113d91f7e781d58fb52008b01d4839db88adcf600cfad3f74ecb2644  packages/v0.5.320/leapmotor-car-expert.zip
+ab7c393963f0612c2af7e34ed43a8d46b02c0b8b29e5bae21612317b75733d3d  packages/v0.5.321/leapmotor-car-expert-workbuddy-skill.zip
+1ab76160ae8a17ee5a44309445470988ad47231dcaf62e1077bc0a745c151a57  packages/v0.5.321/leapmotor-car-expert-workbuddy.zip
+faeff3baa40d71710b9786f0b7eb33b344aa282a8e68e55825fe34b95e5ec69b  packages/v0.5.321/leapmotor-car-expert.zip
+ad1c2cbbbb9b1a3cf26aab2c5177ecae9b1865906e623c12b57d57f09bb22079  packages/v0.5.322/leapmotor-car-expert-workbuddy-skill.zip
+bec38cec3ce27e61518f152505b8628e5b285c55cfc1a1553e376cd18ddd6734  packages/v0.5.322/leapmotor-car-expert-workbuddy.zip
+39ee9eab9dbcac1fa1f7fefc6d181b0d82e8c687ffe8215db709b4238a700ddb  packages/v0.5.322/leapmotor-car-expert.zip
+3b9801848e4dcd1726757c45b28244617bd0036a8a4fcf7663d68c4fcf91eb3c  packages/v0.5.323/leapmotor-car-expert-workbuddy-skill.zip
+3450d9e95232d5ba836a7ed6b64371a0ec47ced3e1e426aa163225c493f1bf44  packages/v0.5.323/leapmotor-car-expert-workbuddy.zip
+076380c10e7905a0955933eeee6368cef52468375eb5c36ce4f38580908637b4  packages/v0.5.323/leapmotor-car-expert.zip
+53c36a3374316cb69d71480c5e8a21ab858fe0d840163e65ff330ecfcb164651  packages/v0.5.324/leapmotor-car-expert-workbuddy-skill.zip
+a027f809206f57b5245e5392a082053d3a9175a5c461decaf7162493632ad8e1  packages/v0.5.324/leapmotor-car-expert-workbuddy.zip
+66f389e2e80093ee369a38434cc4297dfa8edaaa02fe61513c454a6d4a31aba6  packages/v0.5.324/leapmotor-car-expert.zip
+a046fd7f390a1dd78b8543da6a63b8a18bf4d149cc91776f1b880211199edae6  packages/v0.5.325/leapmotor-car-expert-workbuddy-skill.zip
+3fb054e57c76c03b634bfc659946c3a2cfe009cf6b62378bcee424786551f5b8  packages/v0.5.325/leapmotor-car-expert-workbuddy.zip
+66c07cbe17825a1e2881c377479768536f31a881faa18b47405ab8fe17a97878  packages/v0.5.325/leapmotor-car-expert.zip
+1a77acc0aeae61587d620d78196eac0c38e8c076bb2782ff7a1256570576f7c9  packages/v0.5.326/leapmotor-car-expert-workbuddy-skill.zip
+57d4f7e9da2cb0903eb441ace0ff9eb08f86f34d04d05c29b7015989a3bdd0c5  packages/v0.5.326/leapmotor-car-expert-workbuddy.zip
+9a86eb1845532012f5015f141e338622741522814e8fe2e88daa210079b14d91  packages/v0.5.326/leapmotor-car-expert.zip
+cf6ab116407c4dac59b565b121a127e6235c14b56d6fbfc513d912de7ce6fddb  packages/v0.5.327/leapmotor-car-expert-workbuddy-skill.zip
+0f5b41d95131df2df33c59496f98c138b2933c7e3ca1ca64f22699a4b40de122  packages/v0.5.327/leapmotor-car-expert-workbuddy.zip
+6579ec05d2aba0afac9589a5b54dbdb846d363b433ff57a28e6b55b179e4abfa  packages/v0.5.327/leapmotor-car-expert.zip
+d1ac064e1f144435d937b2f69ee87ab0a18e6ace73cfef29e933239ca9c719ac  packages/v0.5.328/leapmotor-car-expert-workbuddy-skill.zip
+76761d840d7b2dd3be862ab0c211091fe7a49442ba34484b06a094ac6ddb7f0b  packages/v0.5.328/leapmotor-car-expert-workbuddy.zip
+53bd8dfa393c1568cb20c2aa83108e98fdd5d44054f3c79ae3fe06c6e3d020e5  packages/v0.5.328/leapmotor-car-expert.zip
+c65eb0fd0f473950b7a21a806b51fdcb93d5d4be23d6f71bf051352e474696b7  packages/v0.5.329/leapmotor-car-expert-workbuddy-skill.zip
+f5a7988fade48162a7ed8637ca4fbd79729556fc49464cb3d71b3891dd71d658  packages/v0.5.329/leapmotor-car-expert-workbuddy.zip
+07c15ddabe6b51147f1480716764db7a50e0e5a84eb024e413904561d771dc5a  packages/v0.5.329/leapmotor-car-expert.zip
+167d667b417121daee71c3418eb9ceb23cb0db9ee3eaf2543caa6df90d5db091  packages/v0.5.330/leapmotor-car-expert-workbuddy-skill.zip
+60337c3a1ce7f86e01e074c984452847c15efbb604262b8763d40d3da016553f  packages/v0.5.330/leapmotor-car-expert-workbuddy.zip
+70e7f2d2ff8d4a88452f729098d20d924ed53a7b732dde96c163c8b40a5a1da2  packages/v0.5.330/leapmotor-car-expert.zip
+a16a653b675b2505b294b0ec237f6a0a87eeaeec6715c7ccf5484e9f96947f2a  packages/v0.5.331/leapmotor-car-expert-workbuddy-skill.zip
+b8bfc7ff3a4169fe10f245f509719f631abe413d97e4ea84d83a5de8ac99347c  packages/v0.5.331/leapmotor-car-expert-workbuddy.zip
+12dcdfbda5ca4fca3d2d5a27d66bbd03ad8386639765f786950d6d83dbc3357e  packages/v0.5.331/leapmotor-car-expert.zip
+8eeb12e6d42d571425db60cdeb490212450c5ecf25c95ff1f45a10d7592ece93  packages/v0.5.332/leapmotor-car-expert-workbuddy-skill.zip
+eb26221334bde74fa15d9cf6acee3b6176969ee555bcc2473f303c231e1e4219  packages/v0.5.332/leapmotor-car-expert-workbuddy.zip
+6181b94b0082b58e55895b7f75ce97093480a50aca88bbbee3c0e6c20ff0d27a  packages/v0.5.332/leapmotor-car-expert.zip
+1b94e174a31002b95a3fa1afe7da315e35ba020a2064f85d3908d9a719db3e62  packages/v0.5.333/leapmotor-car-expert-workbuddy-skill.zip
+0c939af68d611d4c3b14634d443758ec86be2c99ddadcc60b8251b3e258a3efd  packages/v0.5.333/leapmotor-car-expert-workbuddy.zip
+725fe4e64f4903a4d9d96f87134e46461768b6cf0d2e2aa7ac8ea6c1d533e686  packages/v0.5.333/leapmotor-car-expert.zip
+3af2ad0adc3f6fb04bb882f133aa1cee572f5981d7a40bcf069e5c3b5cd99d6e  packages/v0.5.334/leapmotor-car-expert-workbuddy-skill.zip
+b2a08545d6cc6cc1a841097128bf0ef8b16899716a943f906db4cb570e038f76  packages/v0.5.334/leapmotor-car-expert-workbuddy.zip
+54a9c008d0cf766a9c2c83768cf79f7d1c25122dd04b11ecd7f8aa49a81a00c9  packages/v0.5.334/leapmotor-car-expert.zip
+391d1e35287a21206facc5681f2b99b5fea1513e6dcfeac1a2a67168f2a491f0  packages/v0.5.335/leapmotor-car-expert-workbuddy-skill.zip
+cfb60927d4c7f4596740fcfc28a9aba668f365d1f472324c76587b5cb2f266e2  packages/v0.5.335/leapmotor-car-expert-workbuddy.zip
+2d28970ef806e509b163b4fb23b067e38034ad016342e3d9b5865d72443b5387  packages/v0.5.335/leapmotor-car-expert.zip
+fc9858682493d5dde34fc227cf7feffccc13c1c8dd91e5eda1abac63e2284cf9  packages/v0.5.336/leapmotor-car-expert-workbuddy-skill.zip
+d430204b1ab7d72d490eb6a4f2135d2ce0cc31811cfc5dd5c7759a79dfa674b2  packages/v0.5.336/leapmotor-car-expert-workbuddy.zip
+58414631d9253cb82329feea1870f95827ce822d56119a449e26621565e36955  packages/v0.5.336/leapmotor-car-expert.zip
+46e2ee044081a4af770be060349da049a3fa0dbae05c47c754ca3647fd581cd0  packages/v0.5.337/leapmotor-car-expert-workbuddy-skill.zip
+e769470aa342ebb1d375acecb5d125bf342d39fd5dd6011a030ffb5f68f7ba1a  packages/v0.5.337/leapmotor-car-expert-workbuddy.zip
+da53b254462ebce91534e67ffeb01ef38d989fe77456a133929db86b7bcafdee  packages/v0.5.337/leapmotor-car-expert.zip
+90509d790d7597e27024b9cc829c29e9672567b7d1f7c12ce4109e1c08a74c26  packages/v0.5.338/leapmotor-car-expert-workbuddy-skill.zip
+6b58840ef75678a37c0f9420c6a05be7a14c63338d87370b9163b98b45c004cf  packages/v0.5.338/leapmotor-car-expert-workbuddy.zip
+fbe45e8bb33cc672c7162d1d32723a21ccb4bb9ea9c4f5ea7c679dd18cb248bb  packages/v0.5.338/leapmotor-car-expert.zip
+5efceca6b154a038c6c4bd49545e277285e20f9dbdc9c46722a50935e409f42a  packages/v0.5.339/leapmotor-car-expert-workbuddy-skill.zip
+0af3e25c4113e9cf14762971f6ce2b84e985bf21c9e15a677526e4fd9ac734a0  packages/v0.5.339/leapmotor-car-expert-workbuddy.zip
+0bc0f130cb3789a69095bb2dd5149b9d844f28af7f87b2e5523383ba3a1fa9a2  packages/v0.5.339/leapmotor-car-expert.zip
+b6918253146ade17d75a05204ad9938714f6fc689eb8fa154f6d5d1ea0cfed75  packages/v0.5.340/leapmotor-car-expert-workbuddy-skill.zip
+58d1d503aed2d009adda2ae01e8dbf6ee13b313620bde859d75146d87c5e31bb  packages/v0.5.340/leapmotor-car-expert-workbuddy.zip
+215a7f2ba6f4b70031bc2e7f97aebe1bc7335661d3a636eafacdaab634eee98b  packages/v0.5.340/leapmotor-car-expert.zip
+3b23b5a068a32bbc1c5284e180a10695bd22ce60f8445b760f685b1f5dbb391f  packages/v0.5.341/leapmotor-car-expert-workbuddy-skill.zip
+8e8bf280ee5045210538ad008ad4e460934efed367894eccb8027bfdb9ac9272  packages/v0.5.341/leapmotor-car-expert-workbuddy.zip
+49f3d111559e062a36a9678bab696268b88567174b0fc10aff548f988a0fc22e  packages/v0.5.341/leapmotor-car-expert.zip
+a6ad7f01605a2b6a6015a469dba4f2a7ea1fcb098cf866e1eaa0be8612618cf7  packages/v0.5.342/leapmotor-car-expert-workbuddy-skill.zip
+d9239f190c057140211dff04879fcf3eaae800aad5f04c704d5f8474e2ee650d  packages/v0.5.342/leapmotor-car-expert-workbuddy.zip
+b33cd8510f0a7ad47a4de48ac87d69957a5e9c47133f9020fedbbeb7b68eff6c  packages/v0.5.342/leapmotor-car-expert.zip
+d03c07d244b23758838f1898f5a20a2f1ac9d6ece34d4e7c69145d1aacf76abd  packages/v0.5.343/leapmotor-car-expert-workbuddy-skill.zip
+431f8180d01f806af21c824e8e9913c8ba603c4ed379c1c488562b9cfb92a3f5  packages/v0.5.343/leapmotor-car-expert-workbuddy.zip
+a4556262c669acb21db872335c4184495d4f0932ceedc7e2829e0582e556caf9  packages/v0.5.343/leapmotor-car-expert.zip
+29242a14e1ae06313e0f294cbf8f2a106cfd8958be97d0c82e958b1a9cfba0f9  packages/v0.5.344/leapmotor-car-expert-workbuddy-skill.zip
+4f1a0153f647c89c18904524722cff159f1c1eca320a1f5e75ff29a7e32c88b4  packages/v0.5.344/leapmotor-car-expert-workbuddy.zip
+cbb1ec82e20a56ff8f651d970eaca82213a4573bfed6f64173eb4bbd6a0ac13a  packages/v0.5.344/leapmotor-car-expert.zip
+099b8789d7666c9dbaa39e364bffe13418320cf05a3e6ada66ae7848a75abd24  packages/v0.5.345/leapmotor-car-expert-workbuddy-skill.zip
+74e2108181c5ff9a25cdbfaa9fda89d4972f8e6ad21792f99b0a7c247f9c31c3  packages/v0.5.345/leapmotor-car-expert-workbuddy.zip
+8a34bd34ef47e89e317b2294090471273294dd45aa1bf54b74cdfb71a4ed9648  packages/v0.5.345/leapmotor-car-expert.zip
+fba80b3a837630ab60167f894da76f3ddfb3b300ec1fe787cee4c07e50283273  packages/v0.5.346/leapmotor-car-expert-workbuddy-skill.zip
+f4ca33ed0bf41d0d5a0ca65dc7953623206d4353cd1ed66e3e418bb9d68af664  packages/v0.5.346/leapmotor-car-expert-workbuddy.zip
+ee6089b7a54167a1a28e6aafc9020b55e3686133dd9f9e5f20f26f9afc3c31ca  packages/v0.5.346/leapmotor-car-expert.zip
+41f3ad6514bddfc7a7159b0793867a9379e2d4ea999ab4b02dcbe094ccc91395  packages/v0.5.347/leapmotor-car-expert-workbuddy-skill.zip
+967c5a80c4d7e49a0080c2398008106a3d4bde8d85ebe90cedec6a2bfc6be766  packages/v0.5.347/leapmotor-car-expert-workbuddy.zip
+922659e5ee636b1987798edb9df6dd290c286328fd0f053917c7e95e884ca570  packages/v0.5.347/leapmotor-car-expert.zip
+8cfd64276094a2ecb9d208f5b140f3dcda3973dc15f756520ad08745ea85fcbd  packages/v0.5.348/leapmotor-car-expert-workbuddy-skill.zip
+c511fecd6cfc1c27c0fe427306ce692438ff1954cb12a30bb400b41d3bd12bc0  packages/v0.5.348/leapmotor-car-expert-workbuddy.zip
+c1df4c36fe673fcf01f2753bc23460587947c7029d2ae63a6d6e6d1b4849a269  packages/v0.5.348/leapmotor-car-expert.zip
+91c28242858ccb3084cff418b03e837ee64540a4c9570ea785faeb286bd556c8  packages/v0.5.349/leapmotor-car-expert-workbuddy-skill.zip
+7303c7cf440db3e7d75169bec248d3266ead843e7fe43a86243dfefb9b05e4e5  packages/v0.5.349/leapmotor-car-expert-workbuddy.zip
+cbc56e25546e0b3b1d0a2dfc388294f912c1599c38660cbbcbf7cd42f3808f7a  packages/v0.5.349/leapmotor-car-expert.zip
+82ec67da6d01de925bb31c5f30c51436616193e52d67d635389bef511d9eb807  packages/v0.5.350/leapmotor-car-expert-workbuddy-skill.zip
+6e63dd8859a84b34248f000b20b916377d25539fa4d1e286a8ea2ddb30964d8d  packages/v0.5.350/leapmotor-car-expert-workbuddy.zip
+6ed94bfc3fdb0d51d2c35bbd9fd8a8633326927172340d9e8a50301c6828528a  packages/v0.5.350/leapmotor-car-expert.zip
+629cfec45775990d9db2c48afc6986165c6eb0f09c0a40cd2f6b972d171d2824  packages/v0.5.351/leapmotor-car-expert-workbuddy-skill.zip
+a23853d028d2f2956dcd35f34b362a370810a14631ddc64cdb529d3c66878e65  packages/v0.5.351/leapmotor-car-expert-workbuddy.zip
+a98f852dc958fd045e75008505b49d32a923d31c7843124d216d14ae205f86ea  packages/v0.5.351/leapmotor-car-expert.zip
+7e20fd0e37b97b560ec22ac1737f41bc248a6c11488f48a9746cff3e13155dbe  packages/v0.5.352/leapmotor-car-expert-workbuddy-skill.zip
+23041f9bac62b5e9d2b15e9487cb079f7ce78f20ec37f7b2836346f2735467e9  packages/v0.5.352/leapmotor-car-expert-workbuddy.zip
+1f3756061cb3c9b72343bec5e223d68a5954d281f6a3f6f1a113d469bfe11475  packages/v0.5.352/leapmotor-car-expert.zip
+5df9f6f01636c126a406fec9ee748221a1136c74144b533366518b2275c15060  packages/v0.5.353/leapmotor-car-expert-workbuddy-skill.zip
+4f08b5bfb17ffe0d7d68f2b86b8cf9bcd70de9ba7bd4f1defc7010b0fce58de5  packages/v0.5.353/leapmotor-car-expert-workbuddy.zip
+68a5b22f8929511ca75bd4f58b293eee798ed564444094e638e846fc9b96b3b7  packages/v0.5.353/leapmotor-car-expert.zip
+299d4dde07bcedeef90010a3af97bff4836bbae85eff6f9332f15cfb49dbb311  packages/v0.5.354/leapmotor-car-expert-workbuddy-skill.zip
+beebdc22f6609bc475a2a25e83222204e5bc856876c8a37fa56c99a41ee1839d  packages/v0.5.354/leapmotor-car-expert-workbuddy.zip
+65b1ae659e9ac607d4f6f504741d6704d5c1dc72cdccf86677c73d850f2a396f  packages/v0.5.354/leapmotor-car-expert.zip
+cbb5e82b45bcadd9c46799b25c03c712c1904e375f7958c2efbca581d3f4d00c  packages/v0.5.355/leapmotor-car-expert-workbuddy-skill.zip
+9403c98ece419ee7a77b8ca6f069b14477187c9c0605abb7c106d2480ada2fcc  packages/v0.5.355/leapmotor-car-expert-workbuddy.zip
+cc8bab28f6855381067988622108d5d4b8adb6bfaa8357936501981a9d6ebeb6  packages/v0.5.355/leapmotor-car-expert.zip
+b01c3e96a9ca429662eabaf16b9151c35e2f4be571bc12abe290bcf1a89eccd3  packages/v0.5.356/leapmotor-car-expert-workbuddy-skill.zip
+9287a0fe615ba5c7f57daabce927a1b188008db06d304a9123e3b5888ba62d5e  packages/v0.5.356/leapmotor-car-expert-workbuddy.zip
+795c2a70fb1ec85c56eeb4e4afb28e48a2f7cedd711a6f07f34493f8161caf2e  packages/v0.5.356/leapmotor-car-expert.zip
+bba4904cd6f6ea7e1fbb6d677c878251397fa4b6663f355226bd22c6cc71f2b5  packages/v0.5.357/leapmotor-car-expert-workbuddy-skill.zip
+e7e3d498b689031ac4c661ba563a8de1a2d36e3805da1d96a75e786b7ce96f75  packages/v0.5.357/leapmotor-car-expert-workbuddy.zip
+00f0f623e4b03b48eb182807297b901f14e48a70700e27fdd1d7e3d7a567f4c2  packages/v0.5.357/leapmotor-car-expert.zip
+7c71f3b4e2776ea523c5147e4d9ecec812144497ae1c350dee90502e58aaffbe  packages/v0.5.358/leapmotor-car-expert-workbuddy-skill.zip
+3c80d7f4bda3a7d8d7b8471acb3347222fcf753730e0474db099d89fc39f697c  packages/v0.5.358/leapmotor-car-expert-workbuddy.zip
+0c5dc3a6b8e5524ec8efe728f39ba356a798aa6d808dc5859f07941210e7a34e  packages/v0.5.358/leapmotor-car-expert.zip
+aa525bf1083e40fca8a54954f29525634515e3a821dcfd3079dce1dfe474dd96  packages/v0.5.359/leapmotor-car-expert-workbuddy-skill.zip
+0a23526720409c1f52478c4d38980eb0be0fc8c74b73bc96ccd91ec90c573875  packages/v0.5.359/leapmotor-car-expert-workbuddy.zip
+9fc65d5d48a717261be0cb2ca5913e1e18e4c69224ff9a4fad299eee820804f6  packages/v0.5.359/leapmotor-car-expert.zip
+b1daef5c2296f67521e349bf053576804a148e30edfaf49747224bf76c48118a  packages/v0.5.360/leapmotor-car-expert-workbuddy-skill.zip
+88889eb94a42aa0db7aef73dc6c2e40ad15047180cb5ddfd595d117aa8e58a4b  packages/v0.5.360/leapmotor-car-expert-workbuddy.zip
+893dd4a1a0fcebcc5a65438346490b70a263b130b2040e27b351850e0dc910b2  packages/v0.5.360/leapmotor-car-expert.zip
+e95d36954f6d41154bdb822353a76a6f12c43d51887eba2025a0e2468fd5040d  packages/v0.5.361/leapmotor-car-expert-workbuddy-skill.zip
+c770d986236af6e8b5eefcbd756e9fca2cbbe166236f10fddb3f4388b09b07fb  packages/v0.5.361/leapmotor-car-expert-workbuddy.zip
+827e04a60a86f412818cb8bab004e479a8e58323a2d7fad303c711fc107f7190  packages/v0.5.361/leapmotor-car-expert.zip
+712c598bb7f002cad7f2b17790bc3e5421b50be839e9f230bfc384c492d6f3d6  packages/v0.5.362/leapmotor-car-expert-workbuddy-skill.zip
+8d341c5616a7104e64aff6e75b1644d3f96353b16957e77afffbf8bec7c5d4eb  packages/v0.5.362/leapmotor-car-expert-workbuddy.zip
+0336dcafaeed519936d754bb03bc3aa7f6c305fc14adadbf5a2e91b83c537347  packages/v0.5.362/leapmotor-car-expert.zip
+9b542ea1a5aafe2390138085adf0c244b2f2a01805353e0eca3110a75353ad60  packages/v0.5.363/leapmotor-car-expert-workbuddy-skill.zip
+831a2cdbd52badb92e9e188c6e39ea4f7d55f25eb4444e330527550a070c6683  packages/v0.5.363/leapmotor-car-expert-workbuddy.zip
+e2771ceccbd4b4310877a3706306d3a0a7892aaca4d3c4262103d78989ad87cc  packages/v0.5.363/leapmotor-car-expert.zip
+a369f3d4fa4ba3e93055372ca39f179134dc0eee582be8239e4e51c0f138b922  packages/v0.5.364/leapmotor-car-expert-workbuddy-skill.zip
+c4b2edf4f3a01b648ea302c4a5ad25ef863de48fceaa3f2b05a1ad5aea090260  packages/v0.5.364/leapmotor-car-expert-workbuddy.zip
+5e00da6dfd53e622797a20d71999b44224e1bc32f46435069548dc50bbc6b79a  packages/v0.5.364/leapmotor-car-expert.zip
+d8abeaf3be528979dc5a45eadfed45e6a96f3d8a87167b929edd2d791bcee65b  packages/v0.5.365/leapmotor-car-expert-workbuddy-skill.zip
+e07650f38dfb8cbf07eaab6562465c29a24967405110707438125c1142657dd3  packages/v0.5.365/leapmotor-car-expert-workbuddy.zip
+06f2f4adefb95c0eddf1295462c68c24cd5d3ac0d78ff9df1bd713ba21a1b275  packages/v0.5.365/leapmotor-car-expert.zip
+6e05274ae7a96ed9c593631cdc422b9cd1b1d0279ea9f2092a5b2a5bf386e842  packages/v0.5.366/leapmotor-car-expert-workbuddy-skill.zip
+9715a6335fda97661c585b80d9980b5bc5e2b51250794b238542473edf616754  packages/v0.5.366/leapmotor-car-expert-workbuddy.zip
+9af45a65d4b1c26410095ff0a57a2956d03b8ede3f3567b8415b6c24f1fd2442  packages/v0.5.366/leapmotor-car-expert.zip
+26085c8fb639665d25768b168fa7d50771b777f1a6aa12d4a11fed38cbd98d2a  packages/v0.5.367/leapmotor-car-expert-workbuddy-skill.zip
+2c53ff672fa0cdda72af6d35c2d213c6b864da0f11ad2ea7903ede890bdd6671  packages/v0.5.367/leapmotor-car-expert-workbuddy.zip
+f5f5f5961343ba25bb0a41db9ad1228ac50681286cd21b4ccd0b62df645b1c2b  packages/v0.5.367/leapmotor-car-expert.zip
+f3b2c23d1779aaf6c32ec554e344d73f0646e9c62bb92872e3d241871b48eef0  packages/v0.5.368/leapmotor-car-expert-workbuddy-skill.zip
+cccd584eb749bf92dcef4e0dc22b0f79675c3083ac5e9bd249a436226b210d16  packages/v0.5.368/leapmotor-car-expert-workbuddy.zip
+3065aa3d129e8c95328a8776c3d344ab70328d6cc87030a573ac3b9038706e77  packages/v0.5.368/leapmotor-car-expert.zip
+d683a80123034507acb02ab65cd2e0411cd759aaa102fb2780c98a2567e34bb1  packages/v0.5.369/leapmotor-car-expert-workbuddy-skill.zip
+6d5a5c659560c80f88cad28e8bb5e221e7624d9447e84c1f7355b49e0ab3f42f  packages/v0.5.369/leapmotor-car-expert-workbuddy.zip
+a048461a5518d8585c6fa9d82ff9d7660371655d171cd24fe3aa992b2a518794  packages/v0.5.369/leapmotor-car-expert.zip
+61e9b02bdd651610ef5f803fe6bf2e5a5ac1bc726b3d2016a8bc5d1ffc27977a  packages/v0.5.370/leapmotor-car-expert-workbuddy-skill.zip
+2363eed7d53bffab4c823ee753eaf19c93beed428a52d56ff65558149242a732  packages/v0.5.370/leapmotor-car-expert-workbuddy.zip
+69edeef00628ec9f6ef71a198e682d8e34a2cfd99df489cecc0ab6fed3eb7c63  packages/v0.5.370/leapmotor-car-expert.zip
+47bdc42de8d0835eb66d167407f2a38ab74795902071e7c02a57d4bf3926ec4f  packages/v0.5.371/leapmotor-car-expert-workbuddy-skill.zip
+1bd38ad1698d234bff36908dcb47ad05ee791168f1f3ef41585c6ba702e1ad7f  packages/v0.5.371/leapmotor-car-expert-workbuddy.zip
+6a3f3d9bf93d1b8ead9e674f3dbdb5807bf1480568f091152f30ff8f8e42eff0  packages/v0.5.371/leapmotor-car-expert.zip
+a0324669995876234e97873e32436ad2d59c792b527d7a4b35068bbb55a5785d  packages/v0.5.372/leapmotor-car-expert-workbuddy-skill.zip
+d354ecd3bce7d8e256546709c2cf89adf7ab22912d34a5da71414cd8e14205bc  packages/v0.5.372/leapmotor-car-expert-workbuddy.zip
+3c2fb03ecf59f13de04548538860ac92688a18c536c3f20d171de5e50c1fcea0  packages/v0.5.372/leapmotor-car-expert.zip
+c40f546003854dd5fe9ad6348d5bf3c1afa981afeb6963b47785b8101577644c  packages/v0.5.373/leapmotor-car-expert-workbuddy-skill.zip
+28b6e629b712e08c52eac754032cb45b9b5a9a929c7443039dc10900c9928c59  packages/v0.5.373/leapmotor-car-expert-workbuddy.zip
+827f396ab3382b2bd8996209bad4d70ace26c92495ea105d0fddcf521e4a6f26  packages/v0.5.373/leapmotor-car-expert.zip
+f1864583fdc312d5ac2ff65c93f7401c4259d28e65e40b5a0d62e7ff54e1a776  packages/v0.5.374/leapmotor-car-expert-workbuddy-skill.zip
+35cb4d1822ea891a2127bb3acae655598a61fc1cbc11954b81f352f8dfd0b66f  packages/v0.5.374/leapmotor-car-expert-workbuddy.zip
+56b095d5d1dd6bc50de58f254ae40c56174f1cde24a86d3cc972c7e28538984f  packages/v0.5.374/leapmotor-car-expert.zip
+371f9ca861dc8dd5b30c2cf464cd5435d32ec44aa24ec5a56577dacb00799f31  packages/v0.5.375/leapmotor-car-expert-workbuddy-skill.zip
+5e76a0481cf8de5f41355ff0906020878fc079278c4033246d2592a29ff64eca  packages/v0.5.375/leapmotor-car-expert-workbuddy.zip
+cbc9203c41de156edc703b60c9ee5eb0f093517d2bba5cff1d25d45d47078ab9  packages/v0.5.375/leapmotor-car-expert.zip
+47d189469743da4cf28acf4472d1c7bbc87e4d5503a812a5a14cb4402d22af32  packages/v0.5.376/leapmotor-car-expert-workbuddy-skill.zip
+803b61e9cfa107a89466e4a991816de58385d3f0fdf6ac114b76aba8844be26e  packages/v0.5.376/leapmotor-car-expert-workbuddy.zip
+c44a462b4f952407507987dc397b9e3753d93e78e4b1b481b16bf2d8b75bf27f  packages/v0.5.376/leapmotor-car-expert.zip
+d07b6dfdd36864a5be196db3bf9e232c1731c8a1c580f5c4929803c7a85f2153  packages/v0.5.377/leapmotor-car-expert-workbuddy-skill.zip
+5fc1dce0d9431b09ce1f8887fc6affc4546ff863c56bd50e1bf34837e49b6952  packages/v0.5.377/leapmotor-car-expert-workbuddy.zip
+969cc90a99948fb9b801b8c5f17f949f0077fd91b482045fb52c6f56d7eb6ea1  packages/v0.5.377/leapmotor-car-expert.zip
+a5cb47484cf2e4421f08698b06f02327bb705641e9f3dac72d3a612b1d53c9ec  packages/v0.5.378/leapmotor-car-expert-workbuddy-skill.zip
+08a4f9913dba88aaa686d8b35d3b00a1ea57764b37874f438754992cb2fb0d3e  packages/v0.5.378/leapmotor-car-expert-workbuddy.zip
+b02e50b44f4972d47f85b4b37d3b4ccb5e00419e3f580dd5c19bf4c6cd24fc10  packages/v0.5.378/leapmotor-car-expert.zip
+c0c8d25e5a5143c1b3556f1ccfa8202baa02845fd4f62315ddad52031d77a716  packages/v0.5.379/leapmotor-car-expert-workbuddy-skill.zip
+50fe2b5190c8ad0e1436b38a07f830c234347fc9c038dbd3938f06d9d24ed761  packages/v0.5.379/leapmotor-car-expert-workbuddy.zip
+33f7aea6bd8cd505cd708e7dede3019cf57341589153ea31f2f401154f83e26a  packages/v0.5.379/leapmotor-car-expert.zip
+148860b44a5bdd5f1f890b3315e0051fa07c8cd8ca8d5802ab34611c97798687  packages/v0.5.380/leapmotor-car-expert-workbuddy-skill.zip
+369cb8708a69e4ee740c7bb99c554e0e5176058d9b456e228bb1c58b7122e249  packages/v0.5.380/leapmotor-car-expert-workbuddy.zip
+6b4f655b4245f5d42a4f56f25d01f3b3b479cd757719b8883438fd88dab7d31d  packages/v0.5.380/leapmotor-car-expert.zip
+784f1f8ac0bcf8e5566f072203073ceaeb94e5ee5f958dfabd833a2988d652c4  packages/v0.5.381/leapmotor-car-expert-workbuddy-skill.zip
+e056bb442400f6a96774af9a5f221dabf34e0f77ac1d78b4c5097a0852518f22  packages/v0.5.381/leapmotor-car-expert-workbuddy.zip
+927761f8f38ef69011733d0ffb5dafe46d4edfd15843780b2ef1f2f96fd5de30  packages/v0.5.381/leapmotor-car-expert.zip
+edf96921760ea2896619fa010c41f42d279fefa76f9643117dfd99480274a458  packages/v0.5.382/leapmotor-car-expert-workbuddy-skill.zip
+3e47925b7c5ec9e10fda52766cabad2eea1b62ae7324631a570bf70341a46b97  packages/v0.5.382/leapmotor-car-expert-workbuddy.zip
+42de15e80a1ab384115362a8d55402be2499c82dd59d23cc9b3848c913fab2a7  packages/v0.5.382/leapmotor-car-expert.zip
+8cf4abeb0c987c510398e18e9c6ec2a9e9ad87ab632b2bdaf3bba4b6fb3cc591  packages/v0.5.383/leapmotor-car-expert-workbuddy-skill.zip
+226c1c723bb7ccf2d34e893da475fe7fee25712103eccdaf7489e83e0d9d9058  packages/v0.5.383/leapmotor-car-expert-workbuddy.zip
+88dbc0f20ff91bc8e219d01b2177dc30609e97f1224b28bdedddc9aa38599057  packages/v0.5.383/leapmotor-car-expert.zip
+dbfec4e6c793955ea64cdeca30fb8e5827b1e6ab5ea851ae5a713a15598ca677  packages/v0.5.384/leapmotor-car-expert-workbuddy-skill.zip
+978a35427e43039b8af556472ec8935551c89d4b1c0a1fd5dae5f797207c8f1e  packages/v0.5.384/leapmotor-car-expert-workbuddy.zip
+e2d6181f8f56e85fc413212b528c79af3d32eda3af3556acf5d06927718c7c6e  packages/v0.5.384/leapmotor-car-expert.zip
+2562bc44bbc41d9d3a48092e54a6601f0c2a0898e8163bae29e699f0a4415fd4  packages/v0.5.385/leapmotor-car-expert-workbuddy-skill.zip
+bd7b936e9c6a8ab196815c9a90f597f9843d62dd088659b20743743d6dd9c099  packages/v0.5.385/leapmotor-car-expert-workbuddy.zip
+563294dc097a057c11406722f419c85d29e721c7993999a84ff574bd594f0b0f  packages/v0.5.385/leapmotor-car-expert.zip
+4605d44e5ae3cc869005725b5303f4ce45bce22a51f27f0ec2fa2efd9bfaedc3  packages/v0.5.386/leapmotor-car-expert-workbuddy-skill.zip
+5a31420c38c60ff562f036afb4c07e60b53a6bcb294cdc0d0038e10711f5ef51  packages/v0.5.386/leapmotor-car-expert-workbuddy.zip
+4417a5a5d4f85fd0fc8cf649e88d647f3bed34b7e5fe2b10d697ca4ce424fbb2  packages/v0.5.386/leapmotor-car-expert.zip
+a1886a894ea25dc00d71e5a0c51c7941a305e8ad652ba06af77c333449856a4e  packages/v0.5.387/leapmotor-car-expert-workbuddy-skill.zip
+32610fcee2415049f2a1090d895e9e7cb767dc109fec55d9dd142376c9356476  packages/v0.5.387/leapmotor-car-expert-workbuddy.zip
+d2dd1b7929027f73774cc9127d7dab7e638929a8f68c4c0e685de07586cd2ef1  packages/v0.5.387/leapmotor-car-expert.zip
+4e2cd5d50de7192218a16a4f90aa165e50ff0d18c35dd9edaf26dbd5b93b94e1  packages/v0.5.388/leapmotor-car-expert-workbuddy-skill.zip
+7b165a2321f375d7e6f133472469446cccb48afba5e3b6a2825e735d2ef40d0e  packages/v0.5.388/leapmotor-car-expert-workbuddy.zip
+5bad38726c6c01c297b435686090442af98e57d16f24766e87522c8b9b9d4aa8  packages/v0.5.388/leapmotor-car-expert.zip
+9e839e982e9bd57ae349a092f3c2f6cf3c898ff63f59879aed6aa8101343a2b8  packages/v0.5.389/leapmotor-car-expert-workbuddy-skill.zip
+6756f41e7d4cf607cf100e9c17c39e6400d8961483ad6e2e44825c5cf10800a8  packages/v0.5.389/leapmotor-car-expert-workbuddy.zip
+5e0b35eb097b5863e337b9e5ac4dab69b4167ad1740c321facc7774918b9c69b  packages/v0.5.389/leapmotor-car-expert.zip
+d38f10e6a81966431b5e25e578aad71514c1962d02625349420856edb5af718a  packages/v0.5.390/leapmotor-car-expert-workbuddy-skill.zip
+bbbb271a3fdad91e6715f04edce5ded9ae61966bdf3ef4f111befd76d4917a8f  packages/v0.5.390/leapmotor-car-expert-workbuddy.zip
+235c33dbcbe0ccf59146ac6ae9cf135247313fbdcbaccf270a9eeff769c763fe  packages/v0.5.390/leapmotor-car-expert.zip
+
+# v0.5.391 - 2026-11-29
+a9a7e81f395a39ff467461caec53733a597886272c1b2006692d1ef46e63e6c7  packages/v0.5.391/leapmotor-car-expert-workbuddy-skill.zip
+0eb2e36186187f57ac085e2e94ef093199e5eedcd253280bab2a0d0c71b3954e  packages/v0.5.391/leapmotor-car-expert-workbuddy.zip
+2e742b6ac1a28ae13c6101227800f91c8dc40416f3a67932b0d5e18d918b4cc7  packages/v0.5.391/leapmotor-car-expert.zip
+
+# v0.5.392 - 2026-11-29
+7a640c12b2e8870b18d73ba31662051cdc5826032923b6780a027d256bd03b32  packages/v0.5.392/leapmotor-car-expert-workbuddy-skill.zip
+2bd9ed38f8547b8265f22844f18f3ded69cebe418aa9fec04208b32fdc15c26c  packages/v0.5.392/leapmotor-car-expert-workbuddy.zip
+8d88c7bc119013a1a58e6b4e71cc373aa5c7a6439d87f33e1e5028f267b84c80  packages/v0.5.392/leapmotor-car-expert.zip
+
+# v0.5.393 - 2026-11-29
+c046dcfa0819e4983fccb861bcf97d0d1c690fe8a96dbc5aa780f8a9700dc490  packages/v0.5.393/leapmotor-car-expert-workbuddy-skill.zip
+128149f29afec607ea45cca512e7c70c848fa41421445745e157b1c142919deb  packages/v0.5.393/leapmotor-car-expert-workbuddy.zip
+5b04a6e18bb1975ce4f99c203c32cb8739559207bac29515a39690c62815412b  packages/v0.5.393/leapmotor-car-expert.zip
+
+# v0.5.394 - 2026-11-29
+6ef7aff064e210a368ea65ca48e9d72a1a2d8e7d191aaf60133ebeebc184331d  packages/v0.5.394/leapmotor-car-expert-workbuddy-skill.zip
+710e3cec7c079b0c0c74359586e26530b660d098f5475ef8fff911ff5a59fc35  packages/v0.5.394/leapmotor-car-expert-workbuddy.zip
+610252a99e7afd6b175c8d089198d95aef166fbfccc76a627a7b13c3ab764266  packages/v0.5.394/leapmotor-car-expert.zip
+
+# v0.5.395 - 2026-11-29
+fb307cf7df591fb246a433572cb5aeb8be15fcd2aac052be6997816b94f3f0ef  packages/v0.5.395/leapmotor-car-expert-workbuddy-skill.zip
+7daf528db415003aa7ca64286fff24b1d64e67d753a7eddba65f7f1edf5968f3  packages/v0.5.395/leapmotor-car-expert-workbuddy.zip
+7346e0f00e9475e22e84c00bd6f04663d4a5c91a6297d6d5814a2237314a8502  packages/v0.5.395/leapmotor-car-expert.zip
+
+# v0.5.396 - 2026-11-29
+1ce0eacbc548b2e31911bc9d10bea129e1e520dd0c80be2cd93884d5ed86e7bf  packages/v0.5.396/leapmotor-car-expert-workbuddy-skill.zip
+ba6ad299f4d2cf4625f34b0967838e80ec6017e5c264ad630610bf75a6f3fc25  packages/v0.5.396/leapmotor-car-expert-workbuddy.zip
+51a3198c64e39064283eced3c25a3889ef4aeb982748f65c7107adc1d03e0dc3  packages/v0.5.396/leapmotor-car-expert.zip
+
+# v0.5.397 - 2026-11-29
+b2d4f19cddb806588e7c322b029759902181fe084c6a971f1578b4375ca157f3  packages/v0.5.397/leapmotor-car-expert-workbuddy-skill.zip
+e739e21c4429b571da85d8e53b6ff5023e7a2fdc26ebc4a5ac0d6c435d4b0af9  packages/v0.5.397/leapmotor-car-expert-workbuddy.zip
+72ff0f83e42d66ec7b647cfeb4c80579130f6486b18b5e8c18619965c7f39074  packages/v0.5.397/leapmotor-car-expert.zip
+
+# v0.5.398 - 2026-11-29
+b07770478b566384102d0de43f8c3228f0d184fdc30eebac7b4d233d044d0ffc  packages/v0.5.398/leapmotor-car-expert-workbuddy-skill.zip
+d1579ae046ae722db2434746e00afbd44cca019e48d98c1d0d4148f87fec34d3  packages/v0.5.398/leapmotor-car-expert-workbuddy.zip
+7a2cad5a8b247d112ed48d73c10f0637dd0d632bf4e76aeed5b95c0807aff7a6  packages/v0.5.398/leapmotor-car-expert.zip
+
+# v0.5.399 - 2026-11-29
+3e9097ee28343f59c2d35f6dc7ed9863bd74ad6ba3d9a3074ee57c5cb84663ef  packages/v0.5.399/leapmotor-car-expert-workbuddy-skill.zip
+f8a17bcadb32c7d99074dc9dd53f89d2ad461298fa35db82bcc21005ff7fd1ea  packages/v0.5.399/leapmotor-car-expert-workbuddy.zip
+d8adb83d2a6431e914179e76476dfb5a62b32cd22d6abc585d6b447404e66819  packages/v0.5.399/leapmotor-car-expert.zip
+
+# v0.5.400 - 2026-11-29
+13b5dd45227638f8f818bad0a520f0a0afa58a959ec40474f58f159d8438cd81  packages/v0.5.400/leapmotor-car-expert-workbuddy-skill.zip
+f6d31a01d6074f2c17d27c65410068d6cf7fc833bafe4f1396804aaade39c986  packages/v0.5.400/leapmotor-car-expert-workbuddy.zip
+504621720ff9934509ee5bbc9adf203abbe0bd3613d85c405c7bdb890a7fe217  packages/v0.5.400/leapmotor-car-expert.zip
+
+# v0.5.401 - 2026-11-29
+6717138e6f27f5e85167c0f32b74101f5b7f87a65cf92252985254dda1fb52c6  packages/v0.5.401/leapmotor-car-expert-workbuddy-skill.zip
+9fc8de50023c5556937df7faff71de028ba2f8026a42d43edf980bb994e13b66  packages/v0.5.401/leapmotor-car-expert-workbuddy.zip
+9010397fa32814b88c51b14935a4f2f2b4fe3bdfdb178e6ff577b6136ff2d09f  packages/v0.5.401/leapmotor-car-expert.zip
+
+# v0.5.402 - 2026-11-29
+9df32da5df10683a3614aee0adcfe126517de48bc8f72bc81bc57896baafcb4a  packages/v0.5.402/leapmotor-car-expert-workbuddy-skill.zip
+8b93e6d9c4fddad8b83a4af0cbe56e2b31ab982b15fd55f01df8a692bcafd3c2  packages/v0.5.402/leapmotor-car-expert-workbuddy.zip
+7f91c220e75224b88e2d5d815a9c13721a22d945d55b6b2a8320121461a07939  packages/v0.5.402/leapmotor-car-expert.zip
+
+# v0.5.403 - 2026-11-29
+ab9b3aaeb068b7f94d98dad007975c137d2ff7a69f517ae4701c01011ec2811d  packages/v0.5.403/leapmotor-car-expert-workbuddy-skill.zip
+6d69854c3086b831f6cc63f2e5c51c5aa2e3795b4cf7c134928c65b6d78a4b2c  packages/v0.5.403/leapmotor-car-expert-workbuddy.zip
+5aac234b293127c415d1385782962162842e344274c63ffc90c720ba042ce33d  packages/v0.5.403/leapmotor-car-expert.zip
+
+# v0.5.404 - 2026-11-29
+3c44f4eea04dfe8ac07e1932ba931b6eb52a64aeb5d6bbcbe96ee1fb4068b94f  packages/v0.5.404/leapmotor-car-expert-workbuddy-skill.zip
+06cff94e968df41a1d931fde6de1f31c05f8796f474309767646da5f2deb6030  packages/v0.5.404/leapmotor-car-expert-workbuddy.zip
+fb313c479aac32e19b636ff8d6957936e25d5887b7d9fb2cf455bac791b191b4  packages/v0.5.404/leapmotor-car-expert.zip
+
+# v0.5.405 - 2026-11-29
+bacbd75cb875b75d2d5ab00ab87dc24a56e5156a2cd0b81d068e4ed990745bc9  packages/v0.5.405/leapmotor-car-expert-workbuddy-skill.zip
+9b9ee315c5c356b1160e1432989ead16be74ca72e3d90fec2e01e622d9e887eb  packages/v0.5.405/leapmotor-car-expert-workbuddy.zip
+4cfea4e61911fc959fb56efff5d670c19fdf5448a70e74e2d9be28d16caa132e  packages/v0.5.405/leapmotor-car-expert.zip
+
+# v0.5.406 - 2026-11-29
+490f91cab1069d173380978f1d410b342c2d8655dabcb568e709bfc14dde8737  packages/v0.5.406/leapmotor-car-expert-workbuddy-skill.zip
+45f833005182fadb211c94bf11f91e5b3283377150fabd5f6a72ee273f29f3e6  packages/v0.5.406/leapmotor-car-expert-workbuddy.zip
+2dfc20d39b92c39bc516924fbadf5bb5b6e55ab5cf04fec4ec96b12f28d72500  packages/v0.5.406/leapmotor-car-expert.zip
+
+# v0.5.407 - 2026-11-29
+80aad2463f52eae01881658a7c400c75372bc4cb1bec41437e8a54a13728e7b6  packages/v0.5.407/leapmotor-car-expert-workbuddy-skill.zip
+c1d290adcd14bf28a9ef6a51c98fbcd68a6c3f176a56e4d51831e9571b069de3  packages/v0.5.407/leapmotor-car-expert-workbuddy.zip
+6a44e70bd75290b8645e6167ed597aa916b482cb90a0da412ef9b19b6e53e723  packages/v0.5.407/leapmotor-car-expert.zip
+
+# v0.5.408 - 2026-11-29
+6685cf3ee786f0eb777b90b486ef1941bfdf6103c380656facd6e65f37e310da  packages/v0.5.408/leapmotor-car-expert-workbuddy-skill.zip
+aa2992502f26b6363b5d840c14038e7230a712e01e14a6ed7dd5ab5890cecef8  packages/v0.5.408/leapmotor-car-expert-workbuddy.zip
+249d0dc833484a7e415fd842cd8efc05fda664145fb840f9a7dca2133c580845  packages/v0.5.408/leapmotor-car-expert.zip
+
+# v0.5.409 - 2026-11-29
+664248403f88c8ca41633e81ded766f925a0c96ef430d2bba29a0749c1b5a3ef  packages/v0.5.409/leapmotor-car-expert-workbuddy-skill.zip
+1c7daba11feeccbd3a8617a8de9a3f048afe3b348817916634e42f2b4874c52f  packages/v0.5.409/leapmotor-car-expert-workbuddy.zip
+923e7329e2e05193253ff82d9c69750426dcbef1c2198da75b3caa294e912788  packages/v0.5.409/leapmotor-car-expert.zip
+
+# v0.5.410 - 2026-11-29
+8eb52a9cee5689ffd16b7d908f4f50b1b3cfc818d4bdaa75cf3e85014300dea1  packages/v0.5.410/leapmotor-car-expert-workbuddy-skill.zip
+6ca51b11b3da305eadd6e704f4937204d68b4184338124227a9e38951b994168  packages/v0.5.410/leapmotor-car-expert-workbuddy.zip
+fcc385fc4bd8904622b65754021bba3dc4d72480696b4d2b0509d65f15671f2d  packages/v0.5.410/leapmotor-car-expert.zip
+
+# v0.5.411 - 2026-11-29
+91ac19ddd15fb0d50391372576a2354e8a8930bd4f28ddef738cceb7d0593289  packages/v0.5.411/leapmotor-car-expert-workbuddy-skill.zip
+6a54bbfde57e7b27e7a69dadb2be7c77b7583bb24f0a2cc37ad74e2b1168e956  packages/v0.5.411/leapmotor-car-expert-workbuddy.zip
+082167e9d1d64e47a20bd9c68ad35478fcbab54ee8fc15ce484b8195eccf31c2  packages/v0.5.411/leapmotor-car-expert.zip
+
+# v0.5.412 - 2026-11-29
+1119251706826110aab32b897a829c0f0f5edb56e2e5827ac19b6ae1fde17eec  packages/v0.5.412/leapmotor-car-expert-workbuddy-skill.zip
+f66dcd684f2842bb1041cf44c6bddd5c9183d47d78d03849eada7bc0799362da  packages/v0.5.412/leapmotor-car-expert-workbuddy.zip
+d19a575c464fc94220adedf37366f0b697bb1ba1fc28b78618a867c6254e0470  packages/v0.5.412/leapmotor-car-expert.zip
+
+# v0.5.413 - 2026-11-29
+6c71668ff18923932b324be5566fe1c7ee4da3feb3e3e3b0b73c3dc9541ade1d  packages/v0.5.413/leapmotor-car-expert-workbuddy-skill.zip
+7dce833f6e22eb1490d6398be4317053bd4ba17f97555126e0d2ba876c748ae3  packages/v0.5.413/leapmotor-car-expert-workbuddy.zip
+eb1361c22d262f9ee70c95531e34162937b26a9b6d23c1608037a984392b73a9  packages/v0.5.413/leapmotor-car-expert.zip
+
+# v0.5.414 - 2026-11-29
+7813e87387a6bc30109cbacf19ee1a7418aa871fb53e86addbab2a8b5b464a2d  packages/v0.5.414/leapmotor-car-expert-workbuddy-skill.zip
+18df798d467bcc27b0000340eb67ba6b7540f6d69b10b6fbcb0549178455c227  packages/v0.5.414/leapmotor-car-expert-workbuddy.zip
+b9c9d50f394cd2ad2275ada29ca8cf174760d662f1622bb2ec04a3a6e4c73fd1  packages/v0.5.414/leapmotor-car-expert.zip
+
+# v0.5.415 - 2026-11-29
+d1619003e21c4027f4b9866e4b425713a7ca6e745994274ce82549fddc9b24bf  packages/v0.5.415/leapmotor-car-expert-workbuddy-skill.zip
+84c967f9f07d298b41e753bc5f8c435163c925b8f2b01bf56e494f043b5b75e0  packages/v0.5.415/leapmotor-car-expert-workbuddy.zip
+c0f261489afd56054e22f3268b26633f5aeadeaa761d3d77fba0f500e30868f0  packages/v0.5.415/leapmotor-car-expert.zip
+
+# v0.5.416 - 2026-11-29
+64a99260d6e56db8fa18bb856e2220076120ec49b27a2d09d0783a9832a3b31d  packages/v0.5.416/leapmotor-car-expert-workbuddy-skill.zip
+9bac37c32f69e07724b19703016d234995910a602b3085245b5f6afd5b9d3697  packages/v0.5.416/leapmotor-car-expert-workbuddy.zip
+b4ed39a333a8ff0fd324a99a5cb5ed812b185a1f2414fd2fec0b1d2d3f14cbf7  packages/v0.5.416/leapmotor-car-expert.zip
+
+# v0.5.417 - 2026-11-29
+702b275e64f45e9d1772f54dc307df2b9e454233c90ea3ec7640b86046ddc842  packages/v0.5.417/leapmotor-car-expert-workbuddy-skill.zip
+f3f9b27810a0af99e656df79f7226d5adce01847fb330b38145063cdd67110c6  packages/v0.5.417/leapmotor-car-expert-workbuddy.zip
+ea5312e7b1630576d4a86458c3a8675bf7d6d8e645bd3996ddbf969d66ef3ac9  packages/v0.5.417/leapmotor-car-expert.zip
+
+# v0.5.418 - 2026-11-29
+c1dded66cf87e48137888b041d4a0535b2a61e0aea1ad5d981a77aa125f5289c  packages/v0.5.418/leapmotor-car-expert-workbuddy-skill.zip
+c4c9c3bcaa9ad089c28b44656e4a917f02ab2f95fd20499c2e1dc24702d26c69  packages/v0.5.418/leapmotor-car-expert-workbuddy.zip
+95204934b7d3025f5e5fb82c9c65388fca447b2b0adb117c404047e9029e8a43  packages/v0.5.418/leapmotor-car-expert.zip
+
+# v0.5.419 - 2026-11-29
+cf6c5fc8c47e626004f7c9f9139290e8b2ba41179ce4786f8966a7a2a1523757  packages/v0.5.419/leapmotor-car-expert-workbuddy-skill.zip
+b002a5dcf45b122a858020cb9164c8c4a3e0380416f962bb81c30e42cb9bef01  packages/v0.5.419/leapmotor-car-expert-workbuddy.zip
+0c2fbbf6bd50ec6c88bf6cfda07a414b271bcdd7588de9e71a9aa62cee426158  packages/v0.5.419/leapmotor-car-expert.zip
+
+# v0.5.420 - 2026-11-29
+678e4edc280d0ba4f41f6808bb7626058752584ca95f919c405ef86172fc1a0a  packages/v0.5.420/leapmotor-car-expert-workbuddy-skill.zip
+393c4068f49797143b2d8f9c295f8e7a388fcf59d2e66d13ecd043b235ff0ca9  packages/v0.5.420/leapmotor-car-expert-workbuddy.zip
+95926a8e6b0e2c324d96e88a17146101466db13fcbe7c0f4d7cdbb1c5b72b7e5  packages/v0.5.420/leapmotor-car-expert.zip
+
+# v0.5.421 - 2026-11-29
+7365e0c0ccea19067045a6af24fe2520710aa762876eb44f8c182431c1648cd9  packages/v0.5.421/leapmotor-car-expert-workbuddy-skill.zip
+f9f983c3f53af71d3dc91e8989d99a7c23eab390e6b1265b3d18bf477159b3c1  packages/v0.5.421/leapmotor-car-expert-workbuddy.zip
+37f199caaea7822f2f52cf2742d82b2da7c7941c74d3d2e310a654e98725d5f3  packages/v0.5.421/leapmotor-car-expert.zip
+
+# v0.5.422 - 2026-11-29
+6c4833bdb23cde6326e8cf0e882d59c8fb57a1741ff19d71e69fd1d4a0cb2487  packages/v0.5.422/leapmotor-car-expert-workbuddy-skill.zip
+67126796d4e363e1064680b8909d0942a65af035ea2481e05e3d379511a3ad86  packages/v0.5.422/leapmotor-car-expert-workbuddy.zip
+ce4ae77aa57fda5cfb4fdedff20d41867e3c8a2da8e8daf884723fab7c2cefb3  packages/v0.5.422/leapmotor-car-expert.zip
+
+# v0.5.423 - 2026-11-29
+8098a196a67b6b73167261a228a842508a50dac468ed469a9b118037afc5ccab  packages/v0.5.423/leapmotor-car-expert-workbuddy-skill.zip
+26aa9e714ad98edc6d03fb53574e74aa65f92914059b74f013b97f82e9ffc51c  packages/v0.5.423/leapmotor-car-expert-workbuddy.zip
+183c82eaaf83af632989f1af7160a1da4d30b4df0b1cbfa3472291f8494edda0  packages/v0.5.423/leapmotor-car-expert.zip
+
+# v0.5.424
+f2abc0a4c6c0d92fd2d51738b4e594394d44113cb9f7a6bbd3b6cd1da6dc1b9e  packages/v0.5.424/leapmotor-car-expert-workbuddy-skill.zip
+b087f7490c1d4a23f84592983aa2a8edb2c76e61aa3c844b72fc7335f75431fc  packages/v0.5.424/leapmotor-car-expert-workbuddy.zip
+c79e3323407383af294b38bb684959f9ac57385ef35aea3270470f839eb79dae  packages/v0.5.424/leapmotor-car-expert.zip
+
+# v0.5.425
+f6e5edc7d8619cca9aab87e243d7e520117fb3e4b00029966588dd46f30a74cb  packages/v0.5.425/leapmotor-car-expert-workbuddy-skill.zip
+d4a40cb5826f9aea07b14af2d2b972192cf5c4b6d77c684b5df78caa5331e6fa  packages/v0.5.425/leapmotor-car-expert-workbuddy.zip
+2f5802be43d8db8e94eee722951f786f9face2d4ab5d12d11399178b16e04c90  packages/v0.5.425/leapmotor-car-expert.zip
+
+# v0.5.426
+b11a377de866a127dca5c85f49c6449045d15d57af3d75240967c32173e0e69c  packages/v0.5.426/leapmotor-car-expert-workbuddy-skill.zip
+78eccf0ba7b6dd10a8d9fe31f8520586d98c770c994a1300e824c853e53ea853  packages/v0.5.426/leapmotor-car-expert-workbuddy.zip
+173928cb25c7a2f2a176ae0e0cfff3947ead3a18ea6bbb7e224054bcd6c95692  packages/v0.5.426/leapmotor-car-expert.zip
+
+# v0.5.427
+091de85bb6112fa9336eaae8a5c5d3eb65c0f2eb6aa93ebb6d96296b34aceca6  packages/v0.5.427/leapmotor-car-expert-workbuddy-skill.zip
+5a544b04a6618c7616ef1d04c2c0556e571e8eb8e606098aafcea371be82d86a  packages/v0.5.427/leapmotor-car-expert-workbuddy.zip
+f895060f399c65ed3b7cda77f2afbeece3673e29e97e64436af5e9e98065de62  packages/v0.5.427/leapmotor-car-expert.zip
+
+# v0.5.428
+1ebf987f15787ac9d6072a8ce7f2ac12286fc094b5f9549e63b81408e005a964  packages/v0.5.428/leapmotor-car-expert-workbuddy-skill.zip
+375a165850f2a34a114de99df7e04af2feb437709597fc6efe639e1bb2e352b5  packages/v0.5.428/leapmotor-car-expert-workbuddy.zip
+0e7b02c9b35fdeac60d89172d0523c1248826a138615491389e424d4019bc3f0  packages/v0.5.428/leapmotor-car-expert.zip
+
+# v0.5.429
+876b94fbc02d836eef17e974c7677d9419cdfb3e809214fca21207c41132f679  packages/v0.5.429/leapmotor-car-expert-workbuddy-skill.zip
+b13c1697452ad3105c265e71da3e16da8e487b4372de823641566d1837ab9e29  packages/v0.5.429/leapmotor-car-expert-workbuddy.zip
+68d5ae12fe15084e68ca1d6fb9e01742820fa47dd9cc413653cb3280d574820e  packages/v0.5.429/leapmotor-car-expert.zip
+
+# v0.5.430
+f481211d89a27d21fdaef9a49b1305b0184b2a6992e78b9cb3caa3d88149c582  packages/v0.5.430/leapmotor-car-expert-workbuddy-skill.zip
+cd8e1814e5afa56748e63a5f040a4da64b89117b4614aa3140173879f7188f68  packages/v0.5.430/leapmotor-car-expert-workbuddy.zip
+2ce47059002140e9873f6363d7136733853adaaafb03f87a858a3794b2d8e9ff  packages/v0.5.430/leapmotor-car-expert.zip
+
+# v0.5.431
+b84f745cda3f279428f040e9226d9771fbb7f4043e93882f9527b8ca819ab159  packages/v0.5.431/leapmotor-car-expert-workbuddy-skill.zip
+7be4604daf05041a1899e77490ebe0d6240f8e866935a172d1a6f6a4a80555bc  packages/v0.5.431/leapmotor-car-expert-workbuddy.zip
+8d17d01ed71f05c8036c42b640dea935bdde3012660a01b2067d317a1e0ce62d  packages/v0.5.431/leapmotor-car-expert.zip
+# v0.5.432
+9add9a057abb16d4bb4f14ae8e00da7601546b82db252b9d1f2ca5268adac03c  packages/v0.5.432/leapmotor-car-expert-workbuddy-skill.zip
+85ccb185230341b884698e6b9db3b55913cc638d512f7734e991b5cd3d92692c  packages/v0.5.432/leapmotor-car-expert-workbuddy.zip
+29b3e00665003c95d6153facdff69d08b58ba9d495a5d59dc261ae5f96ec8652  packages/v0.5.432/leapmotor-car-expert.zip
+# v0.5.433
+a30f7a351a7f1a4b45d4b262da89c335cf546630936d01318cc5ee441fa38232  packages/v0.5.433/leapmotor-car-expert-workbuddy-skill.zip
+eb475baed3f56d6b599a3c2e56e000fd81638f01dbf4e6a80a36ef453a33c761  packages/v0.5.433/leapmotor-car-expert-workbuddy.zip
+3820533fa8c2e39410dff349049a4a12cba68169e7dcf3d3ec5a670ad0544a77  packages/v0.5.433/leapmotor-car-expert.zip
+# v0.5.434
+cb0fd61236e92948d55c90d48f226055866c21060475d3e9a3ddaf5b471df708  packages/v0.5.434/leapmotor-car-expert-workbuddy-skill.zip
+bc40db74a41d0a71d966f360869c86ae9fb005f0224de987913e9b12bf293292  packages/v0.5.434/leapmotor-car-expert-workbuddy.zip
+1a1acd8fd36d8d7e24eae31c6b541a4375dd3d077f9facd304282187c531165c  packages/v0.5.434/leapmotor-car-expert.zip
+# v0.5.435
+38bca5786bf8bf859221f13ed1acac120798df75a71f4911a8f00a7fa3af08eb  packages/v0.5.435/leapmotor-car-expert-workbuddy-skill.zip
+c7211bb44435515620c1e9725ec282b4ac72bb2ac3300a8104a2c73124f1cd79  packages/v0.5.435/leapmotor-car-expert-workbuddy.zip
+e972e9d21b92c6b784378d9a16938c691a67565a569322320b77c80845563c70  packages/v0.5.435/leapmotor-car-expert.zip
+# v0.5.436
+f74cd058f65cb950cd73629b25649e24cab3276901ade760d465a93d32e0e7c2  packages/v0.5.436/leapmotor-car-expert-workbuddy-skill.zip
+a5fe342b721847a05b5f5307b8d4d5ae58ae85965bd8bab6f85ad8fa1ed10a45  packages/v0.5.436/leapmotor-car-expert-workbuddy.zip
+7651f58857d2e5408efe3503a65e52b530b9b933390e623e15f9c3b46ce1375d  packages/v0.5.436/leapmotor-car-expert.zip
+# v0.5.437
+9f06d4f8024ecfa757f3e16b3d31f32c2169af10081b1e050d35e93f1a9e02af  packages/v0.5.437/leapmotor-car-expert-workbuddy-skill.zip
+a98492cde31e1f9b46db81dc1cd51fb05b6a64e59ada9056d3d4babb9afc0939  packages/v0.5.437/leapmotor-car-expert-workbuddy.zip
+61b9ca8731694ad08c070513217535aa02d2867c3bfd0b44de389fefb49452b2  packages/v0.5.437/leapmotor-car-expert.zip
+# v0.5.438
+384cb39c54f7584a39aba198adcb43e3cd61857395359085ff354982988b0809  packages/v0.5.438/leapmotor-car-expert-workbuddy-skill.zip
+a9abed027320607435c0f41526eee714d5ffd79dd597fe4007051ba35050953a  packages/v0.5.438/leapmotor-car-expert-workbuddy.zip
+c760a61542d168f5ba47b046b11c7461eeb8965ecc3cef9a5a081a620c01831e  packages/v0.5.438/leapmotor-car-expert.zip
+# v0.5.439
+42a2a3336b663fbdcad449b02d944a7e8e53684db4429dc41e312f38f4bffbcc  packages/v0.5.439/leapmotor-car-expert-workbuddy-skill.zip
+e3ee0793a8d07dc415266873ce6de725a637ffe0e7665c7ad92a4d3fd86b9908  packages/v0.5.439/leapmotor-car-expert-workbuddy.zip
+fb78138324d033ceb0edddd400f8a1c6cd1bc8ca27d85d94ff467de84e802529  packages/v0.5.439/leapmotor-car-expert.zip
+# v0.5.440
+ebb60484385168cbc4131474c5e8fdf72f58c80e9ed18cdc7d4bf27e7b210e1f  packages/v0.5.440/leapmotor-car-expert-workbuddy-skill.zip
+9feaf54777da520aa1ce56a4dfd1c410ada55dd5f38c77539e707e06b360ce21  packages/v0.5.440/leapmotor-car-expert-workbuddy.zip
+ce3c4861fd591d4cdb52f1d1c72cf7e9ab6bfc269860b99f7500e3c1b4f2c255  packages/v0.5.440/leapmotor-car-expert.zip
+# v0.5.441
+ced5efd61e31a2d3f730752c43679aefbb30a1c4acce41e6fd9228f7ba7bfafb  packages/v0.5.441/leapmotor-car-expert-workbuddy-skill.zip
+0fad99139529f656f64da2725cf29653d5fcb0be1587f637813af8c4ae747598  packages/v0.5.441/leapmotor-car-expert-workbuddy.zip
+bfddbef9bca3f8b433b78941d6c55127ca740b2d17ae5608360c376d3ac675e5  packages/v0.5.441/leapmotor-car-expert.zip
+# v0.5.442
+0027bb758fe40c7fb344e1120f70db10bd0ed810aec439113d02f4415fdce417  packages/v0.5.442/leapmotor-car-expert-workbuddy-skill.zip
+f5566abb18d4d8ae3a5e8f050082339657399ce641fd589a37b724db5f8d41d5  packages/v0.5.442/leapmotor-car-expert-workbuddy.zip
+a85154eec1a21369d05be51ae372f28c0ffdcea20ded76688703f4f7c6e95730  packages/v0.5.442/leapmotor-car-expert.zip
+# v0.5.443
+7474fd83d79fdd7e19c75b78c7aeb7c0e7c3b94c4e3420a312a336d34f0bedf7  packages/v0.5.443/leapmotor-car-expert-workbuddy-skill.zip
+ae9ac6ae63621e7d568fe1ada66c75699bca803927d46c57f7f858708eea1182  packages/v0.5.443/leapmotor-car-expert-workbuddy.zip
+7c2de612ff0f7b394d8183cf01991fc9676cac694a2f0b34b55450806ef12f57  packages/v0.5.443/leapmotor-car-expert.zip
+# v0.5.444
+e0b9cb800e0502d2f72a8e869a6ddc2414bf1fe43e924b843a1528a697663e47  packages/v0.5.444/leapmotor-car-expert-workbuddy-skill.zip
+c1359be8ed27b1a9369f2036268f8386af8ee2694df9b39977a9b5c08666835c  packages/v0.5.444/leapmotor-car-expert-workbuddy.zip
+ec6a329a161e8936b7e37fb6b6e65e69aa92da2928c0214fb426a9d8764b122f  packages/v0.5.444/leapmotor-car-expert.zip
+# v0.5.445
+69c63295df756905e859f3bc68d62c47c14a1fd77099d39678bd4309c79448a8  packages/v0.5.445/leapmotor-car-expert-workbuddy-skill.zip
+f1227e3bf214e122f2032b0c7fd3003ea779c4a9499c14f7d86a8daae838248f  packages/v0.5.445/leapmotor-car-expert-workbuddy.zip
+362faf9cebe8193a39ba7d3f5779284af2f012cf23865a9f67f7013178562693  packages/v0.5.445/leapmotor-car-expert.zip
+# v0.5.446
+90afc8d1f0b7de54c82db63b2b12c047ff76e0975f3ef305c5473e2c1aa9f5a7  packages/v0.5.446/leapmotor-car-expert-workbuddy-skill.zip
+18e5c0c690c017729b16f35d175a27e70e20ba79a882caafa70385e76a3003e2  packages/v0.5.446/leapmotor-car-expert-workbuddy.zip
+43e820fb5d7d2e24fc01cadf85c14df04582e16e033a7a360333475957130d66  packages/v0.5.446/leapmotor-car-expert.zip
+# v0.5.447
+27558bc13d0bb552ea8968aa319d8c21845d47d89f9d820382cac7cb882ef8ef  packages/v0.5.447/leapmotor-car-expert-workbuddy-skill.zip
+d2b8ef226e14cf70e0140f8d9ccc919fcce290cbdf20a331910b3abc841a6861  packages/v0.5.447/leapmotor-car-expert-workbuddy.zip
+d390e99238f2260fa047f8d599516436c50c59a8047bb0c2a19c0156b410b2f4  packages/v0.5.447/leapmotor-car-expert.zip
+# v0.5.448
+4397cba7078cf32ba7844c8cb99d074c9da633e1c32ee754e59ec051b9adac91  packages/v0.5.448/leapmotor-car-expert-workbuddy-skill.zip
+9d7c4d2cb1861c5eb1d6dc662a6a0410891fdb4ac49fca81fba29b23de5ad88b  packages/v0.5.448/leapmotor-car-expert-workbuddy.zip
+9449cd1cbb1678c209ad9449c45ebbd43a02b144795d7c7cdfe73462fbb91f35  packages/v0.5.448/leapmotor-car-expert.zip
+# v0.5.449
+845777d47e499452d44dc7e36d57cd6535eedd225dcc5e5540274127636360be  packages/v0.5.449/leapmotor-car-expert-workbuddy-skill.zip
+88b1b794e06d770b4ff7cd6186f048194c10e030eaf18c432e8100e75cc4ddcf  packages/v0.5.449/leapmotor-car-expert-workbuddy.zip
+07fb42ab691d24ec3acd419f41515f6d0f36a064b94114cab0d2a371a64e411b  packages/v0.5.449/leapmotor-car-expert.zip
+# v0.5.450
+3eb1f593b3da12ea546ff6401a9b34e2c5947315a779d6adcc405f035eaa29d8  packages/v0.5.450/leapmotor-car-expert-workbuddy-skill.zip
+ad74564ced5555dac307aed2a24c4d94442c01bcf7ca207f9f3fafcc3ed4271c  packages/v0.5.450/leapmotor-car-expert-workbuddy.zip
+293c284e7849448003e966eeaa397db14ed43f994afc63c6cf88b1f6ee59e9ca  packages/v0.5.450/leapmotor-car-expert.zip
+# v0.5.451
+2a94d981ebf03429270b1a79fb1baefb0195a2be6aaec3ca16060ca095897474  packages/v0.5.451/leapmotor-car-expert-workbuddy-skill.zip
+b5d4489a2226a439b2adcd818087eea396bea336ea147ec83a15683669b0e036  packages/v0.5.451/leapmotor-car-expert-workbuddy.zip
+fde105d73dda00e4a25c07117924434fa942f0b9f3b084706774c9ec4430186b  packages/v0.5.451/leapmotor-car-expert.zip
+# v0.5.452
+9ab694bf919c1e706235904c67dbed350974d1f61ca3e449d7332ca0403af1b4  packages/v0.5.452/leapmotor-car-expert-workbuddy-skill.zip
+e597f4d41befa5016032513264d7df76e779abab441d121aeff5827ce155d0f3  packages/v0.5.452/leapmotor-car-expert-workbuddy.zip
+0f4c5bdde0201301ecab1678e31fb2853fb123e1d2c8476e14a612b1f5ce7f70  packages/v0.5.452/leapmotor-car-expert.zip
+# v0.5.453
+3ab19190b0b0bd3fff78d52abed5b3ac924ec772351f0951060c31410fdbb311  packages/v0.5.453/leapmotor-car-expert-workbuddy-skill.zip
+0b6e067a5d155d5ba5f29acabf563967310771b4f76f331f06c0155bf317087b  packages/v0.5.453/leapmotor-car-expert-workbuddy.zip
+2974075e45d5b7ce6c859d846e3831caf5c396b12ebffba9ef79a9fdd4831d49  packages/v0.5.453/leapmotor-car-expert.zip
+# v0.5.454
+22de958ac4d3c366bafb62b5f09b75aadc4c9518d325bf2762846017b938c7f0  packages/v0.5.454/leapmotor-car-expert-workbuddy-skill.zip
+f3c3e194bf2cab9a1d33123e11f8820a969934102d9bcaace02503869306415c  packages/v0.5.454/leapmotor-car-expert-workbuddy.zip
+5290763231b934666f2d030a6db9c9e905ddcf6711ff7427a82e4a5fa0cc02c3  packages/v0.5.454/leapmotor-car-expert.zip
+# v0.5.455
+9d849cd0bd85aa973f980867afb6fbb036a454b983f333ec1356371bd505a17f  packages/v0.5.455/leapmotor-car-expert-workbuddy-skill.zip
+b027dcc19b38b648e1264757e73dbfb77fa37c36ccd502b54fcf0eb7007df609  packages/v0.5.455/leapmotor-car-expert-workbuddy.zip
+2819be517ce41445c35a3bdfbc0929f12b4494eb2c47731b3aab50e849502861  packages/v0.5.455/leapmotor-car-expert.zip
+# v0.5.456
+4231fdb35b4edfb210282dbcec5877aad31ecefccd976638b6de93b3185ebe34  packages/v0.5.456/leapmotor-car-expert-workbuddy-skill.zip
+7a9647c138ac767738fd0859a8f24963e414fe1fed32d8de64d756f4ba4a317f  packages/v0.5.456/leapmotor-car-expert-workbuddy.zip
+25f34da7235dab65f7d72afe2d2c15107a9bb8dc7876fdc372dc9fa0e2ee33ce  packages/v0.5.456/leapmotor-car-expert.zip
+# v0.5.457
+102f908e8e518fadb82466b7306d9535692c5696ed169c46bfa4760361eca91c  packages/v0.5.457/leapmotor-car-expert-workbuddy-skill.zip
+2cb41a327e66541fa7c0818c616603b27ad9a2e0a2479053475cecf4b75b9d35  packages/v0.5.457/leapmotor-car-expert-workbuddy.zip
+6cb2991e23fcb54477c7e94958a9c449669b67fe598be9490791db3c25382c09  packages/v0.5.457/leapmotor-car-expert.zip
+# v0.5.458
+3b2e3de28149af99d2029a2c2c8a1b61f4c60372c1b8d044ad9669c14278196a  packages/v0.5.458/leapmotor-car-expert-workbuddy-skill.zip
+66f50d5ea940b16101ca8c94e08689c8a6d7ee1da1ac4d928861064408d055ad  packages/v0.5.458/leapmotor-car-expert-workbuddy.zip
+8ad2cb3884d035ce7e532994d57cb283dbb6604b5494c11b25ddb889ffe4027e  packages/v0.5.458/leapmotor-car-expert.zip
+# v0.5.459
+c69e1cf29b742815fb69df9706303d30e38c023cb4f074a30c5fe39121496e52  packages/v0.5.459/leapmotor-car-expert-workbuddy-skill.zip
+fcadce0295a5faed14b857f8b4926836b4fce9cfb67ee9e99da64fb8fa0d6018  packages/v0.5.459/leapmotor-car-expert-workbuddy.zip
+3d968a0e50f2d82b5ccca2668e8a11ce4a5d66424e3c43d7c1be68032b0ffe42  packages/v0.5.459/leapmotor-car-expert.zip
+# v0.5.460
+0bf5acbcbac06d498762be595bf1a3ab61809f1d4643081c037d36f1cc00ecf6  packages/v0.5.460/leapmotor-car-expert-workbuddy-skill.zip
+efb7a5b7713aa806575d24488fe09f05b93b82416e8913f9cdc83760e1d709f6  packages/v0.5.460/leapmotor-car-expert-workbuddy.zip
+473a0a879f334823c6e1c5c622dd612f93dd23e5f7f816618651d7c418d87061  packages/v0.5.460/leapmotor-car-expert.zip
+# v0.5.461
+7f21fccbd3465dd5fad5b161fc33270b844dc82aa7f6e6e340a3cd18fb11dec0  packages/v0.5.461/leapmotor-car-expert-workbuddy-skill.zip
+14b06ede3784ed88130f31dba1e3901369f1f88e1048d2f3522b23e301db925f  packages/v0.5.461/leapmotor-car-expert-workbuddy.zip
+98a4a85bb5e567936e7b99b9635017e840885a31f23aac83e4ed4d0432eff752  packages/v0.5.461/leapmotor-car-expert.zip
+# v0.5.462
+b6f5b812c59e8cb215ecb1e4ae7bbf4968953b44413ba146fc28187bed6f3ffa  packages/v0.5.462/leapmotor-car-expert-workbuddy-skill.zip
+b900663bcc5a746b836aaba5313b722fa459c0b45d7006ddb2a23b517992c822  packages/v0.5.462/leapmotor-car-expert-workbuddy.zip
+db450859cc907e32de269df13bbbbfcc4a879e9d5827f20be4f3e7c1cf37e6ba  packages/v0.5.462/leapmotor-car-expert.zip
+# v0.5.463
+8b5063690d039438519d3d1536659b10b44fb987ec53c518f1f1fdeab1dcf31e  packages/v0.5.463/leapmotor-car-expert-workbuddy-skill.zip
+fb0bf432198443f8671a224b5d035e52c2e1f194d5346ae70405c8d658bd12b9  packages/v0.5.463/leapmotor-car-expert-workbuddy.zip
+2b683dd8863106c82ba3e4f46fd7aba49f37d837add327a6b1318b68e9adfc92  packages/v0.5.463/leapmotor-car-expert.zip
+# v0.5.464
+daf2aab640a011899cc095520bc4d3982e7db5b1c06e2a8b7f5f674abe55401a  packages/v0.5.464/leapmotor-car-expert-workbuddy-skill.zip
+cafcf78fcff7c828f86bff83a50629babbf4a856d0b216845dc08fd1faf760a2  packages/v0.5.464/leapmotor-car-expert-workbuddy.zip
+b1f6cf2a4365daa652e61266c8b314fb57881b6dc3ef1f9ab248e11cf8adb271  packages/v0.5.464/leapmotor-car-expert.zip
+# v0.5.465
+9feb1e702590d72c7359a5606e95c2dd23f2bd1def2e52e2018c8fa5dd521c5f  packages/v0.5.465/leapmotor-car-expert-workbuddy-skill.zip
+eac2eb5d6f33ccc13af632a9ca92a28da4f92e81660c0b88426d5ab23ac35c03  packages/v0.5.465/leapmotor-car-expert-workbuddy.zip
+3dd2abdd42f2b13c7414771c96e1ca8eabec5df47bedc2db51fd48552f5c794f  packages/v0.5.465/leapmotor-car-expert.zip
+# v0.5.466
+64d3566b5a19622e8cfc6697575f5bef17ff57645ee3b58009d2e5926ccf7488  packages/v0.5.466/leapmotor-car-expert-workbuddy-skill.zip
+c25ac7d997ea406e529087fab0ea25800d9f297505efdd11ad0319a36decdba2  packages/v0.5.466/leapmotor-car-expert-workbuddy.zip
+6beb8e49c262533cbbc844d9d3b0d386b9ed38050e8fe59c48540ae3a7b62621  packages/v0.5.466/leapmotor-car-expert.zip
+# v0.5.467
+e74fd55268608749830445662b4cdd9f56322771c96d0bd2d6c3e99df1cc9573  packages/v0.5.467/leapmotor-car-expert-workbuddy-skill.zip
+ff042235a4813ef86eccb5393ed15d1c9d8eaf666cb2eb26798c0b12895771da  packages/v0.5.467/leapmotor-car-expert-workbuddy.zip
+81cdc2109d594cb7fd1c00ca1e046c27df0ebf3de7ecb8ebf66d86b09389bf0e  packages/v0.5.467/leapmotor-car-expert.zip
+# v0.5.468
+dad98f3469df8e382868802fa2287fd57fed87d5f21dda88e217d74f59f42a7a  packages/v0.5.468/leapmotor-car-expert-workbuddy-skill.zip
+d8d71c2709c6a5ccc3dfeafca07849b6bfffaf109b2e1d47335110bea093a527  packages/v0.5.468/leapmotor-car-expert-workbuddy.zip
+277214263630891e18e975ee7e07a57e258ea71676813d050a60986a4681ff44  packages/v0.5.468/leapmotor-car-expert.zip
+# v0.5.469
+1d6825d5c423ed4a154a6b9d1fb7ea7a63ea7e83b98c2ccc3c82b1817c7454e4  packages/v0.5.469/leapmotor-car-expert-workbuddy-skill.zip
+e5209c1be44f1d802cec1aae6864d6f79d89158bbf5631cb7c6efb3ff42ba782  packages/v0.5.469/leapmotor-car-expert-workbuddy.zip
+64849a2058d517cfcaf76da73f6e7bc5a37f4d1b0f7ca391bd6ef5c4c1081139  packages/v0.5.469/leapmotor-car-expert.zip
+# v0.5.470
+ab11040a6f3391c3b218ec203fcc169210e7af9d5f59c9e3b3ce066a9f39f9c2  packages/v0.5.470/leapmotor-car-expert-workbuddy-skill.zip
+b031be7f42627a2068216176be898d6adb7e74794b728044cd92d3bb33dfd03b  packages/v0.5.470/leapmotor-car-expert-workbuddy.zip
+51265e0b2f1e9960e58d48002453daf062f2db21fb053ae2aca59695630fd3f9  packages/v0.5.470/leapmotor-car-expert.zip
+# v0.5.471
+7e497305f5efb9dc24c011408533021a0bee16749217c95e0881fa2d27951f86  packages/v0.5.471/leapmotor-car-expert-workbuddy-skill.zip
+6af3eaec82b39305f87f41fe6da34daae2812b6765a4ea40914eb2d0ccb7ecf4  packages/v0.5.471/leapmotor-car-expert-workbuddy.zip
+4cf287bde5d1a25b51a2e948e751cb7dbebeab4d786dafc600a5a2d83b95cf48  packages/v0.5.471/leapmotor-car-expert.zip
+# v0.5.472
+2a9fe9da8f77095b8807b3d00317dd57cd0fd4900dcdd6488caaee0367ceac9d  packages/v0.5.472/leapmotor-car-expert-workbuddy-skill.zip
+16df0df19f7c461b869f1791ddf8dc7c4add078dfc1357da1ed3cc3523884c56  packages/v0.5.472/leapmotor-car-expert-workbuddy.zip
+ab93329e8068a4052736358d664d3a21d3522c6e1f4e20d7345e12157352dca6  packages/v0.5.472/leapmotor-car-expert.zip
+# v0.5.473
+8ff1015428920d9716844955abeccb379f2d02d17f708d9681dcc59344419ccb  packages/v0.5.473/leapmotor-car-expert-workbuddy-skill.zip
+ed55bda284bd9c8df3d40ba348023a497e64b0c834028f96c0bbb367ac2e5f33  packages/v0.5.473/leapmotor-car-expert-workbuddy.zip
+2ea2b71b3e1f7a76b4c5723cbe2c4df32ba3076e651f9046be9970e5d5879e23  packages/v0.5.473/leapmotor-car-expert.zip
+# v0.5.474
+bf0762ebcb3b1b7ced00f3aacd6436ed98a6dd3046d3c739d9caa051e3148e4f  packages/v0.5.474/leapmotor-car-expert-workbuddy-skill.zip
+05c6903c54f28f7084c79c0aca520d273635dbbb61d6501ae4ea184f1e1c58da  packages/v0.5.474/leapmotor-car-expert-workbuddy.zip
+de8de47edb4362e1e6dd20ae06e441b7aca1761a713449e36f50208e4ba9f90a  packages/v0.5.474/leapmotor-car-expert.zip
+# v0.5.475
+c49f40aa3042d2909135000f159def29c9d7ec2cf451d25e27f5555b2569a44f  packages/v0.5.475/leapmotor-car-expert-workbuddy-skill.zip
+b93231cdbec190d53637bfde3db9e36cb984eabb60837cb2aab74608771a7053  packages/v0.5.475/leapmotor-car-expert-workbuddy.zip
+3a3bde087b5787a09446d573e44596c33a3360313219e7b042917f6bffe733d9  packages/v0.5.475/leapmotor-car-expert.zip
+# v0.5.476
+f33203c8888894d3edcbb9202f14141aa9a20d23b20cbd6ddaf4250939cb2779  packages/v0.5.476/leapmotor-car-expert-workbuddy-skill.zip
+e4c99ecd35c184574c3e7f1695b72829f6e7e9758375204c66a19dd11c0e528b  packages/v0.5.476/leapmotor-car-expert-workbuddy.zip
+f77d81d00e31488c76eedb9d70e5719120a8da108fb00eec7718a39eccfed541  packages/v0.5.476/leapmotor-car-expert.zip
+# v0.5.477
+50bd743d70d40d7e8da6e46c8b5bce5a04c244bb87ed24a1b9d72fb613784b0b  packages/v0.5.477/leapmotor-car-expert-workbuddy-skill.zip
+a38956d1b2f93cb9171dd5f928aa8698c181afda362fdcfaf5b137cc77e1833d  packages/v0.5.477/leapmotor-car-expert-workbuddy.zip
+cf35ac33ce85bc545b5c47916435e9ca33ef37db2b256b86af2a1fe60f1b69fa  packages/v0.5.477/leapmotor-car-expert.zip
+# v0.5.478
+8653986df878727399cd41856ad843b2394e5c20277da21825845893ea05768c  packages/v0.5.478/leapmotor-car-expert-workbuddy-skill.zip
+dc24a2cc7fe5f049b427a03299e1a711872b3ba15c20f9b62d9f8622e3e00905  packages/v0.5.478/leapmotor-car-expert-workbuddy.zip
+94dc90b8be9e39148ce43cdc324f0b38bbf355f5c92c73244a808985def4c43e  packages/v0.5.478/leapmotor-car-expert.zip
+# v0.5.479
+a87606b4a79449664cdc42e1400cd54fcec60d69a70987de5170d786e1ff0c8c  packages/v0.5.479/leapmotor-car-expert-workbuddy-skill.zip
+0d87ad7d7086273c717373fbff861dcd130d0eeeecc7ca80e6958947d4327870  packages/v0.5.479/leapmotor-car-expert-workbuddy.zip
+2b8acc7817b3311a11bc9d1989adb00601d14b944ba2b379364bac51772e75e4  packages/v0.5.479/leapmotor-car-expert.zip
+# v0.5.480
+daf1ffbf2ba6d4172ace890131000872ffaeaf4752de0bb8a14e3df6cd2c6111  packages/v0.5.480/leapmotor-car-expert-workbuddy-skill.zip
+55c8ce764743cfdbe7ab69a9664f09297ab18823a42aa9a855435e702f3a6ad9  packages/v0.5.480/leapmotor-car-expert-workbuddy.zip
+37a05760aedadc1fe0e12dd16076c57bdd6367423fa7c7822d6dae8b4b9ccc83  packages/v0.5.480/leapmotor-car-expert.zip
+# v0.5.481
+f1ac173b284fbd2093a66e099dc6b9b463641b4b41a4561a0c480a4536ad0479  packages/v0.5.481/leapmotor-car-expert-workbuddy-skill.zip
+c2cacf8f985b659cf713bf444b555720008a2cbd2683c62bee93cd1d74e351d5  packages/v0.5.481/leapmotor-car-expert-workbuddy.zip
+20c119cff787f397b35d474ca4eac11b0f62f6e90ca13cfa56f2f06288878f0e  packages/v0.5.481/leapmotor-car-expert.zip
+# v0.5.482
+911570583fbc41c6912f7d7d553542073bf5e7b2b5ca72cc30eb39cccdeb491a  packages/v0.5.482/leapmotor-car-expert-workbuddy-skill.zip
+fbaf7cdf17b1fd1b17d77444715f90e55580c19d802ad45d45a1f7bb69ac6647  packages/v0.5.482/leapmotor-car-expert-workbuddy.zip
+1310b028f877e8b141d8d50b22ce2a342f66a32f02650e03c0f0a739c2c81f68  packages/v0.5.482/leapmotor-car-expert.zip
+# v0.5.483
+8c19b87294489783dddb8ec803b72f66ac7178f7ed67081db535fd6b433c51ad  packages/v0.5.483/leapmotor-car-expert-workbuddy-skill.zip
+a90c51b36e6dcbbb7a6534d99d13ce62b2edf82afb273a69ea004eefda432500  packages/v0.5.483/leapmotor-car-expert-workbuddy.zip
+aa34aaa6bd7e353fbb252f5c78371e4af18775bdbed303176e398d93e54fdce0  packages/v0.5.483/leapmotor-car-expert.zip
+# v0.5.484
+046e640f62609c7cb75ae91568873108ffcb06bd91566c890ec4c4fa10c6d0e9  packages/v0.5.484/leapmotor-car-expert-workbuddy-skill.zip
+288667efba014897c5e2adeeba14789f23299e2c301aaedfcbda5e37927d53ca  packages/v0.5.484/leapmotor-car-expert-workbuddy.zip
+6e8e09263581beff0916331616e19fbf0bacb203d4e8eb85a1099be569694a97  packages/v0.5.484/leapmotor-car-expert.zip
+
+# v0.5.485
+4375adabe629c8d9fb6e378040443e0523b327881df71ebe6246f1ce6a5df794  packages/v0.5.485/leapmotor-car-expert-workbuddy-skill.zip
+74a0b11ca9bb7141fc6775ada1df4c948f51f912b1db393e49123132afc6ee75  packages/v0.5.485/leapmotor-car-expert-workbuddy.zip
+0f9f4fa7f5607028e3943d43b24602ea50d0bbf203bc42dc4b5f65d71d462f06  packages/v0.5.485/leapmotor-car-expert.zip
+
+# v0.5.486
+731e6bd6e79c630b2bf382aa1ed785978f2368bfb879d30997d695b32e01e486  packages/v0.5.486/leapmotor-car-expert-workbuddy-skill.zip
+32dd4d86eda3e2bb6e8759d358ccf0e1135d9ea8f3d5265f691291c1b104c3df  packages/v0.5.486/leapmotor-car-expert-workbuddy.zip
+9e55830472587ed81713dcb2704392a8fe5e0e35d7032dbbac8b59bd826ecbbc  packages/v0.5.486/leapmotor-car-expert.zip
+
+# v0.5.487
+36220f372f6792a7b71e6473a11aea444117156410421e2a89a06322fb27e878  packages/v0.5.487/leapmotor-car-expert-workbuddy-skill.zip
+a80e63f8670e1c4ac53fd50183c42faa0d287c584f46a3a4f5568567d59a0f36  packages/v0.5.487/leapmotor-car-expert-workbuddy.zip
+dcdf290ec7d188b0ebc14c7729df5d8f8b3e32d0692f2e59b3a6df94d871d1c9  packages/v0.5.487/leapmotor-car-expert.zip
+
+# v0.5.488
+092c14773270c2a1a3c58470c7c594ba57759d1df58a5291c4cc99ad042407c0  packages/v0.5.488/leapmotor-car-expert-workbuddy-skill.zip
+2bd057d1cd6f167507b97693b400b6ac3c935b3a6f14bdcb40d007461dc37538  packages/v0.5.488/leapmotor-car-expert-workbuddy.zip
+411665dbdaaa7bbeaa8d928ec8cccdb579a9ff6f0bdad5a3813206629af94b72  packages/v0.5.488/leapmotor-car-expert.zip
+
+# v0.5.489
+f5e8c6ba55450e88e8e4eff589bb7073bb0367f1c44a3eab1da535d67d31d54d  packages/v0.5.489/leapmotor-car-expert-workbuddy-skill.zip
+8197364cb6091af76d84644c544aeb9eadffb79cc17dfd66fca1fcd42bea08ac  packages/v0.5.489/leapmotor-car-expert-workbuddy.zip
+f8970b19da908e2bccee43f9fb7790eba9af3d42b95196806cbe7a17ac9bbc2d  packages/v0.5.489/leapmotor-car-expert.zip
+
+# v0.5.490
+e81828a00b2b99eb93c5da2194357dd72e1f48126768a529881b72dfd3ed7f4b  packages/v0.5.490/leapmotor-car-expert-workbuddy-skill.zip
+2915cf66138e736ada5232f7f15a214f5c494fc438fdc76f9f40bfcca91600f2  packages/v0.5.490/leapmotor-car-expert-workbuddy.zip
+2456adbedcf8a2523286fc6fb0b04302a479cc3fdb041eb4e10a6db700f09bf3  packages/v0.5.490/leapmotor-car-expert.zip
+
+# v0.5.491
+ab597f808508dda35d2dd9fcfe4e4822b8d3c1b2ccfaabb34b2199191f67b751  packages/v0.5.491/leapmotor-car-expert-workbuddy-skill.zip
+7e4fd9ec71bc880487ff61c03d5781d57ce19efcb3e67aaa402710a1237c2cac  packages/v0.5.491/leapmotor-car-expert-workbuddy.zip
+c5af5dd1a32fd2fbaac0062c9a0d2e3eafb83ffc3b4d7d616e0a73d5d2d98ad6  packages/v0.5.491/leapmotor-car-expert.zip
+
+# v0.5.492
+56cdec13fc2c9298447d480de5eb16f601e1d9b9331d2ef3a1da0ec1b0f33663  packages/v0.5.492/leapmotor-car-expert-workbuddy-skill.zip
+195917d06528d77ac07ffde8b26d9cdb1e3a1abde93891a4b9976bbac86f381e  packages/v0.5.492/leapmotor-car-expert-workbuddy.zip
+439db9b6eaa4b7bd6960a28b85ac7352507c4c62e918bf10c684fdcc22049e14  packages/v0.5.492/leapmotor-car-expert.zip
+
+# v0.5.493
+a8ca8a3950c897ff1ad9ee0bb78e05c80667781eba21dcd3f45fe5f52f8a0848  packages/v0.5.493/leapmotor-car-expert-workbuddy-skill.zip
+1b2e3ed7e30a180f03b6c38e55a75ac92ed75a51e6581ba18d1324f94deace87  packages/v0.5.493/leapmotor-car-expert-workbuddy.zip
+3991c0fccd53a4914b5baa0bf2f71ea148a0489bacf3a5454605d9f218161ab1  packages/v0.5.493/leapmotor-car-expert.zip
+
+# v0.5.494
+1f5c0020a32c96a0833c739d517a74dd6d2a3f1099e22712ddf2a5b69e58dabc  packages/v0.5.494/leapmotor-car-expert-workbuddy-skill.zip
+4dcdaa0b36d2faf7b28122adddc2053c621daba6dc2477eaa66c201a003f4e13  packages/v0.5.494/leapmotor-car-expert-workbuddy.zip
+f63a22900e312184f76574e90efb5e739e76e47034d2e96c352d095d555f76ff  packages/v0.5.494/leapmotor-car-expert.zip
+
+# v0.5.495
+28bcdbce259cf67eb5afd1f0cae56b7de039558c59544a6ae5eca208479f750a  packages/v0.5.495/leapmotor-car-expert-workbuddy-skill.zip
+5a954dbaa86fc62c469cac7ce877961db19e86fcdfa1a53bdf16cb353758e8ee  packages/v0.5.495/leapmotor-car-expert-workbuddy.zip
+4f2ef51d30030cb2f780ec3d93b2b6f14c3a56aa6a57571d86a097ef9357d56d  packages/v0.5.495/leapmotor-car-expert.zip
+
+# v0.5.496
+cdbe439c3ddfe2878e05c58d3dd02ecd9dfebe872e870db6a7b66c388f69618a  packages/v0.5.496/leapmotor-car-expert-workbuddy-skill.zip
+d7994cd842dc781f4ecd0ccd479d04dc996e14a8cd1701e5b9f6c4d481b5fa76  packages/v0.5.496/leapmotor-car-expert-workbuddy.zip
+bc932cc112b60e2859e33c274aa72dea58a9fa5b106677ed852e285410481eec  packages/v0.5.496/leapmotor-car-expert.zip
+853827bb5f805c1b9eedbd6884e6cb0da2c4463b6a8a9e1163eb0c4f7e066363  packages/v0.5.497/leapmotor-car-expert-workbuddy-skill.zip
+0b1b32c2fd22c096a47724fa0a43157c2ad6a0fd1ba9f1e3e575d17ac2ba8965  packages/v0.5.497/leapmotor-car-expert-workbuddy.zip
+e2c5925c2541fe78f003692846148b4d97047c6948701a18e10ea4c914bb8b0d  packages/v0.5.497/leapmotor-car-expert.zip
+428852ed10370bc8941a4f62f2b1518a12fefa7bface7b3914c07662fb0ba0ce  packages/v0.5.498/leapmotor-car-expert-workbuddy-skill.zip
+f39252f7f3dcb9aa80419c86ba6dcda2f8f6ffed66123ca991234fc681643ab2  packages/v0.5.498/leapmotor-car-expert-workbuddy.zip
+461a835f07c9ccc8a8965fc75dbef60b727cb1633af29c1939bc153bdc2d6ddc  packages/v0.5.498/leapmotor-car-expert.zip
+5a15eb29ed432c181fa9ecbe611afb30ead2364550aed848394af6e16a2a1cab  packages/v0.5.499/leapmotor-car-expert-workbuddy-skill.zip
+2f0cb95a395aff79a0345242ee117b1fa8bb99b5ebebf802e745c1bebce8c511  packages/v0.5.499/leapmotor-car-expert-workbuddy.zip
+c70a29cdae3f0e7141f3a584b161a4c442056250f733bc721251aebbcdfd496e  packages/v0.5.499/leapmotor-car-expert.zip
+8d29c0b0c6bf9098aafbbfbafd15e551b8a4038536465696f5acc52e0869b09d  packages/v0.5.500/leapmotor-car-expert-workbuddy-skill.zip
+11c8e62f4a8bdff0860e9bd3c75e20ab2e8be3add1ee43d8acaf2a8d4463ee60  packages/v0.5.500/leapmotor-car-expert-workbuddy.zip
+fb5db7dc1f300fb2631120f979ed976d984774af4fb8de3c94e41c32680140d7  packages/v0.5.500/leapmotor-car-expert.zip
+2d4e7b45921d13b860a602402d1594a63fbf602022d1ef58bf9fcbec1824d93b  packages/v0.5.501/leapmotor-car-expert-workbuddy-skill.zip
+ecbcb192c6eeb7c92cb19a3c7405f2a04eaffaad9bda2cef31b246370ff8fe8e  packages/v0.5.501/leapmotor-car-expert-workbuddy.zip
+538c6a0c36600f4bd1b66a144891d50bb25344353ff53d6b9be495981428282b  packages/v0.5.501/leapmotor-car-expert.zip
+e82b1e7b0df26da765033c5a09d37cdf435f34ab360a578698e29f6b1698815c  packages/v0.5.502/leapmotor-car-expert-workbuddy-skill.zip
+b9538e3f1f2f0daa6b5c0b1a253d261b8fdd3f9d8161e63fae03b2f7aed56b6b  packages/v0.5.502/leapmotor-car-expert-workbuddy.zip
+632692a5e6206ff0f8f3c7745feda918b335d98293d0dd1812ea8d6b191dd7e5  packages/v0.5.502/leapmotor-car-expert.zip
+66fa9f2d25b36c0d94045a4300c1f864274d9903e85220acdbd2cdeb536622e6  packages/v0.5.503/leapmotor-car-expert-workbuddy-skill.zip
+e3563093cbbe0bcb6ef63e08d4470aa9e64fb8f1efebff40aa1a941933900af7  packages/v0.5.503/leapmotor-car-expert-workbuddy.zip
+69ed17fcff03d2bf8d8c58f22850cca643f6a9897996886be0caf35d78c164cd  packages/v0.5.503/leapmotor-car-expert.zip
+c1773b67bd865a3d9cdfc07ff5ccb5edb5e79f43711821119ae500c33d9cb9eb  packages/v0.5.504/leapmotor-car-expert-workbuddy-skill.zip
+6a27cc9d652caa05adfe755dcf6c24f156b6e7144f15e8a733f346c0fabf1b4b  packages/v0.5.504/leapmotor-car-expert-workbuddy.zip
+8f557576202a1b631920eb8c372ae8e8df94b1688dffca4b1b0495134e0ddd46  packages/v0.5.504/leapmotor-car-expert.zip
+a1c4b512f7422b798e3821311bb6cc5ab6c04a2d4700b681c628999e0e48e046  packages/v0.5.505/leapmotor-car-expert-workbuddy-skill.zip
+f87dead5595589f9df5c91b9234e7e08f267d152e81787e7512aac43bf33642a  packages/v0.5.505/leapmotor-car-expert-workbuddy.zip
+80d799702721f489daac5d82b8017ea6e0aab68abfb5e9f0bd91d4af91505329  packages/v0.5.505/leapmotor-car-expert.zip
+4ac430bf45f0d85229be477e0119e03eab7b95c555b46d539517a54f6e784f65  packages/v0.5.506/leapmotor-car-expert-workbuddy-skill.zip
+7cad042bfdc4faedb271c3077f16be6fb4af05a911bc7a03471da46a6998aff7  packages/v0.5.506/leapmotor-car-expert-workbuddy.zip
+92ac91d420529f9e0a7b611dd0cbdac7c04643d6efef0603b474275e40defbb9  packages/v0.5.506/leapmotor-car-expert.zip
+ca8801a37ed6ee91abb6c23ed97ca50393b9af4bfca8b5a232cb107f753d075c  packages/v0.5.507/leapmotor-car-expert-workbuddy-skill.zip
+c05975f443146aebab2a6b1d42277122d3c104e87bd99822961052191c1ddd46  packages/v0.5.507/leapmotor-car-expert-workbuddy.zip
+2b6705e4c80927308fd17de14967a12ec6295e34eec62c530ddfaca9edf47769  packages/v0.5.507/leapmotor-car-expert.zip
+a9e86370b5d7a10c4e02f4e3d487ac0099dd8379a8c20ad25d8351412128d83d  packages/v0.5.508/leapmotor-car-expert-workbuddy-skill.zip
+dd603910a7cb20b9582095be2025186278acfcec0272fdc2b062ff9c1486e894  packages/v0.5.508/leapmotor-car-expert-workbuddy.zip
+262b5ee9cb4328cea3a739d19fbc8aefdc955e913c317fa53aa592eeb483e8c7  packages/v0.5.508/leapmotor-car-expert.zip
+f08c5fab80bd876c560b15840051ffcc9b03b2281967a12758f62fa5bcfe3156  packages/v0.5.509/leapmotor-car-expert-workbuddy-skill.zip
+88bc612835ca355f13a007cc71dfa0e98d1a16b5cdbf35232809bf2bc1b99edd  packages/v0.5.509/leapmotor-car-expert-workbuddy.zip
+a988f1a1af55b15cc6a880ba7fea2785213204b422f9c2aea40f609e64173259  packages/v0.5.509/leapmotor-car-expert.zip
+0e65ae3529d6786e65b9bcf9bd11b83685a9b6804139ec8dbd6270af74e0aaff  packages/v0.5.510/leapmotor-car-expert-workbuddy-skill.zip
+640ccfb5bdc781b311b58c664c111adac68195266f2433efda546e9f75c4b046  packages/v0.5.510/leapmotor-car-expert-workbuddy.zip
+387a990fb32b2e3d6c378c7ef67b5d9610e7bd28460e7415582de2e0e4fb6174  packages/v0.5.510/leapmotor-car-expert.zip
+b93344684968764415870308698f5dcd0bb8f5b0311c9edbd803a4ead9d282d8  packages/v0.5.511/leapmotor-car-expert-workbuddy-skill.zip
+71f8521200fdc96a9963c7e6f7dc8a5e08f12b25cb497def3e30cd6ed239e6c8  packages/v0.5.511/leapmotor-car-expert-workbuddy.zip
+79e614e84d492836159013bdb45ff3af3edd1d522d71eae9255c0dc48c9b4f29  packages/v0.5.511/leapmotor-car-expert.zip
+6b6a289c8d7fad669860f002ded99fe379006d182a7f6d5bae94c43afdee13f9  packages/v0.5.512/leapmotor-car-expert-workbuddy-skill.zip
+059e58c2841ac8983e4cb790775d0e1781b0b52d4abb29a0960146a08bf52403  packages/v0.5.512/leapmotor-car-expert-workbuddy.zip
+b680e5a926740a9fd8bcb9e222d25966971cacaa87334e4992a3f191f4432f85  packages/v0.5.512/leapmotor-car-expert.zip
 494f8c6f25fca6f7b4947c17f61328e590a64cc9baf93124ca7a181ddd7a58d4  packages/v0.5.513/leapmotor-car-expert-workbuddy-skill.zip
 3c5061133bade89617a5fc2006d17d4540f659b4d3c10420a98e91a7891c9de2  packages/v0.5.513/leapmotor-car-expert-workbuddy.zip
 72d0f44a11e2101a6c581dcc725735514838fa737049ae3f48cc2a52a342fc14  packages/v0.5.513/leapmotor-car-expert.zip
+55e05fbedbd27875ffe834a5fee1bf17eff2576c89261f2c7c19c987c2296d27  packages/v0.5.514/leapmotor-car-expert-workbuddy-skill.zip
+c2e628f7ee29125fc1102bc7e2bc92aa6af2552a1e6c60ba8037ff34e8782cba  packages/v0.5.514/leapmotor-car-expert-workbuddy.zip
+3ccb95b28cd7ae9bf4df00b7dfe4386da37dcf7046de7245f9172ecdeb985920  packages/v0.5.514/leapmotor-car-expert.zip
+2844ee27b49d6541d4ba64a73cc8a52bc2f9e009d8ed5e2901f27407c170ab88  packages/v0.5.515/leapmotor-car-expert-workbuddy-skill.zip
+abfe3472e825af04855ab799e344b117226a9561605baee84c60a43e9f7a1e0f  packages/v0.5.515/leapmotor-car-expert-workbuddy.zip
+9d22e9ce54fb4720bd32c2fd35fdc22bec9c6a52c5bf3dfad81c9f9f4e531b16  packages/v0.5.515/leapmotor-car-expert.zip
+77bc285e91ac0a90ad52623b7e2b28dbdf29475addfbeff6a524d9504b8931e3  packages/v0.5.516/leapmotor-car-expert-workbuddy-skill.zip
+8539c92ee031edc79d9c123d4d738929309adf9ff5f6ee06bbcb3976a5aa82b7  packages/v0.5.516/leapmotor-car-expert-workbuddy.zip
+3dacef9ac1ba7f56467d1534e566b92c06dc54f6867c445a54f376e383a9a423  packages/v0.5.516/leapmotor-car-expert.zip
+151f65b3974638ef3566947158b424d275d5050c40b1eb40d4770fdcbc78e000  packages/v0.5.517/leapmotor-car-expert-workbuddy-skill.zip
+92d1fc89aedc2842947b01f02b576bda2b9c7e2c28ee87feda97fcd729d9af88  packages/v0.5.517/leapmotor-car-expert-workbuddy.zip
+8697e6ca4e3a4f408aedf64c9f4abc04b32e671c6cab1e09defd004f4a24f16b  packages/v0.5.517/leapmotor-car-expert.zip
+785231bb8c086126462006aa3fa2f2c145b5e5ef518fc2ff5f3ce4177b39a102  packages/v0.5.518/leapmotor-car-expert-workbuddy-skill.zip
+2d3698ffd6e3aac8fa6ed1292c53122d275531f9f488a134171dfc4551ccb66a  packages/v0.5.518/leapmotor-car-expert-workbuddy.zip
+93108533f9036a34e711f475d69b7541c8953d6b79453b4c8c48654cdd86f19a  packages/v0.5.518/leapmotor-car-expert.zip
+3226a05973871178f41b69d80da0c1bd3093778f5175944ec22063783af26754  packages/v0.5.519/leapmotor-car-expert-workbuddy-skill.zip
+264c1bcaab08941956bf06aa850ad23b8bcf7627971cdaaa053a8186da3c042a  packages/v0.5.519/leapmotor-car-expert-workbuddy.zip
+e57d64d5ee6f7ee5a1f170534ec33a12718ead0dbdf9dc1244aa0c53497723d0  packages/v0.5.519/leapmotor-car-expert.zip
+2b11aa89dedb507e85d150023c3ed4e8ce2b3e62acadebf888f238ed6033462b  packages/v0.5.520/leapmotor-car-expert-workbuddy-skill.zip
+353c6aba59d59c485cc6ea26427988511cc0ab95e28a484a40d33303b84c5220  packages/v0.5.520/leapmotor-car-expert-workbuddy.zip
+dae479ac1147d0ba98361e2c17ced2767e61155aaca44492fcd96e2d00ce1210  packages/v0.5.520/leapmotor-car-expert.zip
+609ec2c6d03408684f01e049b2f1fe5f63d590306865998b4079ce8846e71bc8  packages/v0.5.521/leapmotor-car-expert-workbuddy-skill.zip
+216c500952f2d913809b8bcb0d167af745779c8e96c28d1842dc8160fc76e4f4  packages/v0.5.521/leapmotor-car-expert-workbuddy.zip
+c6b22ab52159893affe09737046ae7245cc39510f2c9360f034194797c0917b5  packages/v0.5.521/leapmotor-car-expert.zip
+ec209ea5cc4910b31d4a063582bbe278dda7303a432b62ac608f79e700017de7  packages/v0.5.522/leapmotor-car-expert-workbuddy-skill.zip
+04b7169141f2d125cffc4beaed755bb84b17fc6c798332e8ba7342d6125b61cf  packages/v0.5.522/leapmotor-car-expert-workbuddy.zip
+d77e1747cd4ae5f98272e17e3e9eb6c8fdd76b96e9e002f3f43d073dc911edee  packages/v0.5.522/leapmotor-car-expert.zip
+ca83bd0542120e07c14662d2ed0413322bce7a154b844b1236f68ce724d580a4  packages/v0.5.523/leapmotor-car-expert-workbuddy-skill.zip
+9db71350e9c69ec799a138c6fde17b9c70a908d7ff1e4fe5339c5cec28034c04  packages/v0.5.523/leapmotor-car-expert-workbuddy.zip
+1e2286d28d91af48fa7fdc8398c5c54da98a2a03cc6046a25043701df372fb0c  packages/v0.5.523/leapmotor-car-expert.zip
+fbec1c6ed1eebd37daa29e1446365c8b538cf1a82152c24cb8580651a03db6c5  packages/v0.5.524/leapmotor-car-expert-workbuddy-skill.zip
+5fe585c307a360524b68fe2cca24f250e44b97ccb1a11360b68a8eb22bd7c65c  packages/v0.5.524/leapmotor-car-expert-workbuddy.zip
+8e40f549ba8ab40a15e3655d926465afcb01ed14f4a5726c3e5ccdf8aa9cd754  packages/v0.5.524/leapmotor-car-expert.zip
+61e4eedb2590b4719ed42560597dc63ecd0759fcea356f010b659162b0a01db4  packages/v0.5.525/leapmotor-car-expert-workbuddy-skill.zip
+a8f18ea6ac91b3514ad03e5fe49feddd2893b31a31f1ffffad9d492f577b1d52  packages/v0.5.525/leapmotor-car-expert-workbuddy.zip
+e5b23a76692862ec24979faf3266226cd14d800aa8681180a867cec84b74f238  packages/v0.5.525/leapmotor-car-expert.zip
+a991ec57ec8671643ea7a0a78b5fb231846454ef0971c47ddaa407bf04eb1f69  packages/v0.5.526/leapmotor-car-expert-workbuddy-skill.zip
+d5af83ed8f76d2ae5cd6a71ee6b251a1050f0053e461adceaf3d3607bd32ca47  packages/v0.5.526/leapmotor-car-expert-workbuddy.zip
+4407f1634f511b3c173a058eeefb8ac67cc16f23632153b48822e1b4eace2855  packages/v0.5.526/leapmotor-car-expert.zip
+0c142e3658974fa6d462b2199eec11435e99c9b2dcfd9b38bab1439816c26908  packages/v0.5.527/leapmotor-car-expert-workbuddy-skill.zip
+0f74e27aa0fab2b6008d8ba61412aeb2b301d29fa67890aa4560a8af9f476e65  packages/v0.5.527/leapmotor-car-expert-workbuddy.zip
+ef3feebc94f7308abf9b7bac86c3ba960c33b775b85d8870941859d8d4e994d9  packages/v0.5.527/leapmotor-car-expert.zip
+7f14e915105801446f44b653d2c712c9834e2e13b2ecea27f4ae73c34ab5315b  packages/v0.5.528/leapmotor-car-expert-workbuddy-skill.zip
+eb048f233f4b61bac72f24aa7fac683ef1e0a08c7fb1ee5ceb1a5c7e35e7a0bb  packages/v0.5.528/leapmotor-car-expert-workbuddy.zip
+53b055dc59a4bef43f0686cf79e50bccdd921a93fec2e3cd63a2c002b0dd1997  packages/v0.5.528/leapmotor-car-expert.zip
+0b3394aa2d2fe3217578a1a5d15bb03eb007d2bbc35ff79d1265593753d90ef4  packages/v0.5.529/leapmotor-car-expert-workbuddy-skill.zip
+c87826352e8c7eeeca7024135f8361e5582b0f354b1a24e17f9f12c1cc303fec  packages/v0.5.529/leapmotor-car-expert-workbuddy.zip
+19ecf93aa870636187d4cc5de808eb3c76ee7b22f8445139043c6de60143f3f4  packages/v0.5.529/leapmotor-car-expert.zip
+b8e4dfaa6f5bcf532dea1ce0d84813645d51f20162eb6a4c37fa234d16d2b2d8  packages/v0.5.530/leapmotor-car-expert-workbuddy-skill.zip
+6627a7d617ea74626583b8f29ef145fe36cfd7cb029cf63391f73a461c3e6f85  packages/v0.5.530/leapmotor-car-expert-workbuddy.zip
+4e533cd8a210389ccda150a18a10bdfd1fa62951433d06a98f83fba6e6701523  packages/v0.5.530/leapmotor-car-expert.zip
+97af39b63d0e6ab4cce0cbfd441d662191fa7d92e90fd21b94a920f0a9a17a9b  packages/v0.5.531/leapmotor-car-expert-workbuddy-skill.zip
+b32669237a66b8cadfdc5da3108518173f63dce19e1cf0a0762f446f9bf4d60c  packages/v0.5.531/leapmotor-car-expert-workbuddy.zip
+c2695e32eccc97f78386e89b85ae01f18e431ce2602b65a9f67392aba42d0ce0  packages/v0.5.531/leapmotor-car-expert.zip
+4ed0b79706db8e641f97633043d67ba3a6aa954a6f45c548bf7cf65d17bf97f4  packages/v0.5.532/leapmotor-car-expert-workbuddy-skill.zip
+1c3035873b44befd4100d90191e462cdc3650017eb60d5cf9f883424b99f1d23  packages/v0.5.532/leapmotor-car-expert-workbuddy.zip
+8382b73e2105fefece2bde7765a1fb241ee18c015700f879b489cef495ec1185  packages/v0.5.532/leapmotor-car-expert.zip
+cc765c1608c1fee1bbca270c68b7063d2cff54b17ebddf6abfe5261a59701c57  packages/v0.5.533/leapmotor-car-expert-workbuddy-skill.zip
+d6b0a9f0bcdc34d15c6930a6f13ca0ea48254c1232e6a0e2e46a85a16dcf1edf  packages/v0.5.533/leapmotor-car-expert-workbuddy.zip
+9d5652c225cc07d5cc60aa89eab89b4e81892f8b2e903e92839a67c2cd607010  packages/v0.5.533/leapmotor-car-expert.zip
+d52df7cabeee708a41d7759a203226b4402b4c00994627cd73253b72e34a2481  packages/v0.5.534/leapmotor-car-expert-workbuddy-skill.zip
+14544e24fb36f9d055899c7e98c6fe17c9f53807c609ce4816854f9d687f4ff3  packages/v0.5.534/leapmotor-car-expert-workbuddy.zip
+0a760da534cfd8dc61f8c8af498968188064d65f42726b800357493606bd370f  packages/v0.5.534/leapmotor-car-expert.zip
+d16fdbf07586456960d094a390068ed21de27c0945a7a32b917a78bb201e5bfe  packages/v0.5.535/leapmotor-car-expert-workbuddy-skill.zip
+ebadd19525aab950ca761a3fcc517ebc89da0145e3d99d6e2d56eecdc77b43ce  packages/v0.5.535/leapmotor-car-expert-workbuddy.zip
+5a156f9a92d0702625301478f141599937fe1b7a54ba2e14f4d7339f7ac94edc  packages/v0.5.535/leapmotor-car-expert.zip
+d041133d9853f32fc5f2dd450f9e325c84002736bb76f08fd85ff8fe866a8368  packages/v0.5.536/leapmotor-car-expert-workbuddy-skill.zip
+5aec572b090d74d2751678204a75c1fb1ba83f06d348d33615b456ab099648d4  packages/v0.5.536/leapmotor-car-expert-workbuddy.zip
+3b1e0f813f25957c6dbe626a16f6520c016a229748bd36114124f1ee6bb51952  packages/v0.5.536/leapmotor-car-expert.zip
+b4f6dd8fc5dea3f3f7c240a1f22dab2489c761041d1b514ede1f1bb03625e18f  packages/v0.5.537/leapmotor-car-expert-workbuddy-skill.zip
+35ecdc8735387348abd03c5cf66406b95a9778bfba65d1fc7398a3ce3a3b2cc8  packages/v0.5.537/leapmotor-car-expert-workbuddy.zip
+359cd7150df562d0af1590fe1dcd4accb49cea74b6b6df37fa2b26957bd780ad  packages/v0.5.537/leapmotor-car-expert.zip
+decc3b2037eade6f764928710d9068875dc92f7556e57ac9f5d03e079b7a3ff2  packages/v0.5.538/leapmotor-car-expert-workbuddy-skill.zip
+775fdfbc43c3f8dafeef18925844d770832eec28e6c9ee9aaf9a0cf21d4875b5  packages/v0.5.538/leapmotor-car-expert-workbuddy.zip
+3e5b11fad64744f2e0b4f10683d85644fd69ec34dfddc36f66d6e38ae1944733  packages/v0.5.538/leapmotor-car-expert.zip
+6a008d403dd4fe59c6429ce69bdc7d3bbeaf366b268f2a2b4ff8be5563432a3a  packages/v0.5.539/leapmotor-car-expert-workbuddy-skill.zip
+33af7ca68bdd9c58f03f758c1a2fa7686a7912880b24185a4f48e281d6b4e687  packages/v0.5.539/leapmotor-car-expert-workbuddy.zip
+fd960907f2aa8c7ac64de8eb29190f11cf9ea50b0d26634a88dc85c8c33e6821  packages/v0.5.539/leapmotor-car-expert.zip
+43acc5c846d0951b076d7533db3f6a91d3324faabace299947a0b23125d76285  packages/v0.5.540/leapmotor-car-expert-workbuddy-skill.zip
+a60f7f5954548e34adafecc3aca7f5cab15aa2ca0f3095e5c4f7a4d372eb4266  packages/v0.5.540/leapmotor-car-expert-workbuddy.zip
+b78fe76a0a8b2ea47a23a7662572bd642c7b1ae9a01de196942059af662e57f9  packages/v0.5.540/leapmotor-car-expert.zip
+108e1d6b2dd0cde96d53cb2d3e798145c0d69b27514556dd5140fd621f776e9c  packages/v0.5.541/leapmotor-car-expert-workbuddy-skill.zip
+c632c0ac8384585fb8afb3284f51b9715568370c2521b9c9266addfb17051fa4  packages/v0.5.541/leapmotor-car-expert-workbuddy.zip
+c26c12459cbe5abb032444097445b69d317b2bcd2c7cf9c002e4bf620babc6d5  packages/v0.5.541/leapmotor-car-expert.zip
+1d54fd981f213ef1c467fee7ddef77ddc1cfb85796d0a9b6c76557da13c5e487  packages/v0.5.542/leapmotor-car-expert-workbuddy-skill.zip
+6da9bcb6d2a9e9bda72b18630ab21a6c31f42f37e7b3240aa1bab7b02f532da0  packages/v0.5.542/leapmotor-car-expert-workbuddy.zip
+23fdf4c2187de2233267447e1e712098e8061042d373ffc546da0c99959e7cb9  packages/v0.5.542/leapmotor-car-expert.zip
+6cd85ece100f4c9145bb4de2d11c266dfbf7d9aa46b79db66a87b42fcf9cbfd0  packages/v0.5.543/leapmotor-car-expert-workbuddy-skill.zip
+60e31f83abb76929f7bfc72aa3c9c633bd27bdcc464c348953ad541b29164b02  packages/v0.5.543/leapmotor-car-expert-workbuddy.zip
+c3e6fe1d8fc07ec051ec3e90ee193465a0aa6c542db13340ec3c9415aa926c60  packages/v0.5.543/leapmotor-car-expert.zip
+56975beac00fce6bcfad29f9526a35f52656e3df3b9ea6a9027618e8f85798f8  packages/v0.6.0/leapmotor-car-expert-workbuddy-skill.zip
+abc58183c3663a4213bafba5ec33ddc60377c21dfb99c15f55e9f5d0ec16da2b  packages/v0.6.0/leapmotor-car-expert-workbuddy.zip
+e35944193e65d12efcd36e73f52b91a52a27b59ea20943c2bcbb9346086187c7  packages/v0.6.0/leapmotor-car-expert.zip
+6b0288fd0233c21ff29352f500e06769cd03f2b91d2b6e53a1a078437b2e7837  packages/v0.6.3/leapmotor-car-expert-workbuddy-skill.zip
+9b5ff0095d3c451681354fccfd4b82232f00da6332be5c41a3bc1cf49b0a36f3  packages/v0.6.3/leapmotor-car-expert-workbuddy.zip
+52de31a7319dd00cc5a296e132e68d83b0e611e2b4d76a7647fb63feff796474  packages/v0.6.3/leapmotor-car-expert.zip
+e674281f0e33a7baa07b8d49526d6902dbe54dc5fe5ce31a6181c86657a05e50  packages/v0.6.4/leapmotor-car-expert-workbuddy-skill.zip
+9ba115707f5148f5a6b90dd75b60f7da115d513c1cdd4e1b56352a8501c84034  packages/v0.6.4/leapmotor-car-expert-workbuddy.zip
+54623ec82075f7f4116314c3062ef7cf60eff5fb25b29ba3ae199b7ead6a5dbb  packages/v0.6.4/leapmotor-car-expert.zip
+fbf95e1674b3dbc67a2f19e026f5b21b2ed9a011586bc3cdbe01bc2d9ed78585  packages/v0.6.5/leapmotor-car-expert-workbuddy-skill.zip
+48e27a381e26008fb804b38673825dd931e724b087e2ca70859df04a4d37b602  packages/v0.6.5/leapmotor-car-expert-workbuddy.zip
+e2bb108f3e21d52bb3ff280cadc29c52d6794892782fd06a695543858bca510b  packages/v0.6.5/leapmotor-car-expert.zip
+
+# v0.6.6 (2026-12-01)
+99281d64277d13e6a74b39bf6c3a7216c1cd8832f166c746cc3fba0d56d57671  packages/v0.6.6/leapmotor-car-expert-workbuddy-skill.zip
+8a2481cab355ee81dc84cbb196c3e54a5eed62fe6025b338ee21d77f3ed38e98  packages/v0.6.6/leapmotor-car-expert-workbuddy.zip
+3af21f6aaff9ade645c12e0a641c0900b71774e1b0b721b11273922bf4cedb0a  packages/v0.6.6/leapmotor-car-expert.zip
+
+# v0.6.7 (2026-12-01)
+c7ac793d0a5d1baf945fdabb0dacc7c250395e95ee15d98f8cfffec48b8855e0  packages/v0.6.7/leapmotor-car-expert-workbuddy-skill.zip
+55e24a6f7879c26b72a5450614801ffd53f337d194f2fadbfb3ba022e27e7af8  packages/v0.6.7/leapmotor-car-expert-workbuddy.zip
+f88ce27d6dde935a5ddd4d9b5ebebdda69ae566d96605ebfcc67d1b5f38216b0  packages/v0.6.7/leapmotor-car-expert.zip
+
+# v0.6.8 (2026-12-01)
+6519273f4afa3dad210dc6330eb11c722bedd8c44f7c0939b5a7ce39ecf9bbef  packages/v0.6.8/leapmotor-car-expert-workbuddy-skill.zip
+f953a66f0414ce4483e0aa8434f942d9ced4b15219979baa1265472f12c74702  packages/v0.6.8/leapmotor-car-expert-workbuddy.zip
+1e06b6a2ecbad6db1a51a37bd5beb14468c375ff0c29c7976db312768196838a  packages/v0.6.8/leapmotor-car-expert.zip
+
+# v0.6.9 (2026-12-01)
+54b5266c6b24ebf0f9356eb3431b3c6fa3756b996bb654779c738c75442bec38  packages/v0.6.9/leapmotor-car-expert-workbuddy-skill.zip
+967090ba2f65483ffe6ca5889ad2792fb9c9fa271a89809850e072823884c663  packages/v0.6.9/leapmotor-car-expert-workbuddy.zip
+154c1cbfeeab0a91a7171c7c1b7ef91d8dd4198475f3b1132374fe732be5b6d5  packages/v0.6.9/leapmotor-car-expert.zip
+
+# v0.6.10 (2026-12-01)
+84422e155a79574925b64c8ae2fe1e8ef7538dbb1fbc18f5dc15555e039e481d  packages/v0.6.10/leapmotor-car-expert-workbuddy-skill.zip
+57ac95bb77f4a325c676e463b00f22c678629eca49ed1fe56f7985dad24947fd  packages/v0.6.10/leapmotor-car-expert-workbuddy.zip
+7b5e6ea0ee19926c32fd405fce16a49b8cc4553cda1e0b9ba0c0a6c02899a5a5  packages/v0.6.10/leapmotor-car-expert.zip
+
+# v0.6.11 (2026-12-01)
+35bb8486c07d918bc2b0c8a1144d00cd7640a54e22a356c366051c5b7e5d3713  packages/v0.6.11/leapmotor-car-expert-workbuddy-skill.zip
+dac8f0a288b762221134073c603c6020e048678a8cced25f96699884edc92202  packages/v0.6.11/leapmotor-car-expert-workbuddy.zip
+962cdaa230c37af7a53ad12b45d8b9e09be2c5eab18126145ab36e27c2403c14  packages/v0.6.11/leapmotor-car-expert.zip
+
+# v0.6.12 (2026-12-01)
+3804f97984d998628c64b6b6656ee3d9f5f731df11592750536a3a7bbcac3fd9  packages/v0.6.12/leapmotor-car-expert-workbuddy-skill.zip
+982afe09118fb5fe479ad0dbcd3e9b954a985cd2c2364de4a6734d7a8eace75d  packages/v0.6.12/leapmotor-car-expert-workbuddy.zip
+70bff8e7e926aef255448ceb3761735d3e29e9b54264a13477710b94dc23ed69  packages/v0.6.12/leapmotor-car-expert.zip
+
+# v0.6.13 (2026-12-01)
+f2d29b139a5cbce7026b651fe626c6cb1e4129f6d069a5ce77fbd88fb29df069  packages/v0.6.13/leapmotor-car-expert-workbuddy-skill.zip
+aa200cff04944c50b514b4c89f7df02f9e5d77fe4d08a55ab0bd6ab88d67c239  packages/v0.6.13/leapmotor-car-expert-workbuddy.zip
+0928bcce4636875a7eb7fc0ecf9d6cb2b03214c138ecd3b95e21413ff567a3ca  packages/v0.6.13/leapmotor-car-expert.zip
+
+# v0.6.14 (2026-12-01)
+c5be5a7c32572f513ce172b98fcc27d78c66026648ee7f4db96e2647905a640e  packages/v0.6.14/leapmotor-car-expert-workbuddy-skill.zip
+99ddf4d592b30166dbaefde674289e31896b3a49159ef6a16edd7aabe51f7e66  packages/v0.6.14/leapmotor-car-expert-workbuddy.zip
+eb7b667dc7830f8c0bb34155a6345237490e49ceb0d3eeed2a1373607db347e5  packages/v0.6.14/leapmotor-car-expert.zip
+
+# v0.6.15 (2026-12-01)
+1534168811e3c4facd6824bc35d927688bb1252ca68ee54f921ee828147b3fe7  packages/v0.6.15/leapmotor-car-expert-workbuddy-skill.zip
+37bfc38dd278afa1a5815443bb60b8abf0b21bbd2d9d170856944eae83da8bd4  packages/v0.6.15/leapmotor-car-expert-workbuddy.zip
+dccbd9c9f6313c1adc25b6654aa8e6c9dfa1cafda97f899fb57258d2a18c61df  packages/v0.6.15/leapmotor-car-expert.zip
+
+# v0.6.16 (2026-12-01)
+6382b96f601688262916ed95c3fb8d3bc33a37d4298a05065a11e72835678998  packages/v0.6.16/leapmotor-car-expert-workbuddy-skill.zip
+15bc620ae67535b93bc8119c979e388a323132a514ecd536761c2b82381473c0  packages/v0.6.16/leapmotor-car-expert-workbuddy.zip
+f9b7c76767973a62abaad31aa8e6ecf7f26f1d432daa53f1ccc497fe5efd4d7b  packages/v0.6.16/leapmotor-car-expert.zip
+
+# v0.6.17 (2026-12-01)
+3fb835916f133357ca15cd6ac40777058551dc3ff70fe26448cbff29b02951cb  packages/v0.6.17/leapmotor-car-expert-workbuddy-skill.zip
+691c20e0e0f36066c79f93e9cbd1b2083e1748b86148817fb7c1612aabc4abd9  packages/v0.6.17/leapmotor-car-expert-workbuddy.zip
+a2b21f6406e87f6606dcadda0f6a4bf283c4f12f30e0a4a523f19f1fab393df3  packages/v0.6.17/leapmotor-car-expert.zip
+
+# v0.6.18 (2026-12-01)
+b787d2c85c47a18edbb9791b6b7b71c8d319e4c3c548f75f537a4fe909edbc6b  packages/v0.6.18/leapmotor-car-expert-workbuddy-skill.zip
+7b94e4acc7d0ae02478bd1be323285f1b50dacc4e6a9dcb5c2670f12e734d830  packages/v0.6.18/leapmotor-car-expert-workbuddy.zip
+101ace8aac80ba587bd1f239c6a792bc46f6404760e005f5942cabef125ae1e8  packages/v0.6.18/leapmotor-car-expert.zip
+
+# v0.6.19 (2026-12-01)
+58fa3204ab4785e26577a5caabe0ee7c8841079de5deeaf37bf2cfd2f1838c1e  packages/v0.6.19/leapmotor-car-expert-workbuddy-skill.zip
+ef70396a39c404f5773f0ab414e385b8b19db30cd4e0143808766353095b19a6  packages/v0.6.19/leapmotor-car-expert-workbuddy.zip
+c571aa3ebb7225222bcd0fda67b4655f30ae6bcf71c52439cb80972837a5be31  packages/v0.6.19/leapmotor-car-expert.zip
+
+# v0.6.20 (2026-12-01)
+afd15a7a0d0d907d10b017024d092e36d25bc166a5b8db295a704567cfb204db  packages/v0.6.20/leapmotor-car-expert-workbuddy-skill.zip
+84214299af44c4faf562dffdfcd465062d477721f0d876b8150e2767d5d157c2  packages/v0.6.20/leapmotor-car-expert-workbuddy.zip
+0e0e1cbcaa96d0a505504854e1b06d6db433ce21c4859c782b9a20cf4d32baa3  packages/v0.6.20/leapmotor-car-expert.zip
+
+# v0.6.21 (2026-12-01)
+7d9a60c7bafe8ba91de86f29a1930940eebf0f4015201fbd63b44dad37301a59  packages/v0.6.21/leapmotor-car-expert-workbuddy-skill.zip
+6f8ad4bfea131b782f6d6fecf357e5b34c4d3415fca2472da579fa0a7eba147f  packages/v0.6.21/leapmotor-car-expert-workbuddy.zip
+cdbf3f4d3f59ced0c7013e8d00960e6f9296cfbfc2b682d0ec9bc6a65cbf8088  packages/v0.6.21/leapmotor-car-expert.zip
+
+# v0.6.22 (2026-12-01)
+cd3023d4e16a9ffecccbeeef373b870cda887f7096d57959cd4d7e149c0a9e15  packages/v0.6.22/leapmotor-car-expert-workbuddy-skill.zip
+a4e96d3d5c8c3ec328c7ba417c49c17b5fb150acc03819cd55f647f65f47e94a  packages/v0.6.22/leapmotor-car-expert-workbuddy.zip
+95318c13bbda2490086e7a9385635812fe1aacee6dace2583d4cffc16a71ab1b  packages/v0.6.22/leapmotor-car-expert.zip
+54450b968a9a409cf653119779ac4caa4d75393616f12dbbdebed620c909658f  packages/v0.6.23/leapmotor-car-expert-workbuddy-skill.zip
+20bc8a97f7bc91515e6a5c7cc1932729f2838e7cbdfc6a804112963ef747a016  packages/v0.6.23/leapmotor-car-expert-workbuddy.zip
+67c530a0eb8568a0200307dcf68cedb103bf13b04aaa1d23d9851f69386cbc37  packages/v0.6.23/leapmotor-car-expert.zip
+
+# v0.6.24 (2026-12-01)
+2bfd872a47e0e56699c577b24f087317c98f1ac0cca4569a2edca47be6573213  packages/v0.6.24/leapmotor-car-expert-workbuddy-skill.zip
+65d8a06ab6c709178f57e711ab9be4383a189474fc067bdc36d5e71ce1572073  packages/v0.6.24/leapmotor-car-expert-workbuddy.zip
+f170a32374f3033718e02c7795988b79c57979b3ec6183bb8edae7c9b3e93f9e  packages/v0.6.24/leapmotor-car-expert.zip
+
+# v0.6.25 (2026-12-01)
+e35ba10b6b9d53012acece8fbcd11654ec0f01d3d896ac808090f6a1d8a37345  packages/v0.6.25/leapmotor-car-expert-workbuddy-skill.zip
+48de4ecdb4f8b209e94d6b7d4e9b50619460113295dcd511b10523c16cd3fc95  packages/v0.6.25/leapmotor-car-expert-workbuddy.zip
+20f2c101c4cd5c3ad4cb977d1e6b2ce09ab5ffbc9077591b1327f9f1518d2eb1  packages/v0.6.25/leapmotor-car-expert.zip
+
+# v0.6.26 (2026-12-01)
+79a85b2200620eaa237410447a79043e5e135a80ff6c30ca6b08981826447e26  packages/v0.6.26/leapmotor-car-expert-workbuddy-skill.zip
+f52316c408807e773ce42ac495ebee0274ef1535ca4ba9082b2e21fe03021e4c  packages/v0.6.26/leapmotor-car-expert-workbuddy.zip
+352945e0b08fbd493b4a396f8090d8b65b391db517459c8420e6f30e0d132f2f  packages/v0.6.26/leapmotor-car-expert.zip
+
+# v0.6.27 (2026-12-01)
+9c5a8466c565c5bfa7d19211f0e0f34b8d5943e21b8fd320cf56db3522f7491c  packages/v0.6.27/leapmotor-car-expert-workbuddy-skill.zip
+5e03dd0e07e56f7263c49b3ee6de573e843e53eaacf6464b7358fc71f5f41df8  packages/v0.6.27/leapmotor-car-expert-workbuddy.zip
+4d8393f740b391dfdc52b4ca7f8896a13097f2e5d9588c24a8e79c4078a1ce11  packages/v0.6.27/leapmotor-car-expert.zip
+
+# v0.6.28 (2026-12-01)
+dc2ef0b4f650dfc1b53a4793df999419be8d127a9535047b843126e262aa5d62  packages/v0.6.28/leapmotor-car-expert-workbuddy-skill.zip
+038ef08ba0f37e9807f57d15e519e9061312d2a7c3dfe2ee665d8d63b8bc8d96  packages/v0.6.28/leapmotor-car-expert-workbuddy.zip
+5e923d67ae13f92a3d59a100cb95de07790fd593e9be7f6d3f41c64dca3a81ab  packages/v0.6.28/leapmotor-car-expert.zip
+
+# v0.6.29 (2026-12-01)
+6495b22978708533a1971c40690e41e0fc8324673d32a5211f44374aafe200da  packages/v0.6.29/leapmotor-car-expert-workbuddy-skill.zip
+1a5e6d0c9e99415fbfc841b8e4fbf90ff563808edcb721c2f7fc94feda44f44e  packages/v0.6.29/leapmotor-car-expert-workbuddy.zip
+f9118e687378ecc10918e19b789888f74a4f41e5ce6f368169711ebaccb28588  packages/v0.6.29/leapmotor-car-expert.zip
+
+# v0.6.30 (2026-12-01)
+93fdbc7b3c50d1ce00fd5854591b69b999d824a9c0a6a4a9e9d90c19689594aa  packages/v0.6.30/leapmotor-car-expert-workbuddy-skill.zip
+141610b1929dd4f10028eaa17539abb3e97c555d5b6f83a473f5f1e9b28ee170  packages/v0.6.30/leapmotor-car-expert-workbuddy.zip
+9c00612e01adedf2e4f49a53c980bcbf1addd327e0077bca1d262ae646a0fc3c  packages/v0.6.30/leapmotor-car-expert.zip
+
+# v0.6.31 (2026-12-01)
+a3cc0d0a8e3ce06903a0b564a59a24f57ff745a50d7cd237d7051c4e68015211  packages/v0.6.31/leapmotor-car-expert-workbuddy-skill.zip
+a5613dabf2cf071e0f871a168d6ccba21b4aaefa1ac728d4e6950ffcb7833c63  packages/v0.6.31/leapmotor-car-expert-workbuddy.zip
+4b7f5221891f2e32b739df6b9fd0eaa96fe5b632d391b1c20147ab0eb0095f4d  packages/v0.6.31/leapmotor-car-expert.zip
+
+# v0.6.32 (2026-12-01)
+ec974696e5e1eade94667ae895e6a87aed17b422efb69d766c5bc1a7215b734c  packages/v0.6.32/leapmotor-car-expert-workbuddy-skill.zip
+b5dbfed3cac1db2de5437389a6cc38adfce005fb6b5a9ed4670d016d0108be89  packages/v0.6.32/leapmotor-car-expert-workbuddy.zip
+a580d78c307dccc154a17061c1410b1df536356ec1415892b7673d1a6f2660f4  packages/v0.6.32/leapmotor-car-expert.zip
+
+# v0.6.33 (2026-12-01)
+3cc5ae52954420d490ac87217589d443b21d79456065c7dca7dd0c1257f98699  packages/v0.6.33/leapmotor-car-expert-workbuddy-skill.zip
+e78a8ada34e300131fc8e3b71ce7f5ef2476cce8645013a8f09012e4cd7c9afa  packages/v0.6.33/leapmotor-car-expert-workbuddy.zip
+8e7ead4b4be567303b2ccbfded7db9ea873f5e7e4f7d4a94c7db68e949ce9292  packages/v0.6.33/leapmotor-car-expert.zip
+
+# v0.6.34 (2026-12-01)
+e0e7d1b400062a8bbb01858cbfd1ee09862c6917e7104b177ddf76cb376627f7  packages/v0.6.34/leapmotor-car-expert-workbuddy-skill.zip
+00bfdfbe6e2467d9a1dad151c66652512554539ed4837c764973c8e0e1553122  packages/v0.6.34/leapmotor-car-expert-workbuddy.zip
+7e55c9963a3765d5d0fb8af4e36c4bae888b70845d684424a60e341f532ef8d2  packages/v0.6.34/leapmotor-car-expert.zip
+
+# v0.6.35 (2026-12-01)
+ecd3de6d774fef9175dbd233f4e1b5282e433f303ce7b4355beb6c07c49565cd  packages/v0.6.35/leapmotor-car-expert-workbuddy-skill.zip
+8c6ebd241e6bf5f7473da0e86df71cf0dfd6c2dcba1016306bfbb4a2b5c7d640  packages/v0.6.35/leapmotor-car-expert-workbuddy.zip
+32377a23b904e155d413d3cc459df6b4950ad42bca9697f05c94d9ae0894461b  packages/v0.6.35/leapmotor-car-expert.zip
+
+# v0.6.36 (2026-12-01)
+829fa8f75f2e644f85401f19d067020293faab64af4021743622a4d6c69310da  packages/v0.6.36/leapmotor-car-expert-workbuddy-skill.zip
+9702aaed2b6d8eed3398b7c2176563341a7d4af7644b05d8f7dbe119ed0e7462  packages/v0.6.36/leapmotor-car-expert-workbuddy.zip
+b4ff7adcec39450c2c32ad262eaae87fa3e921aee1e6880a0e4b8cd1533dc62c  packages/v0.6.36/leapmotor-car-expert.zip
+
+# v0.6.37 (2026-12-01)
+9d9d441486f4412e108dba7dd5bac62a0cfa297d24ebd4fd1af6a00bd30e6098  packages/v0.6.37/leapmotor-car-expert-workbuddy-skill.zip
+88f794a0117be0e4f99f54611fd457cd36f4bcaa68d1c974279d745d7aed4e6d  packages/v0.6.37/leapmotor-car-expert-workbuddy.zip
+8905d162dc59ef7fab09b832543c9da40d37d9174ad850d69ce130b45c9361d4  packages/v0.6.37/leapmotor-car-expert.zip
+
+# v0.6.38 (2026-12-01)
+343b941253f427925e96835433cc7d1f018438f994c9b75c26fca250586d4c76  packages/v0.6.38/leapmotor-car-expert-workbuddy-skill.zip
+c22276f05b7ff01079db000edb49046f1808bf62435666ef8652e95e7a01dc93  packages/v0.6.38/leapmotor-car-expert-workbuddy.zip
+f9fc863349dd9cec876dcbd5a0ef14d997d26f787446091365a2331199ad74a8  packages/v0.6.38/leapmotor-car-expert.zip
+
+# v0.6.39 (2026-12-01)
+e711b9502001e51f8142c649796a6be15f14557fd0557ee659990b853e93701d  packages/v0.6.39/leapmotor-car-expert-workbuddy-skill.zip
+0714766d57c711c8f4766fbef1bd6ae657a04a01028c32873b53074c0ec710ac  packages/v0.6.39/leapmotor-car-expert-workbuddy.zip
+14231ef07f6d2b576e9cc6fc9e8e06a4543f489e12e2e42453c8703280cc915b  packages/v0.6.39/leapmotor-car-expert.zip
+
+# v0.6.40 (2026-12-01)
+95f4c25973153a88d428b4c7600489e76eea227518dfd8a8b79d95fd01b55745  packages/v0.6.40/leapmotor-car-expert-workbuddy-skill.zip
+68859666d719fd5c9700ec7bb013d2080ba166c18ae6e205e19b49f784ad68c6  packages/v0.6.40/leapmotor-car-expert-workbuddy.zip
+4bba701035ab312538419db5b79071e3e8da2e6455b349948ed1b40d9d8c55ba  packages/v0.6.40/leapmotor-car-expert.zip
+
+# v0.6.41 (2026-12-01)
+5d65558d1e4ec07c2accefbf49ccba8b72556f4b74f64554eef6f4bd72bc8527  packages/v0.6.41/leapmotor-car-expert-workbuddy-skill.zip
+7615960ce6499b28582f24f8ebfef96d00830dad3a03247b5904f82da009de5e  packages/v0.6.41/leapmotor-car-expert-workbuddy.zip
+1bb6d3a39ba176b84ad9e1323bef9ead0ee1321863b49d861e7f088ff5140da6  packages/v0.6.41/leapmotor-car-expert.zip
+
+# v0.6.42 (2026-12-01)
+f899ee568a7dfd258cbad2f16a99bfdbd8814f9e9ce6cfc224a482c78366276f  packages/v0.6.42/leapmotor-car-expert-workbuddy-skill.zip
+7a4f4be37e9e925dc30d8aa2182da54f1d2cd1d0db35c4a1049fdebe44fbbf55  packages/v0.6.42/leapmotor-car-expert-workbuddy.zip
+d4804cf43c63d013f5cb2e2aae95c10d22e980b0ccdd305039afa8a2201a2186  packages/v0.6.42/leapmotor-car-expert.zip
+
+# v0.6.43 (2026-12-01)
+1ce3f9a81e401313cf9f86217d1ad2c2e228c55f04b339627e7c3ff1944bef0e  packages/v0.6.43/leapmotor-car-expert-workbuddy-skill.zip
+51ddf53375fb8c4844097de1cb4c9049592ef174ce5d2ba0418cfc643343b728  packages/v0.6.43/leapmotor-car-expert-workbuddy.zip
+22e28676514058171555905d1eaa250258323606b176d77f2959278263c9fba8  packages/v0.6.43/leapmotor-car-expert.zip
+
+# v0.6.44 (2026-12-01)
+ac1c94b05184cd20af16300a673d01969fe30031c1c84f6abe1a7eee8181f6a6  packages/v0.6.44/leapmotor-car-expert-workbuddy-skill.zip
+b55d710fb0aee26aa4ac588d0602692b5b96098d1ae173aa3a569a3f3f5e4ccb  packages/v0.6.44/leapmotor-car-expert-workbuddy.zip
+d6a5f19fb2f06b1e9d12fecc90e6f849bed447c83b4052b2eca1560120c9679f  packages/v0.6.44/leapmotor-car-expert.zip
+
+# v0.6.45 (2026-12-01)
+35315b113177daef318806a6a53964f3fe2064506e9d7b421069ff3860d46229  packages/v0.6.45/leapmotor-car-expert-workbuddy-skill.zip
+af47ef1876909799078051b5ee199a7279ef3cda368d1609eb842a9b22870037  packages/v0.6.45/leapmotor-car-expert-workbuddy.zip
+620f078cfe74c8a8f7cec496adeccf9c06d4585ccc33915198e10cf9ce1cfbca  packages/v0.6.45/leapmotor-car-expert.zip
+
+# v0.6.46 (2026-12-01)
+be211feb261215da6002e7bd490372c82abe7361d53eb1cadb504a0ee643e852  packages/v0.6.46/leapmotor-car-expert-workbuddy-skill.zip
+f7d842c676c9079568249f8e6b34c119211bb962ed5943cb0faac47f8aeecc3d  packages/v0.6.46/leapmotor-car-expert-workbuddy.zip
+44bb4b1077d6975e555e357b304341c25738317df07411dd7e9f83db95f99a49  packages/v0.6.46/leapmotor-car-expert.zip
+
+# v0.6.47 (2026-12-01)
+226eea417386773446aaff0596703cced8441d18b80903fdb865dae3073c9119  packages/v0.6.47/leapmotor-car-expert-workbuddy-skill.zip
+8216955fa901f8b36d19a25b161dee4bfd548355ac5063308b629bfe23d83d03  packages/v0.6.47/leapmotor-car-expert-workbuddy.zip
+16ee44c47cf9dc8cc2c4e7723f8816cc898ff1a029f2747ac961e95b8bb6ae81  packages/v0.6.47/leapmotor-car-expert.zip
+
+# v0.6.48 (2026-12-01)
+6509d76ffb8a319579983d81f450a35d036c98544f0ce10534801a1acd43343a  packages/v0.6.48/leapmotor-car-expert-workbuddy-skill.zip
+677c995846b8fd572302b7109351287d7917770dc28da084f808d69929fc80a4  packages/v0.6.48/leapmotor-car-expert-workbuddy.zip
+80269e4a4e3212ceac0f042381f85fd26ba3051597891581d7f296bf8e42b8e9  packages/v0.6.48/leapmotor-car-expert.zip
+
+# v0.6.49 (2026-12-01)
+a4954064ecfbacc348d0bcfdf26ceee61cf66fc0db3f849c09fc41f595478923  packages/v0.6.49/leapmotor-car-expert-workbuddy-skill.zip
+db04e129754796638b128a61277c7a35e8ab3a10c3e0582e996576aef261d34b  packages/v0.6.49/leapmotor-car-expert-workbuddy.zip
+62bcd6f5a699d8266b8ad6f7e7d01068821ff94ae46838580c7e3235b8ef3133  packages/v0.6.49/leapmotor-car-expert.zip
+
+# v0.6.50 (2026-12-01)
+c02375b70e8f41e3f21d4951efa0ded1114f7c518f2db5fa4f13d6f394f00d73  packages/v0.6.50/leapmotor-car-expert-workbuddy-skill.zip
+cacd5d743a2ea4c9fef1c9986704aa4c5ef7ded82f16a892f82c8dbffe36979e  packages/v0.6.50/leapmotor-car-expert-workbuddy.zip
+e7c4355fbccf1f54709d1fcb3cf0ccfffb0451b9da538b16fec3ed2b92dcaf07  packages/v0.6.50/leapmotor-car-expert.zip
+
+# v0.6.51 (2026-12-01)
+96f44e9ef9c508f6dd5048bc77308a615e18919e642b1bd5c01815d31a6b828e  packages/v0.6.51/leapmotor-car-expert-workbuddy-skill.zip
+e53a056a2f86ef5f254311af73130e62e66318b8b472d78c5fc17b5837c66dc3  packages/v0.6.51/leapmotor-car-expert-workbuddy.zip
+2073ef3f2195f49e54a7be7fec01bae2afacb0bc3a053e938d08b86a2e75af5e  packages/v0.6.51/leapmotor-car-expert.zip
+
+# v0.6.52 (2026-12-01)
+dc0508d57873b19165ccaaec7387a8771b3b74f78a150c013e7b9bb25e0bb4ad  packages/v0.6.52/leapmotor-car-expert-workbuddy-skill.zip
+5bd728bd4a0165a4925edcbeb4f0e4c152578e295eeb198da31bcf2628702b3c  packages/v0.6.52/leapmotor-car-expert-workbuddy.zip
+2d4e017d07d74fdd4843c6b418b4fe356ad8678c2e8768e9bbe6b9bbc047dac9  packages/v0.6.52/leapmotor-car-expert.zip
+
+# v0.6.53 (2026-12-01)
+8c773ebcb448d51e1059c502586ed51a5a72100ccf5e4d90cdafa1eea233a0aa  packages/v0.6.53/leapmotor-car-expert-workbuddy-skill.zip
+375677689387120227b3d35d5eca06acc67b0127242baf165c73bf1c4e0c7536  packages/v0.6.53/leapmotor-car-expert-workbuddy.zip
+5868bdbebb104ca2afcb19ba602f3b06e0335014abbc380850b78d6a8046aaef  packages/v0.6.53/leapmotor-car-expert.zip
+
+# v0.6.54 (2026-12-01)
+f4808afd327f139969a45e573c6f55860703b210755d443b935e9fd5317648a9  packages/v0.6.54/leapmotor-car-expert-workbuddy-skill.zip
+aacae31e7fdc8fb46c63eae209117b8d05adfdbfce15ed1df64e79d772130966  packages/v0.6.54/leapmotor-car-expert-workbuddy.zip
+4970f5c3bdda19e3947837ec453a2e218d6e0cd3976d29778fae464eb6c3396e  packages/v0.6.54/leapmotor-car-expert.zip
+
+# v0.6.55 (2026-12-01)
+efff99f3a823fcfda02be47d18942ad80ccf982115598105a254adfc870994c3  packages/v0.6.55/leapmotor-car-expert-workbuddy-skill.zip
+28eedeb1d366f537fe184277df89333c941f9a4a14c90ee05132e94c7d85dca2  packages/v0.6.55/leapmotor-car-expert-workbuddy.zip
+9e98886ba73b52be887397f4d63a74c63df5f93836f6472e107eaa5bacb0130b  packages/v0.6.55/leapmotor-car-expert.zip
+
+# v0.6.56 (2026-12-01)
+711247cc5e30fca6f6678d33b99daa1c0be80c938834f21780391b5f26cabc7b  packages/v0.6.56/leapmotor-car-expert-workbuddy-skill.zip
+b5e1239be654242e0bb92791928a9b3a23c4c34bdc37d03656ce5f91b5008b38  packages/v0.6.56/leapmotor-car-expert-workbuddy.zip
+fc16d530c12654be2b583de19356fcc8766fc7d98b6cb1aadb06ab58b2152b2b  packages/v0.6.56/leapmotor-car-expert.zip
+
+# v0.6.57 (2026-12-01)
+033b8e05cfde0058c8b2556220d481962baec716d5a1a0b000cf7ae1cbc68746  packages/v0.6.57/leapmotor-car-expert-workbuddy-skill.zip
+080ceb4fda99bb74b920443f88a6a4ee47e8e3899baa00bf6d9c6f7b1216c3b9  packages/v0.6.57/leapmotor-car-expert-workbuddy.zip
+4661a7c5a5c73f0c18446ee56b4c61fbc6e9d15ed75dbb97c9c53a22abef7835  packages/v0.6.57/leapmotor-car-expert.zip
+
+# v0.6.58 (2026-12-01)
+0ed3ed098abee96d14d0c4a9afdb4d9ce3846a9eb1e2ebe51e7daf8453fb5251  packages/v0.6.58/leapmotor-car-expert-workbuddy-skill.zip
+ff59ce993e89cb3059d1f25f2d44001c566b877b0f178a5e2d55def10ed1aefe  packages/v0.6.58/leapmotor-car-expert-workbuddy.zip
+611c0ee2b35454c99de502ee5738e952239d6fe26b4e054b3084686746585e7c  packages/v0.6.58/leapmotor-car-expert.zip
+
+# v0.6.59 (2026-12-01)
+e66007266b7a61ac07f92badedb8f1d090b5f39bc8975b3a3970fa1391b3c8c0  packages/v0.6.59/leapmotor-car-expert-workbuddy-skill.zip
+7c140061b2fe88a9b03c31ab60c64e35003160f592862386ca4cb61d887cc4ab  packages/v0.6.59/leapmotor-car-expert-workbuddy.zip
+69c7efa681d88ea430379628f4bf627bfd97b795a26f46a222e66507e6ce4bc0  packages/v0.6.59/leapmotor-car-expert.zip
+
+# v0.7.0
+40b5f92480bc8a4075f5a2aca481d3afc2ec5c63486e693cfc2f336717f31934  packages/v0.7.0/china-nev-guide-workbuddy-skill.zip
+9d73319c1c28d4ae76b5a1988a9abcb778c19af6e1387bbf3550751ef01bcb24  packages/v0.7.0/china-nev-guide-workbuddy.zip
+0cddf39cc576a6962dcc3362a6c2fc37ce0aebe10aa120f90c5ce6d4b42bedab  packages/v0.7.0/china-nev-guide.zip

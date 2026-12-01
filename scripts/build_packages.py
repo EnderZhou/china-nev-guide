@@ -61,7 +61,7 @@ def build(output=None):
         raise ValueError("Fix data and generated views before packaging")
     cfg = json.loads((ROOT / "expert-config.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / "workbuddy-market.json").read_text(encoding="utf-8"))
-    skill = "leapmotor-car-expert"
+    skill = "china-nev-guide"
     src = ROOT / "source" / skill
     version = cfg["version"]
     inputs = [src / name for name in ("SKILL.md", "README.md", "avatar.png", "LICENSE")]
@@ -73,7 +73,7 @@ def build(output=None):
         )
         for path in inputs
     }
-    for name in ("catalog_budget.py", "facts.py", "quote_compare.py"):
+    for name in ("catalog_budget.py", "facts.py", "quote_compare.py", "screen_verified_trims.py"):
         standard[f"scripts/{name}"] = (ROOT / "scripts" / name).read_text(encoding="utf-8").encode("utf-8")
     check_reference_links(standard)
     entry = (src / "SKILL.md").read_text(encoding="utf-8")
@@ -102,7 +102,7 @@ def build(output=None):
         ".codebuddy-plugin/plugin.json": json_text(plugin).encode(),
         agent_path: f"---\nname: {name}\n{front}\nmaxTurns: 100\nskills:\n- {skill}\n---\n{prompt}".encode(),
         "avatars/expert.png": standard["avatar.png"],
-        "README.md": f"# 零跑汽车专家\n\nWorkBuddy v{version}\n\n{prompt}".encode()
+        "README.md": f"# {cfg['displayName']['zh']}\n\nWorkBuddy v{version}\n\n{prompt}".encode()
     })
     out = output or ROOT / "packages" / ("v" + version)
     out.mkdir(parents=True, exist_ok=True)

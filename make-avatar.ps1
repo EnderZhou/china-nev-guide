@@ -1,5 +1,5 @@
 Add-Type -AssemblyName System.Drawing
-$destination = 'outputs\leapmotor-car-expert-v0.1\source\leapmotor-car-expert\avatar.png'
+$destination = Join-Path $PSScriptRoot 'source/china-nev-guide/avatar.png'
 $bitmap = New-Object System.Drawing.Bitmap(512, 512, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias

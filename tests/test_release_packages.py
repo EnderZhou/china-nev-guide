@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = "leapmotor-car-expert"
+SKILL = "china-nev-guide"
 SOURCE = ROOT / "source" / SKILL
 VERSION = json.loads((ROOT / "expert-config.json").read_text(encoding="utf-8"))["version"]
 
@@ -20,6 +20,64 @@ from build_packages import check_reference_links
 
 
 class PackageTests(unittest.TestCase):
+    def test_workbuddy_release_uses_cross_brand_display_names(self):
+        release = ROOT / "packages" / ("v" + VERSION)
+        with ZipFile(release / (SKILL + "-workbuddy.zip")) as archive:
+            expert = json.loads(archive.read(".codebuddy-plugin/plugin.json"))
+            self.assertEqual(expert["displayName"]["zh"], "中国新能源汽车导购专家")
+            self.assertEqual(expert["profession"]["zh"], "中国新能源汽车导购专家")
+        with ZipFile(release / (SKILL + "-workbuddy-skill.zip")) as archive:
+            entry = archive.read("SKILL.md").decode("utf-8")
+            front_matter = entry.split("---", 2)[1]
+            self.assertRegex(front_matter, r"(?m)^display_name:\s*[\"']?中国新能源汽车导购专家[\"']?\s*$")
+
+    def test_workbuddy_archives_screen_trims_with_current_evidence(self):
+        release = ROOT / "packages" / ("v" + VERSION)
+        entry = "scripts/screen_verified_trims.py"
+        evidence = {"kind": "current_official_body", "url": "https://example.com", "excerpt": "fixture"}
+        payload = {
+            "budget": 150_000,
+            "seats": 5,
+            "trims": [
+                {"trim": name, "price": dict(evidence, value=price, excerpt=price_excerpt), "seats": dict(
+                    evidence, value=seats, kind=kind,
+                    excerpt=seat_excerpt,
+                )}
+                for name, price, seats, kind, seat_excerpt, price_excerpt in (
+                    ("at_limit", 150_000, 5, "current_official_body", "座位数\n(个)\n5", "指导价/万元 15"),
+                    ("body_structure", 78_800, 5, "current_official_body", "车身结构 5门5座轿车", "上市指导价 7.88 万"),
+                    ("over_limit", 150_001, 5, "current_official_body", "座位数：5", "建议零售价 150,001"),
+                    ("four_seats", 90_000, 4, "current_official_body", "车身结构 5门4座", "指导价 90000 元"),
+                    ("historical", 90_000, 5, "history", "座位数：5", "指导价 9 万"),
+                    ("snippet", 90_000, 5, "search_snippet", "座位数：5", "指导价 9 万"),
+                    ("seatbelt", 123_800, 5, "current_official_body", "座椅安全带未系提醒（前2后3）", "零售价 123,800"),
+                    ("mismatch", 90_000, 5, "current_official_body", "车身结构 5门4座", "指导价 9 万"),
+                    ("wrong_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9.1 万"),
+                    ("price_range", 90_000, 5, "current_official_body", "座位数：5", "指导价 9万–12万"),
+                    ("price_columns", 56_800, 5, "current_official_body", "座位数：5", "上市价5.68万5.98万6.38万"),
+                    ("starting_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9 万起"),
+                )
+            ],
+        }
+        for suffix, prefix in (
+            ("-workbuddy-skill.zip", ""),
+            ("-workbuddy.zip", f"skills/{SKILL}/"),
+        ):
+            with self.subTest(archive=suffix), TemporaryDirectory() as directory:
+                with ZipFile(release / (SKILL + suffix)) as archive:
+                    script = archive.extract(prefix + entry, directory)
+                input_path = Path(directory) / "input.json"
+                input_path.write_text(json.dumps(payload), encoding="utf-8")
+                output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
+                self.assertEqual([row["trim"] for row in output["eligible"]], ["at_limit", "body_structure"])
+                self.assertEqual(output["eligible"][0]["budget_remaining"], 0)
+                self.assertEqual([row["price_label"] for row in output["eligible"]], ["指导价", "上市指导价"])
+                self.assertEqual([row["trim"] for row in output["pending"]], [
+                    "historical", "snippet", "seatbelt", "mismatch", "wrong_price", "price_range",
+                    "price_columns", "starting_price",
+                ])
+                self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats"])
+
     def test_build_rejects_missing_file_or_section(self):
         target = {"reference.md": "## 分期比较".encode("utf-8")}
         check_reference_links(dict(target, **{"SKILL.md": "[报价](reference.md#分期比较)".encode("utf-8")}))

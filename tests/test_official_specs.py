@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import unittest
 
-REF = Path(__file__).resolve().parents[1] / "source/leapmotor-car-expert/references"
+REF = Path(__file__).resolve().parents[1] / "source/china-nev-guide/references"
 
 
 class OfficialSpecsTests(unittest.TestCase):

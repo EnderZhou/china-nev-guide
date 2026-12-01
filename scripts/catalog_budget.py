@@ -8,7 +8,7 @@ import re
 
 from facts import ROOT, compute_tax, parse_date, tax_applicable
 
-REF = ROOT / "references" if (ROOT / "SKILL.md").is_file() else ROOT / "source/leapmotor-car-expert/references"
+REF = ROOT / "references" if (ROOT / "SKILL.md").is_file() else ROOT / "source/china-nev-guide/references"
 TAX_MODES = {
     "none": ("裸车，不计税", None),
     "half_2026_2027": ("假设 2026–2027 年开票且符合目录减半", "due"),
@@ -228,7 +228,7 @@ def main():
         catalog = list(load_budget_catalog(historical_lafa5=args.historical_lafa5, lafa5_order_date=args.lafa5_order_date))
         rows = list(shortlist(catalog, args.budget, args.reserve, args.seats, args.tax,
                               invoice_date=args.invoice_date, powertrain=args.powertrain,
-                              exact_seats=args.exact_seats))
+                              exact_seats=args.exact_seats, include_over_budget=True))
     except (ValueError, InvalidOperation) as exc:
         parser.error(str(exc))
     promotional = args.lafa5_order_date is not None
@@ -245,6 +245,8 @@ def main():
     print(f"预算 ￥{args.budget:,.2f}，预留费用 ￥{args.reserve:,.2f}。")
     print(f"税口径：{TAX_MODES[args.tax][0]}。")
     print("预算余额已扣所列车价、估算税额和预留费用；实际订单的选装与费用需另行核对。")
+    print("尚未计入的费用没有书面报价时，能否落地仍待确认。正余额仅是这些费用的合计上限："
+          "在本次假设下，未计费用合计不超过余额才符合预算，超过则超预算。")
     if args.exact_seats is not None:
         print(f"座位筛选：仅 {args.exact_seats} 座。")
     elif args.seats is not None:
@@ -256,8 +258,15 @@ def main():
     with_configurator = []
     order_pending = []
     unresolved = []
+    over_after_costs = []
     for row in rows:
-        trim = row[0]
+        trim, _, balance, _ = row
+        if balance < 0:
+            if trim.price <= args.budget and trim.has_configurator and (
+                not seat_filter_active or trim.seats is not None
+            ):
+                over_after_costs.append(row)
+            continue
         if seat_filter_active and trim.seats is None:
             unresolved.append(row)
         elif trim.has_configurator:
@@ -276,8 +285,15 @@ def main():
             estimated_total = args.budget - balance
             if promotional and trim.model == "Lafa5":
                 status = "符合上市价假设，优惠资格及实际订单待核"
+            if args.tax != "none":
+                status += "；未计费用须核书面报价，落地待确认"
             print(f"{trim.model}\t{trim.name}\t车价 ￥{trim.price:,}\t税 ￥{tax:,.2f}\t"
                   f"合计 ￥{estimated_total:,.2f}\t剩余 ￥{balance:,.2f}\t{status}\t{trim.source}")
+    if over_after_costs:
+        print("车价在预算内，加计本次估税及预留费用后超预算")
+        for trim, tax, balance, _ in over_after_costs:
+            print(f"{trim.model}\t{trim.name}\t车价 ￥{trim.price:,}\t税 ￥{tax:,.2f}\t"
+                  f"合计 ￥{args.budget - balance:,.2f}\t超出 ￥{-balance:,.2f}\t{trim.source}")
     if not with_configurator:
         print("本次预算内没有同时满足已核筛选条件且有官网选配入口的版型。")
         if seat_filter_active:

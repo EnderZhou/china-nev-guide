@@ -1,6 +1,6 @@
-# 零跑汽车专家
+# 中国新能源汽车导购专家
 
-基于公开资料的零跑车型知识 Skill 与 WorkBuddy 专家。当前开发版本 **v0.5.513**，提供中国官网 12 车系目录。默认预算初筛使用 63 条带日期的指导价，旧款模式使用 11 月 21 日的 65 条历史记录，详细配置库覆盖 C10、C11、C16 的 2027 款共 17 个版本。**本项目为独立社区项目，不代表零跑汽车官方服务或授权。**
+面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。既有 v0.5.543 发行包为零跑专项版，覆盖零跑 12 个车系。跨品牌资料按销量榜推进，见[车型资料建设](source/china-nev-guide/references/market-coverage.md)。
 
 ## 下载与使用
 
@@ -8,17 +8,17 @@
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.5.464/leapmotor-car-expert.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.5.464/leapmotor-car-expert-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.5.464/leapmotor-car-expert-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.0/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.0/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.0/china-nev-guide-workbuddy.zip) |
 
-在 WorkBuddy 的“我的专家”中，卡片职业名称为“车型与用车知识”，详情显示“零跑汽车专家”和版本号。所有包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。旧版资料见 [v0.5.3 交接](docs/开发交接-v0.5.3.md)，其中 v0.5.1、v0.5.2 的包已标记作废。
+在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。旧包使用 `leapmotor-car-expert` 标识。新版使用 `china-nev-guide`，导入后会显示为新条目。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
-[全系购车目录](source/leapmotor-car-expert/references/official-buying-catalog.md) · [逐版参数与选配](source/leapmotor-car-expert/references/official-trim-specs.md) · [纯电补充参数](source/leapmotor-car-expert/references/official-ev-specs.md) · [逐版选配价格](source/leapmotor-car-expert/references/official-order-matrix.md) · [官方权益与金融](source/leapmotor-car-expert/references/official-offer-terms.md)。
+[全系购车目录](source/china-nev-guide/references/official-buying-catalog.md) · [逐版参数与选配](source/china-nev-guide/references/official-trim-specs.md) · [纯电补充参数](source/china-nev-guide/references/official-ev-specs.md) · [逐版选配价格](source/china-nev-guide/references/official-order-matrix.md) · [官方权益与金融](source/china-nev-guide/references/official-offer-terms.md)。
 
-仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[全系预算初筛](source/leapmotor-car-expert/references/catalog-budget-examples.md)。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
+仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[全系预算初筛](source/china-nev-guide/references/catalog-budget-examples.md)。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
 
-[现金与分期对账](source/leapmotor-car-expert/references/quote-comparison.md)可用 `python -X utf8 scripts/quote_compare.py tests/quote-comparison-example.json` 复算。[11 月配置器权益明细](source/leapmotor-car-expert/references/november-configurator-offers.md)已核对九个版型，报价比较与新版权益解释尚待客户端复测。
+[现金与分期对账](source/china-nev-guide/references/quote-comparison.md)可用 `python -X utf8 scripts/quote_compare.py tests/quote-comparison-example.json` 复算。[11 月配置器权益明细](source/china-nev-guide/references/november-configurator-offers.md)已核对九个版型，报价比较与新版权益解释尚待客户端复测。
 
 报价 JSON 的每笔付款或补贴可填 `id`。同一报价内，同一流水只列一次。补贴到账后把原条目的类别改为 `received_rebate`，保留该流水编号。未知金额列入 `unquoted`。
 
@@ -40,14 +40,14 @@
 
 | 想知道什么 | 查哪个 |
 |---|---|
-| 版本参数 | [trim-comparison.md](source/leapmotor-car-expert/references/trim-comparison.md)（由事实记录生成） |
-| 差价与配置增量 | [trim-deltas.md](source/leapmotor-car-expert/references/trim-deltas.md) |
-| 辅助驾驶可用性 | [adas-matrix.md](source/leapmotor-car-expert/references/adas-matrix.md) |
-| 落地成本与购置税 | [purchase-cost.md](source/leapmotor-car-expert/references/purchase-cost.md) |
-| 家充与续航 | [charging-and-range.md](source/leapmotor-car-expert/references/charging-and-range.md) |
-| 家庭适配与试驾 | [family-test-drive.md](source/leapmotor-car-expert/references/family-test-drive.md) |
-| 质保、首保与救援、服务网点、流量与软件、订车交付 | [ownership-and-order.md](source/leapmotor-car-expert/references/ownership-and-order.md) |
-| 新手选车入口 | [buyer-intake.md](source/leapmotor-car-expert/references/buyer-intake.md) |
+| 版本参数 | [trim-comparison.md](source/china-nev-guide/references/trim-comparison.md)（由事实记录生成） |
+| 差价与配置增量 | [trim-deltas.md](source/china-nev-guide/references/trim-deltas.md) |
+| 辅助驾驶可用性 | [adas-matrix.md](source/china-nev-guide/references/adas-matrix.md) |
+| 落地成本与购置税 | [purchase-cost.md](source/china-nev-guide/references/purchase-cost.md) |
+| 家充与续航 | [charging-and-range.md](source/china-nev-guide/references/charging-and-range.md) |
+| 家庭适配与试驾 | [family-test-drive.md](source/china-nev-guide/references/family-test-drive.md) |
+| 质保、首保与救援、服务网点、流量与软件、订车交付 | [ownership-and-order.md](source/china-nev-guide/references/ownership-and-order.md) |
+| 新手选车入口 | [buyer-intake.md](source/china-nev-guide/references/buyer-intake.md) |
 
 ## 数据来源与口径
 
@@ -79,7 +79,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
 | v0.5.464 发布回归 | 114 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
-| 历史资料回查 | [来源目录](source/leapmotor-car-expert/references/sources.json) |
+| 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
 在仓库根目录运行：
@@ -99,8 +99,8 @@ python -X utf8 scripts/build_packages.py
 
 ## 项目结构
 
-- `source/leapmotor-car-expert/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.5.464/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
+- `packages/v0.7.0/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

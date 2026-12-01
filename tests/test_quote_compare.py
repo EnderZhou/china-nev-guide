@@ -175,7 +175,7 @@ class QuoteCompareTests(unittest.TestCase):
 
     def test_packaged_rebate_example_matches_payment_state_transition(self):
         root = Path(__file__).resolve().parents[1]
-        doc = (root / "source/leapmotor-car-expert/references/quote-comparison.md").read_text(encoding="utf-8")
+        doc = (root / "source/china-nev-guide/references/quote-comparison.md").read_text(encoding="utf-8")
         example = doc.split("## 销售和订单都提到同一笔补贴", 1)[1].split("## 两份报价", 1)[0]
         rebate = {"id": "refund", "amount": 4000, "bucket": "pending_rebate"}
         quote = {"lines": [{"bucket": "today", "amount": 115000 - 5000}, rebate], "unquoted": []}
@@ -195,14 +195,14 @@ class QuoteCompareTests(unittest.TestCase):
         self.assertEqual(result["future"], 157200)
         self.assertEqual(result["future"] - 150000, 7200)
         root = Path(__file__).resolve().parents[1]
-        doc = (root / "source/leapmotor-car-expert/references/quote-comparison.md").read_text(encoding="utf-8")
+        doc = (root / "source/china-nev-guide/references/quote-comparison.md").read_text(encoding="utf-8")
         section = doc.split("## 五年分期", 1)[1].split("## 计划提前结清", 1)[0]
         for value in (result["future"], result["future"] - 150000, 150000 - 24 * 2500):
             self.assertIn(f"**{value:,.0f} 元**", section)
 
     def test_packaged_effective_annual_rate_examples(self):
         root = Path(__file__).resolve().parents[1]
-        doc = (root / "source/leapmotor-car-expert/references/quote-comparison.md").read_text(encoding="utf-8")
+        doc = (root / "source/china-nev-guide/references/quote-comparison.md").read_text(encoding="utf-8")
         section = doc.split("### 总共多付 7,200 元", 1)[1].split("## 计划提前结清", 1)[0]
         payments = [2500] * 24 + [2700] * 36
         for net_proceeds, rounded_rate in ((150000, 1.84), (148000, 2.38)):
@@ -217,7 +217,7 @@ class QuoteCompareTests(unittest.TestCase):
         import re
 
         root = Path(__file__).resolve().parents[1]
-        doc = (root / "source/leapmotor-car-expert/references/quote-comparison.md").read_text(encoding="utf-8")
+        doc = (root / "source/china-nev-guide/references/quote-comparison.md").read_text(encoding="utf-8")
         answer = doc.split("### 零息另收费的短答示例", 1)[1].strip()
         visible = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", answer)
         count = len("".join(visible.split()))
@@ -277,7 +277,7 @@ class QuoteCompareTests(unittest.TestCase):
 
     def test_installed_dated_cash_flow_example_matches_calculator(self):
         root = Path(__file__).resolve().parents[1]
-        doc = (root / "source/leapmotor-car-expert/references/quote-comparison.md").read_text(encoding="utf-8")
+        doc = (root / "source/china-nev-guide/references/quote-comparison.md").read_text(encoding="utf-8")
         section = doc.split("### 首期延期或尾款另有日期", 1)[1].split("## 计划提前结清", 1)[0]
         schedule = [{"date": "2027-02-01", "amount": 30000},
                     {"date": "2027-06-01", "amount": 30000},

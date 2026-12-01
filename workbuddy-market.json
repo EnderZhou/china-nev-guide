@@ -1,8 +1,8 @@
 {
-  "display_name": "零跑汽车专家 Skill",
-  "display_name_en": "Leapmotor Expert Skill",
-  "description_zh": "查零跑中国市场车型、版型、选配、购车权益、辅助驾驶和 OTA。按预算、座位和补能条件选车。比较全款与分期，算提车当天实付、月供、尾款和全期支出，按实际到账核对返款。非零跑官方服务。",
-  "description_en": "Unofficial guide to China-market Leapmotor models, trims and options. Shortlist by budget, seats and charging needs, and verify benefits, driver-assistance availability, OTA rollout, on-road costs and financing quotes against dated public sources.",
-  "version": "0.5.513",
+  "display_name": "中国新能源汽车导购专家",
+  "display_name_en": "NEV Guide",
+  "description_zh": "查在售新能源车的续航、同车系版型差别、选装、购车权益和分期，也按预算跨品牌比车，每次核对车企官网。",
+  "description_en": "Compare new energy vehicles sold in mainland China, verify official model information on each call, and explain trims, options, benefits and finance quotes.",
+  "version": "0.7.0",
   "author": "EnderZhou"
 }

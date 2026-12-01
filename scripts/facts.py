@@ -30,7 +30,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REF = ROOT / "source" / "leapmotor-car-expert" / "references"
+REF = ROOT / "source" / "china-nev-guide" / "references"
 FACTS = REF / "fact-records.json"
 SOURCES = REF / "sources.json"
 BUDGET = REF / "budget-cases.json"
@@ -214,7 +214,7 @@ def tax_applicable(invoice_date):
 
 
 def load(root=ROOT):
-    ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
+    ref = Path(root) / "source" / "china-nev-guide" / "references"
     facts = json.loads((ref / "fact-records.json").read_text(encoding="utf-8"))
     sources = json.loads((ref / "sources.json").read_text(encoding="utf-8"))
     budget = json.loads((ref / "budget-cases.json").read_text(encoding="utf-8"))
@@ -629,7 +629,7 @@ SCOPE_LABEL = {"open": "基线", "stated": "原题条件", "branch": "分支（�
 def render_budget(facts, cases):
     tinfo = trim_facts(facts)
     out = [BUDGET_BEGIN,
-           "**本区块由 `scripts/facts.py render` 从 [`budget-cases.json`](source/leapmotor-car-expert/references/budget-cases.json) 生成，请勿手改。**",
+           "**本区块由 `scripts/facts.py render` 从 [`budget-cases.json`](source/china-nev-guide/references/budget-cases.json) 生成，请勿手改。**",
            "",
            "金额单位元。**两个口径分别算**：裸车口径只比 `预算 − 裸车价`，不计购置税；"
            "落地口径算 `预算 − 裸车 − 购置税`（2026–2027 年减半后），**未扣保险、上牌、贷款费用**。"
@@ -981,7 +981,7 @@ def region_bounds(text, begin, end):
 
 
 def write_views(facts, budget, root=ROOT):
-    ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
+    ref = Path(root) / "source" / "china-nev-guide" / "references"
     mat = render_matrix(facts)
     matrix = (
         "# 17 版本配置矩阵\n\n"
@@ -1014,7 +1014,7 @@ def cmd_check(root=ROOT):
         if not errs:
             errs.extend(validate_budget(budget, facts))
         errs.extend(validate_cashflow())
-        ref = Path(root) / "source" / "leapmotor-car-expert" / "references"
+        ref = Path(root) / "source" / "china-nev-guide" / "references"
         if not errs:
             views = [(ref / "trim-comparison.md", MATRIX_BEGIN, MATRIX_END, render_matrix(facts)),
                      (ref / "purchase-cost.md", TAX_BEGIN, TAX_END, render_tax(facts)),
@@ -1074,7 +1074,7 @@ def cmd_selftest():
 
     def prep():
         tmp = Path(tempfile.mkdtemp())
-        dst = tmp / "source" / "leapmotor-car-expert" / "references"
+        dst = tmp / "source" / "china-nev-guide" / "references"
         dst.mkdir(parents=True)
         for n in ("fact-records.json", "sources.json", "budget-cases.json",
                   "trim-comparison.md", "purchase-cost.md"):
