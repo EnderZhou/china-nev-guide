@@ -29,6 +29,16 @@ def confirmed_price_label(excerpt, value):
     return None
 
 
+def current_evidence(item):
+    return (
+        item.get("kind") == "current_official_body"
+        and item.get("url", "").startswith("https://")
+        and item.get("excerpt", "").strip()
+        and type(item.get("value")) is int
+        and item["value"] > 0
+    )
+
+
 def screen(rows, budget, seats):
     if type(budget) is not int or budget <= 0 or type(seats) is not int or seats <= 0:
         raise ValueError("budget and seats must be positive integers")
@@ -36,30 +46,26 @@ def screen(rows, budget, seats):
     for row in rows:
         price = row.get("price", {})
         capacity = row.get("seats", {})
-        evidence = (price, capacity)
-        verified = all(
-            item.get("kind") == "current_official_body"
-            and item.get("url", "").startswith("https://")
-            and item.get("excerpt", "").strip()
-            and type(item.get("value")) is int
-            and item["value"] > 0
-            for item in evidence
-        )
-        if verified:
+        label = confirmed_price_label(price["excerpt"], price["value"]) if current_evidence(price) else None
+        seats_verified = False
+        if current_evidence(capacity):
             count = capacity["value"]
-            label = confirmed_price_label(price["excerpt"], price["value"])
-            verified = label is not None and bool(re.search(
+            seats_verified = bool(re.search(
                 rf"(?:座位数|核定载人数|额定载客人数)\s*(?:[（(][^）)]*[）)])?\s*[:：]?\s*{count}(?!\d)"
                 rf"|(?:\d+\s*门\s*|车身结构\s*[:：]?\s*){count}\s*座",
                 capacity["excerpt"],
             ))
         candidate = dict(row)
-        if not verified:
-            result["pending"].append(candidate)
-            continue
-        candidate["price_label"] = label
-        candidate["budget_remaining"] = budget - price["value"]
-        bucket = "eligible" if capacity["value"] == seats and price["value"] <= budget else "excluded"
+        if label is not None:
+            candidate["price_label"] = label
+        if (label is not None and price["value"] > budget) or (seats_verified and count != seats):
+            bucket = "excluded"
+        elif label is None or not seats_verified:
+            bucket = "pending"
+        else:
+            bucket = "eligible"
+        if label is not None and bucket != "pending":
+            candidate["budget_remaining"] = budget - price["value"]
         result[bucket].append(candidate)
     return result
 

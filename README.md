@@ -1,6 +1,6 @@
 # 中国新能源汽车导购专家
 
-面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。既有 v0.5.543 发行包为零跑专项版，覆盖零跑 12 个车系。跨品牌资料按销量榜推进，见[车型资料建设](source/china-nev-guide/references/market-coverage.md)。
+面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见[车型资料建设](source/china-nev-guide/references/market-coverage.md)。
 
 ## 下载与使用
 
@@ -8,11 +8,11 @@
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.0/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.0/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.0/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.14/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.14/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.14/china-nev-guide-workbuddy.zip) |
 
-在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。旧包使用 `leapmotor-car-expert` 标识。新版使用 `china-nev-guide`，导入后会显示为新条目。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
+在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
 [全系购车目录](source/china-nev-guide/references/official-buying-catalog.md) · [逐版参数与选配](source/china-nev-guide/references/official-trim-specs.md) · [纯电补充参数](source/china-nev-guide/references/official-ev-specs.md) · [逐版选配价格](source/china-nev-guide/references/official-order-matrix.md) · [官方权益与金融](source/china-nev-guide/references/official-offer-terms.md)。
 
@@ -100,7 +100,7 @@ python -X utf8 scripts/build_packages.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.0/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.14/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

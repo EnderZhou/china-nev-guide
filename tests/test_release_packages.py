@@ -48,6 +48,8 @@ class PackageTests(unittest.TestCase):
                     ("body_structure", 78_800, 5, "current_official_body", "车身结构 5门5座轿车", "上市指导价 7.88 万"),
                     ("over_limit", 150_001, 5, "current_official_body", "座位数：5", "建议零售价 150,001"),
                     ("four_seats", 90_000, 4, "current_official_body", "车身结构 5门4座", "指导价 90000 元"),
+                    ("over_limit_seats_unknown", 179_900, 5, "history", "座位数：5", "建议零售价 179900 元"),
+                    ("four_seats_price_unknown", 90_000, 4, "current_official_body", "4门4座", "指导价 9 万起"),
                     ("historical", 90_000, 5, "history", "座位数：5", "指导价 9 万"),
                     ("snippet", 90_000, 5, "search_snippet", "座位数：5", "指导价 9 万"),
                     ("seatbelt", 123_800, 5, "current_official_body", "座椅安全带未系提醒（前2后3）", "零售价 123,800"),
@@ -76,7 +78,8 @@ class PackageTests(unittest.TestCase):
                     "historical", "snippet", "seatbelt", "mismatch", "wrong_price", "price_range",
                     "price_columns", "starting_price",
                 ])
-                self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats"])
+                self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats",
+                                  "over_limit_seats_unknown", "four_seats_price_unknown"])
 
     def test_build_rejects_missing_file_or_section(self):
         target = {"reference.md": "## 分期比较".encode("utf-8")}

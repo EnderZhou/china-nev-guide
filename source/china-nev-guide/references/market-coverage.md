@@ -70,8 +70,8 @@
 
 | 排名及零售量 | 车系 | 官网可读内容与后续核对 |
 |---|---|---|
-| 11 · 16,902 辆 | 比亚迪海狮06 | 2026 款 EV 车型页与 DM-i 产品页分开查。对比时为插混逐版补齐纯电续航、综合续航与亏电油耗，分开标测试口径。两页读到车系介绍，具体版型价格及当期权益仍查各自参数表与订单。 [2026 款 EV](https://www.byd.com/cn/ocean-home/models/haishi/26-haishi-06-ev) · [DM-i](https://prod2.byd.com/cn/ocean-home/models/haishi/haishi-06-dm-i) |
-| 12 · 16,844 辆 | 比亚迪宋Ultra | 官网有宋Ultra EV 上市发布会。答复当前购车问题时须继续打开对应配置和订购入口，核在售版型、逐版续航与价格。发布会只能证明历史公开发布，活动期限、资格及叠加另查当期正文。 [EV 上市发布会](https://www.byd.com/cn/livedetail143) |
+| 11 · 16,902 辆 | 比亚迪海狮06 | 2026 款 EV 车型页与 DM-i 产品页分开查。对比时为插混逐版补齐纯电续航、综合续航与亏电油耗，分开标测试口径。两页读到车系介绍，具体版型价格及当期权益仍查各自参数表与订单。 [2026 款 EV](https://www.byd.com/cn/ocean-home/models/haishi/26-haishi-06-ev) · [DM-i](https://prod2.byd.com/cn/ocean-home/models/haishi/haishi-06-dm-i) · [EV 参数](https://www.byd.com/cn/parameter-comparison?goodsId=10041) · [EV 订购](https://www.byd.com/cn/order-optional?goods_id=10041) · [DM-i 参数](https://prod2.byd.com/cn/parameter-comparison?goodsId=10037) · [DM-i 订购](https://prod2.byd.com/cn/order-optional?goods_id=10037) |
+| 12 · 16,844 辆 | 比亚迪宋Ultra | 宋Ultra EV 官网页面确认车系为大五座，车型页直链参数与订购均对应商品 153。车系展示的配置须回到逐版参数及订单确认。 [车型页](https://www.byd.com/cn/dynasty-home/models/song/song-Ultra-EV) · [参数对比](https://www.byd.com/cn/parameter-comparison?goodsId=153) · [订购](https://www.byd.com/cn/order-optional?goods_id=153) 答复当前购车问题时须继续打开对应配置和订购入口，核在售版型、逐版续航与价格。发布会只能证明历史公开发布，活动期限、资格及叠加另查当期正文。 [EV 上市发布会](https://www.byd.com/cn/livedetail143) |
 | 13 · 16,563 辆 | 小鹏MONA L03 | 官方参数表本次可读，列出六个纯电版本及三个增程版本。550 Plus 纯电与 1380 Plus 增程全国建议零售价均为 123,800 元。前者 CLTC 纯电 550 公里，后者 CLTC 纯电 325 公里、综合 1,380 公里。查选装时沿该表的选装包和主题选装逐列核对，再读订单确认金额与适用版型。 [小鹏官方参数表](https://www.xiaopeng.com/l03/configuration.html?forcePlat=pc) |
 
 ### 小鹏 MONA L03 两种 Plus 的选装对照
@@ -150,3 +150,24 @@
   按该编号补查了比亚迪参数与订购端点。参数页未显示超享版名称或可核配置，订购页只读到通用权益标题及 ¥0 占位，两个端点只作为后续定位线索，当前车款、接单与金融条件仍待核。 [编号 10040 参数](https://www.byd.com/cn/parameter-comparison?goodsId=10040) · [编号 10040 订购](https://www.byd.com/cn/order-optional?goods_id=10040)
 - 汽车之家 2026 年 10 月行业综合榜第 41 名吉利银河 TT（10,483 辆，历史快照）：吉利银河官网列为纯电轿车，车型详情可直达专属配置器。本轮车型正文未读到指导价，配置器只返回图片，未确认逐版车价、座位、选装或当期权益。下次回访按该配置器的实际版型与订单查证，避免借用银河 E8 配置。 [银河 TT 车型页](https://www.galaxy-geely.com/YHTT) · [银河 TT 官方配置器](https://matrix.geely.com/mall-design/overview/2096829952971964418)
 - 汽车之家 2026 年 10 月行业综合榜第 42 名比亚迪海鸥（10,134 辆，历史快照）：厂商直播列表记录第二代海鸥于 2026-10-20 举办上市发布会，官方试驾入口标注第二代海鸥。新华网上市报道给出该代上市指导价区间 6.59–9.99 万元，可作为定位厂商发布资料的线索。做 7 万元等预算筛选时，须回访同代厂商参数或订购正文，逐版核实座位、指导价及影像，另查当期订单条款。试驾 car_id=232 只用于定位车型。海鸥智驾版页面及未标明适用第二代的 2026 款海鸥手册无法确认这些字段。 WorkBuddy 于 2026-12-01 读到同代厂商车型页，其订购按钮指向 goods_id=10060。订购页可定位活力版，页面将 65,900 元标为起价并列出 2,000 元定金。预算入围前仍须核对所选版型金额与座位、影像配置。宣传列出的 18 期零息须按原活动窗口和新订单核实。 [第二代海鸥官网](https://www.byd.com/cn/ocean-home/models/haiou/2-haiou) · [官网参数对比](https://www.byd.com/cn/parameter-comparison?goodsId=10060)。工信部 2026 年第 26 号公告附件 3 的纯电动乘用车序号 18 列海鸥 BYD7000CFBEV3、CLTC 320 公里。附件未列座位或活力版名称。要用公告核实座位，须另取得该型号核定载人数，并以比亚迪配置单、订单或合格证确认目标版型对应型号。 [工信部公告及附件](https://wap.miit.gov.cn/jgsj/zbys/wjfb/art/2026/art_ef051926ce924a4da93e1677c7e18b34.html) · [官方订购页](https://www.byd.com/cn/order-optional?goods_id=10060) · [新华网上市报道](https://www1.xinhuanet.com/auto/20261021/1edb3d8d394641cca67014d4c4a53e98/c.html) [比亚迪发布会列表](https://www.byd.com/cn/live-list) · [第二代海鸥试驾入口](https://www.byd.com/cn/test-driver?car_id=232&car_name=%E7%AC%AC%E4%BA%8C%E4%BB%A3%E6%B5%B7%E9%B8%A5&snw=3)
+
+
+### 第二代海鸥逐版配置与权益复核
+
+2026-12-01 WorkBuddy 会话 4917088c 读取比亚迪参数页公开配置数据。活力、自由、自在、飞翔、智趣五列的建议零售价依次为 65,900、72,900、75,900、82,900、99,900 元，五列全高清全景影像均标配。公开表没有列出核定载人数，活力版在五座硬条件下仍待核。订购页的起价与参数表的逐版建议零售价分别引用。
+
+当次商品权益正文列出 12 月开票窗口（闪充交付礼除外），与 11 月历史记录分开。答复前回访官方数据，核对适用版型、开票期限及金融实际审批条件。 [官方参数对比](https://www.byd.com/cn/parameter-comparison?goodsId=10060) · [第二代海鸥车型与权益](https://www.byd.com/cn/ocean-home/models/haiou/2-haiou)
+
+
+### 宋 Ultra EV 逐版配置与金融复核
+
+当比亚迪参数页只显示配置图例时，优先用该页正常渲染加载的车型配置数据，按商品编号 153 和版型表头确认归属。配置接口返回 404 或空数据时保留待核。旧记录只作定位，仍需本轮核对。
+
+2026-12-01 WorkBuddy 会话 0074a9e8 读取商品 153 的官方公开配置数据。605KM 领先型、605KM 超越型、710KM 超越型、710KM 卓越型的建议零售价依次为 151,900、159,900、169,900、179,900 元。四列 AVM 全景影像均标配，主副驾座椅通风加热从超越型起标配。参数表未单列核定载客人数，车型页的大五座定位用于引导核查，仍须取得目标版型的直接座位证据。
+
+同轮官方权益正文列最高 6,600 元金融贴息及 8 万元 24 期零息宣传。每次回访核对当期正文与适用条件。优惠能否叠加及实际月供以同一订单与贷款方书面还款方案核实。 [官方参数](https://www.byd.com/cn/parameter-comparison?goodsId=153) · [车型与权益](https://www.byd.com/cn/dynasty-home/models/song/song-Ultra-EV)
+
+
+### 名爵 MG 4X 单独核对
+
+名爵车型页分别展示 510 公里上汽清陶半固态和 610 公里宁德时代电池。官网标注的 30% 至 80% 约 16 分钟属于 610 公里展示段，不能套给 510 公里。前排通风、按摩和泊车见车型页展示，具体标配及选配按共享参数入口点选 MG 4X 后逐列核实。MG4 与 MG 4X 分开取价、权益和订单。 [MG 4X 车型页](https://www.saicmg.com/vehicles/sedan/mg4x.html) · [名爵参数入口](https://www.saicmg.com/configure.html)
