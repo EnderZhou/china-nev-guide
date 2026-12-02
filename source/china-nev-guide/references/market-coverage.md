@@ -690,3 +690,34 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **小鹏 G9L 与 GX**：G9L 上市稿列五座布局、四个纯电和两个增程版，明确当时全系有后轮转向。23.18 万元是该次限时起售价，上市权益截至 2026-11-15 24:00，当前价格和黑金套件仍回访同版订单。分期页同时列 G9L 和 GX，默认可见的分期卡是 L05；正文即使列出 12 月活动窗口，也需切换车型、版型和方案后核适用期、积分或电卡互斥及还款明细。 [G9L 上市稿](https://www.xiaopeng.com/news/company_news/5594.html) · [现款车型页](https://www.xiaopeng.com/g9l.html) · [官方分期入口](https://www.xiaopeng.com/finance.html)
 - **2026 款海豹 06 GT**：厂家页面明确该年款全系支持闪充，并按起始和目标电量分别给出测试时间。答复须注明官网测试口径，再核用户可用充电桩及同版条件。DiPilot-300、云辇-C、座椅通风与加热虽在车系页面展示，仍按参数页具名版型确认；旧海豹 06 GT 及海豹 06 DM-i 旅行版的价格、权益不得混用。 [比亚迪 2026 款车型及配置入口](https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT)
 - **风云 T9L**：分别核对 T9L、T9 和 T9 长续航的车型入口。旧索引的山烟紫、鸣沙翠特定配色赠桩含安装，不应用于其他车色或当期订单；2026-12-02 直读未取得该权益的当期条款。按目标版型、配色、下单窗口及安装条款分别核实，配置表未展开时用厂商订单补证。 [风云 T9L 车型页](https://fulwin.chery.cn/vehicles/t9l/) · [配置表](https://fulwin.chery.cn/vehicles/t9l/config/)
+
+### 全国零售榜第 141–160 名
+
+2026-12-02 查阅工程学会 2026 年 10 月全国零售榜第八页。原始位次及车系名仅用于安排车型回访。 [第八页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=8&page_size=20)
+
+| 位次 | 榜单车系 | 零售量 |
+|---:|---|---:|
+| 141 | 海狮08 | 3,536 |
+| 142 | MG 4X | 3,507 |
+| 144 | ID.ERA 8X | 3,500 |
+| 145 | 坦克300新能源 | 3,469 |
+| 146 | 银河星耀7 | 3,457 |
+| 147 | smart精灵#1 | 3,396 |
+| 148 | 乐道L60 | 3,395 |
+| 149 | 领克10 | 3,324 |
+| 150 | 理想MEGA | 3,269 |
+| 152 | 东风风神L8Y | 3,185 |
+| 154 | 岚图追光S | 3,080 |
+| 155 | AION Y | 3,022 |
+| 157 | 腾势Z9GT | 2,861 |
+| 158 | 乐道L80 | 2,822 |
+| 159 | 银河A7 EV | 2,804 |
+
+- **上汽大众 ID. ERA 8X**：上汽大众预订稿确认五座增程车型与 Pro、Max、Max 长续航、Ultra 长续航四个版型；回访当前配置和订单再核价格及权益。与上汽大众 ERA 9X、一汽-大众 ID.AURA T6 分开查询。 [上汽大众车型目录](https://m.svw-volkswagen.com/) · [厂家预订稿](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14180)
+- **名爵 MG 4X**：按独立车型入口查该车，勿引用 MG4 两厢或海外 MG4 XPower 的配置。车型页展示 510 km 与半固态电池，回访同版配置确认电池类型、续航口径和快充，再查当期订单与分期。 [MG 4X 车型页](https://www.saicmg.com/vehicles/sedan/mg4x.html) · [厂家配置对比](https://www.saicmg.com/configure.html)
+- **比亚迪海狮 08 DM-i**：官网核到 DM-i 独立车型入口，先核动力与座椅布局，再读同版型参数、订单和本月权益。与已收录的海豹 08 轿车独立查询，核对商品编号、配置列和权益适用车型。 [海狮 08 DM-i 车型页](https://www.byd.com/cn/haishi-08-dm-i-360)
+- **坦克 300 新能源**：官方新一代对比表混列燃油、柴油、300L Hi4-T 与 300L Hi4-Z。历史配置快照列后两款建议零售价 24.98、25.98 万元，WLTC 纯电里程 105、200 km，均五座。回访订单确认实际车型、版型与价格；车身加长、双电机与 OTA 功能按目标列分核。 [坦克官方配置](https://www.tanksuv.com/carparam-300-hi4-t.html) · [车型及公告](https://www.tanksuv.com/tank300-hi4-t.html)
+- **乐道 L60、L80**：2026-11-27 厂家发布的新 L60 黑骑士版，整车与 BaaS 电池租用分别列 21.08、15.38 万元起。用同一版型分别列电池买断和租用购车价、月租及期限，再与贷款月供分开核算。L80 是独立大五座车系，且有两驱、四驱，须回访对应订单及续航。 [L60 黑骑士版发布稿](https://www.onvo.cn/news/20261127003) · [L60 官网](https://www.onvo.cn/l60) · [L80 官网](https://www.onvo.cn/l80)
+- **理想 MEGA**：理想 2026 年第三季度披露提到秋季发布新 MEGA。核对时先确认当前版本，2024 年首发规格、售价及老款金融不得沿用。 [理想汽车披露](https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-third-quarter-2026-financial/)
+- **东风风神 L8Y**：使用厂家车型与配置页的车型编号 40，核对表头及当期指导价。L8、L8+、L9 分开查证，避免将其他动力车型的参数或购车权益套用到 L8Y。 [L8Y 车型页](https://www.dfpv.com.cn/carlist.html?model_id=40) · [L8Y 配置表](https://www.dfpv.com.cn/configTable.html?model_id=40)
+- **腾势 Z9GT**：新版对比入口列全新腾势 Z9GT 纯电，旧官网也保留首发款纯电和插混资料。先确定年款和动力，再按当前具名配置核对充电、转向、选装和票据权益。 [现行对比入口](https://www.denza.com/cn2_0/care-compare) · [旧款发布稿](https://www.denza.com/cn/denza-voice/detail41.html)
