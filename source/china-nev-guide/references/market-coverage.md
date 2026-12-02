@@ -721,3 +721,24 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **理想 MEGA**：理想 2026 年第三季度披露提到秋季发布新 MEGA。核对时先确认当前版本，2024 年首发规格、售价及老款金融不得沿用。 [理想汽车披露](https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-third-quarter-2026-financial/)
 - **东风风神 L8Y**：使用厂家车型与配置页的车型编号 40，核对表头及当期指导价。L8、L8+、L9 分开查证，避免将其他动力车型的参数或购车权益套用到 L8Y。 [L8Y 车型页](https://www.dfpv.com.cn/carlist.html?model_id=40) · [L8Y 配置表](https://www.dfpv.com.cn/configTable.html?model_id=40)
 - **腾势 Z9GT**：新版对比入口列全新腾势 Z9GT 纯电，旧官网也保留首发款纯电和插混资料。先确定年款和动力，再按当前具名配置核对充电、转向、选装和票据权益。 [现行对比入口](https://www.denza.com/cn2_0/care-compare) · [旧款发布稿](https://www.denza.com/cn/denza-voice/detail41.html)
+
+### 全国零售榜第 161–180 名
+
+2026-12-02 查阅工程学会 2026 年 10 月全国零售榜第九页。保留新能源标记车系的全品类原始位次，按此排序回访厂家目录、具名配置与现行订单。 [第九页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=9&page_size=20)
+
+| 位次 | 榜单车系 | 零售量 |
+|---:|---|---:|
+| 167 | AION N60 | 2,622 |
+| 170 | iCAR超级V23 | 2,585 |
+| 172 | 山海L7 PLUS | 2,567 |
+| 173 | 五菱宏光新能源 | 2,535 |
+| 176 | 长城欧拉5SUV纯电版 | 2,500 |
+| 178 | 问界M7 | 2,473 |
+| 179 | 马自达EZ-6 | 2,454 |
+| 180 | 星光730新能源 | 2,398 |
+
+- **AION N60**：官方配置表索引列 410／510／610 激光雷达 Ultra 三档，历史指导价分别 10.98／11.98／12.98 万元。直读本轮未取到配置表正文，数字作为定位线索；当次逐版读取后再做预算判断。与 i60 及 AION Y 分开核对。 [官方配置表](https://www.aion.com.cn/vehicle/config/table?cid=NzA%3D)
+- **iCAR 超级 V23**：官方对比入口并列超级 V23、V23S、赛博版。切换到中国在售的具名版型后核对价格、轮胎、座位和改装套件，其它版型与海外规格不得替代。 [iCAR 官方配置](https://www.icarglobal.com/zh/config/)
+- **捷途山海 L7 PLUS**：2026-12-02 厂商网页正文列 12 万元三年免息宣传，充电桩及安装为首任车主一年内可用的 699 元购置权益。页面未见这两项活动的起止日期或逐期还款表。到期、实际授信、首付及叠加按对应订单核实；置换补贴另核资格。七座、座椅按摩和通风按完整配置表逐版确认。 [捷途车型、配置与权益](https://www.jetour.com.cn/vehicles/shanhail7plus/?sec=config)
+
+**全新一代捷途山海 L7 PLUS**：与山海 L7 PLUS 并列回访。新版权益页分别列经济版两年 5 万元免息、智驾版三年 12 万元免息，3,000 元红包列在智驾版权益下。七座订单须核实完整名称与权益分组；分组说明未明确列出该七座全名时标记归属待核。两代页面均列首任车主一年内可用的 699 元桩及安装服务，安装收费边界和能否与免息、红包同享须另核。 [全新一代官方配置与权益](https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/)
