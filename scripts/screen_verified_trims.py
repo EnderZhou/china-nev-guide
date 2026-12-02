@@ -7,8 +7,8 @@ from decimal import Decimal
 
 
 PRICE = re.compile(
-    r"(?P<label>(?:全国)?建议零售价|统一指导价|上市指导价|官方指导价|厂商指导价|市场指导价|"
-    r"指导价|零售价|上市价格|上市价|裸车价|厂商定价)"
+    r"(?P<label>(?:全国)?建议零售价|统一零售价|统一指导价|上市指导价|官方指导价|厂商指导价|市场指导价|"
+    r"指导价|零售价|上市价格|上市价|裸车价|厂商定价|组合选装价|选装价)"
     r"(?:\s*[/／]\s*(?P<header_unit>万元|元)|[（(](?P<paren_unit>万元|元)[）)])?"
     r"\s*[:：]?\s*[¥￥]?\s*"
     r"(?P<amount>\d{1,3}(?:[,，]\d{3})+|\d+(?:\.\d+)?)\s*(?P<unit>万元|万|元)?"
@@ -47,6 +47,8 @@ def screen(rows, budget, seats):
         price = row.get("price", {})
         capacity = row.get("seats", {})
         label = confirmed_price_label(price["excerpt"], price["value"]) if current_evidence(price) else None
+        if label in {"组合选装价", "选装价"}:
+            label = None
         seats_verified = False
         if current_evidence(capacity):
             count = capacity["value"]
@@ -55,17 +57,31 @@ def screen(rows, budget, seats):
                 rf"|(?:\d+\s*门\s*|车身结构\s*[:：]?\s*){count}\s*座",
                 capacity["excerpt"],
             ))
+        total = price.get("value") if label is not None else None
+        base_over_budget = total is not None and total > budget
+        if "required_options" in row and total is not None:
+            options = row["required_options"]
+            if options and all(
+                current_evidence(option)
+                and confirmed_price_label(option["excerpt"], option["value"]) in {"组合选装价", "选装价"}
+                for option in options
+            ):
+                total += sum(option["value"] for option in options)
+            else:
+                total = None
         candidate = dict(row)
+        if "required_options" in row and total is not None:
+            candidate["configured_price"] = total
         if label is not None:
             candidate["price_label"] = label
-        if (label is not None and price["value"] > budget) or (seats_verified and count != seats):
+        if base_over_budget or (total is not None and total > budget) or (seats_verified and count != seats):
             bucket = "excluded"
-        elif label is None or not seats_verified:
+        elif total is None or not seats_verified:
             bucket = "pending"
         else:
             bucket = "eligible"
-        if label is not None and bucket != "pending":
-            candidate["budget_remaining"] = budget - price["value"]
+        if total is not None and bucket != "pending":
+            candidate["budget_remaining"] = budget - total
         result[bucket].append(candidate)
     return result
 

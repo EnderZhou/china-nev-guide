@@ -81,6 +81,46 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats",
                                   "over_limit_seats_unknown", "four_seats_price_unknown"])
 
+    def test_workbuddy_archives_include_required_options_in_budget(self):
+        release = ROOT / "packages" / ("v" + VERSION)
+        evidence = {"kind": "current_official_body", "url": "https://example.com"}
+        option = dict(evidence, value=1500, excerpt="组合选装价1500元")
+        trims = [
+            {
+                "trim": name,
+                "price": dict(evidence, value=price, excerpt=f"官方指导价 {price} 元"),
+                "seats": dict(evidence, value=5, excerpt="座位数（个）5"),
+                "required_options": options,
+            }
+            for name, price, options in (
+                ("305", 59_900, [option]),
+                ("405", 69_900, [option]),
+                ("unknown_option", 59_900, []),
+                ("unverified_option", 59_900, [dict(option, kind="history")]),
+            )
+        ]
+        for suffix, prefix in (
+            ("-workbuddy-skill.zip", ""),
+            ("-workbuddy.zip", f"skills/{SKILL}/"),
+        ):
+            with self.subTest(archive=suffix), TemporaryDirectory() as directory:
+                with ZipFile(release / (SKILL + suffix)) as archive:
+                    script = archive.extract(prefix + "scripts/screen_verified_trims.py", directory)
+                input_path = Path(directory) / "input.json"
+                input_path.write_text(
+                    json.dumps({"budget": 70_000, "seats": 5, "trims": trims}), encoding="utf-8"
+                )
+                output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
+                self.assertEqual(
+                    [(row["trim"], row["configured_price"], row["budget_remaining"]) for row in output["eligible"]],
+                    [("305", 61_400, 8_600)],
+                )
+                self.assertEqual(
+                    [(row["trim"], row["configured_price"], row["budget_remaining"]) for row in output["excluded"]],
+                    [("405", 71_400, -1_400)],
+                )
+                self.assertEqual([row["trim"] for row in output["pending"]], ["unknown_option", "unverified_option"])
+
     def test_build_rejects_missing_file_or_section(self):
         target = {"reference.md": "## 分期比较".encode("utf-8")}
         check_reference_links(dict(target, **{"SKILL.md": "[报价](reference.md#分期比较)".encode("utf-8")}))
