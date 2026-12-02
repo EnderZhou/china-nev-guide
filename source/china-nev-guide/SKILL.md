@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车导购。用户点名车系、单个版型或进行跨品牌比较，询问起售价、订单、套装、选装、充电、续航、权益或分期时使用，例如小米 YU7 GT 赛道套装、标准版快充、小鹏 MONA L03 版型比较。每次实时核对车企官网。
 license: MIT
 metadata:
-  version: "0.7.110"
+  version: "0.7.112"
   language: zh-CN
 ---
 
@@ -53,11 +53,11 @@ metadata:
 
 问小米 SU7 轮胎或续航时，正常渲染[小米官方配置](https://www.xiaomiev.com/xiaomi/car-config)。逐列核对 SU7、Pro 和 Max 的轮胎可选符号、颜色限制及脚注 CLTC 读数，沿用版型与轮胎组合计算差值。选装费用按实际配置订单核对。米型长续航轮毂须核车色组合，即使车色与轮毂分别可选也应检查脚注限制。
 
-问奇瑞全新 QQ3 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)中对应版型。限时一口价与指导价分别标注；影像为限时赠送且未核实当前订单资格时，保留为候补。权益分别回访[全新 QQ3](https://qq.chery.cn/vehicles/newqq3/)和[摩登版](https://qq.chery.cn/vehicles/qq3modern/)。原厂桩开票截止仅用于桩礼，安装另计；赠影像、泊车、价格、金融各查自身期限。摩登版增购与置换不同享。
+问奇瑞全新 QQ3 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)中对应版型。限时一口价与指导价分别标注；影像为限时赠送且未核实当前订单资格时，保留为候补。只对照题目所问版型。厂家配置表把热爱版影像标为限时赠送时，活动结束后是否随车、能否付费加装以及交付方式，均须单独核实，缺当期条款写待核。门店促销日期仅适用于该门店。权益分别回访[全新 QQ3](https://qq.chery.cn/vehicles/newqq3/)和[摩登版](https://qq.chery.cn/vehicles/qq3modern/)。原厂桩开票截止仅用于桩礼，安装另计；赠影像、泊车、价格、金融各查自身期限。摩登版增购与置换不同享。
 
 问 MG 4X 车色或预算时，回访[名爵逐版配置数据](https://www.saicmg.com/data/carconfig-mg4x.json)，按版型逐列核对指导价与外观颜色，保留限时免费字样。只有订单明确活动期限与适用条件时才确认实际免费，起止日期和库存可用性不得从配置符号推断。
 
-问全新海狮05的充电权益时，分别回访[EV 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048)和[DM-i 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049)中相关商品。家充为家庭安装权益，公共闪充按指定充电桩使用。逐版核对排除条款和安装条件，明确排除的版型即使价格符合也不能满足免费安装的硬条件。
+问全新海狮05的充电权益时，分别回访[EV 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048)和[DM-i 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049)中相关商品。家充为家庭安装权益，公共闪充按指定充电桩使用。逐版核对排除条款和安装条件，明确排除的版型即使价格符合也不能满足免费安装的硬条件。 用户将免费家充列为硬条件时，分别判断公开裸车价、开票窗口和安装资格。领航版若符合前两项但车位安装资格未确认，首句、表格和结尾均写「裸车列价在预算内，满足安装条件方可享」，整车筛选为有条件候选。裸车余额只用于车价和选装对照。
 
 报每个版型的预算差额时，先将本轮预算和该行核实的车价转换为整数元，用计算工具逐行求「预算减车价」。正数写余额，零写刚好，负数取绝对值写超额。正文或表格保留该行完整元数算式，开头、表格和结尾的金额均来自同一结果。工具不可用时直接复算同一行的两个金额，并用加法反验。
 
