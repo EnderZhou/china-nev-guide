@@ -1613,3 +1613,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **凯迪拉克凯威德（第 595 名，13 辆）**：通用上市公告列 46.88 万元起，并有特定增换购礼遇。与凯雷德 ESCALADE IQ 分开；按中国同版确认充电、辅助驾驶、座位和选装，现行首购优惠、增换购资格及分期另查品牌订单。 [通用中国上市公告](https://www.gm.com.cn/zh/home/newsroom.detail.html/Pages/news/cn/zh/2026/april/0422-cadillac.html)
 
 - **名爵 MG ES5（第 598 名，12 辆）**：上汽国内历史公告确认纯电后驱 SUV。区分国内 ES5 与海外市场规格及新车型 ERA 5X；当前同版查 CLTC、配置、可订、库存生产日期与金融，历史改价及活动不直接用于当前报价。 [上汽国内上市公告](https://www.saicmotor.com/m/xwzx/xwk/2024/60231.shtml) · [上汽新车型公告](https://www.saicmotor.com/m/xwzx/xwk/2026/65891.shtml)
+
+
+- **智己 L7（第 599 名，11 辆）**：厂家配置器提供外观和轮辋选配，部分颜色标有历史限时价。公务版有独立官方入口，不能延用零售配置与购车政策。按消费者拟订车辆确认具体版型、软件权益、选装和金融。 [智己 L7 配置器](https://www.immotors.com/website/vehicle_config/l7?miniShareInfo=vehicleConfigL7&notNeedLogin=true) · [公务版入口](https://www.immotors.com/website/official_info)
+
+- **吉利银河翼真 L380（第 600 名，11 辆）**：中国配置器列五版起价，570 km 卓越 299,900 元起，805 km 典藏四驱 599,900 元起。按同版确认核载、排数和升级包，海外车队页的八座描述不能支持国内全系八座。当前选装价格、接单及金融按目标订单核。 [吉利国内配置器](https://matrix.geely.com/mall-design/overview/1897874387891638273) · [吉利国内逐版表](https://www.geely.com/-/media/project/web-portal/parallel-car/1380/geely-galaxy-yizhen-l380-specification-table.pdf#page=1)
+
+- **宝马 iX3（第 603 名，10 辆）**：先核是旧款库存还是新世代 iX3。中国官网已给新世代独立入口，按所问年款匹配电压平台、充电、续航及软件。官网金融页面区分汽车贷款和融资租赁，逐笔检查申请、意向金、确认订单和交付期限，避免把旧款报价或预订条件用于当前订单。 [BMW 中国新世代车型](https://www.bmw.com.cn/zh/all-models/bmw-i/ix3/2026/inspire.html) · [BMW 中国车型及金融入口](https://www.bmw.com.cn/content/dam/bmw/marketCN/bmw_com_cn/model-finder/index.html)
