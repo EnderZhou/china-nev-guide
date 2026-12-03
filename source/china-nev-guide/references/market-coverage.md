@@ -1257,3 +1257,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **江铃易至 EV2（第 356 名，528 辆）**：江铃集团新能源国内主站分别展示 EV2PLUS 和 EV2PLUS+；两张官方车型页均展示五门四座和 201 km，品牌历史另列原 EV2 上市与 PLUS+ 焕新。核购车条件时先匹配国内同款配置表，固定五人不能以五门当五座。充电方式、倒车影像、选装和当前首购价格、质保及分期按具体订单查，不用出口版参数贴补。 [EV2PLUS 厂家页](https://com.jmev.com/detail/kylinPlus/) · [EV2PLUS+ 厂家页](https://www.jmev.com/detail/kylinPlus2/) · [江铃国内配置入口](https://com.jmev.com/parameter/)
 
 - **广汽传祺向往 M8（第 358 名，516 辆）**：厂家分别列 2026 款向往 M8 PHEV 309,900–389,900 元、2025 款向往 M8 329,900–409,900 元、向往 M8 宗师 PHEV 269,900–289,900 元指导价。另有鸿蒙座舱版、PHEV L 和燃油 M8 独立入口。问华为辅助驾驶时按同版核是否有激光雷达及具体能力，不能仅凭鸿蒙座舱推断；座位、二排按摩、后排屏、选装净价、权益与首购分期以当期同版订单为准。 [2026 款官方配置入口](https://www.gacmotor.com/2026m8_new/) · [2025 款官方车型页](https://www.gacmotor.com/2025m8_new/) · [宗师 PHEV 官方车型页](https://www.gacmotor.com/2025m8zs_new/)
+
+
+- **比亚迪唐（第 359 名，499 辆）**：榜单简称先与订单车型匹配。比亚迪王朝分别保留 2025 款唐 DM-i 与大唐 EV 独立入口，唐 L 也有独立发布记录。大唐 EV 官网页展示 2+2+3 七座及最高 950 km 纯电续航，具体适用版型和充电条件须在大唐配置表回查，不能套给唐 DM-i 或唐 L。座椅、智驾、选装、权益及首购分期按当前王朝订单。 [唐 DM-i 官方车型页](https://prod2.byd.com/cn/dynasty-home/models/tang/2025tang-dm-i) · [大唐 EV 厂家车型页](https://www.byd.com/cn/dynasty-home/models/tang/da-tang-ev) · [唐 L 官方历史发布](https://www.byd.com/cn/news/2025/detail567)
+
+- **比亚迪海豹 07（第 361 名，486 辆）**：比亚迪海洋网分别提供 2026 款 DM-i 插混和 07 EV 纯电页面。DM-i 厂家页面展示 139,800–195,800 元；EV 车型页展示 CLTC 纯电 705 km、第二代刀片电池及闪充，不能把该宣传续航和配置当成 DM-i 或 EV 全系参数。问云辇、快充、外放电或座舱选装时按同动力具名版型的参数对比；优惠、首购分期和实际月供按当期海洋官方订单。 [海豹 07 DM-i 厂家车型页](https://prod2.byd.com/cn/ocean-home/models/haibao/haibao-07-dm-i) · [海豹 07 EV 厂家车型页](https://www.byd.com/cn/ocean-home/models/haibao/haibao-07-EV)
