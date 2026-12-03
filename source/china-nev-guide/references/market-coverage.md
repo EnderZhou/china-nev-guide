@@ -1680,3 +1680,5 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **吉利银河 A7 EV（第 159 名，2,804 辆）**：纯电配置器列 550 km 尊享 99,800 元起、臻享 106,800 元起。前排通风加热、16 扬音响等按具名 EV 版型核实；不沿用 A7 EM 的优惠、配置和贷款。 [A7 EV 官方配置器](https://matrix.geely.com/mall-design/overview/2046777534549168130)
 
 - **比亚迪秦 L（第 197 名，2,105 辆）**：榜单行未区分动力。厂家有 2026 款 DM-i 页面及秦 L EV 试驾入口；EV 路径曾显示 DM-i 正文，核对正文、具名版型和订单一致后才引用。试驾可选不能证明当前可订，秦 MAX EV 的闪充、金融和置换权益也不能用于秦 L。 [秦 L DM-i 厂家页](https://www.byd.com/cn/dynasty-home/models/qin/26-qin-l-dm-i.html) · [秦 L EV 试驾入口](https://www.byd.com/cn/test-driver?car_id=201&car_name=%E7%A7%A6L+EV&snw=2)
+
+- **长城欧拉好猫（第 195 名，2,108 辆）**：欧拉官网列 2027 款好猫订购入口，首页列好猫建议零售价 69,800 元起。手册目录分列 2027 款、2025 款经典型／豪华型／尊荣型和好猫 GT 木兰版。2025 款 GT 配置表的 1,000 元大扭矩电机选装仅用于其对应版型；2027 款实际续航、选装、车价及金融须重新打开同版订单核对。 [欧拉官网](https://www.oraev.com/) · [厂家手册](https://www.oraev.com/modelmanual.html) · [2025 款 GT 配置表](https://www.oraev.com/configure/haomaogt/)
