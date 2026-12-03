@@ -1606,3 +1606,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **领克 09 EM-P（第 589 名，19 辆）**：中国官网有四驱 MAX 独立入口。与 09 MHEV 按动力和年款分开；配件商城出现六／七座脚垫只说明配件适配，车辆核载及版本接单以当前配置和订单核查。 [领克 09 EM-P 四驱 MAX](https://www.lynkco.com.cn/cars/2509emp)
 
 - **一汽-大众 ID.4 CROZZ（第 592 名，16 辆）**：从一汽-大众目录和大众中国车型页定位，区分上汽大众 ID.4 X 与海外 ID.4。按中国同版核电池、CLTC、座舱配置及当前现车；海外碰撞成绩按官网所注测试车型引用。 [一汽-大众目录](https://www.faw-vw.com/) · [大众中国车型页](https://www.vw.com.cn/BrandCarModel.html?source=ID4CROZZ)
+
+
+- **别克微蓝 VELITE 6 纯电动（第 594 名，13 辆）**：通用不同年份发布资料均曾列 518 km，但电池容量数据不同，须按车辆年款和版型核续航、充电及质保。区分微蓝 6 插混与纯电、库存与当前厂家接单，历史补贴后售价仅供追溯。 [通用历史车型发布](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2021/Nov/1125-buick.html) · [通用中国 2023 年报告](https://www.gm.com.cn/dld/content/Pages/news/cn/zh/2024/jun/0605-gm/jcr%3Acontent/rightpar/sectioncontainer/par/download/file.res/2023%E9%80%9A%E7%94%A8%E6%B1%BD%E8%BD%A6%E4%B8%AD%E5%9B%BD%E5%8F%AF%E6%8C%81%E7%BB%AD%E5%8F%91%E5%B1%95%E6%8A%A5%E5%91%8A.pdf#page=7)
+
+- **凯迪拉克凯威德（第 595 名，13 辆）**：通用上市公告列 46.88 万元起，并有特定增换购礼遇。与凯雷德 ESCALADE IQ 分开；按中国同版确认充电、辅助驾驶、座位和选装，现行首购优惠、增换购资格及分期另查品牌订单。 [通用中国上市公告](https://www.gm.com.cn/zh/home/newsroom.detail.html/Pages/news/cn/zh/2026/april/0422-cadillac.html)
+
+- **名爵 MG ES5（第 598 名，12 辆）**：上汽国内历史公告确认纯电后驱 SUV。区分国内 ES5 与海外市场规格及新车型 ERA 5X；当前同版查 CLTC、配置、可订、库存生产日期与金融，历史改价及活动不直接用于当前报价。 [上汽国内上市公告](https://www.saicmotor.com/m/xwzx/xwk/2024/60231.shtml) · [上汽新车型公告](https://www.saicmotor.com/m/xwzx/xwk/2026/65891.shtml)
