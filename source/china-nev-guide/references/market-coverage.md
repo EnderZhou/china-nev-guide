@@ -1522,3 +1522,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **江淮瑞风 RF8 PHEV（第 532 名，65 辆）**：厂家分别列燃油和插混；2024 年鸿蒙版发布时 PHEV 旗舰 259,900 元，燃油旗舰 209,900 元。厂家配置表另列六座布局 8,080 元、超长续航 25,800 元等选装价，能否同选、是否适用当前悦享版或鸿蒙版及优惠须按当期订单核实。 [瑞风车型目录](https://refine.jac.com.cn/procenter/) · [厂家逐版配置](https://refine.jac.com.cn/r/cms/ruifeng/ruifeng/rf8/site/m/peizhi-m.html) · [鸿蒙版上市记录](https://refine.jac.com.cn/xwzx/20240426/5511.html)
 
 - **蓝电 E5（第 533 名，64 辆）**：蓝电官网分别列 E5、E5 PLUS 及先享版、第三代车型。普通 E5 车型页的 100 km 为 NEDC 纯电，1,150 km 为 WLTC 满油满电综合；不可套给 PLUS。按当前具名版核五或七座、充电、车色与选装，首购分期和置换条件分别查。 [蓝电 E5 车型页](https://www.landian.com.cn/product/?id=E5) · [蓝电车型目录](https://www.landian.com.cn/)
+
+
+- **宝马 iX1（第 534 名，63 辆）**：BMW 中国配置页注明适用于 2026 年 5 月及以后生产车辆，续航按 CLTC。问库存时先确认生产月和 eDrive／xDrive 具名版，逐项核对套装、轮胎及辅助驾驶，避免用新生产批次的配置保证旧车。车型基础价、选装价与当期首购金融分别核对。 [BMW 中国配置](https://www.bmw.com.cn/zh/all-models/bmw-i/ix1/2023/specsheet.html)
+
+- **红旗 HS7 PHEV（第 535 名，62 辆）**：2024 年车展报道的 315,800 元起为当时上市口径。购车先从红旗官方入口核同年款的改款或纪念版、两驱或四驱、六座或七座及纯电工况，当前可订、选装、金融和地区权益逐项确认。不能将燃油 HS7 的价格或媒体的异地优惠给当前插混订单。 [红旗官方入口](https://hongqi.faw.cn/) · [历史上市报道](https://auto.cri.cn/chinanews/20240903/c7eae3c7-dd2c-1cb0-5b22-bbb7c8463431.html)
+
+- **上汽大通 G50 插电混动（第 536 名，61 辆）**：厂家车型页有独立 G50 混动入口，展示 139,800 元；臻享版另有官方表，列 198,900 元、七座、CLTC 纯电 115 km、WLTC 纯电 101 km。按具体在售版核座位与开门方式、充电和选装，燃油 G50 或 G50 PLUS 的起价应分开，首购与分期按当期订单。 [G50 混动车型页](https://www.saicmaxus.com/car/g50phev.shtml) · [臻享版配置](https://www.saicmaxus.com/uploads/month_202604/files/5fcc172949afc796e3b439a43a146abb.pdf)
