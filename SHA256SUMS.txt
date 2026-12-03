@@ -2642,3 +2642,6 @@ e7a732f2f3dc4e83da5a8e150e2e472b4fa8d8ed1ed1e25e1c5b4c9c87d30824  packages/v0.7.
 13892cdc96ed5c5d3ff641396e8f770a6a1c9a494fd9766e41c79649f3a7056a  packages/v0.7.307/china-nev-guide-workbuddy-skill.zip
 54abc6e8a088495fa57fc00368c2da33128025b91e43926bd3f30a499bfbda3f  packages/v0.7.307/china-nev-guide-workbuddy.zip
 1cff15faf09a3996e9916792087932262fccbc5bc01fa404d36a0f65199fbd1e  packages/v0.7.307/china-nev-guide.zip
+c48fed8c9a436dd96d35b73a6e89c8cd11bcf700eb1127e0b0980e81a17f21b6  packages/v0.7.308/china-nev-guide-workbuddy-skill.zip
+04f4562ad061be9b7e80346313424e0a4375851d1f4bb6ddf4c11b5b8b1b6754  packages/v0.7.308/china-nev-guide-workbuddy.zip
+d041798271aa31d6fc9a41104b2b40428d38b5b3d29217eb8a068f53eed77563  packages/v0.7.308/china-nev-guide.zip
