@@ -605,6 +605,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - 当前能否下单、选装净价与金融方案查同版订单。预约页中的贴息举例以 610 Ultra SE 的特定融资条件为基准，不能套用到同价对比的两个版本。先核活动是否有效，再按所选版型读批准金额、期限、费用与逐期还款。 [小鹏 M03 车型页](https://www.xiaopeng.com/m03_2026.html) · [官方预约与权益入口](https://www.xiaopeng.com/appointment.html?carType=m03)
 
 - 华境 S（第 69 名，7,507 辆）：2026-12-02 五菱官网配置表列十款插混，其中两款鸿蒙+ 五座为 235 km 四驱尊享与 255 km 尊享，指导价均未列出。六座版按 235 km 四驱尊享、255 km 尊享、255 km 臻享、200 km 悦享顺序，鸿蒙+ 版指导价为 20.68、18.88、17.88、16.28 万元，普通版为 20.38、18.58、17.58、15.98 万元。同名六座对照的指导价均相差 3,000 元，五座价格和新旧版当前能否下单须查订单。 [五菱官方逐版配置](https://www.wuling.com/carDetail?id=325)
+
+  2026-12-03 厂家逐版索引显示六座 255 km 乾崑尊享鸿蒙+ 支持外接拓展屏，普通乾崑尊享版该行标无。脚注注明仅为车机协议，需自备安卓平板。两款均列 ADS 5 Pro，City LCC Plus 标为选装订阅，费用及活动按同版订单核。需在当次取得配置正文才确认交付内容，不能仅凭 3,000 元指导价差判断买到一块屏或已付软件费用。 [厂商逐版配置](https://www.wuling.com/carDetail?id=325)
 - 五座后备箱官方表列 1,200–2,387 L，六座列 423–1,268 L。六人出行先排除五座；问满员装载时先核对后排座椅立起的测量口径，不用范围上限。回访同站配置表与品牌下订入口，避免把另一个官方域名仅列四款的旧表当作完整最新阵容。报价要确认座位数、鸿蒙+ 标识、置换资格及生效时间；贷款期限、额度、手续费和逐期还款在取得当期书面方案前保留待核。 [五菱官方逐版配置](https://www.wuling.com/carDetail?id=325) · [华境品牌页](https://www.sgmw.com.cn/huajing) · [上汽通用五菱另一域名配置入口](https://www.sgmw.com.cn/carDetail?id=325)
 
 - firefly 萤火虫（第 68 名，7,635 辆）：先打开车型页的配置表和订购器，分别核对自在版、发光版及限量特别版，以及电池规格、买断或 BaaS 电池租用、当期购车权益与实际可订状态。2026-12-02 公开网页文本未返回配置表和订购器的完整内容。 [车型页](https://www.firefly.com.cn/firefly) · [官方配置表](https://car-configuration.firefly.com.cn/fyConfigList?carType=FFY&is_nav_show=false&scene=office) · [官方订购器](https://car-order-web.firefly.com.cn/configurator/pages/configurator/index?is_nav_show=false&model_code=FFY&source=liaojiexiangqing&wv=lg)
