@@ -1620,3 +1620,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **吉利银河翼真 L380（第 600 名，11 辆）**：中国配置器列五版起价，570 km 卓越 299,900 元起，805 km 典藏四驱 599,900 元起。按同版确认核载、排数和升级包，海外车队页的八座描述不能支持国内全系八座。当前选装价格、接单及金融按目标订单核。 [吉利国内配置器](https://matrix.geely.com/mall-design/overview/1897874387891638273) · [吉利国内逐版表](https://www.geely.com/-/media/project/web-portal/parallel-car/1380/geely-galaxy-yizhen-l380-specification-table.pdf#page=1)
 
 - **宝马 iX3（第 603 名，10 辆）**：先核是旧款库存还是新世代 iX3。中国官网已给新世代独立入口，按所问年款匹配电压平台、充电、续航及软件。官网金融页面区分汽车贷款和融资租赁，逐笔检查申请、意向金、确认订单和交付期限，避免把旧款报价或预订条件用于当前订单。 [BMW 中国新世代车型](https://www.bmw.com.cn/zh/all-models/bmw-i/ix3/2026/inspire.html) · [BMW 中国车型及金融入口](https://www.bmw.com.cn/content/dam/bmw/marketCN/bmw_com_cn/model-finder/index.html)
+
+
+- **江淮 QX PHEV（第 604 名，10 辆）**：厂家混合年款配置表列 120 km 献礼版市场指导价 8.99 万，2026 款 120 km 劲享尊贵版 18.69 万。先对齐具名版本与年款，再核同版配置和当前可订，尤其不能把最低指导价和高配拼接。 [江淮厂家逐版配置](https://passengercar.jac.com.cn/jhQXPHEV/) · [江淮乘用车目录](https://passengercar.jac.com.cn/model/)
+
+- **长安启源 E07（第 605 名，10 辆）**：长安三维展厅中混有与 E07 无关的其他品牌描述。只采用可对应 E07 同一动力、年款和具名版型的官方配置，核快充硬件、补能测试条件、后舱功能、现车和金融。亦区分 E07 与 A07。 [长安 E07 展厅](https://www.changan.com.cn/3Dhall/E07/) · [长安中国官网](https://www.changan.com.cn/)
+
+- **沃尔沃 EX90（第 606 名，10 辆）**：沃尔沃中国车型页列不同动力版的 CLTC 预估续航 737／756 km。逐版核对应动力、座椅、配置与快充，再按配置器的实际订单确认报价、选装和金融。EX90 纯电与 XC90 插混是不同车型。 [沃尔沃 EX90 厂家页](https://www.volvocars.com.cn/zh-cn/cars/ex90-electric/) · [官方配置表入口](https://www.volvocars.com.cn/zh-cn/l/specifications/ex90-electric/)
