@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.342
+
+- Add separate official order configurators for Lynk & Co 10 EM-P and 10+.
+
 ## v0.7.341
 
 - 增补 smart 精灵 #1 配置入口和金融费用核验。
