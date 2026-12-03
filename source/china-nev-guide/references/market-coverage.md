@@ -1220,3 +1220,6 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **上汽大众 ID. ERA 9X（第 331 名，646 辆）**：上汽集团资料确认是已上市的六座增程 SUV，1600 km 为综合续航宣传口径，纯电续航须按同版配置核实。32.98 万元起属预售报道。双腔空悬、后轮转向、二排动态零重力及后排娱乐屏须核同版状态和对应选装，不从发布稿推定全系标配。问固定六人时核订单座位，当前售价、权益和首购分期走上汽大众官方购车入口；与 ERA 8X 和 5X 独立核对。 [上汽集团上市记录](https://www.saicmotor.com/m/xwzx/xwk/2026/64321.shtml) · [上汽集团配置报道](https://www.saicmotor.com/chinese/xwzx/mtbd/2026/64333.shtml) · [上汽大众购车指南](https://www.svw-volkswagen.com/indexbuyerguide/)
 
 - **五菱星光 560 新能源（第 332 名，634 辆）**：厂家同页并列燃油、插混和纯电四列。新能源按 125 km 豪华型插混和 500 km 豪华型纯电分别核对，厂家表列 91,800 元和 98,800 元。125 km 为插混纯电里程，1,100 km 为插混综合续航；500 km 为纯电版 CLTC 续航。厂家 1 月上市稿的置换价覆盖多动力版本，属于历史活动。定座位、选装、首购和分期时回访同动力同版订单，勿套用燃油列配置及历史置换价。 [五菱官方逐版配置](https://www.sgmw.com.cn/carDetail?id=316) · [通用中国上市稿](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2026/jan/0115-wuling.html)
+
+
+- **岚图 FREE（第 333 名，632 辆）**：榜单车系名不足以确认具体年款。厂家分别列出 FREE 318 与 FREE+，两页面展示起价分别为 228,900 元与 219,900 元。FREE+ 宣传页展示 318 km 纯电与 1,458 km 综合续航，问具体版型时须回查续航口径、驱动形式及适用配置列。空气悬架、辅助驾驶和舒适配置逐项对照，颜色、选装净价、首购权益及贷款条款按当期官方 App 同版订单核实。 [FREE+ 厂家车型页](https://m.dsmp.voyah.com.cn/free%2B.html) · [FREE+ 厂家配置入口](https://m.dsmp.voyah.com.cn/h97e-config.html) · [FREE 318 厂家车型页](https://m.predsmp.voyah.com.cn/free.html)
