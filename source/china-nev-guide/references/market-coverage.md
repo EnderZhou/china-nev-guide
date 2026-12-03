@@ -1459,3 +1459,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **吉利银河 V900（第 491 名，117 辆）**：官方配置器列 1180 四驱 Pro、1220 四驱 Max、金晖典藏版分别 269,800／289,800／329,800 元起。前两款展示的纯电续航分别为 220／260 km，不能把版本名中的 1180／1220 当纯电续航。页面显示的七座及限时免费项按当前选中的版型和组合核对，切换座位、内饰或套装后重读明细及首购分期。 [吉利银河配置器](https://matrix.geely.com/mall-design/overview/2011309224157696001)
 
 - **广汽丰田铂智 4X（第 492 名，114 辆）**：官网列 615 Air／Pro／Max 建议零售价 179,800／199,800／219,800 元，CLTC 615 km；四驱 560 Max 238,800 元，CLTC 560 km。太阳能充电弯顶和 20 英寸轮毂有单列选装价，是否支持目标版型须查逐版表。区分零售车与 Robotaxi，核当前接单或库存、选装和金融。 [广汽丰田车型页](https://www.gac-toyota.com.cn/vehicle/detail/boz4x) · [官方逐版表](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi4xTable)
+
+
+- **仰望 U8L（第 494 名，111 辆）**：仰望将鼎世版和鼎藏版分别列资料。鼎世版配置表注明自 2026 年 3 月适用，带星号的功能须核 OTA。鼎藏版官网历史闪充礼以 2026 年 9 月 30 日前付定金及非营运等为条件，当前赠送或增换购按最新权益告知书核实。查选装与金融时按具名版、车型订单和书面条款。 [鼎世版配置](https://www.yangwangauto.com/car-detail-u8l.html) · [鼎藏版车型和历史权益](https://www.yangwangauto.com/c-u8-l-dingcang.html)
+
+- **东风风行星海 V9（第 495 名，108 辆）**：东风 2024 年公告的 199,900–279,900 元为当时中国结、青云梯两序列上市区间，2027 款另于 2026 年 6 月发布。查询应按年款、家用或要客版及目标订单区分，逐版核座椅配置、纯电续航、选装和当期首购分期。 [2024 年厂家上市记录](https://www.dfmc.com.cn/news/company/news_20240603_1005.html) · [2027 款厂家上市记录](https://www.dfmc.com.cn/news/company/news_20260608_1140.html) · [风行行业专车](https://www.fxauto.com.cn/index.php/heavyBuyer/specialcar)
+
+- **极狐问道 V9（第 496 名，108 辆）**：有极狐独立车型页。其活动说明要求以权益告知书、极狐 App 或当地经销商为准。查询先按目标动力、具名版和地区核在售，预售报道和新车发布只用于找入口，逐版确认座椅、补能、选装、首购权益和金融，避免将东风星海 V9 的价格或参数套用。 [极狐问道 V9 车型页](https://www.arcfox.com.cn/V9/index.html) · [北汽车型目录](https://www.baicgroup.com.cn/baicgroup/Product/passenger/A160004001Gone1.html)
