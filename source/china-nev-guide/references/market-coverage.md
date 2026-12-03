@@ -1641,3 +1641,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **蔚来 ET7（第 617 名，4 辆）**：蔚来 2024 北京车展公告列当年行政版 428,000 元起。当前接单、库存、买断或 BaaS 方案应按中国大陆具体版型核对。租电月费需与车贷月供分开，比较同一持有期及合同退出条件。境外报价不用于国内订单。 [蔚来厂家发布](https://www.nio.com/en_US/news/beijing-auto-show-2024)
 
 - **凯迪拉克 IQ 锐歌（第 618 名，4 辆）**：通用历史资料列后驱标准续航豪华版 29.77 万元起，锐歌 V 另有 2026 年 39.99 万元、限量 124 台的上市公告。核目标年款、动力和当前配额，避免混用品牌旧目录、普通锐歌及 V 版报价。优惠和金融以当期订单复核。 [普通锐歌厂家公告](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2023/Nov/1117-cadillac.html) · [锐歌 V 厂家公告](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2026/june/0601-cadillac-launches-lyriq-v-in-china.html)
+
+
+- **长安之星 9 EV（第 619 名，3 辆）**：长安维修公开系统有 EV 车型说明书及电池文件。按公告型号和实际用途核乘用或厢式运输、核定座位或载重、充电与电池批次，确认当前销售及营运质保；维修文档更新不能证明新车可订。 [长安厂家技术公告](https://ats.changan.com.cn/jsp/web/news.jsp?noticeId=5608)
+
+- **奥迪 Q4 e-tron（第 620 名，3 辆）**：中国 2025 厂家表列 40 创行版后驱建议零售价 289,900 元，50 quattro 创境曜夜版 332,700 元。报价、四驱与续航要对应同版同年款；实车、选装、权益与分期需查当前订单。 [奥迪中国车型页](https://www.audi.cn/zh/models/e-tron/e-tron/q4_e-tron/q4_etron.html) · [厂家逐版装备价格表](https://www.audi.cn/content/dam/OneWeb/faw_vw/pdf/2025/q4e-tron/Q4_e-tron%E6%8A%98%E9%A1%B5.pdf#page=7)
+
+- **领克 06 EM-P（第 621 名，3 辆）**：核对库存实车是否确为 EM-P，并与 06 Relive 及历史 06 PHEV 分开。厂家旧配置表用于核其对应车型，不能直接映射 EM-P 的电池、续航、辅助驾驶或选装。是否仍有厂家接单、历史库存和金融权益按同版渠道查。 [领克中国官网](https://www.lynkco.com.cn/) · [06 Relive 厂家页](https://www.lynkco.com.cn/zh-CN/Cars/06Remix) · [历史 06 PHEV 厂家表](https://dm30webimages.lynkco.com.cn/LynkCoPortal/Files/Cars/06/0904/06phev.pdf#page=1)
