@@ -57,6 +57,8 @@ class PackageTests(unittest.TestCase):
                     ("wrong_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9.1 万"),
                     ("price_range", 90_000, 5, "current_official_body", "座位数：5", "指导价 9万–12万"),
                     ("price_columns", 56_800, 5, "current_official_body", "座位数：5", "上市价5.68万5.98万6.38万"),
+                    ("baas_quote", 145_000, 5, "current_official_body", "座位数：5", "BaaS租电 官方指导价 145000 元"),
+                    ("rental_suffix", 140_000, 5, "current_official_body", "座位数：5", "官方指导价 140000 元（电池租用）"),
                     ("starting_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9 万起"),
                     ("occupants", 90_000, 5, "current_official_body", "乘员数（人）5", "指导价 9 万"),
                     ("occupant_choices", 90_000, 5, "current_official_body", "乘员数（人）5，6", "指导价 9 万"),
@@ -82,7 +84,7 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual([row["price_label"] for row in output["eligible"]], ["指导价", "上市指导价", "指导价"])
                 self.assertEqual([row["trim"] for row in output["pending"]], [
                     "historical", "snippet", "seatbelt", "mismatch", "wrong_price", "price_range",
-                    "price_columns", "starting_price", "occupant_choices", "seat_choices", "seat_columns", "body_choices", "slash_prices",
+                    "price_columns", "baas_quote", "rental_suffix", "starting_price", "occupant_choices", "seat_choices", "seat_columns", "body_choices", "slash_prices",
                 ])
                 self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats",
                                   "over_limit_seats_unknown", "four_seats_price_unknown"])
