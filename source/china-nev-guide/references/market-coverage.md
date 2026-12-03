@@ -1648,3 +1648,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **奥迪 Q4 e-tron（第 620 名，3 辆）**：中国 2025 厂家表列 40 创行版后驱建议零售价 289,900 元，50 quattro 创境曜夜版 332,700 元。报价、四驱与续航要对应同版同年款；实车、选装、权益与分期需查当前订单。 [奥迪中国车型页](https://www.audi.cn/zh/models/e-tron/e-tron/q4_e-tron/q4_etron.html) · [厂家逐版装备价格表](https://www.audi.cn/content/dam/OneWeb/faw_vw/pdf/2025/q4e-tron/Q4_e-tron%E6%8A%98%E9%A1%B5.pdf#page=7)
 
 - **领克 06 EM-P（第 621 名，3 辆）**：核对库存实车是否确为 EM-P，并与 06 Relive 及历史 06 PHEV 分开。厂家旧配置表用于核其对应车型，不能直接映射 EM-P 的电池、续航、辅助驾驶或选装。是否仍有厂家接单、历史库存和金融权益按同版渠道查。 [领克中国官网](https://www.lynkco.com.cn/) · [06 Relive 厂家页](https://www.lynkco.com.cn/zh-CN/Cars/06Remix) · [历史 06 PHEV 厂家表](https://dm30webimages.lynkco.com.cn/LynkCoPortal/Files/Cars/06/0904/06phev.pdf#page=1)
+
+
+- **名爵 MG Cyberster（第 624 名，2 辆）**：上汽公布 2026 款三版售价 31.98–35.98 万元；另有面向传奇四驱版车主的限量高定服务。按当前具名版型核驱动、车篷、选装及高定资格，首任非营运质保、充电桩和金融均查现行订单条款。 [上汽 2026 款上市](https://www.saicmotor.com/chinese/xwzx/xwk/2025/62023.shtml) · [高定服务公告](https://www.saicmotor.com/m/xwzx/xwk/2026/65891.shtml)
+
+- **沃尔沃 ES90（第 628 名，2 辆）**：中国官网列 2027 款 Plus 38.99 万元起、Ultra 45.99 万元起，后驱长续航／双电机四驱高性能的 CLTC 初步数据为 777／848 km。按配置核价格和动力的实际组合，38.99 万参考价不能直接套给四驱；车色、轮毂、成交及金融以同版订单复核。 [沃尔沃 ES90 中国车型页](https://www.volvocars.com.cn/zh-cn/cars/es90-electric/) · [中国配置器](https://www.volvocars.com.cn/zh-cn/build/)
+
+- **比亚迪 M9（第 629 名，2 辆）**：比亚迪厂家资料可确认墨西哥和越南市场有 M9 名称。境外参数、价格和金融只适用于对应地区；销量索引行不能证明国内有同名新车接单，国内销售名称、对应关系与订单另查。 [比亚迪墨西哥配置表](https://www.byd.com/material/byd-site/mx/technical-sheet-flyer/junio-2025/Flyer-BYD-M9-ES-MX-20250619.pdf#page=2) · [比亚迪越南车书](https://www.byd.com/material/__CN/byd-site/vn/product/m9/Leaflet%20BYD%20M9%20DM-i.pdf#page=2)
