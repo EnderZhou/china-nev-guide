@@ -786,6 +786,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **东风风神 L8Y**：使用厂家车型与配置页的车型编号 40，核对表头及当期指导价。L8、L8+、L9 分开查证，避免将其他动力车型的参数或购车权益套用到 L8Y。 [L8Y 车型页](https://www.dfpv.com.cn/carlist.html?model_id=40) · [L8Y 配置表](https://www.dfpv.com.cn/configTable.html?model_id=40)
 - **腾势 Z9GT（第 157 名，2,861 辆）**：2026-12-03 直读新版官网目录，全新纯电商品 32 列 269,800 元起，全新插混商品 31 列 309,800 元起，均为车系展示起价。逐版参数页面的静态提取未取得配置正文，按对应商品复核同版价格、充电、选装、权益及金融。旧 630 四驱 Pro 参数和首发价仅作历史对照，Z9 轿车也另查。 [纯电订购](https://www.denza.com/cn2_0/large-order?goods_id=32) · [插混订购](https://www.denza.com/cn2_0/large-order?goods_id=31) · [官方配置目录](https://www.denza.com/cn2_0/care-compare)
 
+  2026-12-03 直读全新 Z9GT 车型页内嵌权益，所见活动窗口为 11 月 1–30 日。该组曾列 6,000 元保险补贴及锁单超过 30 天按延期天数送闪充。12 月新单须查更新条款；用户拿 11 月已锁定订单来问时，核原单权益和认定日期。 [全新 Z9GT 官方车型与权益](https://www.denza.com/cn2_0/product-detail/26-z9gt.html)
+
 ### 全国零售榜第 161–180 名
 
 2026-12-02 查阅工程学会 2026 年 10 月全国零售榜第九页。保留新能源标记车系的全品类原始位次，按此排序回访厂家目录、具名配置与现行订单。 [第九页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=9&page_size=20)
