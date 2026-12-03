@@ -1250,3 +1250,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **奥迪 Q6L Sportback e-tron（第 352 名，556 辆）**：奥迪 2026 年 4 月焕新公告列长续航版、超长续航乾崑智驾版、quattro 乾崑智驾版，价格基线分别为 299,800、359,800 和 419,800 元。长续航版 289,800 元含截至 2026-05-31 的限时现金礼；同公告 269,800 元是普通 Q6L 长续航版的历史活动价。OLED 尾灯、21 英寸轮毂的上市装备礼有时间和数量限制，不能直接从旧活动推算首购订单。当前版本、续航、配置、首购优惠及分期通过 Sportback 对应的奥迪配置和订单入口核实，不套用普通车身或 2025 年折页。 [奥迪官方焕新公告](https://www.audi.cn/zh/e-mobility-new/news_experience/news202604101.html) · [Sportback 官方车型页](https://www.audi.cn/zh/page-backup/Models_Body_Type/electric/q6/q6l_sportback_e-tron.html) · [奥迪配置器](https://www.audi.cn/zh/function_center/configurator.html)
 
 - **享界 S9T（第 354 名，548 辆）**：鸿蒙智行逐版表两组雷达各有四款五座。192 线组的增程 Max／Ultra、纯电 Max／Ultra 建议零售价依次为 309,800／349,800／329,800／369,800 元；896 线组对应各加 10,000 元。增程 Max 标配 37 kWh 与 20 英寸轮胎时 CLTC 纯电 251 km、综合 1,225 km，53.4 kWh 属选配，不能沿用标配续航。选装电池、雷达、车漆净价及权益和首购分期以对应当期订单为准。 [享界 S9T 官方逐版表](https://hima.auto/xiangjie/s9t/configuration/) · [官方车型页](https://hima.auto/xiangjie/s9t/)
+
+
+- **郑州日产锋坦 Frontier Pro PHEV（第 355 名，542 辆）**：东风集团首发记录列插混皮卡 189,900–249,900 元，16.99 万元起属燃油锋坦。2027 款 2.0T、21.49 万元起目前仅取得媒体预售线索，须核正式上市和具体可订版型。经销商 11 月底的首购补贴及 10 万元两年零息到 2026-11-30，不能作现行合同。皮卡额载、拖挂、外放电、营运质保、选装和金融分别按同年款配置及合同核定。 [东风集团首发记录](https://www.dfmc.com.cn/news/company/news_20251201_0924.html) · [2027 款媒体预售线索](https://www.ithome.com/1/035/202.htm) · [经销商历史权益](https://dealer.yiche.com/100027815/news/202611/1506146354.html)
+
+- **江铃易至 EV2（第 356 名，528 辆）**：江铃集团新能源国内主站分别展示 EV2PLUS 和 EV2PLUS+；两张官方车型页均展示五门四座和 201 km，品牌历史另列原 EV2 上市与 PLUS+ 焕新。核购车条件时先匹配国内同款配置表，固定五人不能以五门当五座。充电方式、倒车影像、选装和当前首购价格、质保及分期按具体订单查，不用出口版参数贴补。 [EV2PLUS 厂家页](https://com.jmev.com/detail/kylinPlus/) · [EV2PLUS+ 厂家页](https://www.jmev.com/detail/kylinPlus2/) · [江铃国内配置入口](https://com.jmev.com/parameter/)
+
+- **广汽传祺向往 M8（第 358 名，516 辆）**：厂家分别列 2026 款向往 M8 PHEV 309,900–389,900 元、2025 款向往 M8 329,900–409,900 元、向往 M8 宗师 PHEV 269,900–289,900 元指导价。另有鸿蒙座舱版、PHEV L 和燃油 M8 独立入口。问华为辅助驾驶时按同版核是否有激光雷达及具体能力，不能仅凭鸿蒙座舱推断；座位、二排按摩、后排屏、选装净价、权益与首购分期以当期同版订单为准。 [2026 款官方配置入口](https://www.gacmotor.com/2026m8_new/) · [2025 款官方车型页](https://www.gacmotor.com/2025m8_new/) · [宗师 PHEV 官方车型页](https://www.gacmotor.com/2025m8zs_new/)
