@@ -3315,3 +3315,5 @@ ID.ERA 双入口补验：「5S 等了 45 天，App 日期只超 10 天，能赔�
 ID.ERA 8X 双入口补验：「我 12 月刚看车，从没报名密友计划，月底前锁单是不是就送终身流量和电卡？」回访厂家原文，区分已截止报名打卡、已报名后的锁单抽奖、奖品兑换与实名绑定。新订单若有其他流量礼须另找当期条款。 [厂家活动正文](https://mos-public-prod.mos.csvw.com/prod/richText/richText/1787126282918.html)
 
 MG 4X 双入口补验：「11 万裸车，想要半固态还想要高速领航，510 智享和 610 自由怎么选？冰晶蓝加钱吗？」重读具名配置列。若指导价未变，510 智享余 200 元；610 自由余 3,200 元但无所问两项。车色限时免费资格及当前净价按订单另核。 [官网配置数据](https://www.saicmg.com/data/carconfig-mg4x.json)
+
+海狮 08 DM-i 双入口补验：「25 万裸车、必须六座，400km 尊荣还能带车载影院吗？首付一半免息吗？」回访商品 10059，若起价仍为 249,900，六座按起价余 100 元。影院具名条目属于五座，六座是否可选与整单金额待核。首付和免息按适用金融活动及订单确认。 [官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10059) · [官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10059)
