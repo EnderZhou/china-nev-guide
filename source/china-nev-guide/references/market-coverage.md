@@ -1501,3 +1501,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **星途 ET5（第 521 名，75 辆）**：厂家表列 210 舒享与 210 激光雷达智尊 144,900／164,900 元，表头合列统一零售价与预售，当前实付须核同版订单。两款 CLTC 纯电 210 km、综合 1,310 km，WLTC 纯电 165 km、综合 1,145 km。查奢享豪华包的适用版、净价、实际交付及首购分期，星途 ET5 与星纪元 ET 分开。 [星途 ET5 配置](https://www.exeedcars.com/xt/enjoyTime5/config/)
 
 - **上汽大众途观 L 插电混动（第 522 名，74 辆）**：厂家保留大客户专享入口与维修说明。大客户入口不能单独证明个人零售接单或现车。按同一订单确认销售渠道、具体年款、动力与牌照状态，分开查上汽大众燃油途观和一汽-大众探岳 L PHEV。选装、首购权益及贷款由当期书面订单确认。 [上汽大众大客户车型页](https://m.svw-volkswagen.com/tiguanlphev/) · [官方使用维护说明](https://techcare.svw-volkswagen.com/pdf-1/sywh/0919/%E9%80%94%E8%A7%82L%E6%8F%92%E7%94%B5%E6%B7%B7%E5%8A%A8%20%E4%BD%BF%E7%94%A8%E7%BB%B4%E6%8A%A4%E8%AF%B4%E6%98%8E%E4%B9%A6-202209.pdf)
+
+
+- **蔚来 ET9（第 523 名，74 辆）**：蔚来 2025 广州车展公告列地平线特别版整车购买 818,000 元起、BaaS 710,000 元起，官方配置另列电池月租 1,128 元起。比较时按当前同版订单区分车款、电池租金、可选订阅、金融利息与提前退出条件，起价不能直接承诺给指定颜色或当期订单。 [蔚来发布记录](https://www.nio.com/news/20251121001) · [蔚来配置器](https://config-front.nio.com/car-config/version?forceNew=true&type=ET9) · [官方详细配置](https://order-front-h5.nio.com/configuration-detail/index?fix_font=true&is_nav_show=false&model_code=ET9&scene=office&wv=lg)
+
+- **沃尔沃 EX30（第 524 名，73 辆）**：大陆配置页列后驱 Plus、后驱长续航 Ultra、双电机四驱高性能 Ultra 和 Cross Country 四驱高性能 Ultra，CLTC 分别 410／590／540／530 km，限时参考尊享价依次 159,800／189,800／209,800／219,800 元起。先核地区与期限、车色及套装，再算同版净价及首购分期。区分限时参考价、指导价与订单成交。 [沃尔沃大陆逐版配置](https://www.volvocars.com.cn/zh-cn/l/specifications/ex30-electric/)
+
+- **smart 精灵 #6（第 526 名，70 辆）**：smart 中国新闻中心分别记录 2026 年预售 18.99 万元起、上市 17.79 万元起及 6 月启动交付。按当前 smart 中国订单查具体版本、动力、续航、音响与车色。上市起价只按发布口径引用，当前选装、首购条件和金融须查同版当期条款。 [smart 上市公告](https://media.smart.com/zh-CN-CN/266974-17-79-smart-6/) · [smart 中国官网](https://www.smart.cn/)
