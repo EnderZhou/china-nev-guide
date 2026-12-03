@@ -1627,3 +1627,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **长安启源 E07（第 605 名，10 辆）**：长安三维展厅中混有与 E07 无关的其他品牌描述。只采用可对应 E07 同一动力、年款和具名版型的官方配置，核快充硬件、补能测试条件、后舱功能、现车和金融。亦区分 E07 与 A07。 [长安 E07 展厅](https://www.changan.com.cn/3Dhall/E07/) · [长安中国官网](https://www.changan.com.cn/)
 
 - **沃尔沃 EX90（第 606 名，10 辆）**：沃尔沃中国车型页列不同动力版的 CLTC 预估续航 737／756 km。逐版核对应动力、座椅、配置与快充，再按配置器的实际订单确认报价、选装和金融。EX90 纯电与 XC90 插混是不同车型。 [沃尔沃 EX90 厂家页](https://www.volvocars.com.cn/zh-cn/cars/ex90-electric/) · [官方配置表入口](https://www.volvocars.com.cn/zh-cn/l/specifications/ex90-electric/)
+
+
+- **创维 HT-i（第 611 名，6 辆）**：厂家分别列早期 HT-i、HT-i Ⅱ 和 2026 款。按同年款和具名版型核插混纯电续航、辅助驾驶、充电及选装，并据当前订购条件复核零售、权益和分期。 [创维 HT-i 车型](https://www.skyworthev.com/HTi) · [2026 款厂家配置](https://www.skyworthev.com/configFormHTiAd)
+
+- **仰望 U9（第 612 名，6 辆）**：厂家 U9 车书规定，增强型碳纤维前铲依赖先选天鹅颈尾翼，碳纤维桶椅依赖先选增强型前铲，且桶椅无电机式预紧安全带功能。普通 U9 与 U9 Xtreme 分开查；按当前订单复核联动选装、净价、交付及金融。 [仰望 U9 厂家配置](https://www.yangwangauto.com/car-u9-detail?forcePlat=h5) · [厂家车书](https://www.yangwangauto.com/material/yangwang_cn/images/u9/2025-12-23/U9%E8%BD%A6%E4%B9%A620251223.pdf#page=16)
+
+- **悦达起亚 EV5（第 613 名，6 辆）**：起亚早期配置表区分 530／720 km CLTC，2025 款另新增 720 Light。依车型对应配置核外放电、充电口转换头和舒适设备；不同年款、GT-Line 与出口规格分别核。当期可订、权益和分期以同版订单为准。 [起亚车型目录](https://www.kia.cn/vehicles/) · [早期厂家配置表](https://img.kia.cn/content/pdf/20240307/EV5.pdf#page=1) · [起亚年款说明](https://www.kia.cn/brand/news/official-news/2026/20260107/)
