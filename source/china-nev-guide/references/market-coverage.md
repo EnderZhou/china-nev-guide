@@ -1269,3 +1269,11 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **东风风神 L8（第 364 名，467 辆）**：东风集团确认 L8 于 2025 年 8 月 29 日正式上市，早期官方披露 1.5T 插混 CLTC 纯电最高 185 km，12.99 万为旧预售起价。另有 L8+ 和 L8Y，L8+ 上市稿 12.99–15.99 万是限时置换价，其 T800 辅助驾驶不套给 L8。后排屏、冷暖箱、纯电续航和辅助驾驶需查对应具名版型，首购与当期权益、选装及分期按同版订单。 [L8 官方上市交付记录](https://www.dfmc.com.cn/news/company/news_20250902_0925.html) · [L8 动力与预售口径](https://etp.dfmc.com.cn/xydt/002002/20250826/03e0f107-6865-452a-a299-d909ba1fd76d.html) · [L8+ 官方公告](https://www.dfmc.com.cn/news/company/news_20261026_1513.html)
 
 - **上汽奥迪 E5 Sportback（第 367 名，450 辆）**：2025 首发公告列先锋、先锋 Plus、先锋 quattro 与旗舰 quattro，23.59 万元起和保险现金权益为该次发布口径；2026 年 6 月厂家稿列五款配置，含先锋 Pro、先锋智能远航以及四座旗舰 quattro。固定五人应先排除核定四座的订单，勿因 Sportback 同名混用一汽奥迪 Q6L 资料。现有车型页另显示「钦定」性能 quattro 限时 27.99 万元；实际有效期、电子外后视镜、轮毂、选装净价和金融按上汽奥迪同版当期订单核实。 [上汽奥迪 E5 车型页](https://www.saic-audi.cn/audi-e/models/e/e5_sportback.html) · [2026 年版型和 OTA 公告](https://www.saic-audi.cn/audi-e/audi_brand/news/_momenta_-_-e5-sportbackota.html) · [2025 首发公告](https://www.saic-audi.cn/audi-e/audi_brand/news/_-e5-sportback_23-59-.html)
+
+
+- **一汽奥迪 Q6L e-tron（第 369 名，448 辆）**：厂家焕新公告列普通车身长续航版指导价 279,800 元，超长续航乾崑智驾版 339,800 元，quattro 乾崑智驾版 399,800 元。同名档位的 Sportback 在该公告各高 20,000 元。279,800 元也是奥迪车型目录的普通车身起价；版型子页的通用起价不能当作更高配置的逐版报价。269,800 元含至 2026-05-31 的历史现金礼。乾崑硬件、续航、轮毂及灯组先核对应车身和版型，当前净选装、权益、首购金融按同版订单。 [奥迪官方焕新公告](https://www.audi.cn/zh/audi_brand/news_experience/news202604101.html) · [Q6L e-tron 厂家车型页](https://www.audi.cn/zh/models/q/q6/q6l_e-tron.html) · [奥迪官方车型目录](https://www.audi.cn/zh/models.html)
+
+
+- **蔚来 ET5（第 374 名，425 辆）**：蔚来 2026 款详表列普通版、自然奇境版、冠军纪念版，版本售价 298,000／310,000／313,000 元，均五座。75 kWh 配低滚阻／高性能轮胎的 CLTC 为 585／520 km，100 kWh 为 740／655 km。配置表列 BaaS 728／1,128 元每月；车款、租电、贷款和辅助驾驶订阅分别计算，锁同一电池及持有期。自然奇境版拉花属售后附件，表内说明不随整车质保。ET5T 有独立配置口径。 [ET5 官方详细配置](https://order-front-h5.nio.com/configuration-detail/index?fix_font=true&is_nav_show=false&model_code=ET5&scene=office&wv=lg) · [ET5T 官方配置](https://cdn-demo.nio.com/vehicle/configuration/tt5)
+
+- **红旗天工 08（第 375 名，424 辆）**：汽车之家列 2026 款纯电 670 Max 与 620 Ultra 四驱，展示价分别为 197,900 和 237,900 元，作为车型与报价线索。媒体报道 99 元早鸟与 21 英寸轮毂权益为历史预订口径。本轮未取到一汽红旗逐版订单正文；比较时回查具体年款、驱动、轮毂对续航的影响和标配选配状态，首购、金融及可订库存以官方订单核实。 [汽车之家逐版线索](https://car.autohome.com.cn/config/spec/77515.html) · [早鸟权益历史线索](https://www.ithome.com/0/966/884.htm)
