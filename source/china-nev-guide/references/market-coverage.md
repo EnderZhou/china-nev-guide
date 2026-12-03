@@ -1473,3 +1473,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **五菱 E10（第 498 名，106 辆）**：上汽年度车型资料列为纯电物流配送车，五菱有用车指南。查目标车型的车辆用途、核载与货厢、电池和续航，核对当前销售渠道、库存或车队采购状态。手册有入口只能证明资料存在，不能据此确认现售、首购补贴或商用金融。 [上汽产品资料](https://www.saicmotor.com/chinese/images/tzzgx/ggb/dqgg/2023ndqgg/2023/8/30/C6083F4837B34048AD152152BCEF8276.pdf) · [五菱用车指南](https://www.sgmw.com.cn/mobile/carGuide)
 
 - **广汽本田 P7（第 500 名，103 辆）**：本田中国 2025 年公告列上市价 199,900 元起及 90 kWh 三元锂电池。当前订单须按具体版型核电池、续航、两驱或四驱、配置及金融。区分东风本田 S7，区域授权店历史优惠也不能直接用于全国订单或无置换首购。 [广汽本田车型页](https://www.ghac.cn/vehicles/p7) · [本田中国上市公告](https://www.honda.com.cn/news/1377.html)
+
+
+- **比亚迪宋 L EV（第 501 名，102 辆）**：比亚迪分别列 2025 款与智驾版入口。查价、辅助驾驶和充电时以当前订单的完整名称辨认年款、两驱或四驱及续航，避免把宋 L DM-i 或宋 Ultra EV 的闪充、套装与购车优惠套用给宋 L EV。 [2025 款车型页](https://www.byd.com/cn/dynasty-home/models/song/2025song-l-ev) · [智驾版车型页](https://www.byd.com/cn/dynasty-home/models/song/song-l-ev-zhijia)
+
+- **锐胜 M8 新能源（第 504 名，100 辆）**：北京汽车制造厂有独立 M8 和新能源配置入口，静态读取未呈现逐版表。优先查渲染后明细或厂家书面配置，按公告车型核座位、动力、续航、供电和用途。避免引用王牌 E-M7 的换电、营运政策或价格。 [BAW 官网](https://www.baw.com.cn/index.html) · [M8 新能源配置入口](https://www.baw.com.cn/mpvevconfiguration8.html)
+
+- **仰望 U7（第 505 名，97 辆）**：仰望公布纯电与插混的四座、五座配置。2026 款车型页的 EV 最高 CLTC 纯电续航 1,006 km 与 PHEV 综合续航 1,100 km 口径不同，须回到逐版配置查对应值。厂家页面索引曾显示 20,000 元尾款补贴涉及 2026 年 12 月 31 日前付定金和 2027 年 3 月 31 日前交付，查询时须重读当期权益正文，不能仅凭索引承诺。按同版核选装与首购金融。 [仰望车型页](https://www.yangwangauto.com/c-u7) · [逐版配置](https://www.yangwangauto.com/car-detail-u7.html) · [官方权益入口](https://www.yangwangauto.com/u7-detail-page.html)
