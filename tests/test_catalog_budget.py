@@ -222,7 +222,7 @@ class CatalogBudgetTests(unittest.TestCase):
         result = output.getvalue()
         self.assertIn("预算内但订购待核（按历史指导价）", result)
         self.assertIn("T03", result)
-        self.assertIn("没有同时满足已核筛选条件且有官网选配入口", result)
+        self.assertIn("在本地目录已核范围内，暂无同时符合本次预算、筛选条件且有官网选配入口", result)
 
     def test_low_budget_and_reserved_costs(self):
         rows = list(shortlist(self.trims, Decimal("85000"), reserve=Decimal("4500"),

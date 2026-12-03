@@ -295,7 +295,7 @@ def main():
             print(f"{trim.model}\t{trim.name}\t车价 ￥{trim.price:,}\t税 ￥{tax:,.2f}\t"
                   f"合计 ￥{args.budget - balance:,.2f}\t超出 ￥{-balance:,.2f}\t{trim.source}")
     if not with_configurator:
-        print("本次预算内没有同时满足已核筛选条件且有官网选配入口的版型。")
+        print("在本地目录已核范围内，暂无同时符合本次预算、筛选条件且有官网选配入口的版型。")
         if seat_filter_active:
             confirmed_trims = (trim for trim in catalog if trim.has_configurator and trim.seats is not None)
             closest = next(shortlist(confirmed_trims, args.budget, args.reserve, args.seats, args.tax,
@@ -303,7 +303,7 @@ def main():
                                      exact_seats=args.exact_seats, include_over_budget=True), None)
             if closest is not None:
                 trim, _, balance, _ = closest
-                print(f"满足已核座位及动力条件的最低价版型：{trim.model} {trim.name}（{trim.seats} 座）。")
+                print(f"本地目录内满足已核座位及动力条件的最低价版型：{trim.model} {trim.name}（{trim.seats} 座）。")
                 print(f"{price_basis} ￥{trim.price:,.2f}，按本次口径合计 ￥{args.budget - balance:,.2f}，"
                       f"超预算 ￥{-balance:,.2f}。预算上限仍为 ￥{args.budget:,.2f}。")
                 print(f"实际接单与成交待核。来源：{trim.source}")
