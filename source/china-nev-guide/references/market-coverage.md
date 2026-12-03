@@ -1655,3 +1655,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **沃尔沃 ES90（第 628 名，2 辆）**：中国官网列 2027 款 Plus 38.99 万元起、Ultra 45.99 万元起，后驱长续航／双电机四驱高性能的 CLTC 初步数据为 777／848 km。按配置核价格和动力的实际组合，38.99 万参考价不能直接套给四驱；车色、轮毂、成交及金融以同版订单复核。 [沃尔沃 ES90 中国车型页](https://www.volvocars.com.cn/zh-cn/cars/es90-electric/) · [中国配置器](https://www.volvocars.com.cn/zh-cn/build/)
 
 - **比亚迪 M9（第 629 名，2 辆）**：比亚迪厂家资料可确认墨西哥和越南市场有 M9 名称。境外参数、价格和金融只适用于对应地区；销量索引行不能证明国内有同名新车接单，国内销售名称、对应关系与订单另查。 [比亚迪墨西哥配置表](https://www.byd.com/material/byd-site/mx/technical-sheet-flyer/junio-2025/Flyer-BYD-M9-ES-MX-20250619.pdf#page=2) · [比亚迪越南车书](https://www.byd.com/material/__CN/byd-site/vn/product/m9/Leaflet%20BYD%20M9%20DM-i.pdf#page=2)
+
+
+- **广汽埃安 Ray7（第 630 名，2 辆）**：广汽 2026 广州车展公告确认埃安纯电轿跑 Ray7 已上市，另有首期开售订单公告。榜单台数与厂家订单数分属不同口径。购买时按埃安当前同版订单核续航、充电、辅助驾驶、选装和金融。 [广汽车展公告](https://www.gacgroup.com/cn/news/detail?baseid=19203) · [广汽开售资料](https://www.gacgroup.com/cn/news/detail?baseid=19202)
+
+- **蔚来 EC7（第 637 名，1 辆）**：蔚来首发公告列纯电轿跑 SUV 与空气悬架等首发配置。识别 EC7 与 EC6、ES7 的不同车系，按中国大陆拟订版本重查排产、库存和实际配置。BaaS 购车价、租电月费、贷款与期末成本须分开核算。 [蔚来 EC7 首发公告](https://www.nio.com/en_US/news/nio-day-2022)
+
+- **启辰大 V DD-i（第 638 名，1 辆）**：东风历史公告分列 60 km iD 及 110 km iE 预售版；普通大 V 官网另有燃油配置。按现车年款、动力、快慢充硬件及配置表核对，预售礼不能直接套作今天的首购、置换或分期权益。 [东风 DD-i 历史公告](https://www.dfmc.com.cn/news/company/news_20230605_1501.html) · [启辰选车入口](https://www.venucia.com/v2/carlist)
