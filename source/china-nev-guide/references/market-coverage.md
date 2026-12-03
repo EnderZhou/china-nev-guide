@@ -1334,3 +1334,9 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 
 - **小鹏 G9（第 415 名，304 辆）**：2026 款厂家表列 625 Max、725 Max、680 四驱 Max，建议零售价 248,800／258,800／278,800 元，标配条件下 CLTC 分别为 625／725／680 km。表中 21 英寸轮毂升级列 6,000 元，黑武士和月光骑士另列 8,000／12,000 元，含不同车漆及轮毂；具体可选列及非标配续航须同版回查。1.2 万元 Ultra SE 和 2 万元 Ultra 智能包二选一，部分功能待 OTA。G9L 有独立车型和历史促销；当前净选装、首购分期走对应订单。 [2026 款 G9 官方配置](https://www.xiaopeng.com/g9_2026/configuration.html) · [G9L 官方上市公告](https://www.xiaopeng.com/news/company_news/5594.html)
+
+
+- **方程豹豹 8（第 416 名，302 辆）**：方程豹直读表列智勇豪华五座／七座均 379,800 元，六座 387,800 元，智勇旗舰五座 399,800 元、六座 407,800 元。车型选择器和直接展开的列数有差异，旗舰七座须单独点选核对。无人机版独立列六座、七座，豪华无人机七座 395,800 元起、六座 403,800 元起。固定七人先用核定座位筛选，智驾脚注、选装净价、首购权益和金融按当期对应订单核实。 [豹 8 官方配置](https://www.fangchengbao.com/disposition-bao8.html) · [无人机版官方配置](https://www.fangchengbao.com/disposition-bao8UAV.html)
+
+
+- **蔚来 EC6（第 419 名，280 辆）**：官方配置脚注列 75 kWh 搭 20／21 英寸轮圈的 CLTC 续航为 515／495 km，100 kWh 对应 655／635 km。BaaS 分别为 728／1,128 元每月起；买断与租电应取同版同电池、同持有期的报价，贷款利息、租金和辅助驾驶订阅单独计算。21 英寸多辐锐羽轮圈表列 9,500 元，其他样式和特别版按对应订单核实；选配器的销售组合应与配置脚注分别核读。 [蔚来官方配置](https://order-front-h5.nio.com/configuration-detail/index?fix_font=true&is_nav_show=false&model_code=EC6&scene=office&wv=lg) · [蔚来官方选配](https://cdn-demo.nio.com/configurator/EC6?source=liaojiexiangqing)
