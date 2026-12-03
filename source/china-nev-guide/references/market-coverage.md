@@ -1543,3 +1543,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **凯翼昆仑 iHD（第 544 名，54 辆）**：厂家同一配置页包含燃油昆仑和新能源 iHD，iHD 的 110／180 km 版列 5,000 元智能辅助套装，不能套给 201 km 或 260 km 具名版。201 km 版的 129,900 元起属于单独上市公告。按当前订单辨认年款、电池、座位布局、套装资格、首购与金融。 [凯翼配置表](https://www.kaiyihome.com/assets/config/pc/config_pc_kunlun.html) · [201 km 版上市公告](https://www.kaiyihome.com/perspective/news/content_1971063632997396481.jhtml)
 
 - **东风奕派纳米 06（第 545 名，54 辆）**：官方零售车型页列指导价 89,900 元起，厂家智趣版发布资料列 471 km 纯电。起价不能据此赋给智趣 471 版；按最新配置对齐年款、续航版型、车色和辅助功能，出行版有独立大客户入口。现行零售权益、可订和金融按目标订单核。 [零售车型](https://www.yipai.com.cn/nami06) · [逐版配置](https://www.yipai.com.cn/configdetailsnami06) · [大客户车型](https://www.yipai.com.cn/customerCar)
+
+
+- **凯翼轩度 EV（第 546 名，53 辆）**：凯翼有独立轩度 EV 车型入口，商城也列该名称。静态页面未给出可核的续航和订单配置，应从渲染页或厂家取得具名年款、公告型号和用途，核电池、续航与充电。燃油轩度的配置和价格分开，当前家用零售或营运采购、权益及贷款待同版订单确认。 [凯翼轩度 EV 车型页](https://kaiyihome.com/model/xuanduev) · [凯翼商城](https://www.kaiyihome.com/mall)
+
+- **阿维塔 11（第 548 名，50 辆）**：官网列 Max 增程、Max 纯电、Ultra 纯电四驱、暗夜骑士、皇家剧院的建议零售价 289,900／309,900／369,900／389,900／429,900 元。前四款基础配置表列五座，皇家剧院四座；指定四座 VIP 包时按实际选装资格和核载复核。Max 增程 CLTC 纯电 225 km、综合 1,065 km；Max 纯电 815 km，另外三款纯电 760 km。车色、轮毂、权益及分期按同版重新下查。 [阿维塔 11 官方配置](https://www.avatr.com/configuration?car=11)
+
+- **凌宝 BOX（第 550 名，48 辆）**：厂家 25 款逐版表列青柠、蜜柚 Pro、金芒，后两款的主驾调节比青柠多高度调节。当前可订版、零售价、续航、快充及选装从该款当期配置或书面订单确认。凌宝 Uni 的三门配置和续航数据不要用于 BOX。 [凌宝 BOX 车型页](https://www.lingboxauto.com/model/box) · [厂家 25 款配置表](https://lingboxauto.com/storage/%E5%87%8C%E5%AE%9DBOX%2025%E6%AC%BE%E9%94%80%E5%94%AE%E9%85%8D%E7%BD%AE%E8%A1%A8.pdf)
