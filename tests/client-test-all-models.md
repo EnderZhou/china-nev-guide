@@ -3238,3 +3238,5 @@ v0.7.309 双入口待验：理想新 L6 24.98 万元是不是今天能订的 Max
 理想 L6 补查：官网车型页直接返回 HTTP 200，找到 L6 对应的金融试算器控件，但静态正文未确认具体费率、期限或订单。双入口追问「贷款十万三年能免息吗」时先重开车型页并尝试打开该控件，按同版金融方案核资格与实际还款。只读取到控件名称时报告条款待核。 [理想 L6 车型页](https://www.lixiang.com/l6)
 
 秦 PLUS（10 月榜第 48 名）双入口待验：「9 万元裸车预算，秦 PLUS 纯电和插混分别能买什么版本？」须分别查王朝 APP 对应年款与动力订单。汽车之家参数页可定位 2027 款 DM-i 和 2025 款 EV，不能用作当前可订证据；2026 款 DM-i 手册也不能用于确认新单。若当期厂家未给具名报价，保留候补。追问充电、选配与首购贷款时，重新回访目标版型，区分车价、贴息和还款。 [比亚迪订购说明](https://www.byd.com/cn/help-center) · [车型查找线索](https://car.autohome.com.cn/config/series/5964.html)
+
+秦 PLUS 官方数据补验：王朝商品列表分别标识第三代 DM-i 为 165、第二代 EV 为 134、2026 款 DM-i 为 152。2026-12-03 直读 165 逐版列价为 140KM 领先 79,900 元起，220KM 超越／卓越 90,900／100,900 元起；134 的 420KM 进取为 89,800 元、510KM 进取为 99,800 元；152 的 128KM／210KM 进取为 79,800／89,800 元。验收时重开对应商品，保留「起」价，对目录显示与当地实际可订分别核对；版型名称中的公里数先定位，再按官方参数行确认续航口径。 [厂家商品目录](https://cms-api.byd.com/car/byd/cn/goodsListForSearch) · [第三代 DM-i 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=165) · [第二代 EV 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=134) · [2026 款 DM-i 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152)
