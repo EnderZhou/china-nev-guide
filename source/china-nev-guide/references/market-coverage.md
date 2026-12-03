@@ -1571,3 +1571,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **沃尔沃 EM90（第 559 名，43 辆）**：中国车型页列 2027 款 Ultra 长续航版 498,000 元起、三排六座、CLTC 738 km；818,000 元为划线建议零售价。旧配置入口可能仍显示旧起价。当前可订车色、轮毂和 498,000 元适用条件须按同版订单复核，官网提示优惠有效期查品牌 App。 [沃尔沃中国车型页](https://www.volvocars.com.cn/zh-cn/cars/em90-electric/) · [沃尔沃官方配置表入口](https://www.volvocars.com.cn/zh-cn/l/specifications/em90-electric/)
 
 - **传祺向往 S9（第 560 名，43 辆）**：厂家将 S9 定位为四驱插混 SUV。对比时区分向往 S9 与享界 S9，按传祺当前配置表确认年款、座位、辅助驾驶和座舱功能。宣传页功能以实际版型为准，选配、权益和分期另查当期订单。 [传祺向往 S9 官网](https://www.gacmotor.com/s9/)
+
+
+- **仰望 U8（第 563 名，42 辆）**：先核用户询问 U8 越野玩家版还是 U8L。厂家为 U8 越野玩家版单列车书配置，U8L 鼎世与鼎藏另有各自页面，鼎藏注明四座。按所问版本核座椅、越野装备和实际选配，再查当期接单、权益和金融。 [U8 越野玩家版车书](https://cn-prod.yangwangauto.com/content/dam/r-site/cn/download/%E4%BB%B0%E6%9C%9BU8%E8%B6%8A%E9%87%8E%E7%8E%A9%E5%AE%B6%E7%89%88%E8%BD%A6%E4%B9%A6%E8%AE%BE%E8%AE%A1.pdf#page=20) · [U8L 鼎世配置](https://www.yangwangauto.com/car-detail-u8l.html) · [U8L 鼎藏车型](https://www.yangwangauto.com/c-u8-l-dingcang.html)
+
+- **荣威 D5X DMH（第 564 名，41 辆）**：荣威车系页列 CLTC 纯电 135 km、综合 1,300 km。具体版型的电池、配置、选装及实际可订状态按当前订单核查；D7 DMH 和 iMAX8 DMH 的配置表不能沿用。 [荣威 D5X DMH 厂家页](https://www.roewe.com.cn/vehicles/d5x-dmh/)
+
+- **创维 EV6（第 566 名，33 辆）**：厂家分别提供 2026 款智驾表、EV6 Ⅱ 及早期版本资料。EV6 Ⅱ 的厂商指导价 13.98 万元起需按实际版型对应，企业批量交付资料仅佐证运营渠道。查同年款的家用零售续航、标配和选配，再核当前报价及分期。 [2026 款智驾配置](https://www.skyworthev.com/configFormEV6Ad) · [EV6 Ⅱ 厂家入口](https://www.skyworthev.com/v2/bookDriveEv62) · [厂家企业交付公告](https://www.skyworthev.com/news/info/300)
