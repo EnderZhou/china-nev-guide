@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车导购。用户点名车系、单个版型或进行跨品牌比较，询问起售价、订单、套装、选装、充电、续航、权益或分期时使用，例如小米 YU7 GT 赛道套装、标准版快充、小鹏 MONA L03 版型比较、一汽-大众 ID.AURA T6 座椅音响套装和零息零月供、长城 H10 五座六座。每次实时核对车企官网。
 license: MIT
 metadata:
-  version: "0.7.207"
+  version: "0.7.208"
   language: zh-CN
 ---
 
