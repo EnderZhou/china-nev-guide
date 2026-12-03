@@ -608,6 +608,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - 五座后备箱官方表列 1,200–2,387 L，六座列 423–1,268 L。六人出行先排除五座；问满员装载时先核对后排座椅立起的测量口径，不用范围上限。回访同站配置表与品牌下订入口，避免把另一个官方域名仅列四款的旧表当作完整最新阵容。报价要确认座位数、鸿蒙+ 标识、置换资格及生效时间；贷款期限、额度、手续费和逐期还款在取得当期书面方案前保留待核。 [五菱官方逐版配置](https://www.wuling.com/carDetail?id=325) · [华境品牌页](https://www.sgmw.com.cn/huajing) · [上汽通用五菱另一域名配置入口](https://www.sgmw.com.cn/carDetail?id=325)
 
 - firefly 萤火虫（第 68 名，7,635 辆）：先打开车型页的配置表和订购器，分别核对自在版、发光版及限量特别版，以及电池规格、买断或 BaaS 电池租用、当期购车权益与实际可订状态。2026-12-02 公开网页文本未返回配置表和订购器的完整内容。 [车型页](https://www.firefly.com.cn/firefly) · [官方配置表](https://car-configuration.firefly.com.cn/fyConfigList?carType=FFY&is_nav_show=false&scene=office) · [官方订购器](https://car-order-web.firefly.com.cn/configurator/pages/configurator/index?is_nav_show=false&model_code=FFY&source=liaojiexiangqing&wv=lg)
+
+  2026-12-03 直读「片刻流金」11 月 20 日官方上市稿。限量 333 台，上市整车价 135,800 元起、BaaS 购车价 95,800 元。购车并锁单且选择 60 kWh 配置时，租电方案写明四年内服务费付 4 赠 1，买断方案另列 20,000 积分。两种权益按各自购买方式、容量与现行订单核对；发布稿的购车起价不能直接作为 60 kWh 同版实付，普通焕新款历史 399 元月租也不能套到该组合。限量余量、上牌城市、当期电池租价和金融另核。 [官方特别版上市稿](https://www.firefly.com.cn/news/20261120001) · [普通焕新款上市稿](https://www.firefly.com.cn/news/20260414001)
 - 4 月焕新公告列自在版 119,800 元起、发光版 125,800 元起，BaaS 方案 79,800 元起、月租 399 元。该月租不能直接套到后来推出的 60 kWh 长续航电池。11 月「片刻流金」公告列整车 135,800 元起、租电购车价 95,800 元、限量 333 台；库存及现时订单价格待核。该特别版公告中，选 60 kWh 的租电用户和买断用户分别有租费优惠与积分，购置税补贴与家充桩二选一。答复前回访当期条款；按同版本、同电池分别列初始车款、预计持有期租金、官方订单适用的减免及贷款还款，积分、赠品与现金分列。 [4 月焕新公告](https://www.firefly.com.cn/news/20260414001) · [片刻流金公告](https://www.firefly.com.cn/news/20261120001)
 
 - 极狐阿尔法 T7：从专属车型页核动力和版型，纯电续航与增程综合续航分别读取。搜索索引中的预售版型、补贴和意向金有预售期限，不能用于现时订单。官网手册可核操作，具体装备按目标版型配置及合同。 [极狐 T7 车型页](https://www.arcfox.com.cn/T7/index.html) · [极狐 T7 手册](https://www.arcfox.com.cn/static/web/img2022/service/T7_1.pdf)
