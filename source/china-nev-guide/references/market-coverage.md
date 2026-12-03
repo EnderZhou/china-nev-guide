@@ -1340,3 +1340,11 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 
 - **蔚来 EC6（第 419 名，280 辆）**：官方配置脚注列 75 kWh 搭 20／21 英寸轮圈的 CLTC 续航为 515／495 km，100 kWh 对应 655／635 km。BaaS 分别为 728／1,128 元每月起；买断与租电应取同版同电池、同持有期的报价，贷款利息、租金和辅助驾驶订阅单独计算。21 英寸多辐锐羽轮圈表列 9,500 元，其他样式和特别版按对应订单核实；选配器的销售组合应与配置脚注分别核读。 [蔚来官方配置](https://order-front-h5.nio.com/configuration-detail/index?fix_font=true&is_nav_show=false&model_code=EC6&scene=office&wv=lg) · [蔚来官方选配](https://cdn-demo.nio.com/configurator/EC6?source=liaojiexiangqing)
+
+
+- **荣威 D7（第 421 名，279 辆）**：厂家目录分别列 D7 DMH 123,800 元起、D7 EV 149,800 元起。问续航、快充或 540° 影像时先锁定动力与具名版型，车型宣传不证明全系标配。富道版有独立配置表，不能把其参数或价格当作普通 DMH 首购条件。当前选装、现金与贷款优惠按荣威同版订单回查。 [D7 DMH 官网](https://www.roewe.com.cn/vehicles/d7-dmh/) · [荣威车型目录](https://roewe.com.cn/dmhsuper/) · [富道版配置](https://www.roewe.com.cn/rw-statics/img/D7DMH_20250210.pdf)
+
+- **大众安徽与众 09（第 424 名，270 辆）**：大众集团中国公告确认其为 2026 年 10 月 24 日上市的纯电轿跑。逐版配置、价格和选装须从与众 09 的官方订单查证，不套用与众 06／07／08 的报价、辅助驾驶或续航。本轮未取得同版厂家订购正文。 [大众集团官方公告](https://volkswagengroupchina.com.cn/MediaCenter/News/Detail?itemid=a33b9309-33b9-4206-b3b8-266a04265a32)
+
+
+- **红旗 HQ9 PHEV（第 425 名，262 辆）**：汽车之家上市及逐版资料列 2026 款 2.0T 四驱豪华、尊贵、旗舰三版，价格 338,800／388,800／538,800 元。红旗资讯索引有新 HQ9 上市记录，但本轮未取得厂家逐版正文。先核插混及具名版型再查座位、二排零重力、续航测试口径与选配；地区经销商优惠应按所在地、使用性质、首购和金融条件复核。 [红旗官方资讯](https://hongqi.faw.cn/brandinformation/) · [上市价格线索](https://www.autohome.com.cn/news/202605/1314405.html) · [逐版配置线索](https://car.autohome.com.cn/config/spec/75934.html)
