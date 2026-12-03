@@ -16,6 +16,8 @@ PRICE = re.compile(
 
 
 def confirmed_price_label(excerpt, value):
+    if re.search(r"\bBaaS\b|租电|电池租用|电池租赁", excerpt, re.IGNORECASE):
+        return None
     matches = list(PRICE.finditer(excerpt))
     if len(matches) != 1:
         return None
