@@ -1284,3 +1284,12 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **魏牌 V9X（第 378 名，403 辆）**：官网车型页列行政／豪华加长版车长 5,299 mm、轴距 3,150 mm，豪华家庭 Ultra／Ultra+ 为 5,205／3,050 mm。页面同时展示超级 Hi4 插混和 EV，先核国内可订动力、六座与具名配置；80 kWh 的性能示意不能套给其他电池。官网车型及购车咨询入口展示 331,800 元起，早期 371,800 元起为预售口径。零重力座椅、后排屏、选装净价、权益及首购分期走当期同版订单。 [魏牌 V9X 厂家页](https://www.wey.com/V9X.html) · [魏牌官方购车入口](https://www.wey.com/consultation.html) · [长城预售记录](https://www.gwm.com.cn/news/3403910.html)
 
 - **东风富康 e 爱丽舍（第 379 名，400 辆）**：神龙汽车官网列为东风富康车型，东风集团确认纯电 e 爱丽舍 L 面向驾考交付，另有普通教练车和智教版。榜单销量及驾校交付不能证明私人零售库存。先核使用性质、车型公告、同版续航与充电、教练设备、质保和书面报价，个人首购、营运权益及金融不得互套。 [神龙车型目录](https://www.dpca.com.cn/index) · [L 版官方交付](https://www.dfmc.com.cn/news/company/news_20260407_1033.html) · [神龙考试车交付记录](https://www.dpca.com.cn/xwzx/dt/detail?articleId=e683a00169e9490ab09e4710bbdcaf90)
+
+
+- **小鹏 G6（第 381 名，398 辆）**：2026 款官网表列增程 1704 Max 186,800 元、纯电 625 Max 科技版 176,800 元、625 Max 旗舰版 186,800 元，全国建议零售价按私人购车口径。增程 1,704 km 为 CLTC 综合、430 km 为纯电，两款纯电均为 625 km。比较同价的增程和纯电旗舰按同列核配置、选装和交付。2026 年 3 月 31 日前新春礼属历史节点；首购金融和选装基金按当前订单核是否二选一。 [小鹏 2026 款官方配置](https://www.xiaopeng.com/g6_2026/configuration.html) · [小鹏历史权益公告](https://www.xiaopeng.com/news/company_news/5529.html)
+
+- **宝马 i3（第 383 名，394 辆）**：BMW 中国旧代车型页列 eDrive35L、eDrive40L 曜夜、eDrive40L 曜夜运动，建议零售价 278,000／308,000／338,000 元。新世代官网另列 30L、40L、50L 配置，不套旧代车价、生产月快充参数或曜夜选装。展车、旧库存与新世代可订状态分别核对，具体套装、首购优惠和金融从同代官方配置和金融入口确认。 [旧代 BMW i3 车型页](https://www.bmw.com.cn/zh/all-models/bmw-i/i3/2024/inspire.html) · [新世代 i3 配置表](https://www.bmw.com.cn/zh/all-models/bmw-i/i3/2026/specsheet.html) · [新世代官方金融入口](https://www.bmw.com.cn/zh/all-models/bmw-i/i3/2026/calculator.html)
+
+- **金标大众与众 06（第 384 名，391 辆）**：大众车型目录展示 134,900 元起，集团确认与众 06 是本土纯电车型并列入 CEA 应用。媒体将 134,900 元归为 2026 款上市限时权益价，不能用作现行逐版指导价或无条件个人成交价。纯视觉及激光雷达的高速／城市辅助驾驶须核对应配置和交付状态；电池、轮毂、选装、首购权益和分期按金标大众同版订单。 [大众官方目录](https://vwcms.vw.com.cn/BrandCarModel.html?source=idunyx06) · [大众 CEA 官方说明](https://volkswagengroupchina.com.cn/cea) · [上市线索](https://www.autohome.com.cn/news/202605/1314456.html?from=m&platform-key=pc)
+
+- **岚图泰山（第 385 名，389 辆）**：东风旧款上市公告列 379,900 元起、800 V 超混及 65 kWh 电池；厂家 2027 款纯电六座单独预售，439,900 元起是预售价。不能将纯电预售和已上市插混的续航、权益或交付合并。核年款、动力、座位、驾驶辅助交付版本与轮毂选装，当前成交及首购分期按同版订单。 [东风旧款上市公告](https://www.dfmc.com.cn/news/company/news_20251119_0929.html) · [2027 款纯电厂家页](https://www.voyah.com.cn/titan27.html) · [东风官方预售记录](https://www.dfmc.com.cn/dfmc/2026-11/30/article_2026113010554330419.html)
