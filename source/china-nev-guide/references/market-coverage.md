@@ -491,6 +491,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 - **问界 M9（第 59 名，8,705 辆）**：2026-12-03 复核普通 M9 2026 款，Max+ 增程／纯电享六座的建议零售价为 489,800／509,800 元，阔五座为 479,800／499,800 元。先按座位、年款与动力锁定对应列，再核当期订单、颜色等选装净价、优惠和金融。Ultimate 领世加长版同页另有配置区，2025 款有独立配置表。 [2026 款官方配置](https://hima.auto/wenjie/m9-new/configuration/) · [2025 款官方配置](https://hima.auto/wenjie/m9/configuration/) · [官方金融试算](https://hima.auto/wenjie/financing-calculator/)
 
+- **极狐贝塔 T1（第 60 名，8,347 辆）**：2026-12-03 直读车型页，换电 530 PRO／MAX 租电车款列 52,000／60,000 元，整车指导价 92,000／100,000 元，整车限时补贴价 83,000／91,000 元。充电版 450 PRO／MAX、550 PRO／MAX 指导价分别 69,800／79,800／77,800／87,800 元。旧索引的 350 PRO 和先前活动只作定位。充电桩券限首任，发放后一年有效，不抵车款。每轮核目标版型、当期补贴条件、桩安装范围、租金和换电协议，再查当前金融与订单；租电首付、每月租金、贷款月供分开。 [车型与当期展示](https://www.arcfox.com.cn/T1/index.html) · [官方配置](https://www.arcfox.com.cn/configura-T1.html)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
