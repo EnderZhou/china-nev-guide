@@ -1,0 +1,9 @@
+{
+  "version": "0.7.233",
+  "zip": "china-nev-guide.zip",
+  "entry": "SKILL.md",
+  "files": 72,
+  "bytes": 879885,
+  "sha256": "38452361dcd0ddd1b6cfe3d10696d9bbd3234756248dc53bd00b7a43d9b6aab0",
+  "zip_readback": "passed"
+}
