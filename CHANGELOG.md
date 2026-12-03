@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.346
+
+- Add official Bestune Yueyi 03 trim data and record dual-entry WorkBuddy budget retests.
+
 ## v0.7.345
 
 - Keep hard-budget verdicts conditional when a requested package price or stackable discount is unverified.
