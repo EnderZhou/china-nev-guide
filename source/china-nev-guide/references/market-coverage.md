@@ -489,6 +489,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
   2025-09-20 厂家发布稿列第三代 ES8 七座 Executive Premium 整车 406,800 元起、BaaS 298,800 元起。历史价格仅用于解释口径；当轮查六／七座具名版、当地可订状态、整车或租电报价及订单权益，再核租期、月租和贷款合同。国际车型页可定位座位布局，国内订购按蔚来中国 App 现行订单。 [六／七座上市稿](https://us.nio.com/news/20250920001) · [六／七座车型页](https://www.nio.com/es8) · [五座车型页](https://www.nio.com/es8-five-seater)
 
+- **问界 M9（第 59 名，8,705 辆）**：2026-12-03 复核普通 M9 2026 款，Max+ 增程／纯电享六座的建议零售价为 489,800／509,800 元，阔五座为 479,800／499,800 元。先按座位、年款与动力锁定对应列，再核当期订单、颜色等选装净价、优惠和金融。Ultimate 领世加长版同页另有配置区，2025 款有独立配置表。 [2026 款官方配置](https://hima.auto/wenjie/m9-new/configuration/) · [2025 款官方配置](https://hima.auto/wenjie/m9/configuration/) · [官方金融试算](https://hima.auto/wenjie/financing-calculator/)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
