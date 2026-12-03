@@ -483,6 +483,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 - **问界 M6（第 53 名，9,130 辆）**：分别查纯电与增程。官方脚注为增程 Max+ 长续航版和增程 Ultra 列 355 km CLTC 纯电续航，条件是 21 英寸空气动力学轮毂且无影响重量或能耗的选装。改用其他轮毂或加装电动踏板、后排娱乐屏时，脚注列 335 km。WLTC 另列，不混用。重查当前同版配置和订单，核选装净价、是否可订及首购分期。 [官方配置表](https://hima.auto/wenjie/m6/configuration/) · [车型页](https://hima.auto/wenjie/m6/)
 
+  订购时打开 M6 商城商品，核目标版型与选装净价。金融试算器有 M6 选项，读取时先切换并确认结果标题中的车系、动力、版型。默认的新 M8 方案不可用于 M6；即使得到 M6 试算，实际利率、费用与期数也须按本单审批及协议核对。 [M6 订购入口](https://www.vmall.com/product/cardetail/index.html?prdId=10086671233295) · [官方金融试算器](https://hima.auto/wenjie/financing-calculator/)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
