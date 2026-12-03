@@ -1466,3 +1466,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **东风风行星海 V9（第 495 名，108 辆）**：东风 2024 年公告的 199,900–279,900 元为当时中国结、青云梯两序列上市区间，2027 款另于 2026 年 6 月发布。查询应按年款、家用或要客版及目标订单区分，逐版核座椅配置、纯电续航、选装和当期首购分期。 [2024 年厂家上市记录](https://www.dfmc.com.cn/news/company/news_20240603_1005.html) · [2027 款厂家上市记录](https://www.dfmc.com.cn/news/company/news_20260608_1140.html) · [风行行业专车](https://www.fxauto.com.cn/index.php/heavyBuyer/specialcar)
 
 - **极狐问道 V9（第 496 名，108 辆）**：有极狐独立车型页。其活动说明要求以权益告知书、极狐 App 或当地经销商为准。查询先按目标动力、具名版和地区核在售，预售报道和新车发布只用于找入口，逐版确认座椅、补能、选装、首购权益和金融，避免将东风星海 V9 的价格或参数套用。 [极狐问道 V9 车型页](https://www.arcfox.com.cn/V9/index.html) · [北汽车型目录](https://www.baicgroup.com.cn/baicgroup/Product/passenger/A160004001Gone1.html)
+
+
+- **郑州日产 Z9 GE PHEV（第 497 名，107 辆）**：东风 2025 年上市公告列七款配置，指导价 156,900–219,900 元，纯电 60／135 km 均为 NEDC。查当期同版的驱动、供电功率、装载及货厢选装，区分燃油 Z9、Z9 GT 和 Frontier Pro PHEV。上市区间仅作历史参考，当前渠道价格、权益与分期按书面订单。 [东风上市公告](https://www.dfmc.com.cn/news/company/news_20250603_0931.html) · [郑州日产车型入口](https://www.dfmc.com.cn/dfmc/cpzt/syc/zzrc/index.html)
+
+- **五菱 E10（第 498 名，106 辆）**：上汽年度车型资料列为纯电物流配送车，五菱有用车指南。查目标车型的车辆用途、核载与货厢、电池和续航，核对当前销售渠道、库存或车队采购状态。手册有入口只能证明资料存在，不能据此确认现售、首购补贴或商用金融。 [上汽产品资料](https://www.saicmotor.com/chinese/images/tzzgx/ggb/dqgg/2023ndqgg/2023/8/30/C6083F4837B34048AD152152BCEF8276.pdf) · [五菱用车指南](https://www.sgmw.com.cn/mobile/carGuide)
+
+- **广汽本田 P7（第 500 名，103 辆）**：本田中国 2025 年公告列上市价 199,900 元起及 90 kWh 三元锂电池。当前订单须按具体版型核电池、续航、两驱或四驱、配置及金融。区分东风本田 S7，区域授权店历史优惠也不能直接用于全国订单或无置换首购。 [广汽本田车型页](https://www.ghac.cn/vehicles/p7) · [本田中国上市公告](https://www.honda.com.cn/news/1377.html)
