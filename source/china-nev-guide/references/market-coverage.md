@@ -481,6 +481,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 - **广汽丰田铂智 3X（第 54 名，9,101 辆）**：旧车型页跳转新详情。2026-12-03 直读新页及旧逐版表均未取得正文。旧索引中的 520 Pro 骑士版与 520 Pro 激光雷达骑士版分别列示，建议零售价与限时权益价各自核对，不以普通版价格判定激光雷达版入围。按当前配置与订单核版型、座位、选配和首购金融；铂智 4X 另查。 [新车型页](https://www.gac-toyota.com.cn/vehicle/detail/boz3x) · [官网配置表](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi3xTable)
 
+- **问界 M6（第 53 名，9,130 辆）**：分别查纯电与增程。官方脚注为增程 Max+ 长续航版和增程 Ultra 列 355 km CLTC 纯电续航，条件是 21 英寸空气动力学轮毂且无影响重量或能耗的选装。改用其他轮毂或加装电动踏板、后排娱乐屏时，脚注列 335 km。WLTC 另列，不混用。重查当前同版配置和订单，核选装净价、是否可订及首购分期。 [官方配置表](https://hima.auto/wenjie/m6/configuration/) · [车型页](https://hima.auto/wenjie/m6/)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
