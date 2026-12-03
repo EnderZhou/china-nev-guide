@@ -1238,3 +1238,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **捷途山海 T1（第 341 名，594 辆）**：捷途分别保留 2025 款和全新四驱版官方入口。先按订单年款、驱动和具名版型核纯电续航、差速锁、外放电与选装；直读未取得逐版报价正文，不能把页面不同年款的展示配置合并。全新四驱版页面展示的 1,499 元保养为限时付费权益，注明限首任非营运车主且每年一次。选装成交价、现行权益、首购分期及可订库存回访同版订单。 [全新四驱版厂家页](https://www.jetour.com.cn/vehicles/shanhait1siqu/?sec=config) · [2025 款厂家页](https://www.jetour.com.cn/vehicles/shanhait14wd/?sec=config)
 
 - **一汽悦意 08（第 346 名，568 辆）**：经销商发布记录与汽车之家列 2026 款纯电和增程，先以具名版型核 565 Air、565 Pro、650 Pro 或增程 240 Plus 等。9.99 万起和最高 8 万三年零息属于经销商转载的上市口径，其中金融礼注明 Air 除外。本轮未取得厂家逐版配置和当期订单正文，轮毂包、家充安装、首购金融与费用须向品牌官方订单入口确认，敞篷预订线索单独核上市状态。 [汽车之家车系线索](https://car.autohome.com.cn/diandongche/series-8109.html) · [经销商上市权益记录](https://dealer.yiche.com/100247994/news/202607/1436210487.html)
+
+
+- **极狐阿尔法 T5（第 347 名，567 辆）**：极狐纯电配置入口列 520 AIR、520 PRO、520 MAX、630 神行版与 660 MAX，并给出部分对应车辆型号；全新 T5 车型页还包含增程。比较前先锁定年款、动力和具名版本，避免用纯电配置表回答增程器质保、纯电续航或馈电油耗。车型页援引的保障有适用条件；选装、实际续航口径、首购权益及金融按当期同版订单。 [极狐纯电配置入口](https://www.arcfox.com.cn/deployment-T5.html) · [全新 T5 厂家页](https://www.arcfox.com.cn/T5/index.html) · [极狐车主服务](https://www.arcfox.com.cn/service.html)
+
+- **智己 LS9（第 348 名，566 辆）**：厂家首发稿列增程 52 Ultra 与 66 Ultra，上市权益价分别为 322,800 和 352,800 元。2026 年 7 月厂家稿另列 Hyper 权益价 349,800 元、同期全系权益价 319,800 元起，并说明发布时全系标配线控转向。这两批发布口径分别保留日期，老库存配置、线控转向、后轮转向、辅助驾驶升级和六座布局按具体车辆及订单复核。当前购车权益、选装与金融从智己 App 或官方小程序回查。 [智己首发公告](https://www.immotors.com/website/news_detail/227) · [Hyper 官方上市公告](https://www.immotors.com/website/news_detail/234) · [LS9 官方配置入口](https://www.immotors.com/website/vehicle_config/ls9?showFooter=false&showHeader=false)
+
+- **小鹏 X9（第 351 名，556 辆）**：2026 款厂家表分纯电、超级增程并提供仅看在售入口。增程七座 1602 Max、Ultra SE、Ultra 的全国建议零售价为 309,800／321,800／329,800 元，三款均为后驱，CLTC 纯电 452 km、综合 1,602 km。纯电须切到同年款对应配置列；四驱 710 Ultra 冰雪稳行功能按官方 OTA 脚注核交付状态。配置差价、选装、首购权益、分期与交付时间按当期官方订单，旧款上市价单独保留。 [小鹏逐版配置及脚注](https://www.xiaopeng.com/x9_2026/configuration.html?forcePlat=h5) · [小鹏官方选配](https://store.xiaopeng.com/configurate.html?carSeries=X9_2026&entry=24_6_3)
