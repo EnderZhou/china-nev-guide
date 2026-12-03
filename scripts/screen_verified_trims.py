@@ -30,7 +30,7 @@ def confirmed_price_label(excerpt, value):
 
 
 SEAT_COUNT = re.compile(
-    r"(?:座位数|核定载人数|额定载客人数)\s*(?:[（(][^）)]*[）)])?\s*[:：]?\s*(?P<capacity>\d+)"
+    r"(?:座位数|核定载人数|额定载客人数|乘员数)\s*(?:[（(][^）)]*[）)])?\s*[:：]?\s*(?P<capacity>\d+)"
     r"|(?:\d+\s*门\s*|车身结构\s*[:：]?\s*)(?P<body>\d+)\s*座"
 )
 ADDITIONAL_SEAT_COUNT = re.compile(r"\s*(?:座|人|个)?\s*(?:[/／、,，~～–—-]|至|或)?\s*\d")

@@ -58,6 +58,8 @@ class PackageTests(unittest.TestCase):
                     ("price_range", 90_000, 5, "current_official_body", "座位数：5", "指导价 9万–12万"),
                     ("price_columns", 56_800, 5, "current_official_body", "座位数：5", "上市价5.68万5.98万6.38万"),
                     ("starting_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9 万起"),
+                    ("occupants", 90_000, 5, "current_official_body", "乘员数（人）5", "指导价 9 万"),
+                    ("occupant_choices", 90_000, 5, "current_official_body", "乘员数（人）5，6", "指导价 9 万"),
                     ("seat_choices", 90_000, 5, "current_official_body", "核定载人数：5／7", "指导价 9 万"),
                     ("seat_columns", 90_000, 5, "current_official_body", "座位数 5\n7", "指导价 9 万"),
                     ("body_choices", 90_000, 5, "current_official_body", "5门5座或7座", "指导价 9 万"),
@@ -75,12 +77,12 @@ class PackageTests(unittest.TestCase):
                 input_path = Path(directory) / "input.json"
                 input_path.write_text(json.dumps(payload), encoding="utf-8")
                 output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
-                self.assertEqual([row["trim"] for row in output["eligible"]], ["at_limit", "body_structure"])
+                self.assertEqual([row["trim"] for row in output["eligible"]], ["at_limit", "body_structure", "occupants"])
                 self.assertEqual(output["eligible"][0]["budget_remaining"], 0)
-                self.assertEqual([row["price_label"] for row in output["eligible"]], ["指导价", "上市指导价"])
+                self.assertEqual([row["price_label"] for row in output["eligible"]], ["指导价", "上市指导价", "指导价"])
                 self.assertEqual([row["trim"] for row in output["pending"]], [
                     "historical", "snippet", "seatbelt", "mismatch", "wrong_price", "price_range",
-                    "price_columns", "starting_price", "seat_choices", "seat_columns", "body_choices", "slash_prices",
+                    "price_columns", "starting_price", "occupant_choices", "seat_choices", "seat_columns", "body_choices", "slash_prices",
                 ])
                 self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats",
                                   "over_limit_seats_unknown", "four_seats_price_unknown"])
