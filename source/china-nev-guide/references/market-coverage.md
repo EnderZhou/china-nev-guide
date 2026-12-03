@@ -782,7 +782,7 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
   乐道 L80（第 158 名，2,822 辆）：正式上市稿整车／租电起价 242,800／156,800 元。2026-12-03 直读星光设计套装发布稿，Pro、Max+、Ultra+ 均列可选，含星瀚蓝车色和 21 英寸多辐玄晖轮圈，标价 16,800 元、发布时限时价 10,080 元。25 万裸车上限以整车起价试算，选装预算余 7,200 元；若仍按发布时限时价，合计 252,880 元。实际优惠期限、同版组合和订单净价须重查，租电另核电池月租。 [L80 上市稿](https://www.onvo.cn/news/20260515001) · [星光设计套装官方发布稿](https://www.onvo.cn/news/20260911001)
 
   新乐道 L60 黑骑士 2026-11-27 上市稿分列 Max+ 整车／租电 210,800／153,800 元起、Ultra+ 整车／租电 225,800／168,800 元起。厂商 12 月公告把支付定金及锁单截止列为 12 月 31 日（含），并分别展示零首付起的「5 免 3」、两年免费换电、后排舒享娱乐套装限时五折等权益。换电权益、租金和贷款分开对账；「5 免 3」及五折套装按当期方案核免息期、后续利息、原价、优惠净价和适用版型。 [黑骑士逐版上市稿](https://www.onvo.cn/news/20261127002) · [乐道 12 月权益公告](https://www.onvo.cn/news/20261201001)
-- **理想 MEGA**：理想 2026 年第三季度披露提到秋季发布新 MEGA。核对时先确认当前版本，2024 年首发规格、售价及老款金融不得沿用。 [理想汽车披露](https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-third-quarter-2026-financial/)
+- **理想 MEGA（第 150 名，3,269 辆）**：厂商 2026-09-02 上市公告列新 MEGA 标准配置为 509,800 元，并确认该周开启交付；三季报确认 9 月已开始交付。50 万裸车上限按上市价还差 9,800 元；当前优惠、接单、选装及分期须查同版订单。2026-12-03 国内车型页网页提取仅见导航和预约，未取得配置或交易正文。按代际核选装与权益，旧款不代用。 [新 MEGA 上市公告](https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-new-li-mega-high-tech-flagship-mpv) · [国内车型入口](https://www.lixiang.com/mega)
 - **东风风神 L8Y**：使用厂家车型与配置页的车型编号 40，核对表头及当期指导价。L8、L8+、L9 分开查证，避免将其他动力车型的参数或购车权益套用到 L8Y。 [L8Y 车型页](https://www.dfpv.com.cn/carlist.html?model_id=40) · [L8Y 配置表](https://www.dfpv.com.cn/configTable.html?model_id=40)
 - **腾势 Z9GT**：新版对比入口列全新腾势 Z9GT 纯电，旧官网也保留首发款纯电和插混资料。先确定年款和动力，再按当前具名配置核对充电、转向、选装和票据权益。 [现行对比入口](https://www.denza.com/cn2_0/care-compare) · [旧款发布稿](https://www.denza.com/cn/denza-voice/detail41.html)
 
