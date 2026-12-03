@@ -1312,3 +1312,11 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 
 - **一汽丰田 bZ5（第 402 名，350 辆）**：丰田中国确认 bZ5 是一汽丰田在中国研发的纯电车型。汽车之家记录 2027 款发布时六款指导价区间 129,800–199,800 元、限时权益价 109,800–179,800 元；2025 年首发为四款，按各自年款保留价格。新版报道的入门版命名和续航叙述有出入，本轮未取得厂家逐版表，510／550／630、激光雷达、辅助驾驶功能及 OTA 按对应订单核实。历史限时价与置换或金融政策不作当期首购报价。 [丰田中国车型入口](https://www.toyota.com.cn/vehicles/dealer.php?carid=64) · [丰田中国车型报道](https://www.toyota.com.cn/mobile/mediacenter/show.php?newsid=5274) · [2027 款上市线索](https://www.autohome.com.cn/news/202608/1316750.html?from=m&platform-key=pc) · [2025 年上市线索](https://app.xinhuanet.com/news/article.html?articleId=002aea4585d119923673dcab50a9abeb)
+
+
+- **红旗 H7 PHEV（第 403 名，345 辆）**：汽车之家参数表列 2026 款 180 智混、240 智混、210 四驱智混，页面价格分别为 191,800／206,800／231,800 元，仅作版型线索。本轮未取得红旗逐版配置或订购正文；销量和单店促销不足以确认全国零售可订，也不足以认定公务专供。按一汽红旗同款订单核车辆型号、纯电续航口径、驱动、选装、首购权益和分期。 [汽车之家逐版线索](https://car.autohome.com.cn/config/series/4845.html) · [一汽红旗官方资讯](https://hongqi.faw.cn/brandinformation/)
+
+
+- **红旗天工 05（第 404 名，345 辆）**：媒体逐版表将 2026 款 650 超充与 650 Max 分别列出，展示价均为 171,800 元。新华网 4 月报道确认当次 800 V 超充版上市口径；同价不能推断两款硬件、快充条件或辅助驾驶一致。当前逐版厂家配置和订单待核；限时现金、置换、贴息与选装权益分别核资格及有效期。 [汽车之家逐版线索](https://car.autohome.com.cn/config/spec/77362.html) · [新华网上市报道](https://www.xinhuanet.com/auto/20260420/38b81bf6b85c49ebb13834f0dc48b2ee/c.html)
+
+- **东风猛士 M817（第 405 名，345 辆）**：东风 2026 年 6 月上市公告列 Mate、Mate+、Max、Max+、Ultra，指导价 299,900–399,900 元。2025 款 Max+ 公告中的 50.4 kWh、CLTC 纯电 215 km、综合 1,365 km 与 6 kW 外放电仅对应旧款。新款乾崑功能、雷达、拖挂和越野装备按具名配置确认，区分 Ultimate；现行选装、权益和分期按当期同款订单。 [新款厂家上市公告](https://www.dfmc.com.cn/news/company/news_20260629_1014.html) · [旧款 Max+ 厂家公告](https://etp.dfmc.com.cn/xydt/002002/20250930/f2a16de9-24e1-4afc-8f3a-64eb37bab975.html)
