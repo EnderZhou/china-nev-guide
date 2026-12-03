@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.344
+
+- Read live official Lynk 10 trim rows through the same configuration request as the manufacturer pages.
+
 ## v0.7.343
 
 - Add official Lynk 10 configuration data, seat massage comparisons and current offer entry points.
