@@ -1578,3 +1578,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **荣威 D5X DMH（第 564 名，41 辆）**：荣威车系页列 CLTC 纯电 135 km、综合 1,300 km。具体版型的电池、配置、选装及实际可订状态按当前订单核查；D7 DMH 和 iMAX8 DMH 的配置表不能沿用。 [荣威 D5X DMH 厂家页](https://www.roewe.com.cn/vehicles/d5x-dmh/)
 
 - **创维 EV6（第 566 名，33 辆）**：厂家分别提供 2026 款智驾表、EV6 Ⅱ 及早期版本资料。EV6 Ⅱ 的厂商指导价 13.98 万元起需按实际版型对应，企业批量交付资料仅佐证运营渠道。查同年款的家用零售续航、标配和选配，再核当前报价及分期。 [2026 款智驾配置](https://www.skyworthev.com/configFormEV6Ad) · [EV6 Ⅱ 厂家入口](https://www.skyworthev.com/v2/bookDriveEv62) · [厂家企业交付公告](https://www.skyworthev.com/news/info/300)
+
+
+- **比亚迪唐 L（第 567 名，33 辆）**：明确纯电 EV 或插混 DM，再核同年款配置与订单。厂家 2025 年预售及超级 e 平台资料可用于定位，预售价与对应充电能力均须按当前动力和版型复核。普通唐 DM-i 另有独立厂家页，配置和金融条件分开。 [唐 L EV 厂家页](https://prod.byd.com/cn/dynasty-home/models/tang/tang-l-ev) · [比亚迪历史发布](https://www.byd.com/cn/news/2025/detail567)
+
+- **比亚迪海狮 07 DM-i（第 568 名，32 辆）**：海洋网车型页展示第五代 DM、最高综合续航 1,320 km，并介绍天神之眼 B 激光辅助驾驶。逐版核对激光雷达和相应功能是标配还是选装，避免把最高续航套给每款。与海狮 07 EV、海豹 07 DM-i 分开核当前配置、选装净价、权益与金融。 [海狮 07 DM-i 厂家页](https://prod2.byd.com/cn/ocean-home/models/haishi/haishi07-dm-i)
+
+- **神龙示界 06（第 569 名，31 辆）**：神龙自主品牌纯电 SUV；10.88 万元为 2025 年上市公告中的限时法系知音先享价，至高 39,000 元属于当时上市礼遇口径。当前中国大陆在售和现车需从品牌小程序或授权网络复核；首购资格、可叠加权益、选装与分期均看当期订单。出口采购公告不能证明国内在售。 [东风上市公告](https://www.dfmc.com.cn/news/company/news_20250521_1015.html) · [东风国内车型目录](https://www.dfmc.com.cn/uiFramework/commonResource/zip/zt_commonAll_line/show/show.html)
