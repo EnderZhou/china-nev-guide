@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.343
+
+- Add official Lynk 10 configuration data, seat massage comparisons and current offer entry points.
+
 ## v0.7.342
 
 - Add separate official order configurators for Lynk & Co 10 EM-P and 10+.
