@@ -1515,3 +1515,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **北京越野泰钽 700（第 529 名，68 辆）**：北汽集团确认 2026 年 8 月上市及首批行业大客户交付。北京越野发布的焕新起价与拓疆版指导价属于不同口径，须查看同版同渠道的当前价格、动力、越野选装和适用条件。行业大客户交付不能代替首购可订证明。 [泰钽 700 厂家车型页](https://taitan700.beijingauto.com.cn/) · [北汽集团交付记录](https://www.baicgroup.com.cn/baicgroup/News/NewsShort/2026/9/I1551549748677181440.html)
 
 - **问界 M5（第 530 名，67 辆）**：新 M5 Ultra 的纯电后驱、增程后驱、增程四驱分别为 239,800／229,800／249,800 元建议零售价，均五座；CLTC 纯电 602／255／230 km，增程两版的 CLTC 综合为 1,440／1,275 km。幻影紫、零度白与赤茶橘内饰列选配，净加价及与下单权益的叠加须查当期配置器。 [鸿蒙智行逐版配置](https://hima.auto/wenjie/m5-new/configuration/)
+
+
+- **荣威 iMAX8 新能源（第 531 名，65 辆）**：荣威车型目录分别列 iMAX8 EV 289,800 元起、iMAX8 DMH 199,900 元起。EV 大客户行政专享版有独立配置，不能用于判断家用零售车价。按 EV 或 DMH 的具名版、座位、选装与在售状态核订单，区别历史上市、目录起价和当期首购金融。 [荣威车型目录](https://www.roewe.com.cn/vehicles/) · [iMAX8 DMH 车型页](https://roewe.com.cn/vehicles/imax8dmh/) · [纯电大客户配置表](https://www.roewe.com.cn/rw-pc/vehicles/roeweimax8ev-config/iMAX8EV_config.pdf)
+
+- **江淮瑞风 RF8 PHEV（第 532 名，65 辆）**：厂家分别列燃油和插混；2024 年鸿蒙版发布时 PHEV 旗舰 259,900 元，燃油旗舰 209,900 元。厂家配置表另列六座布局 8,080 元、超长续航 25,800 元等选装价，能否同选、是否适用当前悦享版或鸿蒙版及优惠须按当期订单核实。 [瑞风车型目录](https://refine.jac.com.cn/procenter/) · [厂家逐版配置](https://refine.jac.com.cn/r/cms/ruifeng/ruifeng/rf8/site/m/peizhi-m.html) · [鸿蒙版上市记录](https://refine.jac.com.cn/xwzx/20240426/5511.html)
+
+- **蓝电 E5（第 533 名，64 辆）**：蓝电官网分别列 E5、E5 PLUS 及先享版、第三代车型。普通 E5 车型页的 100 km 为 NEDC 纯电，1,150 km 为 WLTC 满油满电综合；不可套给 PLUS。按当前具名版核五或七座、充电、车色与选装，首购分期和置换条件分别查。 [蓝电 E5 车型页](https://www.landian.com.cn/product/?id=E5) · [蓝电车型目录](https://www.landian.com.cn/)
