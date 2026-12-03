@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.345
+
+- Keep hard-budget verdicts conditional when a requested package price or stackable discount is unverified.
+
 ## v0.7.344
 
 - Read live official Lynk 10 trim rows through the same configuration request as the manufacturer pages.
