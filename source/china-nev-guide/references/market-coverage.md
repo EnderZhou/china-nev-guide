@@ -771,7 +771,7 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 | 158 | 乐道L80 | 2,822 |
 | 159 | 银河A7 EV | 2,804 |
 
-- **上汽大众 ID. ERA 8X**：上汽大众预订稿确认五座增程车型与 Pro、Max、Max 长续航、Ultra 长续航四个版型；回访当前配置和订单再核价格及权益。与上汽大众 ERA 9X、一汽-大众 ID.AURA T6 分开查询。 [上汽大众车型目录](https://m.svw-volkswagen.com/) · [厂家预订稿](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14180)
+- **上汽大众 ID. ERA 8X（第 144 名，3,500 辆）**：五座增程 SUV，厂商上市稿列 Pro、Max、Max 长续航、Ultra 长续航四版，车系限时权益价 206,800–269,800 元，具名版型价格、选装和金融须查当前订单。2026-12-03 直读密友计划规则，报名及补打卡已于 10 月 12 日截止；12 月 31 日前锁单抽奖、购车绑车及实名认证适用于已取得相应资格的报名用户。厂商原因延迟交付另有保留条款，流量权益与其他活动不叠加。 [8X 车型页](https://www.svw-volkswagen.com/idera8x) · [厂商上市稿](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14181) · [密友计划正文](https://mos-public-prod.mos.csvw.com/prod/richText/richText/1787126282918.html)
 - **名爵 MG 4X**：按独立车型入口查该车，勿引用 MG4 两厢或海外 MG4 XPower 的配置。车型页展示 510 km 与半固态电池，回访同版配置确认电池类型、续航口径和快充，再查当期订单与分期。 [MG 4X 车型页](https://www.saicmg.com/vehicles/sedan/mg4x.html) · [厂家配置对比](https://www.saicmg.com/configure.html)
 - **比亚迪海狮 08 DM-i**：官网核到 DM-i 独立车型入口，先核动力与座椅布局，再读同版型参数、订单和本月权益。与已收录的海豹 08 轿车独立查询，核对商品编号、配置列和权益适用车型。 [海狮 08 DM-i 车型页](https://www.byd.com/cn/haishi-08-dm-i-360)
 - **坦克 300 新能源**：官方新一代对比表混列燃油、柴油、300L Hi4-T 与 300L Hi4-Z。历史配置快照列后两款建议零售价 24.98、25.98 万元，WLTC 纯电里程 105、200 km，均五座。回访订单确认实际车型、版型与价格；车身加长、双电机与 OTA 功能按目标列分核。 [坦克官方配置](https://www.tanksuv.com/carparam-300-hi4-t.html) · [车型及公告](https://www.tanksuv.com/tank300-hi4-t.html)
