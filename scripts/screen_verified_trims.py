@@ -20,13 +20,31 @@ def confirmed_price_label(excerpt, value):
     if len(matches) != 1:
         return None
     match = matches[0]
-    if re.match(r"\s*(?:起|[\d,.，]|(?:[-–—~～]|至)\s*\d)", excerpt[match.end():]):
+    if re.match(r"\s*(?:起|[\d,.，]|(?:[-–—~～/／、]|至|或)\s*\d)", excerpt[match.end():]):
         return None
     amount = Decimal(match["amount"].replace(",", "").replace("，", ""))
     unit = match["unit"] or match["header_unit"] or match["paren_unit"]
     if amount * (10_000 if unit in {"万", "万元"} else 1) == value:
         return match["label"]
     return None
+
+
+SEAT_COUNT = re.compile(
+    r"(?:座位数|核定载人数|额定载客人数)\s*(?:[（(][^）)]*[）)])?\s*[:：]?\s*(?P<capacity>\d+)"
+    r"|(?:\d+\s*门\s*|车身结构\s*[:：]?\s*)(?P<body>\d+)\s*座"
+)
+ADDITIONAL_SEAT_COUNT = re.compile(r"\s*(?:座|人|个)?\s*(?:[/／、,，~～–—-]|至|或)?\s*\d")
+
+
+def confirmed_seats(excerpt, value):
+    matches = list(SEAT_COUNT.finditer(excerpt))
+    if len(matches) != 1:
+        return False
+    match = matches[0]
+    return (
+        int(match["capacity"] or match["body"]) == value
+        and not ADDITIONAL_SEAT_COUNT.match(excerpt[match.end():])
+    )
 
 
 def current_evidence(item):
@@ -49,14 +67,7 @@ def screen(rows, budget, seats):
         label = confirmed_price_label(price["excerpt"], price["value"]) if current_evidence(price) else None
         if label in {"组合选装价", "选装价"}:
             label = None
-        seats_verified = False
-        if current_evidence(capacity):
-            count = capacity["value"]
-            seats_verified = bool(re.search(
-                rf"(?:座位数|核定载人数|额定载客人数)\s*(?:[（(][^）)]*[）)])?\s*[:：]?\s*{count}(?!\d)"
-                rf"|(?:\d+\s*门\s*|车身结构\s*[:：]?\s*){count}\s*座",
-                capacity["excerpt"],
-            ))
+        seats_verified = current_evidence(capacity) and confirmed_seats(capacity["excerpt"], capacity["value"])
         total = price.get("value") if label is not None else None
         base_over_budget = total is not None and total > budget
         if "required_options" in row and total is not None:
@@ -74,7 +85,7 @@ def screen(rows, budget, seats):
             candidate["configured_price"] = total
         if label is not None:
             candidate["price_label"] = label
-        if base_over_budget or (total is not None and total > budget) or (seats_verified and count != seats):
+        if base_over_budget or (total is not None and total > budget) or (seats_verified and capacity["value"] != seats):
             bucket = "excluded"
         elif total is None or not seats_verified:
             bucket = "pending"

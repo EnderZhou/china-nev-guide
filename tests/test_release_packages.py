@@ -58,6 +58,10 @@ class PackageTests(unittest.TestCase):
                     ("price_range", 90_000, 5, "current_official_body", "座位数：5", "指导价 9万–12万"),
                     ("price_columns", 56_800, 5, "current_official_body", "座位数：5", "上市价5.68万5.98万6.38万"),
                     ("starting_price", 90_000, 5, "current_official_body", "座位数：5", "指导价 9 万起"),
+                    ("seat_choices", 90_000, 5, "current_official_body", "核定载人数：5／7", "指导价 9 万"),
+                    ("seat_columns", 90_000, 5, "current_official_body", "座位数 5\n7", "指导价 9 万"),
+                    ("body_choices", 90_000, 5, "current_official_body", "5门5座或7座", "指导价 9 万"),
+                    ("slash_prices", 90_000, 5, "current_official_body", "座位数：5", "指导价 9 万／11 万"),
                 )
             ],
         }
@@ -76,7 +80,7 @@ class PackageTests(unittest.TestCase):
                 self.assertEqual([row["price_label"] for row in output["eligible"]], ["指导价", "上市指导价"])
                 self.assertEqual([row["trim"] for row in output["pending"]], [
                     "historical", "snippet", "seatbelt", "mismatch", "wrong_price", "price_range",
-                    "price_columns", "starting_price",
+                    "price_columns", "starting_price", "seat_choices", "seat_columns", "body_choices", "slash_prices",
                 ])
                 self.assertEqual([row["trim"] for row in output["excluded"]], ["over_limit", "four_seats",
                                   "over_limit_seats_unknown", "four_seats_price_unknown"])
