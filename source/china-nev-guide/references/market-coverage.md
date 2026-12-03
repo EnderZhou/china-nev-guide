@@ -1634,3 +1634,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **仰望 U9（第 612 名，6 辆）**：厂家 U9 车书规定，增强型碳纤维前铲依赖先选天鹅颈尾翼，碳纤维桶椅依赖先选增强型前铲，且桶椅无电机式预紧安全带功能。普通 U9 与 U9 Xtreme 分开查；按当前订单复核联动选装、净价、交付及金融。 [仰望 U9 厂家配置](https://www.yangwangauto.com/car-u9-detail?forcePlat=h5) · [厂家车书](https://www.yangwangauto.com/material/yangwang_cn/images/u9/2025-12-23/U9%E8%BD%A6%E4%B9%A620251223.pdf#page=16)
 
 - **悦达起亚 EV5（第 613 名，6 辆）**：起亚早期配置表区分 530／720 km CLTC，2025 款另新增 720 Light。依车型对应配置核外放电、充电口转换头和舒适设备；不同年款、GT-Line 与出口规格分别核。当期可订、权益和分期以同版订单为准。 [起亚车型目录](https://www.kia.cn/vehicles/) · [早期厂家配置表](https://img.kia.cn/content/pdf/20240307/EV5.pdf#page=1) · [起亚年款说明](https://www.kia.cn/brand/news/official-news/2026/20260107/)
+
+
+- **极石 01（第 616 名，5 辆）**：官方四版表区分长续航／标准续航及 2-2-3 七座／2-2-2 六座。标准七座统一零售价 299,900 元，表列黑武士外观加 3,000 元、外挂全尺寸备胎加 6,000 元。实际接单、两项可否同配、净价及金融查目标订单，极石 ADAMAS 另行核对。 [极石 01 厂家配置表](https://www.roxmotor.com/rox01/configuration/) · [极石 ADAMAS 车型页](https://www.roxmotor.com/adamas/)
+
+- **蔚来 ET7（第 617 名，4 辆）**：蔚来 2024 北京车展公告列当年行政版 428,000 元起。当前接单、库存、买断或 BaaS 方案应按中国大陆具体版型核对。租电月费需与车贷月供分开，比较同一持有期及合同退出条件。境外报价不用于国内订单。 [蔚来厂家发布](https://www.nio.com/en_US/news/beijing-auto-show-2024)
+
+- **凯迪拉克 IQ 锐歌（第 618 名，4 辆）**：通用历史资料列后驱标准续航豪华版 29.77 万元起，锐歌 V 另有 2026 年 39.99 万元、限量 124 台的上市公告。核目标年款、动力和当前配额，避免混用品牌旧目录、普通锐歌及 V 版报价。优惠和金融以当期订单复核。 [普通锐歌厂家公告](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2023/Nov/1117-cadillac.html) · [锐歌 V 厂家公告](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2026/june/0601-cadillac-launches-lyriq-v-in-china.html)
