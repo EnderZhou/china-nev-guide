@@ -479,6 +479,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 - **零跑 A05（第 51 名，9,249 辆）**：厂家逐版表的索引列五款五门五座，405 舒享／悦享为 405 km，510 悦享／激光雷达／510S 为 510 km，均为 CLTC。全国指导价依次为 63,900／67,900／75,900／85,900／90,900 元起。2026-12-03 直读未取得逐版表或公开配置器正文；索引和既有试算只用于定位。沿用 [套装及选配核对](options-a05.md) 与 [逐版试算记录](order-a05.md) 的同版流程，重开配置器，核黑顶是否可单选、取消套装后是否保留、实际应付及分期资格。预售页只用于核预售批次。 [厂家逐版表](https://leapmotor.cn/parameter-pk-web.html?carTypeId=24&platform=web) · [厂家公开配置器](https://www-app.leapmotor.cn/configuration-v4.html?carCode=2027A05)
 
+- **广汽丰田铂智 3X（第 54 名，9,101 辆）**：旧车型页跳转新详情。2026-12-03 直读新页及旧逐版表均未取得正文。旧索引中的 520 Pro 骑士版与 520 Pro 激光雷达骑士版分别列示，建议零售价与限时权益价各自核对，不以普通版价格判定激光雷达版入围。按当前配置与订单核版型、座位、选配和首购金融；铂智 4X 另查。 [新车型页](https://www.gac-toyota.com.cn/vehicle/detail/boz3x) · [官网配置表](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi3xTable)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
