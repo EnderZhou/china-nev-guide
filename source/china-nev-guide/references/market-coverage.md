@@ -1368,3 +1368,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 
 - **智己 LS7（第 436 名，240 辆）**：智己 2025 年焕新版上市公告给出纯电车型限时权益价 329,900 元，2024 年两款 Max 的 299,800／319,800 元权益价分别归入旧发布记录。先查当前可订或库存的具体生产批次，再核空气悬架、辅助驾驶、轮毂和座椅；官网配置表中的限时选装价不能直接算入当前订单。首购及分期须复核同版条款。 [焕新版官方配置](https://www.immotors.com/website/vehicle_config/ls7m2) · [焕新版上市公告](https://www.immotors.com/website/news_detail/222) · [旧 Max 发布记录](https://www.immotors.com/website/news_detail/186)
+
+
+- **别克 E5（第 438 名，236 辆）**：通用中国 2025 年 6 月焕新公告列纯电 E5 一口价 149,900 元起，并披露 76.8 kWh 磷酸铁锂电池与 620 km 续航组合。回答时按实际年款和具名版型匹配电池及测试口径，概览亮点不自动适用其他版本。当前库存、一口价、首购权益和金融按别克同版订单核对。 [通用中国焕新公告](https://news.gm.com.cn/zh/home.detail.html/Pages/news/cn/zh/2025/jun/0619-buick.html)
+
+- **smart 精灵 #5（第 439 名，233 辆）**：纯电和 EHD 插混已分别在中国上市。EHD 交付稿列纯电 252 km、综合 1,615 km，169,900 元起为当时限时到手价；2026 成都车展的纯电 BRABUS 超能版另列 329,900 元起限时权益价，并标配该版零重力座椅与香氛套装。当前可订版型、适用动力、配置和首购分期须按同版订单核对。 [纯电上市公告](https://media.smart.com/zh-CN-CN/260998-smart-5/) · [EHD 官方交付公告](https://media.smart.com/zh-CN-CN/260596-smart-5-ehd-2-0/) · [BRABUS 焕新公告](https://media.smart.com/zh-CN-CN/269508-smart/)
