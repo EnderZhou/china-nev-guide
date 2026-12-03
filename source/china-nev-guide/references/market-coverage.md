@@ -603,6 +603,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
   2026-12-03 直读商品 161 官方权益正文，整体开票窗口更新为 12 月 1 日至 12 月 31 日 24:00 前。金融礼分列最低零首付最长五年、6.5 万元 24 期免息，以及首尾款各 50% 的零月供方案。3,000 元置换列个人或亲友旧车行驶证申请，按资格及订单核。交付等待礼还需核 8 月 13 日至 12 月 31 日交车与非营运条件，补偿天数按厂商认定交车日减锁单日再减 30 天。问本单能否叠加时逐项回访，必要时查书面条件。 [比亚迪官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=161)
 - ID.ERA 5S（第 74 名，7,100 辆）：上汽大众移动官网标题显示 8.99 万元起限时权益价，厂商新闻中的同档权益写明延续至 10 月底。12 月答复需查现行订单和新活动条款再使用该价；按 5S 插混轿车的具体版本核验城市领航、终身质保前提与分期，不能混用 5X 或 9X。历史交付补偿为按实际超期发放的等值 V 豆，非车款折扣。 [上汽大众 5S 车型页](https://m.svw-volkswagen.com/idera5s/) · [厂商活动期限新闻](https://www.csvw.com/csvw-website/news/company-news.html?brand=undefined&newsid=14182) · [官方交付承诺](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14170)
 
+  交付权益补查：5S 是插混轿车。上汽大众历史公告的计算起点是 App 显示的承诺交付日，按实际交付超期每天 100 元等值 V 豆、最多 30 天；锁单后等待总天数不等于超期天数。12 月新订单须查当前适用条款。ID.ERA 5X 是另一款纯电车型，厂商上市稿另列 9.99 万元起限时权益价和有条件的两年八折／三年七折回购，按权益价口径和具体协议核资格，不用于 5S。 [5S 厂商交付公告](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14170) · [5X 厂商上市稿](https://www.csvw.com/csvw-website/news/company-news.html?newsid=14189)
+
 - 小鹏 MONA M03（第 72 名，7,160 辆）：2026-12-02 回访官方移动配置表，540 Plus、640 Plus、510 Max、610 Max、510 Ultra SE、610 Ultra SE 的全国建议零售价依次为 119,800、129,800、129,800、139,800、141,800、151,800 元。640 Plus 和 510 Max 同价，前者 CLTC 续航更长，后者配置表列 VLA Lite；Ultra SE 列完整名称为第二代 VLA 的一栏，具体功能及 OTA 上线范围仍依当期官方说明。先确认 M03 与 L03、年款、里程及配置全名，再比较同价版，不能只按续航数字排序。 [小鹏 M03 官方配置表](https://www.xiaopeng.com/m03/configuration.html?forcePlat=h5)
 - 当前能否下单、选装净价与金融方案查同版订单。预约页中的贴息举例以 610 Ultra SE 的特定融资条件为基准，不能套用到同价对比的两个版本。先核活动是否有效，再按所选版型读批准金额、期限、费用与逐期还款。 [小鹏 M03 车型页](https://www.xiaopeng.com/m03_2026.html) · [官方预约与权益入口](https://www.xiaopeng.com/appointment.html?carType=m03)
 
