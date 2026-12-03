@@ -129,6 +129,29 @@ class PackageTests(unittest.TestCase):
                 )
                 self.assertEqual([row["trim"] for row in output["pending"]], ["unknown_option", "unverified_option"])
 
+                base, comfort, heater = 115_800, 10_000, 1_300
+                b10 = dict(
+                    trims[0],
+                    trim="B10 610",
+                    price=dict(evidence, value=base, excerpt=f"官方指导价 {base} 元"),
+                    required_options=[
+                        dict(evidence, value=comfort, excerpt=f"选装价 {comfort} 元"),
+                        dict(evidence, value=heater, excerpt=f"选装价 {heater} 元", kind="history"),
+                    ],
+                )
+                for kind in ("history", "current_official_body"):
+                    with self.subTest(heater_evidence=kind):
+                        b10["required_options"][1]["kind"] = kind
+                        input_path.write_text(
+                            json.dumps({"budget": 127_000, "seats": 5, "trims": [b10]}), encoding="utf-8"
+                        )
+                        output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
+                        if kind == "history":
+                            self.assertEqual(output["pending"], [dict(b10, price_label="官方指导价")])
+                        else:
+                            self.assertEqual(output["excluded"][0]["configured_price"], 127_100)
+                            self.assertEqual(output["excluded"][0]["budget_remaining"], -100)
+
     def test_build_rejects_missing_file_or_section(self):
         target = {"reference.md": "## 分期比较".encode("utf-8")}
         check_reference_links(dict(target, **{"SKILL.md": "[报价](reference.md#分期比较)".encode("utf-8")}))
