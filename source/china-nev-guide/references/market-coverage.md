@@ -1599,3 +1599,10 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **昊铂 A800（第 580 名，23 辆）**：广汽历史活动列 10,000 元置换补贴或金融补息，另列充电桩及限时座椅升级。先按当前同版订单核资格和二选一条款。厂家 L3 特定场景测试信息不可用于推断普通订单交付即开放。 [广汽活动公告](https://www.gacgroup.com/cn/news/detail?baseid=19125) · [广汽道路测试说明](https://www.gacgroup.com/cn/news/detail?baseid=19075)
 
 - **星途揽月 C-DM（第 582 名，22 辆）**：厂家新年款资料列 2027 款 CLTC 纯电 175 km，早期上市资料列 180 km。按具名年款核六座或七座、四驱与设备；发布标题中的揽月家族限时起价需核适用动力和订单，权益及分期以当前方案为准。 [星途车型页](https://www.exeedcars.com/xt/lanyue_c_dm/) · [2027 款厂家公告](https://www.exeedcars.com/world/news/844142838878277.html) · [早期厂家公告](https://www.exeedcars.com/world/news/659230664474693.html)
+
+
+- **比亚迪驱逐舰 05（第 586 名，20 辆）**：比亚迪中国试驾表仍可显示荣耀版名称，须另查国内授权门店的实际新车接单、生产日期与现车。荣耀版、冠军版和境外销售版本按各自配置核续航、充电与权益。 [比亚迪中国试驾入口](https://www.byd.com/cn/test-driver?car_id=146&car_name=%E9%A9%B1%E9%80%90%E8%88%B005%E8%8D%A3%E8%80%80%E7%89%88&snw=3) · [比亚迪境外生产公告](https://www.byd.com/cn/news/2024/detail533)
+
+- **领克 09 EM-P（第 589 名，19 辆）**：中国官网有四驱 MAX 独立入口。与 09 MHEV 按动力和年款分开；配件商城出现六／七座脚垫只说明配件适配，车辆核载及版本接单以当前配置和订单核查。 [领克 09 EM-P 四驱 MAX](https://www.lynkco.com.cn/cars/2509emp)
+
+- **一汽-大众 ID.4 CROZZ（第 592 名，16 辆）**：从一汽-大众目录和大众中国车型页定位，区分上汽大众 ID.4 X 与海外 ID.4。按中国同版核电池、CLTC、座舱配置及当前现车；海外碰撞成绩按官网所注测试车型引用。 [一汽-大众目录](https://www.faw-vw.com/) · [大众中国车型页](https://www.vw.com.cn/BrandCarModel.html?source=ID4CROZZ)
