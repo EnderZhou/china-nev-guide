@@ -503,6 +503,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
   152 单版选装：12 月 3 日官方列价的 128KM 进取型与具名 16 英寸运动轮毂条目均列 79,800 元。210KM 进取型列 89,800 元，外观备注列墨竹青、松烟绿建议加价 3,000 元及限时免费。按订单核同一版型的净加价；换到含天神之眼 B 的独立条目，重新检查颜色、适用活动及同享。 [152 逐版报价与备注](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152)
 
+- **零跑 B10（第 49 名，9,399 辆）**：国内 2027B10 配置器本轮直读返回页面框架，未读到逐版选装明细。打开并渲染[国内官方配置器](https://www-app.leapmotor.cn/configuration-v4.html?carCode=2027B10)，核目标版型的套装与 PTC 能否同选、净价及金融。610 悦享版 127,100 元为 11 月历史双选试算，当前以同版订单复核。 [逐版选配记录](order-b10.md)
+
 ## 全国零售榜第 61 至 100 名
 
 2026-12-02 复核工程学会 2026 年 10 月全国零售榜第四、五页。以下保留全品类原始名次，用于安排官方车型资料补查。动力、具体在售版型与当前权益逐车核实。 [第四页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=4&page_size=20) · [第五页数据](https://autolink.sae-china.org/api/rankings/series?year=2026&month=10&sale_type=retail&page=5&page_size=20)
