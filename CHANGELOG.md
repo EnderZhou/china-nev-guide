@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.347
+
+- Read the complete official Yueyi 03 trim table before screening parking features.
+
 ## v0.7.346
 
 - Add official Bestune Yueyi 03 trim data and record dual-entry WorkBuddy budget retests.
