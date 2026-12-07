@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.352
+
+- Add direct official A07 catalog sources and dual-entry purchase evidence results.
+
 ## v0.7.351
 
 - Update Changan Qiyuan A07 source guidance for historical trims and current order verification.
