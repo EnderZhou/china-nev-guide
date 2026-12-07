@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.354
+
+- Prevent matching historical prices from being treated as the source of a current series starting price.
+
 ## v0.7.353
 
 - Keep model-year and trim availability claims within the scope of manufacturer catalog evidence.
