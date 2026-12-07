@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.349
+
+- Require current trim-specific ordering evidence before stating availability.
+
 ## v0.7.348
 
 - Require trim-specific evidence for backup recommendations with mandatory features.
