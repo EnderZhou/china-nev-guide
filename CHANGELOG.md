@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.351
+
+- Update Changan Qiyuan A07 source guidance for historical trims and current order verification.
+
 ## v0.7.350
 
 - Preserve the distinction between estimated and contractual delivery, and add the official Yueyi 03 order feed.
