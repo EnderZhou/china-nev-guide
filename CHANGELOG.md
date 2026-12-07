@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.358
+
+- Add the official AION UT trim data route and option evidence.
+
 ## v0.7.357
 
 - Add official Roewe D6 trim data and parking-feature budget screening.
