@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.359
+
+- 补充悦意 03 官方配置与订购目录的版型差异，以及欣享和悠享的选装价格比较。
+
 ## v0.7.358
 
 - Add the official AION UT trim data route and option evidence.
