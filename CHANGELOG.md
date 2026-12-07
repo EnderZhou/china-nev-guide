@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.356
+
+- Clarify inclusive option budget limits and add the official S7 trim data route.
+
 ## v0.7.355
 
 - Update official source guidance for the 2027 Trumpchi S7 PHEV.
