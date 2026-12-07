@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.355
+
+- Update official source guidance for the 2027 Trumpchi S7 PHEV.
+
 ## v0.7.354
 
 - Prevent matching historical prices from being treated as the source of a current series starting price.
