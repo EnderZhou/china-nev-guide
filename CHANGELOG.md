@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.353
+
+- Keep model-year and trim availability claims within the scope of manufacturer catalog evidence.
+
 ## v0.7.352
 
 - Add direct official A07 catalog sources and dual-entry purchase evidence results.
