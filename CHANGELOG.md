@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.348
+
+- Require trim-specific evidence for backup recommendations with mandatory features.
+
 ## v0.7.347
 
 - Read the complete official Yueyi 03 trim table before screening parking features.
