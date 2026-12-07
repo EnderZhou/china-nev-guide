@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.357
+
+- Add official Roewe D6 trim data and parking-feature budget screening.
+
 ## v0.7.356
 
 - Clarify inclusive option budget limits and add the official S7 trim data route.
