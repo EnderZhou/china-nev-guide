@@ -49,13 +49,13 @@ def confirmed_seats(excerpt, value):
     )
 
 
-def current_evidence(item):
+def current_evidence(item, *, minimum=1):
     return (
         item.get("kind") == "current_official_body"
         and item.get("url", "").startswith("https://")
         and item.get("excerpt", "").strip()
         and type(item.get("value")) is int
-        and item["value"] > 0
+        and item["value"] >= minimum
     )
 
 
@@ -75,7 +75,7 @@ def screen(rows, budget, seats):
         if "required_options" in row and total is not None:
             options = row["required_options"]
             if options and all(
-                current_evidence(option)
+                current_evidence(option, minimum=0)
                 and confirmed_price_label(option["excerpt"], option["value"]) in {"组合选装价", "选装价"}
                 for option in options
             ):

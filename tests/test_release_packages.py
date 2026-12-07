@@ -103,6 +103,8 @@ class PackageTests(unittest.TestCase):
             for name, price, options in (
                 ("305", 59_900, [option]),
                 ("405", 69_900, [option]),
+                ("verified_free", 70_000, [dict(option, value=0, excerpt="选装价 0 元")]),
+                ("unsupported_free", 70_000, [dict(option, value=0, excerpt="疑似免费")]),
                 ("unknown_option", 59_900, []),
                 ("unverified_option", 59_900, [dict(option, kind="history")]),
             )
@@ -121,13 +123,13 @@ class PackageTests(unittest.TestCase):
                 output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
                 self.assertEqual(
                     [(row["trim"], row["configured_price"], row["budget_remaining"]) for row in output["eligible"]],
-                    [("305", 61_400, 8_600)],
+                    [("305", 61_400, 8_600), ("verified_free", 70_000, 0)],
                 )
                 self.assertEqual(
                     [(row["trim"], row["configured_price"], row["budget_remaining"]) for row in output["excluded"]],
                     [("405", 71_400, -1_400)],
                 )
-                self.assertEqual([row["trim"] for row in output["pending"]], ["unknown_option", "unverified_option"])
+                self.assertEqual([row["trim"] for row in output["pending"]], ["unsupported_free", "unknown_option", "unverified_option"])
 
                 base, comfort, heater = 115_800, 10_000, 1_300
                 b10 = dict(
