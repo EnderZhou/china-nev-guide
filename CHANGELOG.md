@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.7.350
+
+- Preserve the distinction between estimated and contractual delivery, and add the official Yueyi 03 order feed.
+
 ## v0.7.349
 
 - Require current trim-specific ordering evidence before stating availability.
