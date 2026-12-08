@@ -1,5 +1,6 @@
 """Verify the current release's skill entry points and bundled purchase evidence."""
 import hashlib
+from io import BytesIO
 import json
 import subprocess
 import sys
@@ -20,6 +21,36 @@ from build_packages import check_reference_links
 
 
 class PackageTests(unittest.TestCase):
+    def test_workbuddy_sales_reader_rejects_incomplete_or_mismatched_month(self):
+        row = {"year": 2026, "month": 10, "rank": 1, "series_id": 123, "series_name": "Fixture",
+               "brand_name": "Fixture", "retail_sales": 50, "energy_type": 1}
+        first_page = {"code": 1, "page": 1, "total": 2, "data": [row]}
+        second = dict(row, rank=1, series_id=124)
+        second_page = {"code": 1, "page": 2, "total": 2, "data": [second]}
+        release = ROOT / "packages" / ("v" + VERSION)
+        for suffix, prefix in (
+            ("-workbuddy-skill.zip", ""),
+            ("-workbuddy.zip", f"skills/{SKILL}/"),
+        ):
+            with self.subTest(archive=suffix):
+                with ZipFile(release / (SKILL + suffix)) as archive:
+                    code = archive.read(prefix + "scripts/sales_rank.py")
+                namespace = {"__name__": "sales_rank"}
+                exec(compile(code, "sales_rank.py", "exec"), namespace)
+                namespace["PAGE_SIZE"] = 1
+
+                def read(*pages):
+                    responses = iter(pages)
+                    namespace["urlopen"] = lambda url, timeout: BytesIO(json.dumps(next(responses)).encode())
+                    return namespace["rankings"](2026, 10)
+
+                self.assertEqual([item["rank"] for item in read(first_page, second_page)["rows"]], [1, 1])
+                self.assertEqual(read(dict(first_page, total=0, data=[]))["rows"], [])
+                for bad_page in (dict(second_page, data=[]), dict(second_page, data=[row]),
+                                 dict(second_page, data=[dict(second, month=9)])):
+                    with self.assertRaises(ValueError):
+                        read(first_page, bad_page)
+
     def test_workbuddy_avatr_reader_preserves_model_code_and_trim_values(self):
         data = {
             "carConfigVO": {"carTypeCode": "012", "configName": "AVATR 012"},
