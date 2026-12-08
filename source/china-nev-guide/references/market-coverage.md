@@ -10,6 +10,15 @@
 
 2026-12-02 复核同榜全国零售第一页（全车型口径）。第 9 名 RAV4 荣放、第 14 名星越 L、第 15 名卡罗拉锐放、第 16 名博越 L，在这张榜单的这些行均未标为新能源，保留其原名次并跳过这些行。遇到同名或近名插混、增程产品时，单独核对厂商的车系、动力及在售入口，不能据此跳过该独立产品。第一页到第 20 名，不代表全国榜已读完。 [中国汽车工程学会车型销量榜](https://autolink.sae-china.org/)
 
+## 2027 款海豹 06 三厢 EV 与 DM-i
+
+2026-12-08 在海洋网官方菜单确认 2027 款 EV 为商品 10056，DM-i 为 10057。旧款 EV 仍有商品 10034 的旧页面，本轮未返回具名订单价格，回答当前车款优先从官方菜单定位相应年款。榜单记录的海豹 06 车系销量不分配给任一动力或版型。 [海洋网菜单](https://www.byd.com/cn/ocean-home) · [2027 款 EV 车型页](https://www.byd.com/cn/ocean-home/models/haibao/27-haibao-06-ev)
+
+- EV 的 530 舒享／智享／尊享、530 尊享带天神之眼 B、630 智享／尊享／旗舰公开起价依次为 109,900／119,900／129,900／141,900／132,900／142,900／155,900 元。 [EV 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056)
+- DM-i 的 230 舒享／智享／尊享、230 尊享带 B、320 智享／尊享／旗舰公开起价依次为 99,900／109,900／119,900／131,900／118,900／128,900／141,900 元。 [DM-i 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10057)
+
+若裸车上限 140,000 元且必须带 B，EV 的公开起价已超 1,900 元；DM-i 230 尊享带 B 按起价留 8,100 元，最终能否符合预算须核整车订单。两份商品权益本轮皆列 12 月开票、首付 50% 起及 24 期零息，并列不限品牌 3,000 元超级置换补贴。实际适用版型、贷款费用、首购资格和置换兑现按本单分别确认。旅行版与 GT 的金融、充电和车色另按各自商品核查。 [EV 官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10056) · [DM-i 官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10057)
+
 ## 2026 款海豹 06 GT 逐版报价和开票权益
 
 2026-12-08 由海洋网官方车型页确认商品 10044。公开订单列价为 520 海浪 128,900 元、520 海浪 Plus 139,900 元、620 热浪 Plus 153,900 元、620 热浪 Max 169,900 元。另有 520 海浪 Plus（选装天神之眼 B）独立订单条目 151,900 元，比普通 Plus 的整车列价高 12,000 元。若裸车上限 150,000 元，普通 Plus 余 10,100 元，带 B 条目超 1,900 元。实际选装、其他配置和成交查同版订单。 [官方车型页](https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT) · [官方订单列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10044)
