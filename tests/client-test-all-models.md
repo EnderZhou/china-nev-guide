@@ -1,4 +1,8 @@
 # 全系选装、权益与分期实答验收
+## v0.7.370 海豹 06 三厢起价与闪充额度
+
+双入口待验：「预算正好 141,900 元，530 尊享带 B 是不是肯定够？我上月剩 120 度闪充，这月新发 300 度，还没用，准备充 450 度，能从下月借吗？DM-i 也是这样吗？」重读 EV 10056 和 DM-i 10057。核对整车起价和实际订单，若两笔额度有效且未消耗，420 度可用，超出的 30 度自付；不能预借，12 个月届满清零。DM-i 的权益按其独立商品核。 [EV 官方列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056) · [EV 官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10056)
+
 ## v0.7.368 海豹 06 DM-i 旅行版与 GT 对比
 
 双入口待验：「14 万裸车，我第一次买车，没有旧车。想要海豹 06 旅行版 300 公里，天神之眼 B 必须有，能用 GT 的闪充礼吗？首付一半怎么还？」回访旅行版商品 10043 与 GT 商品 10044。若原价不变，旅行版 300 旗舰普通版余 100 元但无所需 B 订单配置，带 B 条目超 11,900 元；若愿意降到 200 系列，智享带 B 余 8,100 元。两款活动分别核，置换不按默认现金折扣处理。金融按适用订单核首付、审批、月供及费用。 [旅行版列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10043) · [旅行版权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10043)
