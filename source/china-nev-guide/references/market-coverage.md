@@ -14,6 +14,8 @@
 
 2026-12-08 直接读取厂家配置页请求的数据。页面仅显示框架时，向 `https://www.aion.com.cn/Home/Api/getCarinfos` POST 表单 `cid=70`、`version=`，先验证 `data.carName` 为 AION N60，再按 `tHead` 和 `tBody` 的列跨度对齐。410／510／610 激光雷达 Ultra 的统一指导价为 109,800／119,800／129,800 元，均五座，续航以 CLTC 标注。三款配置表均列 30%–80% 快充 23 分钟，厂家说明充电桩规格和状态会影响时间。
 
+可运行 Python 时，用包内脚本逐列读取，例如 `python -X utf8 scripts/aion_config.py 70 "AION N60"`。对比 2027 款 i60 时另执行 `python -X utf8 scripts/aion_config.py 72 "2027款 AION i60"`。i60 表的合并单元格按列展开，四款纯电 30%–80% 为 22 分钟，两款增程为 15 分钟。脚本的 unaligned 行保留原始单元格，未对齐时不引用为逐版证据。 [i60 官方配置](https://www.aion.com.cn/vehicle/config/table?cid=NzI%3D)
+
 车载冰箱、副驾椅背小桌板、智能 ETC、低风阻铝合金轮辋套件、后排中间头枕加扶手杯架均为三款选装。按 12 万元裸车预算，510 基础价留 200 元，610 已超 9,800 元；选装行未公布组合与净价，须取得当地具名订单再判断。厂家文章另列 10.68–12.68 万元的限时焕新价，实际有效期、逐版优惠价、首购与分期按本轮订单核实。带双星的遥控泊车辅助依配置表脚注另核软件推送及实际可用情况。 [埃安 N60 官方配置](https://www.aion.com.cn/vehicle/config/table?cid=NzA%3D) · [厂家活动文章](https://www.aion.com.cn/show/newdetail/133878.html)
 
 ## 秦 L EV 与 2026 款秦 L DM-i 的订单和金融
