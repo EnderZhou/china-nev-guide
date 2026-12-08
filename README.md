@@ -4,15 +4,15 @@
 
 ## 下载与使用
 
-公开迭代版 v0.7.361。车型覆盖及 WorkBuddy 实答持续验证。含选装的订单优惠须按车辆版型和当期官方条款确认。
+公开迭代版 v0.7.362。车型覆盖及 WorkBuddy 实答持续验证。含选装的订单优惠须按车辆版型和当期官方条款确认。
 
 当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.361/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.361/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.361/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.362/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.362/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.362/china-nev-guide-workbuddy.zip) |
 
 在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
@@ -80,7 +80,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 |---|---|
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
-| v0.7.361 发布回归 | 118 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
+| v0.7.362 发布回归 | 118 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
 | 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
@@ -102,7 +102,7 @@ python -X utf8 scripts/build_packages.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.361/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.362/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。
