@@ -20,6 +20,34 @@ from build_packages import check_reference_links
 
 
 class PackageTests(unittest.TestCase):
+    def test_workbuddy_aion_reader_aligns_groups_and_rejects_wrong_model(self):
+        payload = {
+            "data": {
+                "carName": "i60",
+                "tHead": [{"modelName": name} for name in ("EV 1", "EV 2", "REEV")],
+                "tBody": [{"type": "Battery", "tdList": [
+                    [{"text": "Fast charge"}, {"text": "22", "colspan": "2"}, {"text": "15", "colspan": 1}],
+                    [{"text": "Incomplete"}, {"text": "-", "colspan": 1}],
+                ]}],
+            },
+        }
+        release = ROOT / "packages" / ("v" + VERSION)
+        for suffix, prefix in (
+            ("-workbuddy-skill.zip", ""),
+            ("-workbuddy.zip", f"skills/{SKILL}/"),
+        ):
+            with self.subTest(archive=suffix):
+                with ZipFile(release / (SKILL + suffix)) as archive:
+                    code = archive.read(prefix + "scripts/aion_config.py")
+                namespace = {"__name__": "aion_config"}
+                exec(compile(code, "aion_config.py", "exec"), namespace)
+                align = namespace["align_configuration"]
+                result = align(payload, "i60")["groups"][0]
+                self.assertEqual(result["rows"], [{"label": "Fast charge", "values": ["22", "22", "15"]}])
+                self.assertEqual(result["unaligned"], [{"label": "Incomplete", "cells": [{"text": "-", "colspan": 1}]}])
+                with self.assertRaises(ValueError):
+                    align(payload, "N60")
+
     def test_workbuddy_release_uses_cross_brand_display_names(self):
         release = ROOT / "packages" / ("v" + VERSION)
         with ZipFile(release / (SKILL + "-workbuddy.zip")) as archive:
