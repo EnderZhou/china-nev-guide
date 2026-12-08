@@ -12,7 +12,7 @@
 
 ## 阿维塔 06T 七款配置与 12 月权益
 
-2026-12-08 直读官方配置页的七列。若页面转述只显示五款，读页面内 `__NEXT_DATA__` 的 `props.pageProps.initData`。在 `paramGroupVOList` 找「全国建议零售价」的参数 ID，再按 `subCarVOList` 的具名版型与 `paramValueVOMap` 取同一字段。先锋纯电与普通 Max 纯电是两款。Elite／Max 先锋纯电均 219,900 元，普通 Max 纯电及增程均 239,900 元，猎装骑士 253,900 元，Max+ 259,900 元，Performance 279,900 元。 [官方逐版表](https://www.avatr.com/configuration?car=06T)
+2026-12-08 直读官方配置页的七列。若页面转述只显示五款，读页面内 `__NEXT_DATA__` 的 `props.pageProps.initData`。在 `paramGroupVOList` 找「全国建议零售价」的参数 ID，再按 `subCarVOList` 的具名版型与 `paramValueVOMap` 取同一字段。可运行 Python 时，用包内脚本 `python -X utf8 scripts/avatr_config.py 06T` 读取同页字段。车系编号从官方配置链接取得，例如 07L、12 与 012 是各自车系，保留前导零。脚本保留原始枚举，按本次页面图例解释。先锋纯电与普通 Max 纯电是两款。Elite／Max 先锋纯电均 219,900 元，普通 Max 纯电及增程均 239,900 元，猎装骑士 253,900 元，Max+ 259,900 元，Performance 279,900 元。 [官方逐版表](https://www.avatr.com/configuration?car=06T)
 
 2026-11-25 至 12-31 定金窗口权益页列尾款直减 10,000 元，按同单适用试算。若直减落实，猎装骑士为 243,900 元，25 万裸车预算余 6,100 元。先锋纯电独享至高 10,000 元购置税补贴与副驾零重力升级；它和 Elite 均不享主副驾双零重力升级。Performance 独享不可折现的 12,000 元选配基金，不能移到骑士版或抵裸车款。五年零息宣传限额 160,000 元，城市、审批和实际费用以合同核对。网页搜索若返回 9 月旧活动，以本次直接打开的日期与条款核对为准。 [官方当期权益](https://www.avatr.com/rights?car=06T)
 
