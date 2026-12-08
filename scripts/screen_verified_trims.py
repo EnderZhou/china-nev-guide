@@ -15,14 +15,18 @@ PRICE = re.compile(
 )
 
 
-def confirmed_price_label(excerpt, value):
+def confirmed_price_label(excerpt, value, *, starting=False):
     if re.search(r"\bBaaS\b|租电|电池租用|电池租赁", excerpt, re.IGNORECASE):
         return None
     matches = list(PRICE.finditer(excerpt))
     if len(matches) != 1:
         return None
     match = matches[0]
-    if re.match(r"\s*(?:起|[\d,.，]|(?:[-–—~～/／、]|至|或)\s*\d)", excerpt[match.end():]):
+    suffix = excerpt[match.end():]
+    if starting:
+        if not re.fullmatch(r"\s*起\s*", suffix):
+            return None
+    elif re.match(r"\s*(?:起|[\d,.，]|(?:[-–—~～/／、]|至|或)\s*\d)", suffix):
         return None
     amount = Decimal(match["amount"].replace(",", "").replace("，", ""))
     unit = match["unit"] or match["header_unit"] or match["paren_unit"]
@@ -71,7 +75,12 @@ def screen(rows, budget, seats):
             label = None
         seats_verified = current_evidence(capacity) and confirmed_seats(capacity["excerpt"], capacity["value"])
         total = price.get("value") if label is not None else None
-        base_over_budget = total is not None and total > budget
+        starting_label = None
+        if label is None and current_evidence(price):
+            starting_label = confirmed_price_label(price["excerpt"], price["value"], starting=True)
+            if starting_label in {"组合选装价", "选装价"}:
+                starting_label = None
+        base_over_budget = (label is not None or starting_label is not None) and price["value"] > budget
         if "required_options" in row and total is not None:
             options = row["required_options"]
             if options and all(
@@ -87,6 +96,10 @@ def screen(rows, budget, seats):
             candidate["configured_price"] = total
         if label is not None:
             candidate["price_label"] = label
+        if starting_label is not None:
+            candidate["starting_price"] = price["value"]
+            if base_over_budget:
+                candidate["minimum_budget_overage"] = price["value"] - budget
         if base_over_budget or (total is not None and total > budget) or (seats_verified and capacity["value"] != seats):
             bucket = "excluded"
         elif total is None or not seats_verified:
