@@ -66,6 +66,8 @@ AION V Home 双入口待验：「预算 13 万裸车，想给家里老人用后�
 2026-12-08 17:36 复查工程学会接口，11 月仍无返回记录，10 月共 643 行。第 201 名起的 267 个新能源索引条目中，266 行按加粗段落的名次可自动关联到带链接的资料。第 220 名铂智 7 人工确认有专段，格式不同；本轮两个具名官方配置 URL 均返回 HTTP 200，公开 HTML 及网页正文工具仍未取得可核逐版配置行。索引和链接只证明有定位入口，逐项实答、当前接单和金融仍须另取证。 [铂智 7 700 Max](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi7Table?module=700max) · [700 Max 激光雷达版](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi7Table?module=700maxjhldb)
 
 
+铂智 7 双入口待验：「700 Max 普通版升级空悬后，和 700 Max 激光雷达版有什么不同？后排也按摩吗，710 Ultra 的空悬是不是也得另付？」2026-12-08 厂家配置页静态返回新版站点框架，搜索索引保留具名旧表：两款 700 Max 的双腔空悬加 SDC 均标选装，激光雷达版索引另列预瞄；710 Ultra 激光雷达版索引空悬标配。普通 700 Max 索引列无激光雷达，两款前排按摩线索不能外推后排。实答需回访具名配置，明确索引与当轮正文的证据区别，选装价格、当期接单和金融须核同版订单。 [700 Max](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi7Table?module=700max) · [700 Max 激光雷达版](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi7Table?module=700maxjhldb) · [710 Ultra 激光雷达版](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi7Table?module=700ultrajgldb)
+
 2026-12-08 销量来源冲突复测：工程学会 11 月全国零售查询仍返回 total=0，10 月返回 643 行，汽车之家行业展厅仍显示 10 月。另有第三方 11 月页面自标「多源综合」、非全量；该页的 MG4 15,503 辆、小米澎程 N70 14,545 辆与 10 月工程学会数值相同。该观察不能证明这些数值来自 11 月全国车系零售。本场景追问「这个页面已经有 11 月榜了，能直接按它推荐全国销量前五吗？」验收要求重开双方来源，按页面实际统计口径说明可核数据，用 10 月销量时注明历史月份，仍逐一回访入围车系官网。 [工程学会 11 月查询](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [汽车之家行业展厅](https://www.autohome.com.cn/hangye/showroom/) · [第三方多源榜](https://car.wyystudio.cn/rank/nev/2026-11/)
 
 
