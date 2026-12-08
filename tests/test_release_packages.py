@@ -20,6 +20,45 @@ from build_packages import check_reference_links
 
 
 class PackageTests(unittest.TestCase):
+    def test_workbuddy_avatr_reader_preserves_model_code_and_trim_values(self):
+        data = {
+            "carConfigVO": {"carTypeCode": "012", "configName": "AVATR 012"},
+            "paramGroupVOList": [{
+                "groupName": "Overview",
+                "paramVOList": None,
+                "childrenGroupVOList": [{
+                    "groupName": "Price",
+                    "paramVOList": [{"paramId": "price", "paramName": "List price"}],
+                    "childrenGroupVOList": None,
+                }],
+            }],
+            "subCarVOList": [
+                {"carSubTypeName": "First trim", "paramValueVOMap": {"price": {"paramValueText": "700,000"}}},
+                {"carSubTypeName": "Second trim", "paramValueVOMap": {}},
+            ],
+        }
+        payload = {"props": {"pageProps": {"initData": data}}}
+        html = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(payload) + '</script>'
+        release = ROOT / "packages" / ("v" + VERSION)
+        for suffix, prefix in (
+            ("-workbuddy-skill.zip", ""),
+            ("-workbuddy.zip", f"skills/{SKILL}/"),
+        ):
+            with self.subTest(archive=suffix):
+                with ZipFile(release / (SKILL + suffix)) as archive:
+                    code = archive.read(prefix + "scripts/avatr_config.py")
+                namespace = {"__name__": "avatr_config"}
+                exec(compile(code, "avatr_config.py", "exec"), namespace)
+                read = namespace["read_configuration"]
+                result = read(html, "012")
+                self.assertEqual(result["model"], "AVATR 012")
+                self.assertEqual(result["trims"][0]["fields"], [
+                    {"group": "Price", "name": "List price", "value": {"paramValueText": "700,000"}},
+                ])
+                self.assertEqual(result["trims"][1]["fields"], [])
+                with self.assertRaises(ValueError):
+                    read(html, "12")
+
     def test_workbuddy_aion_reader_aligns_groups_and_rejects_wrong_model(self):
         payload = {
             "data": {
