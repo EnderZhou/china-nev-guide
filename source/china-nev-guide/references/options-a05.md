@@ -23,3 +23,9 @@
 回答时重新打开该栏目，核对所选版型的标记。倒车影像只看车后，不能把它算作全景影像。同期配置器列舒享 63,900 元、悦享 67,900 元。预算 65,000 元时，舒享的标配影像无法满足全景要求，悦享的页面报价超出 2,900 元。实际选装与成交条件按 A05 当期订单核对。查 A10 轮毂和金融时，分别核对 A10 对应组合与活动适用车型。
 
 [零跑官方参数表](https://leapmotor.cn/parameter-pk-web.html?carTypeId=24&platform=web) · [A05 官方配置器](https://www-app.leapmotor.cn/configuration-v4.html?carCode=2027A05)
+
+### 参数页只返回空壳时
+
+2026-12-09 已复验官网公开配置数据的读法。以 JSON 请求体向 `https://car-support.leapmotor.cn/queryVersionsByCarTypeAndYear` 发 POST 查询，A05 2027 款传 `{"tid":[24],"year":"2027"}`。从 `data[].versions[]` 按车型和版型全名取得当轮 ID。再向同域的 `/queryCarVersionParams` 发 POST 查询，传 `{"vid":[...]}`，从返回的 `data[]` 按 `versionId` 对齐 `params`。只需要回答两版时，仅查询这两版。按「驾驶辅助-辅助影像」分组与项目名称定位 360° 全景、透明底盘和动态线倒车影像。值的类型须与页面图例核对，本轮所见类型 1 为标配、3 为无。用固定版型 ID 的旧响应不能代替当轮查询。
+
+此接口提供逐版配置。配置器报价、当前可订、优惠期限和金融资格仍分别查对应订单或活动。若未取得同版配置行，说明当轮未核实。
