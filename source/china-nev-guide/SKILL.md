@@ -286,6 +286,8 @@ A10s 505S 专属积分加模拟分期时，先查 order-a10.md 的「505S 专属
 
 已知车系的选配、套装或历史配置器问题，直接打开对应资料：[A05](references/order-a05.md)、[A10](references/order-a10.md)、[B01](references/order-b01.md)、[B10](references/order-b10.md)、[C10](references/order-c10.md)、[C11](references/order-c11.md)、[C16](references/order-c16.md)、[D19](references/order-d19.md)、[D99](references/order-d99.md)、[Lafa5](references/order-lafa5.md)。A10s 查 A10，Lafa5 Ultra 查 Lafa5 下对应年款。T03、C01 查 [T03／C01 选车问答](references/t03-c01-buying.md)。未指定车系或跨车系比较时用[逐版选配总表](references/official-order-matrix.md)。只问包内历史记录时，按记录作答并标日期；用户另问今天能否下单、价格或权益时，再核当前证据。
 
+问 A05 泊车影像时，用浏览器打开 [A05 官方参数表](https://leapmotor.cn/parameter-pk-web.html?carTypeId=24&platform=web)，等「全国指导价」和具名版型列出现，再点左侧「驾驶辅助-辅助影像」。若网页文字丢掉配置符号，直接看渲染表格或截图，按表头核对版型和实心圆（标配）、空心圆（选配）、短横（无）。只取得导航或栏目标题时，注明本轮影像未核，可用 [带日期的配置摘录](references/options-a05.md) 作参考。配置器只确认本轮所见版型及价格。A10 轮毂和金融分别核对活动适用车型、版型和截止日；缺截止日时仅说明页面展示。
+
 问 A05 510 黑顶时先读 [A05 逐版选配](references/order-a05.md#510-三款的黑色悬浮顶) 的「510 三款的黑色悬浮顶」。用户限定 11 月 21 日时使用历史快照，单选组合仍按该日证据判为待核；11 月 28 日实测可另注明日期。问最新已核读数时用 11 月 28 日逐版实测：510 悦享与激光雷达版分别为 76,900 和 86,900 元，510S 当次无公开选装入口。标明试算日期。问能否按价下定，直接答「该公开预览只确认页面可点选与试算金额，厂家可订、订单应付和活动资格待核」；月份、卡片优惠或其他版型的期限均无法确认可下定。同时问两次记录时，引用「首次购车问黑顶与下定」作为简答，逐版明细按用户所问补充。510S 的车身、车顶及 17 英寸轮毂均写作当次公开页默认显示，其他渠道或后续订单可选性待核。说明操作时，只有目标版型显示套装取消入口才尝试取消；只有支持添加黑顶且尚未选中时才添加。
 
 用户说 A05S 时先定位 [A05 510S](references/order-a05.md) 并核对订单版型。用户说 A10s 时查 [A10 505S](references/order-a10.md) 及该版型权益。用户跨车系比较或只给车系名时，用[各车系购车资料](references/buying-evidence.md)定位可用的逐版参数、订单预览和活动条款。
