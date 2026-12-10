@@ -80,7 +80,7 @@
 
 问 firefly 萤火虫买断、BaaS 租电或限量版时，回访[官方车型页](https://www.firefly.com.cn/firefly)及其配置表和订购器，并复查内置技能的市场覆盖记录所列当期活动入口。统一版本、电池规格、持有月份后再比较初始车款和电池租金；分别核对金融还款、限量库存、锁单权益和租费优惠。历史发布价和租金保留日期，不套给不同电池。
 
-问 Model 3 车款和分期时，分别回访[中国配置与金融入口](https://www.tesla.cn/model3/design?financeModalTab=finance_options&financeProduct=loan)及[当期官方活动](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)。按 Model 3 具名车型核对车款立减和金融资格，分别核对下单与提车窗口。已计入订单总价的减免只计一次；还款金额和付款安排按贷款方书面还款表。
+问 Model 3 车款和分期时，分别回访[中国配置与金融入口](https://www.tesla.cn/model3/design?financeModalTab=finance_options&financeProduct=loan)及[当期官方活动](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)。按 Model 3 具名车型核对车款立减和金融资格，分别核对下单与提车窗口。涉及试驾车、展车、准新车或认证二手车时，先确认订单车辆身份和上牌状态，再查车款优惠与各档金融方案各自的适用车辆脚注。试驾车有单列金融方案时，按该方案核对最低首付和期数。已计入订单总价的减免只计一次；还款金额和付款安排按贷款方书面还款表。
 
 问特斯拉 Model Y 或 Model Y L 时，回访[官方购车优惠](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)和对应车型的中国官网配置器，核对版本、座位、下单及交付期限。分开列车型卡片价、计入购车优惠后的车款、首付、月供和期末尾款。普通免息与带尾款的分期分别核算，核对车型适用范围、金融审批及优惠叠加条件。普通零息的官方条款若未列弹性方案的特定尾款，在摘要、表格、五座对照及结论统一写「官网未列这笔尾款，实际末期安排以贷款方书面还款表为准」。只有还款表明确末期金额时才确认该金额。弹性方案若只公示尾款金额，照录该金额，付款次数、日期及是否与末期月供合并按书面还款表核对。销售口述与官网有差异时，指出具体差异并核订单适用方案，省略对销售意图或报错原因的推测。
 

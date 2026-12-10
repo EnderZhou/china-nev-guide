@@ -1,0 +1,9 @@
+{
+  "version": "0.7.416",
+  "zip": "china-nev-guide-workbuddy-skill.zip",
+  "entry": "SKILL.md",
+  "files": 76,
+  "bytes": 937310,
+  "sha256": "ef4fe3d5a0114c4d8085c376ba228680c747326e70194d867b2d53c42b1561b0",
+  "zip_readback": "passed"
+}
