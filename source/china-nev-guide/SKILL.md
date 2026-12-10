@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车选车与购车对账。点名车系或版型、按预算跨品牌比车，或问裸车价、订金、选装套餐、购车权益、置换、续航、快充、首付、月供、尾款、五年零息、跨年提车能否享活动时使用。每次回访相关车企中国官网核对当期配置、订单和分期条款。
 license: MIT
 metadata:
-  version: "0.7.420"
+  version: "0.7.421"
   language: zh-CN
 ---
 
@@ -73,6 +73,8 @@ metadata:
 
 问蔚来 ES9 买断与 BaaS 时，回访[官方配置表](https://cdn-demo.nio.com/vehicle/configuration/es9)、[上市公告](https://www.nio.com/news/20260527001)和当期官方订单。按同版、同座位及同电池规格核对整车初始车款、租电初始车款、持有期租金、换电与买断费用和金融还款。上市车价差只反映初始购车支出；月租、权益与当前接单根据现行合同和订单确认。
 
+问极狐贝塔 T1 时，回访[官方车型与权益](https://www.arcfox.com.cn/T1/index.html)及[官方配置](https://www.arcfox.com.cn/configura-T1.html)。按具名版型分列租电车款、整车指导价和已含补贴价，租电车款不用于买断预算筛选。按明确假设的期限和月租试算，并核对里程、租金优惠期、退租及电池产权。已含的车款礼遇只计一次；家充券按可兑换项目和期限核对，不作车款抵扣。
+
 问极狐贝塔 S3 时，回访[官方车型和权益](https://www.arcfox.com.cn/S3/index.html)并核对同版订单。分清充电版、换电版整车购买和换电版租电。按持有月份、租金、里程与超额费、退租或买断条件核算；融资月供和电池租金分别列。上市展示价只能用于注明假设的算例，当期适用性按订单及服务协议核实。
 
 问秦 MAX 时，按 EV 与 DM-i 分开核价。回访[秦 MAX EV 官方页](https://www.byd.com/cn/dynasty-home/models/qin/qin-MAX-EV?goods_id=161)及对应动力的订购入口，按当期脚注分别核对开票、锁单与交车窗口。零月供需核首付和尾款，交付补偿期限不能用于判断贷款资格。
@@ -87,7 +89,7 @@ metadata:
 
 问 Model 3 车款和分期时，分别回访[中国配置与金融入口](https://www.tesla.cn/model3/design?financeModalTab=finance_options&financeProduct=loan)及[当期官方活动](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)。按 Model 3 具名车型核对车款立减和金融资格，分别核对下单与提车窗口。涉及试驾车、展车、准新车或认证二手车时，先确认订单车辆身份和上牌状态，再查车款优惠与各档金融方案各自的适用车辆脚注。试驾车有单列金融方案时，按该方案核对最低首付和期数。已计入订单总价的减免只计一次；还款金额和付款安排按贷款方书面还款表。
 
-问奇瑞 QQ3 EV 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)。逐版区分限时一口价和官方指导价；全景影像标为限时赠送时，按当前订单确认是否随车交付。当前接单、赠送及分期另查该版条款。
+问奇瑞 QQ3 EV 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)。逐版区分限时一口价和官方指导价；全景影像标为限时赠送时，按当前订单确认是否随车交付。当前接单、赠送及分期另查[普通款权益](https://qq.chery.cn/vehicles/newqq3/)和[摩登版权益](https://qq.chery.cn/vehicles/qq3modern/)。充电桩、安装、影像赠送及贷款各自核对期限；桩礼注明不含安装时保留该条件。
 
 问小鹏 MONA L05 时，回访[官方配置表](https://www.xiaopeng.com/l05/configuration.html)、[当期预约权益](https://www.xiaopeng.com/appointment.html?carType=l05&reserve_source=JRY01)及[上市稿](https://www.xiaopeng.com/news/company_news/5606.html)。区分 L05 与 L03，按目标版型、颜色和所选 ROAM 核对活动价与定金期限。按上市限时价相加时标明为静态试算；定金付款、交付日期及金融资格分别核对。当期权益未覆盖的下单日期只核下一批条款，不沿用历史优惠。
 
