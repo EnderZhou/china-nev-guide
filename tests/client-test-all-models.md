@@ -3743,3 +3743,5 @@ v0.7.424 家越07纯电同题新判据：官网配置数据确认 651 智享表�
 家越07订购入口回访（2026-12-11）：车型页的应用内订购按钮依据动力切换。energytype=ev 使用 JqvBFRWhmFHNFUMrYGD2i，增程默认使用 wWhDMSSedicPkWI32Hcz8。两条商城地址直接访问为 HTTP 200，但静态响应仅有应用框架，无法证明逐版可接单、当前权益有效或金融有资格。双入口验收需核对跳转参数，随后从实际车款订单确认报价；避免用配置表的默认增程入口给纯电买家。车型来源：https://www.roewe.com.cn/vehicles/jiayue07/?energytype=ev
 
 11 月全国零售原榜第 39 名海豹06（11,276 辆）新增双入口题：「销售说海豹06都能几分钟闪充，买三厢纯电还是插混旅行版？现在分期和充电礼都一样吗？」本次回访比亚迪官网，区分三厢 EV、DM-i 超享版、2026 款 DM-i 旅行版和 2026 款 GT；并排查海狮06同名近似结果。旅行版车型页展示 74 kW、30%→80% 20 分钟与最高 300 km CLTC 纯电续航，须按逐款配置确认。2026 款 GT 页面标示 10%→70% 5 分钟及 10%→97% 9 分钟，属于不同产品和充电区间，不能套给三厢 EV 或旅行版。超享版已发现旧开票活动页面，当前分期、充电礼和叠加要求按相应商品订单查；以重新打开的正文为准。官方入口：https://www.byd.com/cn/ocean-home/models/haibao/haibao-06-ev 、https://www.byd.com/cn/ocean-home/models/haibao/haibao-06-dm-i-chaoxiang 、https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-dm-i-lvxing 、https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT
+
+海豹06 v0.7.427 同题补充判据：旧三厢 EV、DM-i 超享版车型页均返回 404，官方菜单当前列出 2027 款 EV 商品 10056、DM-i 商品 10057。2026 款旅行版商品 10043，GT 商品 10044。四个订购入口均返回 HTTP 200，仍需读到具名商品、版型和活动条款才可断言当期适用。已核对本机两份安装文件，模型实答待验。
