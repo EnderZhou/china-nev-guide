@@ -26,6 +26,10 @@
 
 ## 实时读取全国车系零售榜
 
+### 11 月第 7 名理想 i6 的五座与预算
+
+2026-12-10 回访厂家上市公告与三季报，确认 2026 款 i6 为五座，标准配置上市价 249,800 元，已在 10 月开始交付。11 月全国零售为 21,854 辆，旧月份名次仅作历史对照。25 万元裸车预算按 2026 款上市价初筛余 200 元，改色、选装或成交后的车款待同版订单核对。六座为硬条件时排除 i6。官网车型页本轮未取得当前订单和金融条款，不能因首发版同价而沿用其权益。 [厂家上市公告](https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-2026-li-i6-pioneering-five-seat-suv/) · [厂家三季报](https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-third-quarter-2026-financial/)
+
 ### 11 月第 4 名宏光 MINIEV 的四门与快充
 
 2026-12-10 回读第五代官方表，四列均标配主副驾安全气囊和两个后排 ISOFIX 接口。黑色套色车顶四列均为选装。205 臻享若按 49,800 元上市价初筛，仅余 200 元；选装标记未给出收费金额，保留黑顶净加价、订单可选颜色及配置后车价待核。 [五菱官方配置表](https://www.sgmw.com.cn/carDetail?id=321)
