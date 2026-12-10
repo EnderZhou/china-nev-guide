@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车导购。用户点名车系、单个版型或进行跨品牌比较，询问起售价、订单、套装、选装、充电、续航、权益或分期时使用，例如小米 YU7 GT 赛道套装、标准版快充、小鹏 MONA L03 版型比较、一汽-大众 ID.AURA T6 座椅音响套装和零息零月供、长城 H10 五座六座。每次实时核对车企官网。
 license: MIT
 metadata:
-  version: "0.7.406"
+  version: "0.7.407"
   language: zh-CN
 ---
 
@@ -47,7 +47,7 @@ metadata:
 
 问海豚购车权益或分期时，分别打开[2025 款官方权益数据](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011)与[智驾版官方权益数据](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030)中与题目有关的入口。在 data.goodsinfoList.items 中选 id 对应项并复核 carRights.goodsId，从 cards 取活动，从 content 取开票期限和活动总体脚注。打不开正文时，门店宣传仅作线索，省略未证实的金额差、审批顺序及资格结论。两页均有活动但缺自由版条款和还款表时，直接回答：「两个车系页面各有同类活动，12 月开票符合公示的时间条件。2025 款自由版这笔订单能否办理待确认。零首付五年是否计息、利率及月供，以贷款方书面方案为准。」
 
-问海狮06的版型、闪充或金融时，先区分 EV 与 DM-i。2026 款 EV 商品 10041 直接回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)和[官方权益对象](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。并列核对普通版与天神之眼 B 的独立版型。将闪充两项分别列为「一年免费闪充｜按开票日期核对当期窗口｜自交车日起生效」和「延期交付补偿｜按交车日期核对交车窗口｜按官方锁单日至交车日计算超期天数」。每行单独判断日期条件：基础权益的交车起算点与开票资格分列，交付礼只按其独立条款核验。任何一行的日期不符都只影响该行。跨月时只判本轮读到的活动，其他月份的权益另按当月官方正文核实。2026 款 DM-i 商品 10051 单独回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051)和[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051)，保留列价的「起」字。EV 题设的官方锁单日至交车日相差 45 天时，答复分两行：基础权益「一年」，延期补偿「45−30＝15 天」。是否顺延和如何发放待核，所有标题、表格和结论省略合计天数，也不引入官网原文没有的首日计法。DM-i 的家充安装礼按自身条件说明。
+问海狮06的版型、闪充或金融时，先区分 EV 与 DM-i。2026 款 EV 商品 10041 直接回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)和[官方权益对象](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。并列核对普通版与天神之眼 B 的独立版型。将闪充两项分别列为「一年免费闪充｜按开票日期核对当期窗口｜自交车日起生效」和「延期交付补偿｜按交车日期核对交车窗口｜按官方锁单日至交车日计算超期天数」。每行单独判断日期条件：基础权益的交车起算点与开票资格分列，交付礼只按其独立条款核验。任何一行的日期不符都只影响该行。跨月时只判本轮读到的活动，其他月份的权益另按当月官方正文核实。2026 款 DM-i 商品 10051 单独回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051)和[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051)，保留列价的「起」字。先分别核定两项权益的资格，再列各自时长。只有满足本期交付礼适用范围及交车窗口，且官方锁单日至交车日相差 45 天时，才按本期公式计算延期补偿「45−30＝15 天」。跨出交车窗口时，直接说明本期延期礼的日期条件不符合。是否顺延和如何发放待核，所有标题、表格和结论省略合计天数，也不引入官网原文没有的首日计法。DM-i 的家充安装礼按自身条件说明。若本轮商品 10051 的当期官方正文未列免费闪充和延期礼，将「本轮核对的 DM-i 官方权益未列这两项」作为独立完整的一句，表格及结论同样保留来源范围。
 
 宋 Ultra EV 商品 153 的[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)与[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153)每次回访。天神之眼 B 订购条目保留「起」，以公开最低列价核对必然超预算的情况；报价未定时不得保证预算内。车色按目标条目的 exteriorRemark 核对建议加价与当期免费条件，再核对应权益正文和开票窗口。
 
