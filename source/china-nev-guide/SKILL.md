@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车选车与购车对账。点名车系或版型、按预算跨品牌比车，或问裸车价、订金、选装套餐、购车权益、置换、续航、快充、首付、月供、尾款、五年零息、跨年提车能否享活动时使用。每次回访相关车企中国官网核对当期配置、订单和分期条款。
 license: MIT
 metadata:
-  version: "0.7.429"
+  version: "0.7.430"
   language: zh-CN
 ---
 
@@ -363,3 +363,5 @@ A10s 505S 专属积分加模拟分期时，先查 order-a10.md 的「505S 专属
 荣威家越07的纯电和增程配置、城市 NOA、后排屏及当前权益，按[家越07购车核验](references/roewe-jiayue07.md)定位官方入口并回访。
 
 比亚迪海豹06的三厢、旅行版与 GT 选车、补能和订单核验，见[海豹06](references/byd-seal-06.md)。
+
+一汽-大众 ID. AURA T6 版型、座椅和音响权益，见[购车核验](references/faw-vw-aura-t6.md)。
