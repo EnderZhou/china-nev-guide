@@ -18,7 +18,7 @@
 
 [全系购车目录](source/china-nev-guide/references/official-buying-catalog.md) · [逐版参数与选配](source/china-nev-guide/references/official-trim-specs.md) · [纯电补充参数](source/china-nev-guide/references/official-ev-specs.md) · [逐版选配价格](source/china-nev-guide/references/official-order-matrix.md) · [官方权益与金融](source/china-nev-guide/references/official-offer-terms.md)。
 
-仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[全系预算初筛](source/china-nev-guide/references/catalog-budget-examples.md)。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
+仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[包内历史目录的预算初筛](source/china-nev-guide/references/catalog-budget-examples.md)。目录只覆盖已有快照中的版型。跨品牌选车或查询目录外车型时，先按本轮车企官网证据逐版取数，再用 `scripts/screen_verified_trims.py` 复算；目录未命中只说明快照缺少符合条件的记录。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
 
 [现金与分期对账](source/china-nev-guide/references/quote-comparison.md)可用 `python -X utf8 scripts/quote_compare.py tests/quote-comparison-example.json` 复算。[11 月配置器权益明细](source/china-nev-guide/references/november-configurator-offers.md)已核对九个版型，报价比较与新版权益解释尚待客户端复测。
 
