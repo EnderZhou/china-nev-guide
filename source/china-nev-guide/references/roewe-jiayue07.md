@@ -28,3 +28,9 @@
 三款均列 CLTC 651 km。配置表展示的是公示口径，当前免费期限、领取条件、订单适用与交付需要另核。
 
 需要核对购买方式、分期或城市辅助驾驶费用时，分别回访[订购说明](https://www.roewe.com.cn/faq/jiayue07-how-to-order.html)、[金融说明](https://www.roewe.com.cn/faq/jiayue07-financing-policy.html)、[功能订阅说明](https://www.roewe.com.cn/faq/jiayue07-adas-subscription-fee.html)。这些 FAQ 的上市期答复须核对适用动力和版型，尤其不能把增程激光雷达版的免费开通套给纯电版。
+
+## 按动力打开订单
+
+优先从荣威车型页选择动力，再打开对应的立即订购按钮。2026-12-11 验证[纯电商城入口](https://vmall.roewe.com.cn/saic-mall/new-vehiclemall-rw/#/pages/Ordering/Ordering?instanceCode=JqvBFRWhmFHNFUMrYGD2i)和[增程商城入口](https://vmall.roewe.com.cn/saic-mall/new-vehiclemall-rw/#/pages/Ordering/Ordering?instanceCode=wWhDMSSedicPkWI32Hcz8)分别返回应用页面。若只读到页面框架，从荣威 APP 或授权门店核对指定版型的书面报价、选装、优惠、分期与接单状态。
+
+同日回访增程配置原始数据，220 智享和 220 激光雷达的 CLTC 综合续航分别为 1,430 和 1,400 km，工况纯电均为 220 km。两款 320 的 CLTC 综合续航均为 1,480 km，工况纯电均为 320 km。三款激光雷达增程版的后排娱乐屏均列限时免费选装，智享列无。比较时保留所选动力、版型和工况，订单权益有效期另核。
