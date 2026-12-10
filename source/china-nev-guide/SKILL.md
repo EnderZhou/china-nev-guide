@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车选车与购车对账。点名车系或版型、按预算跨品牌比车，或问裸车价、订金、选装套餐、购车权益、置换、续航、快充、首付、月供、尾款、五年零息、跨年提车能否享活动时使用。每次回访相关车企中国官网核对当期配置、订单和分期条款。
 license: MIT
 metadata:
-  version: "0.7.419"
+  version: "0.7.420"
   language: zh-CN
 ---
 
@@ -86,6 +86,8 @@ metadata:
 问 firefly 萤火虫买断、BaaS 租电或限量版时，回访[官方车型页](https://www.firefly.com.cn/firefly)及其配置表和订购器，并复查[市场覆盖记录](references/market-coverage.md)所列当期活动入口。统一版本、电池规格、持有月份后再比较初始车款和电池租金；分别核对金融还款、限量库存、锁单权益和租费优惠。历史发布价和租金保留日期，不套给不同电池。
 
 问 Model 3 车款和分期时，分别回访[中国配置与金融入口](https://www.tesla.cn/model3/design?financeModalTab=finance_options&financeProduct=loan)及[当期官方活动](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)。按 Model 3 具名车型核对车款立减和金融资格，分别核对下单与提车窗口。涉及试驾车、展车、准新车或认证二手车时，先确认订单车辆身份和上牌状态，再查车款优惠与各档金融方案各自的适用车辆脚注。试驾车有单列金融方案时，按该方案核对最低首付和期数。已计入订单总价的减免只计一次；还款金额和付款安排按贷款方书面还款表。
+
+问奇瑞 QQ3 EV 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)。逐版区分限时一口价和官方指导价；全景影像标为限时赠送时，按当前订单确认是否随车交付。当前接单、赠送及分期另查该版条款。
 
 问小鹏 MONA L05 时，回访[官方配置表](https://www.xiaopeng.com/l05/configuration.html)、[当期预约权益](https://www.xiaopeng.com/appointment.html?carType=l05&reserve_source=JRY01)及[上市稿](https://www.xiaopeng.com/news/company_news/5606.html)。区分 L05 与 L03，按目标版型、颜色和所选 ROAM 核对活动价与定金期限。按上市限时价相加时标明为静态试算；定金付款、交付日期及金融资格分别核对。当期权益未覆盖的下单日期只核下一批条款，不沿用历史优惠。
 

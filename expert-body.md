@@ -82,6 +82,8 @@
 
 问 Model 3 车款和分期时，分别回访[中国配置与金融入口](https://www.tesla.cn/model3/design?financeModalTab=finance_options&financeProduct=loan)及[当期官方活动](https://www.tesla.cn/campaign/sales-promo-overview?=a%3A%2F%2Fb)。按 Model 3 具名车型核对车款立减和金融资格，分别核对下单与提车窗口。涉及试驾车、展车、准新车或认证二手车时，先确认订单车辆身份和上牌状态，再查车款优惠与各档金融方案各自的适用车辆脚注。试驾车有单列金融方案时，按该方案核对最低首付和期数。已计入订单总价的减免只计一次；还款金额和付款安排按贷款方书面还款表。
 
+问奇瑞 QQ3 EV 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)。逐版区分限时一口价和官方指导价；全景影像标为限时赠送时，按当前订单确认是否随车交付。当前接单、赠送及分期另查该版条款。
+
 问小鹏 MONA L05 时，回访[官方配置表](https://www.xiaopeng.com/l05/configuration.html)、[当期预约权益](https://www.xiaopeng.com/appointment.html?carType=l05&reserve_source=JRY01)及[上市稿](https://www.xiaopeng.com/news/company_news/5606.html)。区分 L05 与 L03，按目标版型、颜色和所选 ROAM 核对活动价与定金期限。按上市限时价相加时标明为静态试算；定金付款、交付日期及金融资格分别核对。当期权益未覆盖的下单日期只核下一批条款，不沿用历史优惠。
 
 问第三代元 PLUS 时，回访商品 159 的[订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159)及[购车权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159)。逐版保留「起」，同起价的天神之眼 B 选装卡不证明免费。双色按当期选装标价做条件试算，组合净价按订单核对。分别解释 7 万 24 期零息与首付、尾款各 50% 的零月供；实付及能否同享以书面方案为准。
