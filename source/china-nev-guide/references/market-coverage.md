@@ -609,6 +609,8 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 - **广汽丰田铂智 3X（2026 年 11 月全国零售原榜第 55）**：回访[当前车型页](https://www.gac-toyota.com.cn/vehicle/detail/boz3x)、[配置入口](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi3xTable)及[官方三担责 FAQ](https://www.gac-toyota.com.cn/faq/sandanze.html)。2026-12-11 FAQ 原文列 2026 年 12 月 31 日前下定、首任私人车主、非营运。智能泊车担责另要求所选车搭载智能泊车辅助系统并满足认定流程；过户延续以条款为准。下定截止仅用于此权益，首购贷款与费用按实际方案另核。
   2026 款普通 520 Pro 骑士、520 Pro 激光雷达骑士建议零售价的上市报道分别列 129,800 和 149,800 元。按 14 万裸车预算分别余 10,200 元和超 9,800 元。134,800 元是旧的限时权益价。若当期官方配置页只返回网页框架，逐版智能泊车、当前库存、接单与权益按具名订单核实，注明已读和待核字段。 [骑士版上市报道](https://www.autohome.com.cn/news/202606/1315148.html)
 
+  如车型页只返框架，可调用该页面的[公开只读数据](https://www.gac-toyota.com.cn/bff/front/open/vehicleDetail/config/front)：POST JSON `{"vehicleId":"铂智3X"}`，在 `body.configs` 按 `version_name` 核对配置、`price_msrp` 与 `price_benefit`。2026-12-11 当前 520 Pro 卡片列建议零售 129,800 元、限时 114,800 元，读到 AP 智能泊车和 RP 遥控泊车。520 Pro 激光雷达版列建议零售 149,800 元、限时 129,800 元，读到全场景智能泊车及城市和高速导航辅助。两张卡片均无骑士版后缀；骑士版库存、具名报价、当前活动日期与三担责资格分别核实。
+
 - **广汽丰田铂智 3X（第 54 名，9,101 辆）**：旧车型页跳转新详情。2026-12-03 直读新页及旧逐版表均未取得正文。旧索引中的 520 Pro 骑士版与 520 Pro 激光雷达骑士版分别列示，建议零售价与限时权益价各自核对，不以普通版价格判定激光雷达版入围。按当前配置与订单核版型、座位、选配和首购金融；铂智 4X 另查。 [新车型页](https://www.gac-toyota.com.cn/vehicle/detail/boz3x) · [官网配置表](https://www.gac-toyota.com.cn/minisite/Campaigns/bozhi3xTable)
 
   2026-12-03 直读厂商三担责 FAQ 正文。铂智 3X 与铂智 7 均列下定期限、首任私人车主及非营运条件；智能泊车事故担责另看目标版有无相应系统和事故鉴定。过户后延续以最新条款核对。三担责、基础保修和首任三电终身质保分项判断；旧骑士版限时权益价不可用于 12 月预算。 [广汽丰田三担责 FAQ](https://www.gac-toyota.com.cn/faq/sandanze.html)
