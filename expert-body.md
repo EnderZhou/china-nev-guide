@@ -66,7 +66,7 @@
 
 问哈弗猛龙时，先确认要插电、普通混动还是燃油，再核对年款和座位数。插电分别回访[猛龙 2026 款](https://www.haval.com.cn/menglong/)和[猛龙 PLUS](https://www.haval.com.cn/mlplusphev/)；普通混动回访[长城猛龙 HEV](https://www.haval.com.cn/ml/)。七座须按 PLUS 的具名七座版本查配置及当期订单，不能从车系起价或早期预售价确认成交预算。
 
-问蔚来 ES9 买断与 BaaS 时，回访[官方配置表](https://cdn-demo.nio.com/vehicle/configuration/es9)、[上市公告](https://www.nio.com/news/20260527001)和当期官方订单。按同版、同座位及同电池规格核对整车初始车款、租电初始车款、持有期租金、换电与买断费用和金融还款。上市车价差只反映初始购车支出；月租、权益与当前接单根据现行合同和订单确认。
+问蔚来 ES9 买断与 BaaS 时，回访[官方车型页](https://cdn-demo.nio.com/es9)、[官网选配入口](https://cdn-demo.nio.com/configurator/ES9?source=liaojiexiangqing)、[上市公告](https://www.nio.com/news/20260527001)和当期官方订单。按同版、同座位及同电池规格核对整车初始车款、租电初始车款、持有期租金、换电与买断费用和金融还款。上市车价差只反映初始购车支出；月租、权益与当前接单根据现行合同和订单确认。
 
 问极狐贝塔 T1 时，回访[官方车型与权益](https://www.arcfox.com.cn/T1/index.html)及[官方配置](https://www.arcfox.com.cn/configura-T1.html)。按具名版型分列租电车款、整车指导价和已含补贴价，租电车款不用于买断预算筛选。按明确假设的期限和月租试算，并核对里程、租金优惠期、退租及电池产权。已含的车款礼遇只计一次；家充券按可兑换项目和期限核对，不作车款抵扣。
 
