@@ -3,7 +3,7 @@ name: china-nev-guide
 description: 中国大陆在售新能源汽车选车与购车对账。点名车系或版型、按预算跨品牌比车，或问裸车价、订金、选装套餐、购车权益、置换、续航、快充、首付、月供、尾款、五年零息、跨年提车能否享活动时使用。每次回访相关车企中国官网核对当期配置、订单和分期条款。
 license: MIT
 metadata:
-  version: "0.7.439"
+  version: "0.7.440"
   language: zh-CN
 ---
 
@@ -373,3 +373,5 @@ A10s 505S 专属积分加模拟分期时，先查 order-a10.md 的「505S 专属
 长安启源 Q06 的驱动和天枢领航选装，见[Q06](references/qiyuan-q06.md)。
 
 firefly 萤火虫的两档电池、整车与租电成本，见[购车与电池租用](references/firefly-buying.md)。
+
+北汽星钽 5X 的纯电、插混和乾崑版预算核验，见[星钽 5X](references/baic-xingtan-5x.md)。
