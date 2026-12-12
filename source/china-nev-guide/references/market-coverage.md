@@ -26,6 +26,14 @@
 
 ## 实时读取全国车系零售榜
 
+### 11 月第 14 名第三代元 PLUS 的选装与订单
+
+2026-12-12 回访工程学会全国零售榜与比亚迪王朝车型页。11 月第 13 名卡罗拉锐放在该榜行标为非新能源，第 14 名元 PLUS 为 18,650 辆；该数为车系零售量。王朝第三代元 PLUS 的参数、订购和权益按商品 159 对齐。第二代旧车型链接本轮直读返回 404，同名旧车和元 UP 的配置、权益及报价另核。 [11 月全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [第三代元 PLUS 车型页](https://www.byd.com/cn/dynasty-home/models/yuan/3-yuan-plus) · [官方参数](https://www.byd.com/cn/parameter-comparison?goodsId=159)
+
+官方列价分别为 540KM 领先型 119,900 元起、540KM 超越型 129,900 元起、630KM 超越型 142,900 元起、630KM 卓越型 149,900 元起。后三款各有「选装天神之眼 B」独立条目，与各自普通条目显示相同起价，不能据此确认套包免费、已计入裸车价或适用于领先型。若预算 130,000 元且必须要 B，540KM 超越型的带 B 条目可继续核价，起价距上限仅 100 元，须取得选装行和整车总价才确认能否买到。领先型本轮未读到对应带 B 条目；630 两款即按公开起价也已超预算。 [官方订购](https://www.byd.com/cn/order-optional?goods_id=159) · [官方逐版起价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159)
+
+商品 159 权益正文列金融产品年化利率 0–7.95%，随融资额等条件变化，具体零息方案、首付、期数与费用须核贷款方案。除交付等待礼外，正文所列权益按 2026-10-01 至 12-31 24:00 前开票核对；等待礼按 2026-05-28 至 12-31 含首尾两日的非营运车交车窗口及系统锁单日计算。各版公开列价另显示订购定金字段 2,000 元；是否已抵车款和实际应付金额从订单确认，锁单与退款规则看所选订单。 [官方权益与定车须知](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159)
+
 ### 11 月第 7 名理想 i6 的五座与预算
 
 2026-12-10 回访厂家上市公告与三季报，确认 2026 款 i6 为五座，标准配置上市价 249,800 元，已在 10 月开始交付。11 月全国零售为 21,854 辆，旧月份名次仅作历史对照。25 万元裸车预算按 2026 款上市价初筛余 200 元，改色、选装或成交后的车款待同版订单核对。六座为硬条件时排除 i6。官网车型页本轮未取得当前订单和金融条款，不能因首发版同价而沿用其权益。 [厂家上市公告](https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-2026-li-i6-pioneering-five-seat-suv/) · [厂家三季报](https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-third-quarter-2026-financial/)
