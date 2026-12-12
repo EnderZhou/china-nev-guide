@@ -26,6 +26,12 @@
 
 ## 实时读取全国车系零售榜
 
+### 11 月第 20 名宋 Ultra 的双动力订单
+
+2026-12-12 回访。工程学会全国零售榜第 20 名宋 Ultra 为 15,453 辆，榜单为车系口径。比亚迪官方公开订购的 EV（153）与 DM-i（160）分别显示七条、八条，逐条价格和库存信号按独立商品核查。若裸车上限 170,000 元且必须选天神之眼 B，EV 最低具名条目为 605KM 超越型带 B（171,900 元起，超 1,900 元）；DM-i 的 205KM 超越型带 B（151,900 元起，余 18,100 元）及 310KM 超越型带 B（161,900 元起，余 8,100 元）可继续核整车总价。310KM 卓越带 B 同为 171,900 元起。若用户还要求纯电车型，DM-i 两款不进入纯电候选。上述金额是公开起价，实际选装组合和地区接单待核。 [全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [EV 列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153) · [DM-i 列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)
+
+当期两套权益正文各列 12 月开票窗口与按融资额变化的年化利率范围。EV 正文另列非营运车交车窗口和等待礼，按系统交车日减锁单日再减 30 天核算。DM-i 正文未列这项等待礼，答复保留待核，不能套用 EV 的补偿规则。利率区间不能用于推算个人订单的月供或零息资格。 [EV 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153) · [DM-i 权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160)
+
 ### 11 月第 16 名长城 H10 的换新价和分期
 
 2026-12-12 回访工程学会和哈弗官网。11 月全国零售榜第 16 名长城 H10 为 16,820 辆，销量为车系口径。官网建议零售价 209,800 元起，限时换新价 201,800 元起，置换礼为符合条件的置换客户补贴 8,000 元。官网政策写明在 2026-12-31 24 点前下订。首次买车无旧车时，按建议零售价初筛并核无置换订单。五座和六座的逐版建议零售价、配置和选装应从当前参数配置和长城汽车 App 订单对齐；车系起价不能直接套给六座。 [11 月全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [长城 H10 车型和购车政策](https://www.haval.com.cn/h10/)
