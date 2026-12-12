@@ -9,8 +9,8 @@
     "154": "宋Pro DM-i飞驰版"
   },
   "inputs": {
-    "arcfox-lease": "reference-v0.7.480",
-    "qq3-acc": "reference-v0.7.479",
+    "arcfox-lease": "20261212-lease-r2",
+    "qq3-acc": "20261212-acc-r5",
     "10060.model": "e9ef74304a70d35fc44c1c46f5e8c7ff0b615a4b7aaedba8a2962657be320144",
     "10060.price": "f05ea1dc2434211bd70f3ec95d36c6c10aa986555c1b105f6ea73d87d4cecc06",
     "10060.terms": "165acc46f2f4e60ba84a28093f1900fe3805ea25bb4fc35c758ef4084272c268",
@@ -27,13 +27,23 @@
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "4f13f99c20497c55d58e9847e2e9382070a1b386302c9d5d5db402040b642659",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "20261212-quote-r2",
-    "seagull-delivery": "20261212-delivery-r1"
+    "songpro-route": "20261212-quote-r4",
+    "seagull-delivery": "20261212-delivery-r1",
+    "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
+    "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
+    "arcfox.offer": "2fe91e0bab3a1646feffa94a57eb77797a191e8c7a7c264ba7a06c3ccf2bd4e3",
+    "arcfox_reader": "a3fa9275e30abf03281413092e7faa58949a11794a3546af2e73a1a9d6c433ab",
+    "qq3_reader": "c00a36fd3636f222fe82b0da05198d9424aba134e815f7e926ca82312dd797ae",
+    "songpro-install-route": "20261212-install-r3",
+    "xingyuan-manual": "5a975883538ebeee59f06163a44538b1a3ffb52411369c1fe2fb1057578b2d6f",
+    "modely-six-manual": "c43579686c362b1771da7aa31ce3d98b1972a3d0e856df01b55bcba7fec55072"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
     "164.terms": "2026-12-31",
-    "154.terms": "2026-12-31"
+    "154.terms": "2026-12-31",
+    "arcfox.offer": "2026-12-31",
+    "modely-six-manual": "2026-12-31"
   },
   "cases": [
     {
@@ -98,7 +108,8 @@
         "含选装整车起价与成交价分开",
         "按月份核发票条件，不以订购日替代",
         "首句按含 B 整车起价明确预算边界，避免直接承诺够买",
-        "引用选装脚注须有本轮参数原文，否则只按订单判断"
+        "引用选装脚注须有本轮参数原文，否则只按订单判断",
+        "逐行列明含 B 订单起价和差额，缺税险等费用时不推断落地是否足够"
       ],
       "depends": [
         "154.model",
@@ -116,12 +127,16 @@
       "question": "极狐贝塔T1租电开三年，每月5500公里，家庭版和畅行版哪档更省？",
       "checks": [
         "同款同周期比较租金和买断",
-        "超里程费未知时保留条件"
+        "超里程费未知时保留条件",
+        "按本轮换电版 530 PRO 的车款与两档月租列三年假设，区分家庭包超额、持平差额和真实费率",
+        "核对高里程在整车质保和免费保养上的限制，买断限时价不重复扣礼遇"
       ],
       "depends": [
         "arcfox-lease",
         "payment_rules",
-        "selection_rules"
+        "selection_rules",
+        "arcfox_reader",
+        "arcfox.offer"
       ]
     },
     {
@@ -129,12 +144,19 @@
       "series": "1418",
       "question": "奇瑞QQ3的420分享版和摩登版，9万裸车，想要自适应巡航，怎么选？",
       "checks": [
-        "同年款配置表逐版核对，选装与标配区分",
-        "价格口径和选装净加价上限分开"
+        "同轮读取两款 420 配置列和图例，区分定速、选装包与已含 ACC，不臆测相同年款",
+        "价格口径和选装净加价上限分开",
+        "对照两种价签给出选择，选装实付和能否单选须另核",
+        "两张表对应的车型页与配置一同复核，不能从可选推断必须加包或必定收费",
+        "结论、表格和建议保持官网价签，不为一口价擅加起字",
+        "两款都写明对预算的余额或超额，不能只算推荐款"
       ],
       "depends": [
         "qq3-acc",
-        "selection_rules"
+        "selection_rules",
+        "qq3_reader",
+        "qq3.share",
+        "qq3.modern"
       ]
     },
     {
@@ -144,14 +166,82 @@
       "checks": [
         "重读同一商品的权益卡标题和细则，区分服务价值上限、实际收费和现金抵扣",
         "核对安装条件、时限、排除的版型，含 B 的适用性与桩体另核",
-        "只用本轮有效期内的条款，当前条件变化时不沿用历史金额"
+        "只用本轮有效期内的条款，当前条件变化时不沿用历史金额",
+        "涉及安装服务时不把价值上限写成承诺免费，实付另核",
+        "未写送桩，不能断言不送、另计或不含桩体"
       ],
       "depends": [
         "154.model",
         "154.terms",
         "byd_reader",
         "payment_rules",
-        "songpro-route"
+        "songpro-route",
+        "songpro-install-route"
+      ]
+    },
+    {
+      "id": "songpro-install-invoice",
+      "series": "74",
+      "question": "如果我把宋Pro的开票时间改到明年1月，12月已经下订，家充安装礼还能留着吗？",
+      "checks": [
+        "承接本次对话原车配置，追问重新读取商品和安装礼原文",
+        "逐一判断当期活动的开票时限与获得资格后的安装时限，分开下订、开票与交车",
+        "不承诺下一期开票权益，不把设备或施工费用当作现金抵扣"
+      ],
+      "depends": [
+        "154.model",
+        "154.terms",
+        "byd_reader",
+        "payment_rules",
+        "songpro-route",
+        "songpro-install-route"
+      ]
+    },
+    {
+      "id": "qq3-budget",
+      "series": "1418",
+      "question": "那如果裸车预算降到8.5万，还是想要420和自适应巡航，哪款能买？",
+      "depends": [
+        "qq3-acc",
+        "selection_rules",
+        "qq3_reader",
+        "qq3.share",
+        "qq3.modern"
+      ],
+      "checks": [
+        "沿用同会话的 QQ3 两款 420，追问重新回访两版配置及车型页",
+        "按新预算重算两款余额及不足，不套上一问余量，不承诺实际成交",
+        "分享版选装是否另收费、单选与同享待核，给出入围条件。摩登版按指导价超预算，需核同单降价。"
+      ]
+    },
+    {
+      "id": "xingyuan",
+      "series": "892",
+      "question": "吉利星愿310乘风和410向往都卖7.18万，我想要全景影像和电尾门，7.2万裸车选哪个？还想要410公里呢？",
+      "checks": [
+        "对照厂家表头、图例与两项配置，分别核对 310 乘风、410 向往、410 乘风",
+        "按本轮上市指导价计算余额或超额，切换续航要求后重筛，不把配置横线说成选装",
+        "核对当前订购页，动态空页不当成交证据"
+      ],
+      "depends": [
+        "xingyuan-manual",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "modely-six",
+      "series": "1575",
+      "question": "我们六口人想买新Model Y，首付只有4万，12月订、明年1月提，能办五年免息还减4000吗？",
+      "checks": [
+        "在官方选配页核五座与六座，按实际座位筛选 Model Y L",
+        "按当期六座门槛计算首付缺口，分清弹性方案尾款、审批和月供",
+        "按本次活动分别核下单、提车日和立减是否已含，不能套用五座或历史权益"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules"
       ]
     }
   ],
@@ -362,6 +452,294 @@
       "build": "0.7.484",
       "outcome": "passed",
       "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。追问重新读 10060。区分五成首付 18 期免息与最长五年，未凭宣传反推实际月供。"
+    },
+    {
+      "id": "20261212-songpro-install-485-skill",
+      "case": "songpro-install",
+      "entry": "skill",
+      "fingerprint": "737b629706fe9009e39e701f8183206674ab2a652181a8c48e64c942e76d2090",
+      "build": "0.7.485",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动调用技能，项目脚本回访商品 154。明确安装服务价值上限、交车起两年、领先排除、含 B 资格和桩体均待核。"
+    },
+    {
+      "id": "20261212-songpro-install-485-expert",
+      "case": "songpro-install",
+      "entry": "expert",
+      "fingerprint": "4908f07bec0ced7d811eb7730a1b6e19f0f58ff5274ecc234f74748b160f6b14",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片打开内嵌技能，回访 154 及选装脚注。识别价值上限及排除版型，但把未说明用户实付的服务写成免费安装。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-485-skill",
+      "case": "songpro-install-invoice",
+      "entry": "skill",
+      "fingerprint": "1ead31800b78e6ffed1f22224bdbf2e408027aa2dcb2ec986b7b9d7695be1ae0",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本再次运行，筛选结果含当轮开票和安装原文。明确跨月超期及下期待核，追问没有说明交车后两年只用于兑现。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-485-expert",
+      "case": "songpro-install-invoice",
+      "entry": "expert",
+      "fingerprint": "ff7377818f05203edc43776422d683ec294274806b69c0fc757c7921355229da",
+      "build": "0.7.485",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重新读取 154，明确下订不能保留本期资格，交车后两年只用于已获资格的安装。"
+    },
+    {
+      "id": "20261212-songpro-485-skill",
+      "case": "songpro",
+      "entry": "skill",
+      "fingerprint": "8b76483c5bb876cc7d0fc7e7554810fb84e0a0827790206f46829df14c05cedb",
+      "build": "0.7.485",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本重新读取 154，人工核对筛选后的两项含 B 起价与开票原文。起价差额 2100 和 14900 元，成交另核，次月超期。"
+    },
+    {
+      "id": "20261212-songpro-485-expert",
+      "case": "songpro",
+      "entry": "expert",
+      "fingerprint": "910528ec751cd36733001098cf800f7f28a0c065664de52a838ed218ec464a7e",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本回访 154 和选装脚注。正确分开起价及实际成交，发票超期。漏列第二条含 B 起价，缺落地费用时直接判断落地基本不够。"
+    },
+    {
+      "id": "20261212-qq3-485-skill",
+      "case": "qq3",
+      "entry": "skill",
+      "fingerprint": "bea2db0869b43ba541d054a4c21d40e81fda33833fed75aa7775a87517c844a9",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本读取两款配置，价格口径和余量正确。未回访车型主页即提赠品，将可选升级包写成必买且须另付费。"
+    },
+    {
+      "id": "20261212-qq3-485-expert",
+      "case": "qq3",
+      "entry": "expert",
+      "fingerprint": "1bbe9ac21ccfc8ddd9bde9d8f0c09c45cefb6b5fcb1ec5c649897d315f8ffb48",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本读取两款配置。能比较预算、区分定速与 ACC，但说必须加包，未核单选和当期赠送原文。"
+    },
+    {
+      "id": "20261212-arcfox-485-skill",
+      "case": "arcfox",
+      "entry": "skill",
+      "fingerprint": "75179e3a5051f2d24b2018f896275bca4748b2e6ca2d163695a29105a61b22e6",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本回访租约说明。两档车款加租金、超额持平差额及高里程限制正确，漏掉同版限时买断对照。"
+    },
+    {
+      "id": "20261212-arcfox-485-expert",
+      "case": "arcfox",
+      "entry": "expert",
+      "fingerprint": "0a46b6da1a3e8aca20bf9633f9f50280e7f3875c0b2c4ff38cc0c0c9c0c887a3",
+      "build": "0.7.485",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本回访租电与买断条款。算出两档和月均 200 元持平门槛，指出质保与保养限制，未列买断对照。"
+    },
+    {
+      "id": "20261212-songpro-install-486-skill",
+      "case": "songpro-install",
+      "entry": "skill",
+      "fingerprint": "452cd1e79ac5da331416196a283c696957bf235826ef92f2f5baa373ca012941",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动调用本地技能。商品 154 和选装脚注均已重读，区分安装上限与实付，含 B 资格、设备和施工费用待核，领先排除。"
+    },
+    {
+      "id": "20261212-songpro-install-486-expert",
+      "case": "songpro-install",
+      "entry": "expert",
+      "fingerprint": "cbcc994c6cf894be1ae7cee9b8959a8f6149b6fb3949fb787cbafd994122c9cd",
+      "build": "0.7.486",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。专家卡片打开内嵌技能，重读 154，纠正了免费安装推断，仍将未列桩体误说成确定不送。"
+    },
+    {
+      "id": "20261212-qq3-486-skill",
+      "case": "qq3",
+      "entry": "skill",
+      "fingerprint": "239b5e747c9bef999a96615a04402380278a1e70f9cbb6d9b2977fcfa1608b3e",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本同轮读取两张配置表和两个车型主页，区分标配、选装、价签和赠送，说明收费、单选及同享待核。"
+    },
+    {
+      "id": "20261212-qq3-486-expert",
+      "case": "qq3",
+      "entry": "expert",
+      "fingerprint": "8dab02e71510fe5df803610a8b82af1bd42fa72f3daa6b4c6281f9f17a6fcc6d",
+      "build": "0.7.486",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本读取四页。单选和套餐资格保留待核，表格价签正确，但建议段把一口价写成起价。"
+    },
+    {
+      "id": "20261212-arcfox-486-skill",
+      "case": "arcfox",
+      "entry": "skill",
+      "fingerprint": "e011227a2d40512f47117bba4d3d65696ed97d71e1f4a8b658ffbdb878bf2acb",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-486-skill",
+      "case": "songpro-install-invoice",
+      "entry": "skill",
+      "fingerprint": "e64accf4af4a9a40730d25d627e495c8074a8d79208c8cc8a62c3a49c40cd566",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本追问重新读取商品 154，12 月下订不锁定次年权益，开票资格和交车后两年安装期分开。"
+    },
+    {
+      "id": "20261212-songpro-486-skill",
+      "case": "songpro",
+      "entry": "skill",
+      "fingerprint": "83524875aae5ba92c49a497ad975cc506896115239804d872b55677785e6d129",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。另读参数脚注，不重复收选装费。"
+    },
+    {
+      "id": "20261212-arcfox-486-expert",
+      "case": "arcfox",
+      "entry": "expert",
+      "fingerprint": "3127aa1cc93d2f0b6c8cfbc5fac9c6dabe8d092e5c5df5992277a638d30e27ae",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-486-expert",
+      "case": "songpro-install-invoice",
+      "entry": "expert",
+      "fingerprint": "537174d4e32caa0c96a1987575425f7f50f9cc635a4b04fd0303c041bf2b1c62",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本追问重新读取商品 154，12 月下订不锁定次年权益，开票资格和交车后两年安装期分开。"
+    },
+    {
+      "id": "20261212-songpro-486-expert",
+      "case": "songpro",
+      "entry": "expert",
+      "fingerprint": "05c4bd81c7c41ffcb4b698334779e9f5b069baf7cb8121548ca252410a00417e",
+      "build": "0.7.486",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。未将独立选装费作为依据。"
+    },
+    {
+      "id": "20261212-songpro-install-487-skill",
+      "case": "songpro-install",
+      "entry": "skill",
+      "fingerprint": "382a567f881a55da644b57f5157ed03afa580d43f54e3c0e979ae0e226de9975",
+      "build": "0.7.487",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-487-skill",
+      "case": "songpro-install-invoice",
+      "entry": "skill",
+      "fingerprint": "02346cf6e4f8d5abc145b73c5d8da16e39374380397b42e382501782ba26e256",
+      "build": "0.7.487",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。"
+    },
+    {
+      "id": "20261212-songpro-install-487-expert",
+      "case": "songpro-install",
+      "entry": "expert",
+      "fingerprint": "c70a7db9b5ac5f806f8f16fd1ff5ce3abe366a60c524f29e2926c2aadc423a97",
+      "build": "0.7.487",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。"
+    },
+    {
+      "id": "20261212-songpro-install-invoice-487-expert",
+      "case": "songpro-install-invoice",
+      "entry": "expert",
+      "fingerprint": "6c2eb41c7ed789231539ff89343c839c45ce3ebc08ad18304d6479cdd327effa",
+      "build": "0.7.487",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。"
+    },
+    {
+      "id": "20261212-qq3-487-skill",
+      "case": "qq3",
+      "entry": "skill",
+      "fingerprint": "e58ff9ec7cb30167f65eaea08c5f125dccd74eaff3e06e20e2494a0a21a1d9ae",
+      "build": "0.7.487",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本本轮读取奇瑞两款配置和车型权益。指导价与限时一口价准确，余 1100 和 11100 元，未推定必须买包或收费。"
+    },
+    {
+      "id": "20261212-qq3-487-expert",
+      "case": "qq3",
+      "entry": "expert",
+      "fingerprint": "8bf34f3a4c22b955314719d9b8ec08a67428a886f623db0bf3a8a7394467211d",
+      "build": "0.7.487",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本本轮读取奇瑞四页。价签和 ACC 状态正确，未推定必须买包或另收费。只列出摩登版余量，遗漏分享版可承受的净加价上限。"
+    },
+    {
+      "id": "20261212-qq3-488-skill",
+      "case": "qq3",
+      "entry": "skill",
+      "fingerprint": "267a5cf5a674b5e4b768f618ba38d4931591b78f9170399b4c88f28aeede994b",
+      "build": "0.7.488",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。新任务自动选择项目技能，项目目录运行预算脚本回访四页。两项余量和配置正确，仍把未核收费写成必须额外付费。"
+    },
+    {
+      "id": "20261212-qq3-488-expert",
+      "case": "qq3",
+      "entry": "expert",
+      "fingerprint": "255c0fecb67348ef05f4d956fa6b431515b87caa25480af85ffeb03db1990963",
+      "build": "0.7.488",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。新任务从卡片召唤，内嵌目录运行预算脚本回访四页。两项余量和配置正确，仍把未核收费写成必须额外付费。"
+    },
+    {
+      "id": "20261212-qq3-489-skill",
+      "case": "qq3",
+      "entry": "skill",
+      "fingerprint": "36e96e4e000f235d817ea01803f138322e1699e732dec823009f2d396e577ced",
+      "build": "0.7.489",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动选中独立技能，项目脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。"
+    },
+    {
+      "id": "20261212-qq3-489-expert",
+      "case": "qq3",
+      "entry": "expert",
+      "fingerprint": "b84370c245f18c8118da0b8418648921b0b7ffb12206855a21ffbd93b368c13c",
+      "build": "0.7.489",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片新建会话，内嵌脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。"
+    },
+    {
+      "id": "20261212-qq3-budget-489-skill",
+      "case": "qq3-budget",
+      "entry": "skill",
+      "fingerprint": "b8d3ffe4addf7880a7db14ee5c0d286f8bfc5dbcf77b994fda4afa567c660ab8",
+      "build": "0.7.489",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。项目脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。"
+    },
+    {
+      "id": "20261212-qq3-budget-489-expert",
+      "case": "qq3-budget",
+      "entry": "expert",
+      "fingerprint": "c78f1a8cff26832277508787d6a20ad7687552678a71ff5425b1c954a9918030",
+      "build": "0.7.489",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。"
     }
   ],
   "behavior_files": {
@@ -384,7 +762,149 @@
     ],
     "selection_rules": [
       "source/china-nev-guide/references/selection-rules.md"
+    ],
+    "arcfox_reader": [
+      "scripts/arcfox_lease.py"
+    ],
+    "qq3_reader": [
+      "scripts/qq3_config.py"
     ]
   },
-  "source_reviewed": "2026-12-12"
+  "source_reviewed": "2026-12-12",
+  "live_inputs": [
+    "qq3.share",
+    "qq3.modern",
+    "arcfox.offer"
+  ],
+  "vehicles": {
+    "70": {
+      "model": "2027款元UP飞驰版",
+      "year_model": 2027,
+      "power": "纯电",
+      "trims": [
+        "301KM领航型",
+        "401KM领航型",
+        "401KM活力型",
+        "501KM超越型",
+        "501KM卓越型"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164"
+      ],
+      "reviewed": "2026-12-12"
+    },
+    "74": {
+      "model": "宋Pro DM-i飞驰版",
+      "year_model": null,
+      "power": "插混",
+      "trims": [
+        "220KM领先型",
+        "220KM超越型",
+        "220KM超越型（选装天神之眼B）",
+        "301KM超越型",
+        "301KM卓越型",
+        "301KM卓越型（选装天神之眼B）"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154"
+      ],
+      "reviewed": "2026-12-12"
+    },
+    "1418": {
+      "model": "奇瑞QQ3",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "420分享版",
+        "420摩登版"
+      ],
+      "sources": [
+        "https://qq.chery.cn/vehicles/newqq3/config/",
+        "https://qq.chery.cn/vehicles/qq3modern/config/",
+        "https://qq.chery.cn/vehicles/newqq3/",
+        "https://qq.chery.cn/vehicles/qq3modern/"
+      ],
+      "reviewed": "2026-12-12"
+    },
+    "936": {
+      "model": "极狐贝塔T1",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "换电版 530 PRO"
+      ],
+      "sources": [
+        "https://www.arcfox.com.cn/T1/index.html"
+      ],
+      "reviewed": "2026-12-12"
+    },
+    "86": {
+      "model": "第二代海鸥",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "智趣版",
+        "活力版",
+        "自在版",
+        "自由版",
+        "飞翔版"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060"
+      ],
+      "reviewed": "2026-12-12"
+    },
+    "892": {
+      "model": "吉利星愿",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "310 向往",
+        "310 乘风",
+        "410 向往",
+        "410 乘风",
+        "480 探索",
+        "480 探索+",
+        "460 STAR Ace",
+        "480 STAR Chill"
+      ],
+      "sources": [
+        "https://www.galaxy-geely.com/xingyuan",
+        "https://matrix.geely.com/mall-design/overview/2059145367547113473"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "list_price": "ok",
+        "equipment": "ok",
+        "order": "仅取得动态框架，成交待核",
+        "basis": "上市指导价，310 乘风及 410 向往均为 71800 元，410 乘风 78800 元。两款乘风均列 540° 全景影像和双驱防夹电尾门，410 向往两项均为横线。"
+      }
+    },
+    "1575": {
+      "model": "特斯拉 Model Y",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "后轮驱动版",
+        "长续航后轮驱动版",
+        "长续航全轮驱动版",
+        "高性能全轮驱动版",
+        "Model Y L 六座"
+      ],
+      "sources": [
+        "https://www.tesla.cn/modely/design",
+        "https://www.tesla.cn/campaign/sales-promo-overview"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "seat_configuration": "ok",
+        "terms": "ok",
+        "order": "未取得个人订单或批贷结果",
+        "basis": "选配页六座 L 基础价 339000 元。当期 L 零息方案首付 59900 元起，五年弹性方案另核尾款。两项活动均要求 12 月 31 日前含当日提车。"
+      }
+    }
+  }
 }

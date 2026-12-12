@@ -1,0 +1,100 @@
+"""Check the audit against synthetic rankings and calls, with no network access."""
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import date
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from market_audit import audit, main
+from plan_checks import digest, plan
+
+
+class MarketAuditTests(unittest.TestCase):
+    def setUp(self):
+        self.board = {
+            "source": "fixture", "sale_type": "retail", "year": 2026, "month": 11, "total": 24,
+            "rows": [dict(rank=i, series_id=i, series_name=f"车系{i}", brand_name="样例",
+                          retail_sales=30 - i, energy_type=int(i != 1)) for i in range(1, 25)],
+        }
+        self.data = {
+            "entries": {"expert": "a", "skill": "b"}, "products": {"42": "样例"},
+            "inputs": {"42.price": digest(["link", "verified"])},
+            "vehicles": {"2": {"model": "样例", "year_model": None, "trims": ["标准版"]}},
+            "cases": [dict(id=key, series=s, question=key, checks=["check"], depends=["42.price"])
+                      for key, s in [("a", "2"), ("b", "2"), ("c", "24"), ("d", "1"), ("e", "50")]],
+            "runs": [],
+        }
+        for cell in plan(self.data)["queue"]:
+            if cell["case"] in ("a", "c"):
+                self.data["runs"].append(dict(
+                    id=cell["case"] + cell["entry"], case=cell["case"], entry=cell["entry"],
+                    fingerprint=cell["fingerprint"], outcome="passed", build="old", evidence="private"))
+
+    def test_full_board_separate_unranked_and_require_all_registered_cases(self):
+        original = digest(self.data)
+        report = audit(self.data, self.board)
+        self.assertEqual(original, digest(self.data))
+        self.assertEqual(report["sales"]["nev_total"], 23)
+        self.assertEqual(report["summary"]["ranked_series"],
+                         {"unregistered": 21, "pending": 1, "registered_cases_passed": 1})
+        first, last = report["series"][0], report["series"][-1]
+        self.assertEqual((first["rank"], last["rank"]), (2, 24))
+        self.assertEqual(first["vehicle"], self.data["vehicles"]["2"])
+        self.assertEqual(first["coverage"], "pending")
+        self.assertEqual(first["cases"][1]["entries"]["expert"]["status"], "untested")
+        self.assertEqual(last["cases"][0]["entries"]["skill"]["last_build"], "old")
+        self.assertEqual([item["reason"] for item in report["outside"]], ["not_nev_marked", "not_ranked"])
+        self.assertNotIn("private", json.dumps(report))
+        self.board["rows"].reverse()
+        self.assertEqual(report["sales"]["sha256"], audit(self.data, self.board)["sales"]["sha256"])
+        self.board["rows"][-1]["retail_sales"] += 1  # A non-NEV row still contributes to the digest.
+        self.assertNotEqual(report["sales"]["sha256"], audit(self.data, self.board)["sales"]["sha256"])
+
+    def test_failed_refresh_missing_fields_and_expiry_never_reuse_previous_pass(self):
+        with patch("review_batch.check_order", return_value={"price": {"status": "unverified"}}) as fetch:
+            report = audit(self.data, self.board, refresh=True)
+            fetch.assert_called_once_with("42", "样例")
+            self.assertEqual(report["summary"]["all_ledger_cells"], {"blocked": 10})
+            self.assertEqual(report["series"][-1]["coverage"], "pending")
+            fetch.return_value = {}
+            with self.assertRaises(ValueError):
+                audit(self.data, self.board, refresh=True)
+        self.data["valid_through"] = {"42.price": "2026-12-31"}
+        expired = audit(self.data, self.board, today=date(2027, 1, 1))
+        self.assertEqual(expired["summary"]["ranked_series"]["registered_cases_passed"], 0)
+
+    def test_empty_or_duplicate_series_and_wrong_sales_scope_rejected(self):
+        for board in [dict(self.board, rows=[], total=0), dict(self.board, sale_type="wholesale"),
+                      dict(self.board, total=30)]:
+            with self.assertRaises(ValueError):
+                audit(self.data, board)
+        self.board["rows"][-1]["series_id"] = "2"
+        with self.assertRaises(ValueError):
+            audit(self.data, self.board)
+
+    def test_cli_single_fetch_and_no_replacement_on_failed_ranking(self):
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            ledger = Path(tmp) / "ledger.json"
+            ledger.write_text(json.dumps(self.data), encoding="utf-8")
+            path = Path(tmp) / "report.json"
+            args = ["market_audit.py", "--sales", "2026", "11", "--refresh", "--output", str(path)]
+            fields = {"price": {"status": "ok", "source": "link", "sha256": "verified"}}
+            with patch.object(sys, "argv", args), patch("market_audit.LEDGER", ledger), \
+                    patch("market_audit.rankings", return_value=self.board) as sales, \
+                    patch("review_batch.check_order", return_value=fields) as fetch:
+                self.assertEqual(main(), 0)
+                sales.assert_called_once_with(2026, 11)
+                fetch.assert_called_once_with("42", "样例")
+                saved = path.read_bytes()
+                self.assertEqual(json.loads(saved)["review"]["mode"], "live")
+                sales.side_effect = OSError("offline")
+                with self.assertRaises(SystemExit) as exc:
+                    main()
+                self.assertEqual(exc.exception.code, 2)
+                self.assertEqual(path.read_bytes(), saved)
+                fetch.assert_called_once()

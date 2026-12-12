@@ -12,18 +12,27 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from find_sources import locate
+from plan_checks import digest
 from review_batch import LEDGER, inspect_batch
 from test_release_packages import RELEASE, SKILL
 
 
 class ReviewTests(unittest.TestCase):
+    def test_reader_guidance_is_separate_from_manufacturer_content(self):
+        from review_batch import source_summary
+        page = dict(source="https://example.org", status="ok", price={"yuan": 90000})
+        self.assertEqual(source_summary(page), source_summary(dict(page, interpretation="verify options")))
+        self.assertNotEqual(source_summary(page), source_summary(dict(page, price={"yuan": 89000})))
+
     def setUp(self):
         self.ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         self.ledger['runs'] = []
+        self.ledger["live_inputs"] = []  # The real ledger may enable more readers over time.
         self.day = date(2026, 12, 12)
 
     def test_pass_applies_to_one_entry_until_affected(self):
-        cell = inspect_batch(self.ledger, today=self.day)["plan"]["queue"][0]
+        cell = next(row for row in inspect_batch(self.ledger, today=self.day)["plan"]["queue"]
+                    if row["case"] == "seagull" and row["entry"] == "skill")
         run = {k: cell[k] for k in ("case", "entry", "fingerprint")}
         self.ledger["runs"] = [dict(run, id="fixture", evidence="fixture", outcome="passed", build="test")]
         before = inspect_batch(self.ledger, today=self.day)["plan"]
@@ -51,11 +60,12 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect_batch(self.ledger, sales=board, today=self.day)
         board["rows"] = [{"series_id": s, "rank": i, "energy_type": int(i > 1)}
-                         for i, s in enumerate([1, 70, 99], 1)]
+                         for i, s in [(1, 1), (2, 70), (50, 999999)]]
         result = inspect_batch(self.ledger, sales=board, today=self.day)
-        self.assertEqual(result["sales"]["not_in_ledger"][0]["rank"], 3)
-        self.assertEqual(next(row for row in result["plan"]["queue"] + result["plan"]["passed"]
-                              if row["case"] == "yuanup")["priority"], 2)
+        self.assertEqual(result["sales"]["not_in_ledger"][0]["rank"], 50)
+        priorities = {row["case"]: row["priority"] for row in result["plan"]["queue"]}
+        self.assertEqual(priorities["yuanup"], 2)
+        self.assertEqual(priorities["seagull"], 51)
 
     def test_changed_expert_body_only_requeues_expert_and_bad_product_is_rejected(self):
         self.ledger["behavior_files"]["expert"] = ["README.md"]
@@ -122,3 +132,81 @@ class ReviewTests(unittest.TestCase):
                 for name in ("model-routes", "selection-rules", "payment-rules", "leapmotor-examples"):
                     self.assertIn(f"(references/{name}.md)", entry)
                 self.assertIn("每次调用和追问", entry)
+
+
+class LiveSourceTests(unittest.TestCase):
+    def setUp(self):
+        self.share = dict(status="ok", source="https://example.org/share", checked_at="first",
+                          acc={"raw": "○"}, price={"yuan": 70000})
+        self.modern = dict(self.share, source="https://example.org/modern", acc={"raw": "●"})
+        self.offer = dict(status="ok", source="https://example.org/offer", checked_at="first",
+                          family_km=5000, notes={"swap": "月底锁单"})
+        keys = ["qq3.share", "qq3.modern", "arcfox.offer"]
+        self.data = {
+            "entries": {"skill": "a", "expert": "b"}, "live_inputs": keys,
+            "inputs": dict.fromkeys(keys), "runs": [],
+            "cases": [dict(id=k, question=k, checks=["check"], depends=[k]) for k in keys],
+        }
+        configs = patch("review_batch.check_configs", return_value={"420分享版": self.share, "420摩登版": self.modern})
+        offer = patch("review_batch.check_offer", return_value=self.offer)
+        self.configs = configs.start()
+        self.offer_call = offer.start()
+        self.addCleanup(configs.stop)
+        self.addCleanup(offer.stop)
+
+    def baseline(self):
+        report = inspect_batch(self.data, refresh=True)
+        self.data["inputs"] = {k: v["observed"] for k, v in report["changes"].items()}
+        for row in report["plan"]["queue"]:
+            self.data["runs"].append(dict(id=row["case"] + row["entry"], outcome="passed", build="fixture",
+                                          evidence="fixture", case=row["case"], entry=row["entry"],
+                                          fingerprint=row["fingerprint"]))
+        self.configs.assert_called_once_with()
+        self.offer_call.assert_called_once_with()
+
+    def test_only_declared_live_inputs_request_and_report(self):
+        inspect_batch(self.data)
+        for invalid in ("qq3.share", ["absent"], ["arcfox.offer", "arcfox.offer"]):
+            with self.assertRaises(ValueError):
+                inspect_batch(dict(self.data, live_inputs=invalid), refresh=True)
+        inspect_batch(dict(self.data, live_inputs=[]), refresh=True)
+        self.configs.assert_not_called()
+        self.offer_call.assert_not_called()
+        only = inspect_batch(dict(self.data, live_inputs=["qq3.modern"]), refresh=True)
+        self.assertEqual(set(only["sources"]), {"qq3.modern"})
+        self.offer_call.assert_not_called()
+        only = inspect_batch(dict(self.data, live_inputs=["arcfox.offer"]), refresh=True)
+        self.assertEqual(set(only["sources"]), {"arcfox.offer"})
+        self.configs.assert_called_once_with()
+        self.offer_call.assert_called_once_with()
+
+    def test_new_times_do_not_invalidate_prior_passes_but_offer_notes_and_source_do(self):
+        self.baseline()
+        for item in (self.share, self.modern, self.offer):
+            item["checked_at"] = "second"
+        result = inspect_batch(self.data, refresh=True)
+        self.assertEqual(result["changes"], {})
+        self.assertEqual(result["sources"]["qq3.share"]["checked_at"], "second")
+        self.assertEqual(result["plan"]["counts"], {"passed": 6})
+        self.offer["notes"]["swap"] = "月初锁单"
+        self.share["source"] += "/new"
+        result = inspect_batch(self.data, refresh=True)
+        self.assertEqual(set(result["changes"]), {"arcfox.offer", "qq3.share"})
+        self.assertEqual(result["plan"]["counts"], {"retest": 4, "passed": 2})
+        self.assertNotIn("notes", result["sources"]["arcfox.offer"])
+
+    def test_missing_or_failed_trim_and_timeout_affect_only_dependent_cases(self):
+        self.baseline()
+        original = digest(self.data)
+        del self.configs.return_value["420摩登版"]
+        self.offer_call.side_effect = TimeoutError()
+        self.share["price"]["yuan"] += 1000
+        result = inspect_batch(self.data, refresh=True)
+        self.assertEqual(digest(self.data), original)
+        self.assertEqual(result["plan"]["counts"], {"blocked": 4, "retest": 2})
+        self.assertEqual({row["case"] for row in result["plan"]["queue"] if row["status"] == "blocked"},
+                         {"arcfox.offer", "qq3.modern"})
+        self.assertIsNone(result["changes"]["arcfox.offer"]["observed"])
+        self.assertIsNone(result["changes"]["qq3.modern"]["observed"])
+        self.share["status"] = "unverified"
+        self.assertIsNone(inspect_batch(self.data, refresh=True)["changes"]["qq3.share"]["observed"])

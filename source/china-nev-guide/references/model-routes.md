@@ -2,6 +2,20 @@
 
 以下为查找线索和条件算例。每次调用重开相关车企的当前页面，按本次读到的同版型字段判断。
 
+## 宋 Pro DM-i 飞驰版家充与含 B 订单
+
+家充查 `python -X utf8 scripts/byd_order.py 154 "宋Pro DM-i飞驰版"`。桩送不送官网未写，待核。安装上限不抵车款，免费待核。分开开票与交车后兑现期。实际成交待核。配置脚注用 `python -X utf8 scripts/xiaomi_n90_config.py --song-pro`。先读[智享充电礼及开票期限](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154)，再对照[含 B 订单](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154)及[参数表](https://www.byd.com/cn/parameter-comparison?goodsId=154)。每次家充回答都要区分两件事。先核活动期内开票，12 月下订不能锁定次年 1 月的权益。另说明符合资格并具备安装条件后，自交车起两年内可享 7 kW 基础安装，这两年不能延长开票期限。即使追问只改开票月份，也重读卡片和总则并把两个期限都说清。若本轮原文只写安装服务，首句和结尾都保留“桩体是否赠送，官网本条没写，需另核”。未写不能推出送桩、不送桩、另收费或不含桩。价值至高 1,599 元不承诺免费安装，基础安装实付、桩体和额外施工费分别待核。220KM 超越型选装天神之眼 B 有整车报价，安装权益未单列，不能从排除名单推定有资格。220KM 领先型按本期条款明确排除。未读到脚注时不报独立选装费或可选范围。只问家充时先答权益。问预算时列全含 B 的具名订单及各自起价差额，每一行保留“起”，不重复加收 B。缺保险、税费等书面明细时仅列剩余额度，落地能否覆盖待核，不能猜够或不够。
+
+## 奇瑞 QQ3 EV 两款 420 的自适应巡航
+
+奇瑞 QQ3 EV 用 `python -X utf8 scripts/qq3_config.py --budget 90000`。先用 `acc_decision.conclusion` 回答分享版，写“可选，是否收费待核”。预算填用户的裸车上限元数，未给则去掉参数。逐版列出余量或超额。420 分享版限时一口价，首尾都不加“起”。ACC 可选，L2 包含该项。是否必须买包、能否单选、是否另收费都待核。输出前通读首句、关键差异、表格和建议。若未读到当期收费条款，所有涉及分享版 ACC 的结论统一写“可选，是否收费待核”，即使能算出预算空间，也不要声称一定要付钱或一定免费。420 摩登版按指导价，ACC 标配。回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)及[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)，确认表头、图例及全速自适应巡航行。定速巡航与 ACC 分开。涉及赠品时重读[分享版车型页](https://qq.chery.cn/vehicles/newqq3/)及[摩登版车型页](https://qq.chery.cn/vehicles/qq3modern/)，赠泊车不能证明赠 ACC。同版订单查选装净加价和优惠权益，问裸车预算时给可承受上限，缺报价不承诺能买到。
+
+## 极狐贝塔 T1 换电版家庭与畅行
+
+极狐贝塔 T1 换电 530 PRO 用 `python -X utf8 scripts/arcfox_lease.py --months 36 --km 5500`。两档先判持平条件，再列出含车款的两档总额与同版限时买断价。回访[官方价格、租用权益和页尾备注](https://www.arcfox.com.cn/T1/index.html)，用[车型配置](https://www.arcfox.com.cn/configura-T1.html)区分换电版和充电版。即使只问哪档租电省，也用一句话给出第三个参照数，注明买断礼遇已含、不得再减。替换为用户月数和每月公里数，核对订单及签约价格、里程额度和周期。畅行不限里程不等于免补能费。另核整车质保和终身免费保养各自的年度里程限制。
+
+## 其他车型与问题
+
 元 UP 飞驰版查[官方订单与金融核对方法](market-coverage.md#元-up-飞驰版当期订购与金融)，命令为 `python -X utf8 scripts/byd_order.py 164 "2027款元UP飞驰版"`。本人无旧车时，先按未扣补贴的起价算预算，并明确亲友旧车材料也可申请，是否兑现待核。只有所有适用路径均已排除时才能说不符合资格。零首付与免息分列，能否同享待同一笔书面方案确认。官方未写同享也未写互斥时，避免断言一定可以或一定不行。
 
 问 YU7 起价、GT 套装或快充，先读[小米 YU7 官方车型页](https://www.xiaomiev.com/yu7)。网页工具缺任一所问字段时，运行包内 `python -X utf8 scripts/xiaomi_n90_config.py --yu7`。只有本轮读到起价才报为官网已核，照录「起」。逐版金额、调价生效时间或价格差须在同句附本轮实际读取的官方逐版价目或公告直链。仅车型页展示起价时，直接答「这是车系起价，官网这处未指明对应版型，也未确认该价包含 GT 赛道套装」。此时用这句作结论，避免先断言价格必然不含套装。全文各处统一称「车系起价」；对应版型未核实前，删除「起价所在的基础版」及同义推断。省略媒体金额、调价传闻和差价计算。赛道套装价格及可订状态按目标订单核对。若官网仍称即将开放预售，沿用其状态。标准版按官网给出快充桩电压门槛；低压桩能否充电、功率和时长须另有同版型官方证据。
@@ -36,7 +50,7 @@
 
 宋 Ultra DM-i 为独立商品 160，回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)与[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160)。保留起价口径；仅列充电桩基础安装服务时，桩体价格与免费资格待核。与 EV 商品 153 的闪充权益分别核对。DM-i 车色礼是车系活动；逐版订购字段未写明目标颜色时，回答具体版型可选及免费资格待核。EV 逐版颜色备注仅用于对应 EV 条目。询问纯电续航与亏电油耗时，正常渲染[官方参数对比](https://www.byd.com/cn/parameter-comparison?goodsId=160)，用表格右箭头核对第五款卓越型。只引用同列 CLTC 纯电续航与 NEDC 亏电油耗；B 选装条目无独立列时，所问参数留待核。活动可用时可按车色净加价 0 元作条件对照，颜色库存、成交及其他权益叠加仍看书面订单。金融卡的贴息、24 期免息与零月供分别转述，零月供宣传仍有首付与尾款，实际费用、同享及订单资格以书面方案确认。
 
-宋 Pro DM-i 飞驰版运行 `python -X utf8 scripts/byd_order.py 154 "宋Pro DM-i飞驰版"`，含天神之眼 B 的首句写「按含 B 整车起价初筛，实际成交待核」，给出预算差额。已超本期开票期限就明确不适用，下一期另核。订单可证明哪些含 B 条目有公开起价。若需引用参数表脚注、独立选装费或可选版型范围，当轮另运行 `python -X utf8 scripts/xiaomi_n90_config.py --song-pro` 读取原文。未读到脚注就只说本轮订单未列出该组合，省略脚注编号、单项费用和可选范围的断言。不得重复加价。按商品 154 回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154)与[官方购车权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154)。家充权益逐版查排除条款，220KM 领先型若仍明确排除则直接说明。基础安装服务与桩体费用分别核实，天神之眼 B 条目保留起价。对比纯电、亏电与价格先正常渲染[官方参数表](https://www.byd.com/cn/parameter-comparison?goodsId=154)，逐列并列建议零售价和限时超级优享价，订单兑现与活动叠加待核。B 选装条目没有对应优惠列时，单列起价。
+宋 Pro DM-i 飞驰版预算题按[含 B 订单](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154)先答「按含 B 整车起价初筛，实际成交待核」，给出预算差额。订单可证明哪些含 B 条目有公开起价，不能重复加价。对比纯电、亏电与价格先正常渲染[官方参数表](https://www.byd.com/cn/parameter-comparison?goodsId=154)，逐列并列建议零售价和限时超级优享价，订单兑现与活动叠加待核。B 选装条目没有对应优惠列时，单列起价。
 
 问小米 SU7 轮胎或续航时，正常渲染[小米官方配置](https://www.xiaomiev.com/xiaomi/car-config)。逐列核对 SU7、Pro 和 Max 的轮胎可选符号、颜色限制及脚注 CLTC 读数，沿用版型与轮胎组合计算差值。选装费用按实际配置订单核对。米型长续航轮毂须核车色组合，即使车色与轮毂分别可选也应检查脚注限制。
 

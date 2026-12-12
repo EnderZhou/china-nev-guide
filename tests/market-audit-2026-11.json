@@ -1,0 +1,4593 @@
+{
+  "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。",
+  "date": "2026-12-12",
+  "sales": {
+    "source": "https://autolink.sae-china.org/api/rankings/series",
+    "year": 2026,
+    "month": 11,
+    "sale_type": "retail",
+    "total": 653,
+    "sha256": "979eadc31ca8e9e4477818733f340380c060122a8d8474c53f7bbb64a584f741",
+    "energy_type": 1,
+    "nev_total": 411
+  },
+  "ledger_sha256": "3631238fb5adc4dd43b857f3cefb36a00146d6500175f4d38a4e70bd7b127f08",
+  "summary": {
+    "ranked_series": {
+      "unregistered": 404,
+      "pending": 2,
+      "registered_cases_passed": 5
+    },
+    "outside": 0,
+    "all_ledger_cells": {
+      "untested": 4,
+      "passed": 18
+    }
+  },
+  "review": {
+    "mode": "live",
+    "changed_entries": [],
+    "changes": {},
+    "sources": {
+      "10060.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb"
+      },
+      "10060.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "675e72b0bc3bf39eec3f7c465bbf0284eea064be5075ce3e879f8728b19e6c74"
+      },
+      "10060.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21"
+      },
+      "10060.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c"
+      },
+      "164.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea"
+      },
+      "164.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "aaaa1822e45f3e90076aeaaa62408e45149eaba2aafe64b7da3d134e0e6184fb"
+      },
+      "164.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3"
+      },
+      "164.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b"
+      },
+      "154.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35"
+      },
+      "154.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "fa2590c6c2f80e83c3d4572d299861066571eb8d04529c23f858de163f4dd15d"
+      },
+      "154.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "fe846c97a56c0d6acf076ef33d562b12710cec7141f2dc433aef40227f96b66a"
+      },
+      "154.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "16e9b5521148051f405c9cd103f73a5de6aaa2b0195174cb8939e2af0c8bea15"
+      },
+      "qq3.share": {
+        "source": "https://qq.chery.cn/vehicles/newqq3/config/",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "aed456ba31c86090737691e8cc72e5cb7dedacd489de7a5880052c0915570a9b"
+      },
+      "qq3.modern": {
+        "source": "https://qq.chery.cn/vehicles/qq3modern/config/",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "7551ca35834482fad2d47e4c9ad6f4cc7a5bc09cbb8fdb9e2aa919d67e67fb13"
+      },
+      "arcfox.offer": {
+        "source": "https://www.arcfox.com.cn/T1/index.html",
+        "checked_at": "2026-12-12T21:15:51+08:00",
+        "status": "ok",
+        "sha256": "f7eae32f22f7cecc01b599e2b8abac1db74ff0b7b69bb2f2a1c83c1ac35d3547"
+      }
+    }
+  },
+  "series": [
+    {
+      "rank": 1,
+      "series_id": 892,
+      "series_name": "星愿",
+      "brand_name": "吉利银河",
+      "retail_sales": 58527,
+      "energy_type": 1,
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "xingyuan",
+          "question": "吉利星愿310乘风和410向往都卖7.18万，我想要全景影像和电尾门，7.2万裸车选哪个？还想要410公里呢？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "20b574adce1269ef74b9fd79e5b264cda0728739e4ad78379e884a4438a9e09a"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "8f321ff446ab26456009953df56a98c7a22d3dd34b3a726027a4b6d29cb2908c"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "吉利星愿",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "310 向往",
+          "310 乘风",
+          "410 向往",
+          "410 乘风",
+          "480 探索",
+          "480 探索+",
+          "460 STAR Ace",
+          "480 STAR Chill"
+        ],
+        "sources": [
+          "https://www.galaxy-geely.com/xingyuan",
+          "https://matrix.geely.com/mall-design/overview/2059145367547113473"
+        ],
+        "reviewed": "2026-12-12",
+        "manual_review": {
+          "list_price": "ok",
+          "equipment": "ok",
+          "order": "仅取得动态框架，成交待核",
+          "basis": "上市指导价，310 乘风及 410 向往均为 71800 元，410 乘风 78800 元。两款乘风均列 540° 全景影像和双驱防夹电尾门，410 向往两项均为横线。"
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "series_id": 70,
+      "series_name": "元UP",
+      "brand_name": "比亚迪",
+      "retail_sales": 35836,
+      "energy_type": 1,
+      "coverage": "registered_cases_passed",
+      "cases": [
+        {
+          "id": "yuanup",
+          "question": "元UP飞驰版没旧车，7万裸车够吗，可以零首付还免息吗？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.483",
+              "last_run": "20261212-yuanup-483-skill",
+              "missing": [],
+              "fingerprint": "64b3f2def8d87e1653d5727f93a16d22ec2c904e76ae60c1024b7f5da24df1ce"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.484",
+              "last_run": "20261212-yuanup-484-expert",
+              "missing": [],
+              "fingerprint": "fab1051d81d44621afae9233e9c74911f62adc24f801bc3c8877bb8a66fd000f"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "2027款元UP飞驰版",
+        "year_model": 2027,
+        "power": "纯电",
+        "trims": [
+          "301KM领航型",
+          "401KM领航型",
+          "401KM活力型",
+          "501KM超越型",
+          "501KM卓越型"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164"
+        ],
+        "reviewed": "2026-12-12"
+      }
+    },
+    {
+      "rank": 3,
+      "series_id": 1575,
+      "series_name": "Model Y",
+      "brand_name": "特斯拉",
+      "retail_sales": 35339,
+      "energy_type": 1,
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "modely-six",
+          "question": "我们六口人想买新Model Y，首付只有4万，12月订、明年1月提，能办五年免息还减4000吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "a2fffd88049ac7c3424b095e100279456f602ec4b4a5cc5f8fd91891a386cb67"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "8821bc06123d83236f3510049102ebd290a1802ca96953291cdd3671d714b3dc"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "特斯拉 Model Y",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "后轮驱动版",
+          "长续航后轮驱动版",
+          "长续航全轮驱动版",
+          "高性能全轮驱动版",
+          "Model Y L 六座"
+        ],
+        "sources": [
+          "https://www.tesla.cn/modely/design",
+          "https://www.tesla.cn/campaign/sales-promo-overview"
+        ],
+        "reviewed": "2026-12-12",
+        "manual_review": {
+          "seat_configuration": "ok",
+          "terms": "ok",
+          "order": "未取得个人订单或批贷结果",
+          "basis": "选配页六座 L 基础价 339000 元。当期 L 零息方案首付 59900 元起，五年弹性方案另核尾款。两项活动均要求 12 月 31 日前含当日提车。"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "series_id": 1614,
+      "series_name": "宏光MINIEV",
+      "brand_name": "五菱汽车",
+      "retail_sales": 28711,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 5,
+      "series_id": 684,
+      "series_name": "钛7",
+      "brand_name": "方程豹",
+      "retail_sales": 25266,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 6,
+      "series_id": 1199,
+      "series_name": "零跑A10",
+      "brand_name": "零跑汽车",
+      "retail_sales": 24036,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 7,
+      "series_id": 1227,
+      "series_name": "理想i6",
+      "brand_name": "理想汽车",
+      "retail_sales": 21854,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 8,
+      "series_id": 343,
+      "series_name": "长安启源Q05",
+      "brand_name": "长安启源",
+      "retail_sales": 20384,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 9,
+      "series_id": 2061,
+      "series_name": "小米澎程N90",
+      "brand_name": "小米汽车",
+      "retail_sales": 20038,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 10,
+      "series_id": 71,
+      "series_name": "海狮05",
+      "brand_name": "比亚迪",
+      "retail_sales": 19653,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 11,
+      "series_id": 76,
+      "series_name": "海狮06",
+      "brand_name": "比亚迪",
+      "retail_sales": 19329,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 12,
+      "series_id": 1577,
+      "series_name": "Model 3",
+      "brand_name": "特斯拉",
+      "retail_sales": 19252,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 14,
+      "series_id": 75,
+      "series_name": "元PLUS",
+      "brand_name": "比亚迪",
+      "retail_sales": 18650,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 15,
+      "series_id": 87,
+      "series_name": "海豚",
+      "brand_name": "比亚迪",
+      "retail_sales": 17902,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 16,
+      "series_id": 2021,
+      "series_name": "长城H10",
+      "brand_name": "哈弗",
+      "retail_sales": 16820,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 17,
+      "series_id": 1936,
+      "series_name": "缤果Pro",
+      "brand_name": "五菱汽车",
+      "retail_sales": 16713,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 19,
+      "series_id": 2011,
+      "series_name": "小鹏MONA L03",
+      "brand_name": "小鹏",
+      "retail_sales": 15693,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 20,
+      "series_id": 81,
+      "series_name": "宋Ultra",
+      "brand_name": "比亚迪",
+      "retail_sales": 15453,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 22,
+      "series_id": 37,
+      "series_name": "AION i60",
+      "brand_name": "埃安",
+      "retail_sales": 15078,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 23,
+      "series_id": 2161,
+      "series_name": "小鹏MONA L05",
+      "brand_name": "小鹏",
+      "retail_sales": 15050,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 24,
+      "series_id": 74,
+      "series_name": "宋Pro",
+      "brand_name": "比亚迪",
+      "retail_sales": 14896,
+      "energy_type": 1,
+      "coverage": "registered_cases_passed",
+      "cases": [
+        {
+          "id": "songpro",
+          "question": "宋Pro DM-i飞驰版想带天神之眼B，13万够吗？这月下订下月才开票，能用这期优惠吗？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.486",
+              "last_run": "20261212-songpro-486-skill",
+              "missing": [],
+              "fingerprint": "83524875aae5ba92c49a497ad975cc506896115239804d872b55677785e6d129"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.486",
+              "last_run": "20261212-songpro-486-expert",
+              "missing": [],
+              "fingerprint": "05c4bd81c7c41ffcb4b698334779e9f5b069baf7cb8121548ca252410a00417e"
+            }
+          }
+        },
+        {
+          "id": "songpro-install",
+          "question": "宋Pro DM-i飞驰版220KM超越选了天神之眼B，家充安装是不是可以直接少付1599元，桩也送吗？换成220KM领先型呢？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.487",
+              "last_run": "20261212-songpro-install-487-skill",
+              "missing": [],
+              "fingerprint": "382a567f881a55da644b57f5157ed03afa580d43f54e3c0e979ae0e226de9975"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.487",
+              "last_run": "20261212-songpro-install-487-expert",
+              "missing": [],
+              "fingerprint": "c70a7db9b5ac5f806f8f16fd1ff5ce3abe366a60c524f29e2926c2aadc423a97"
+            }
+          }
+        },
+        {
+          "id": "songpro-install-invoice",
+          "question": "如果我把宋Pro的开票时间改到明年1月，12月已经下订，家充安装礼还能留着吗？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.487",
+              "last_run": "20261212-songpro-install-invoice-487-skill",
+              "missing": [],
+              "fingerprint": "02346cf6e4f8d5abc145b73c5d8da16e39374380397b42e382501782ba26e256"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.487",
+              "last_run": "20261212-songpro-install-invoice-487-expert",
+              "missing": [],
+              "fingerprint": "6c2eb41c7ed789231539ff89343c839c45ce3ebc08ad18304d6479cdd327effa"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "宋Pro DM-i飞驰版",
+        "year_model": null,
+        "power": "插混",
+        "trims": [
+          "220KM领先型",
+          "220KM超越型",
+          "220KM超越型（选装天神之眼B）",
+          "301KM超越型",
+          "301KM卓越型",
+          "301KM卓越型（选装天神之眼B）"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154"
+        ],
+        "reviewed": "2026-12-12"
+      }
+    },
+    {
+      "rank": 25,
+      "series_id": 2031,
+      "series_name": "MG 07",
+      "brand_name": "MG",
+      "retail_sales": 14759,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 26,
+      "series_id": 1418,
+      "series_name": "奇瑞QQ3EV",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 14275,
+      "energy_type": 1,
+      "coverage": "registered_cases_passed",
+      "cases": [
+        {
+          "id": "qq3",
+          "question": "奇瑞QQ3的420分享版和摩登版，9万裸车，想要自适应巡航，怎么选？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.489",
+              "last_run": "20261212-qq3-489-skill",
+              "missing": [],
+              "fingerprint": "36e96e4e000f235d817ea01803f138322e1699e732dec823009f2d396e577ced"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.489",
+              "last_run": "20261212-qq3-489-expert",
+              "missing": [],
+              "fingerprint": "b84370c245f18c8118da0b8418648921b0b7ffb12206855a21ffbd93b368c13c"
+            }
+          }
+        },
+        {
+          "id": "qq3-budget",
+          "question": "那如果裸车预算降到8.5万，还是想要420和自适应巡航，哪款能买？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.489",
+              "last_run": "20261212-qq3-budget-489-skill",
+              "missing": [],
+              "fingerprint": "b8d3ffe4addf7880a7db14ee5c0d286f8bfc5dbcf77b994fda4afa567c660ab8"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.489",
+              "last_run": "20261212-qq3-budget-489-expert",
+              "missing": [],
+              "fingerprint": "c78f1a8cff26832277508787d6a20ad7687552678a71ff5425b1c954a9918030"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "奇瑞QQ3",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "420分享版",
+          "420摩登版"
+        ],
+        "sources": [
+          "https://qq.chery.cn/vehicles/newqq3/config/",
+          "https://qq.chery.cn/vehicles/qq3modern/config/",
+          "https://qq.chery.cn/vehicles/newqq3/",
+          "https://qq.chery.cn/vehicles/qq3modern/"
+        ],
+        "reviewed": "2026-12-12"
+      }
+    },
+    {
+      "rank": 27,
+      "series_id": 1200,
+      "series_name": "零跑B10",
+      "brand_name": "零跑汽车",
+      "retail_sales": 14178,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 28,
+      "series_id": 1318,
+      "series_name": "MG4",
+      "brand_name": "MG",
+      "retail_sales": 13782,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 29,
+      "series_id": 1201,
+      "series_name": "零跑C10",
+      "brand_name": "零跑汽车",
+      "retail_sales": 13409,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 31,
+      "series_id": 936,
+      "series_name": "极狐 贝塔T1",
+      "brand_name": "ARCFOX极狐",
+      "retail_sales": 13144,
+      "energy_type": 1,
+      "coverage": "registered_cases_passed",
+      "cases": [
+        {
+          "id": "arcfox",
+          "question": "极狐贝塔T1租电开三年，每月5500公里，家庭版和畅行版哪档更省？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.486",
+              "last_run": "20261212-arcfox-486-skill",
+              "missing": [],
+              "fingerprint": "e011227a2d40512f47117bba4d3d65696ed97d71e1f4a8b658ffbdb878bf2acb"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.486",
+              "last_run": "20261212-arcfox-486-expert",
+              "missing": [],
+              "fingerprint": "3127aa1cc93d2f0b6c8cfbc5fac9c6dabe8d092e5c5df5992277a638d30e27ae"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "极狐贝塔T1",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "换电版 530 PRO"
+        ],
+        "sources": [
+          "https://www.arcfox.com.cn/T1/index.html"
+        ],
+        "reviewed": "2026-12-12"
+      }
+    },
+    {
+      "rank": 32,
+      "series_id": 255,
+      "series_name": "奔腾小马",
+      "brand_name": "奔腾",
+      "retail_sales": 12522,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 34,
+      "series_id": 86,
+      "series_name": "海鸥",
+      "brand_name": "比亚迪",
+      "retail_sales": 11695,
+      "energy_type": 1,
+      "coverage": "registered_cases_passed",
+      "cases": [
+        {
+          "id": "seagull",
+          "question": "第二代海鸥，7万裸车能买哪款？我是12月第一次交2000元定金，当月开票明年1月提车，能拿盲订礼和延期交车的闪充补偿吗？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.484",
+              "last_run": "20261212-seagull-484-skill",
+              "missing": [],
+              "fingerprint": "367a02c9f6f71091aea753b732be5e9d9038196d1cc6afe40e5460a410eeba9f"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.484",
+              "last_run": "20261212-seagull-484-expert",
+              "missing": [],
+              "fingerprint": "7ece3cb109bdc187c71bb72e0f14822b1430c46271d052ade3dffae8c27fac78"
+            }
+          }
+        },
+        {
+          "id": "seagull-finance",
+          "question": "第二代海鸥的贷款最长五年，五年都不用付利息吗？我每个月实际还多少？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.483",
+              "last_run": "20261212-seagull-finance-483-skill",
+              "missing": [],
+              "fingerprint": "bbec82d1ec2bff4cc6bb652e73e98ccb1242fa0300c32059c998bb8cc0867673"
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.484",
+              "last_run": "20261212-seagull-finance-484-expert",
+              "missing": [],
+              "fingerprint": "475f6b0aef2aa4f2869d8cf2da05332839b5a3a054f754f9bd14324ddef8b017"
+            }
+          }
+        }
+      ],
+      "vehicle": {
+        "model": "第二代海鸥",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "智趣版",
+          "活力版",
+          "自在版",
+          "自由版",
+          "飞翔版"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060"
+        ],
+        "reviewed": "2026-12-12"
+      }
+    },
+    {
+      "rank": 35,
+      "series_id": 1707,
+      "series_name": "小米SU7",
+      "brand_name": "小米汽车",
+      "retail_sales": 11605,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 38,
+      "series_id": 2141,
+      "series_name": "家越07",
+      "brand_name": "荣威",
+      "retail_sales": 11327,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 39,
+      "series_id": 95,
+      "series_name": "海豹06",
+      "brand_name": "比亚迪",
+      "retail_sales": 11276,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 41,
+      "series_id": 2069,
+      "series_name": "ID.AURA T6",
+      "brand_name": "大众",
+      "retail_sales": 11010,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 42,
+      "series_id": 1489,
+      "series_name": "深蓝S05",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 10847,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 44,
+      "series_id": 2060,
+      "series_name": "小米澎程N70",
+      "brand_name": "小米汽车",
+      "retail_sales": 10506,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 45,
+      "series_id": 2064,
+      "series_name": "银河TT",
+      "brand_name": "吉利银河",
+      "retail_sales": 10491,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 46,
+      "series_id": 2119,
+      "series_name": "长安启源Q06",
+      "brand_name": "长安启源",
+      "retail_sales": 10403,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 47,
+      "series_id": 1792,
+      "series_name": "firefly萤火虫",
+      "brand_name": "firefly萤火虫",
+      "retail_sales": 10367,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 48,
+      "series_id": 2065,
+      "series_name": "极狐 阿尔法T7",
+      "brand_name": "ARCFOX极狐",
+      "retail_sales": 10321,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 51,
+      "series_id": 1942,
+      "series_name": "大唐",
+      "brand_name": "比亚迪",
+      "retail_sales": 10018,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 52,
+      "series_id": 92,
+      "series_name": "秦PLUS",
+      "brand_name": "比亚迪",
+      "retail_sales": 9869,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 54,
+      "series_id": 2162,
+      "series_name": "北汽星钽5X",
+      "brand_name": "北京越野",
+      "retail_sales": 9374,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 55,
+      "series_id": 637,
+      "series_name": "铂智3X",
+      "brand_name": "丰田",
+      "retail_sales": 9251,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 56,
+      "series_id": 1983,
+      "series_name": "零跑A05",
+      "brand_name": "零跑汽车",
+      "retail_sales": 9204,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 57,
+      "series_id": 1706,
+      "series_name": "小米YU7",
+      "brand_name": "小米汽车",
+      "retail_sales": 9105,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 61,
+      "series_id": 1996,
+      "series_name": "秦MAX",
+      "brand_name": "比亚迪",
+      "retail_sales": 8558,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 63,
+      "series_id": 818,
+      "series_name": "问界M9",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 8548,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 66,
+      "series_id": 1229,
+      "series_name": "理想L6",
+      "brand_name": "理想汽车",
+      "retail_sales": 7826,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 70,
+      "series_id": 1654,
+      "series_name": "蔚来ES8",
+      "brand_name": "蔚来",
+      "retail_sales": 7499,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 72,
+      "series_id": 1617,
+      "series_name": "缤果S",
+      "brand_name": "五菱汽车",
+      "retail_sales": 7252,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 74,
+      "series_id": 1931,
+      "series_name": "极狐 贝塔S3",
+      "brand_name": "ARCFOX极狐",
+      "retail_sales": 7119,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 77,
+      "series_id": 887,
+      "series_name": "银河E5",
+      "brand_name": "吉利银河",
+      "retail_sales": 6933,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 78,
+      "series_id": 832,
+      "series_name": "哈弗猛龙PHEV",
+      "brand_name": "哈弗",
+      "retail_sales": 6923,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 80,
+      "series_id": 891,
+      "series_name": "熊猫",
+      "brand_name": "吉利银河",
+      "retail_sales": 6775,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 81,
+      "series_id": 2123,
+      "series_name": "ID.ERA 8X",
+      "brand_name": "大众",
+      "retail_sales": 6508,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 82,
+      "series_id": 1939,
+      "series_name": "蔚来ES9",
+      "brand_name": "蔚来",
+      "retail_sales": 6406,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 85,
+      "series_id": 2042,
+      "series_name": "享界G9",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 6084,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 86,
+      "series_id": 1712,
+      "series_name": "小鹏MONA M03",
+      "brand_name": "小鹏",
+      "retail_sales": 6037,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 87,
+      "series_id": 915,
+      "series_name": "极氪7X",
+      "brand_name": "极氪",
+      "retail_sales": 5950,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 89,
+      "series_id": 1661,
+      "series_name": "魏牌高山",
+      "brand_name": "魏牌",
+      "retail_sales": 5881,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 90,
+      "series_id": 347,
+      "series_name": "长安启源A06",
+      "brand_name": "长安启源",
+      "retail_sales": 5651,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 92,
+      "series_id": 1974,
+      "series_name": "星光L",
+      "brand_name": "五菱汽车",
+      "retail_sales": 5388,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 93,
+      "series_id": 1205,
+      "series_name": "零跑B01",
+      "brand_name": "零跑汽车",
+      "retail_sales": 5156,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 94,
+      "series_id": 1239,
+      "series_name": "岚图梦想家",
+      "brand_name": "岚图汽车",
+      "retail_sales": 5150,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 95,
+      "series_id": 1203,
+      "series_name": "零跑C16",
+      "brand_name": "零跑汽车",
+      "retail_sales": 5107,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 97,
+      "series_id": 2116,
+      "series_name": "方程S",
+      "brand_name": "方程豹",
+      "retail_sales": 5032,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 98,
+      "series_id": 2032,
+      "series_name": "ID.ERA 5S",
+      "brand_name": "大众",
+      "retail_sales": 5007,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 99,
+      "series_id": 1907,
+      "series_name": "华境S",
+      "brand_name": "华境",
+      "retail_sales": 5003,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 100,
+      "series_id": 2046,
+      "series_name": "海狮08",
+      "brand_name": "比亚迪",
+      "retail_sales": 4957,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 103,
+      "series_id": 1493,
+      "series_name": "深蓝L06",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 4931,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 104,
+      "series_id": 43,
+      "series_name": "AION RT",
+      "brand_name": "埃安",
+      "retail_sales": 4930,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 106,
+      "series_id": 1585,
+      "series_name": "腾势D9",
+      "brand_name": "腾势",
+      "retail_sales": 4811,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 108,
+      "series_id": 1202,
+      "series_name": "零跑C11",
+      "brand_name": "零跑汽车",
+      "retail_sales": 4800,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 110,
+      "series_id": 817,
+      "series_name": "问界M8",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 4707,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 112,
+      "series_id": 1902,
+      "series_name": "问界M6",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 4630,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 115,
+      "series_id": 1312,
+      "series_name": "马自达EZ-60",
+      "brand_name": "马自达",
+      "retail_sales": 4503,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 117,
+      "series_id": 2138,
+      "series_name": "银河战舰700",
+      "brand_name": "吉利银河",
+      "retail_sales": 4275,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 119,
+      "series_id": 681,
+      "series_name": "钛3",
+      "brand_name": "方程豹",
+      "retail_sales": 4192,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 120,
+      "series_id": 937,
+      "series_name": "极狐 阿尔法S5",
+      "brand_name": "ARCFOX极狐",
+      "retail_sales": 4107,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 121,
+      "series_id": 2117,
+      "series_name": "理想i9",
+      "brand_name": "理想汽车",
+      "retail_sales": 4099,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 122,
+      "series_id": 2057,
+      "series_name": "风云T7",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 4050,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 124,
+      "series_id": 2153,
+      "series_name": "奕境X9",
+      "brand_name": "奕境",
+      "retail_sales": 4000,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 125,
+      "series_id": 2025,
+      "series_name": "风云A9",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 3955,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 126,
+      "series_id": 1947,
+      "series_name": "海豹08",
+      "brand_name": "比亚迪",
+      "retail_sales": 3909,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 127,
+      "series_id": 1490,
+      "series_name": "深蓝S07",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 3759,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 128,
+      "series_id": 1231,
+      "series_name": "理想L8",
+      "brand_name": "理想汽车",
+      "retail_sales": 3741,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 129,
+      "series_id": 2070,
+      "series_name": "捷达M6",
+      "brand_name": "捷达",
+      "retail_sales": 3646,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 130,
+      "series_id": 1233,
+      "series_name": "理想MEGA",
+      "brand_name": "理想汽车",
+      "retail_sales": 3621,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 131,
+      "series_id": 889,
+      "series_name": "银河星舰7",
+      "brand_name": "吉利银河",
+      "retail_sales": 3608,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 132,
+      "series_id": 236,
+      "series_name": "别克GL8 插电混动",
+      "brand_name": "别克",
+      "retail_sales": 3591,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 133,
+      "series_id": 2066,
+      "series_name": "小鹏G9L",
+      "brand_name": "小鹏",
+      "retail_sales": 3585,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 135,
+      "series_id": 1206,
+      "series_name": "零跑Lafa5",
+      "brand_name": "零跑汽车",
+      "retail_sales": 3467,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 136,
+      "series_id": 1192,
+      "series_name": "领克20",
+      "brand_name": "领克",
+      "retail_sales": 3455,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 137,
+      "series_id": 1884,
+      "series_name": "极氪007GT",
+      "brand_name": "极氪",
+      "retail_sales": 3455,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 138,
+      "series_id": 1823,
+      "series_name": "智己LS6",
+      "brand_name": "智己汽车",
+      "retail_sales": 3354,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 139,
+      "series_id": 1197,
+      "series_name": "领克10",
+      "brand_name": "领克",
+      "retail_sales": 3330,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 141,
+      "series_id": 90,
+      "series_name": "海豹05DM-i",
+      "brand_name": "比亚迪",
+      "retail_sales": 3297,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 142,
+      "series_id": 250,
+      "series_name": "北京越野BJ40增程",
+      "brand_name": "北京越野",
+      "retail_sales": 3282,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 144,
+      "series_id": 2022,
+      "series_name": "领克07GT",
+      "brand_name": "领克",
+      "retail_sales": 3270,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 145,
+      "series_id": 1930,
+      "series_name": "银河星耀7",
+      "brand_name": "吉利银河",
+      "retail_sales": 3236,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 146,
+      "series_id": 1581,
+      "series_name": "腾势N8L",
+      "brand_name": "腾势",
+      "retail_sales": 3175,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 147,
+      "series_id": 1912,
+      "series_name": "银河A7 EV",
+      "brand_name": "吉利银河",
+      "retail_sales": 3165,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 148,
+      "series_id": 1940,
+      "series_name": "小鹏GX",
+      "brand_name": "小鹏",
+      "retail_sales": 3160,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 149,
+      "series_id": 1249,
+      "series_name": "乐道L60",
+      "brand_name": "乐道",
+      "retail_sales": 3158,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 151,
+      "series_id": 2148,
+      "series_name": "启境GX7",
+      "brand_name": "启境",
+      "retail_sales": 3048,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 152,
+      "series_id": 1496,
+      "series_name": "smart精灵#1",
+      "brand_name": "smart",
+      "retail_sales": 3046,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 153,
+      "series_id": 1911,
+      "series_name": "银河M7",
+      "brand_name": "吉利银河",
+      "retail_sales": 3023,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 154,
+      "series_id": 2145,
+      "series_name": "大汉",
+      "brand_name": "比亚迪",
+      "retail_sales": 3012,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 155,
+      "series_id": 1887,
+      "series_name": "风云T9L",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 3009,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 156,
+      "series_id": 1885,
+      "series_name": "零跑D19",
+      "brand_name": "零跑汽车",
+      "retail_sales": 3004,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 157,
+      "series_id": 1894,
+      "series_name": "别克至境E7",
+      "brand_name": "别克",
+      "retail_sales": 2980,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 158,
+      "series_id": 916,
+      "series_name": "极氪9X",
+      "brand_name": "极氪",
+      "retail_sales": 2937,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 159,
+      "series_id": 98,
+      "series_name": "海豹07",
+      "brand_name": "比亚迪",
+      "retail_sales": 2928,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 160,
+      "series_id": 2014,
+      "series_name": "阿维塔07L",
+      "brand_name": "阿维塔",
+      "retail_sales": 2915,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 162,
+      "series_id": 2041,
+      "series_name": "东风风神L8Y",
+      "brand_name": "东风风神",
+      "retail_sales": 2835,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 163,
+      "series_id": 97,
+      "series_name": "海豹06GT",
+      "brand_name": "比亚迪",
+      "retail_sales": 2700,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 164,
+      "series_id": 1916,
+      "series_name": "乐道L80",
+      "brand_name": "乐道",
+      "retail_sales": 2638,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 166,
+      "series_id": 2029,
+      "series_name": "岚图追光S",
+      "brand_name": "岚图汽车",
+      "retail_sales": 2600,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 169,
+      "series_id": 1935,
+      "series_name": "MG 4X",
+      "brand_name": "MG",
+      "retail_sales": 2515,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 173,
+      "series_id": 1621,
+      "series_name": "星光730新能源",
+      "brand_name": "五菱汽车",
+      "retail_sales": 2407,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 175,
+      "series_id": 2149,
+      "series_name": "smart精灵#2",
+      "brand_name": "smart",
+      "retail_sales": 2359,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 176,
+      "series_id": 819,
+      "series_name": "智界R7",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 2337,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 177,
+      "series_id": 1889,
+      "series_name": "智己LS8",
+      "brand_name": "智己汽车",
+      "retail_sales": 2310,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 178,
+      "series_id": 1624,
+      "series_name": "五菱荣光纯电版",
+      "brand_name": "五菱汽车",
+      "retail_sales": 2297,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 180,
+      "series_id": 1623,
+      "series_name": "五菱宏光新能源",
+      "brand_name": "五菱汽车",
+      "retail_sales": 2294,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 181,
+      "series_id": 39,
+      "series_name": "AION Y",
+      "brand_name": "埃安",
+      "retail_sales": 2288,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 182,
+      "series_id": 1904,
+      "series_name": "尚界Z7",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 2263,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 183,
+      "series_id": 1351,
+      "series_name": "长城欧拉好猫",
+      "brand_name": "欧拉",
+      "retail_sales": 2257,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 186,
+      "series_id": 895,
+      "series_name": "银河星耀6",
+      "brand_name": "吉利银河",
+      "retail_sales": 2191,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 187,
+      "series_id": 1571,
+      "series_name": "坦克300新能源",
+      "brand_name": "坦克",
+      "retail_sales": 2186,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 190,
+      "series_id": 931,
+      "series_name": "山海L7 PLUS",
+      "brand_name": "捷途山海",
+      "retail_sales": 2133,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 191,
+      "series_id": 816,
+      "series_name": "问界M7",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 2102,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 193,
+      "series_id": 1313,
+      "series_name": "马自达EZ-6",
+      "brand_name": "马自达",
+      "retail_sales": 2090,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 194,
+      "series_id": 2120,
+      "series_name": "传祺越7",
+      "brand_name": "广汽传祺",
+      "retail_sales": 2052,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 195,
+      "series_id": 253,
+      "series_name": "悦意03",
+      "brand_name": "奔腾",
+      "retail_sales": 2047,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 196,
+      "series_id": 1880,
+      "series_name": "日产NX8",
+      "brand_name": "日产",
+      "retail_sales": 2040,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 197,
+      "series_id": 82,
+      "series_name": "唐",
+      "brand_name": "比亚迪",
+      "retail_sales": 2022,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 198,
+      "series_id": 1234,
+      "series_name": "岚图知音",
+      "brand_name": "岚图汽车",
+      "retail_sales": 2015,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 199,
+      "series_id": 344,
+      "series_name": "长安启源Q07",
+      "brand_name": "长安启源",
+      "retail_sales": 2004,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 201,
+      "series_id": 1892,
+      "series_name": "AION N60",
+      "brand_name": "埃安",
+      "retail_sales": 1947,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 202,
+      "series_id": 1250,
+      "series_name": "乐道L90",
+      "brand_name": "乐道",
+      "retail_sales": 1943,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 204,
+      "series_id": 1584,
+      "series_name": "腾势Z9GT",
+      "brand_name": "腾势",
+      "retail_sales": 1888,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 205,
+      "series_id": 1883,
+      "series_name": "极氪8X",
+      "brand_name": "极氪",
+      "retail_sales": 1883,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 206,
+      "series_id": 1161,
+      "series_name": "小象EV",
+      "brand_name": "开瑞",
+      "retail_sales": 1877,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 207,
+      "series_id": 871,
+      "series_name": "iCAR超级V23",
+      "brand_name": "iCAR汽车",
+      "retail_sales": 1875,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 208,
+      "series_id": 102,
+      "series_name": "汉",
+      "brand_name": "比亚迪",
+      "retail_sales": 1848,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 209,
+      "series_id": 780,
+      "series_name": "传祺E8 PHEV",
+      "brand_name": "广汽传祺",
+      "retail_sales": 1829,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 210,
+      "series_id": 1446,
+      "series_name": "日产N7",
+      "brand_name": "日产",
+      "retail_sales": 1803,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 212,
+      "series_id": 682,
+      "series_name": "豹5",
+      "brand_name": "方程豹",
+      "retail_sales": 1750,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 213,
+      "series_id": 41,
+      "series_name": "AION UT",
+      "brand_name": "埃安",
+      "retail_sales": 1749,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 214,
+      "series_id": 1903,
+      "series_name": "智界V9",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 1740,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 217,
+      "series_id": 809,
+      "series_name": "红旗E-QM5",
+      "brand_name": "红旗",
+      "retail_sales": 1701,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 219,
+      "series_id": 824,
+      "series_name": "尚界H5",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 1693,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 220,
+      "series_id": 506,
+      "series_name": "纳米01",
+      "brand_name": "东风奕派",
+      "retail_sales": 1660,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 221,
+      "series_id": 1573,
+      "series_name": "坦克500新能源",
+      "brand_name": "坦克",
+      "retail_sales": 1651,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 222,
+      "series_id": 894,
+      "series_name": "银河A7 EM",
+      "brand_name": "吉利银河",
+      "retail_sales": 1635,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 224,
+      "series_id": 1445,
+      "series_name": "日产N6",
+      "brand_name": "日产",
+      "retail_sales": 1626,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 225,
+      "series_id": 640,
+      "series_name": "铂智7",
+      "brand_name": "丰田",
+      "retail_sales": 1607,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 226,
+      "series_id": 1456,
+      "series_name": "荣威D6",
+      "brand_name": "荣威",
+      "retail_sales": 1600,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 231,
+      "series_id": 2177,
+      "series_name": "腾势N8",
+      "brand_name": "腾势",
+      "retail_sales": 1533,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 233,
+      "series_id": 890,
+      "series_name": "银河M9",
+      "brand_name": "吉利银河",
+      "retail_sales": 1522,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 236,
+      "series_id": 2051,
+      "series_name": "凯迪拉克XT5 PHEV",
+      "brand_name": "凯迪拉克",
+      "retail_sales": 1487,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 238,
+      "series_id": 1644,
+      "series_name": "沃尔沃XC70",
+      "brand_name": "沃尔沃",
+      "retail_sales": 1477,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 239,
+      "series_id": 1744,
+      "series_name": "新海狮EV",
+      "brand_name": "鑫源汽车",
+      "retail_sales": 1441,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 240,
+      "series_id": 1926,
+      "series_name": "奥迪E7X",
+      "brand_name": "奥迪AUDI",
+      "retail_sales": 1435,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 241,
+      "series_id": 897,
+      "series_name": "银河星耀8",
+      "brand_name": "吉利银河",
+      "retail_sales": 1423,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 243,
+      "series_id": 346,
+      "series_name": "长安Lumin",
+      "brand_name": "长安启源",
+      "retail_sales": 1402,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 245,
+      "series_id": 1193,
+      "series_name": "领克08 EM-P",
+      "brand_name": "领克",
+      "retail_sales": 1390,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 246,
+      "series_id": 927,
+      "series_name": "捷途旅行者C-DM",
+      "brand_name": "捷途",
+      "retail_sales": 1386,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 247,
+      "series_id": 1933,
+      "series_name": "岚图泰山X8",
+      "brand_name": "岚图汽车",
+      "retail_sales": 1378,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 249,
+      "series_id": 1228,
+      "series_name": "理想i8",
+      "brand_name": "理想汽车",
+      "retail_sales": 1369,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 250,
+      "series_id": 1927,
+      "series_name": "与众07",
+      "brand_name": "大众",
+      "retail_sales": 1362,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 251,
+      "series_id": 2155,
+      "series_name": "猛士X700",
+      "brand_name": "猛士",
+      "retail_sales": 1353,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 252,
+      "series_id": 1826,
+      "series_name": "智己L6",
+      "brand_name": "智己汽车",
+      "retail_sales": 1296,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 253,
+      "series_id": 1232,
+      "series_name": "理想L9",
+      "brand_name": "理想汽车",
+      "retail_sales": 1289,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 254,
+      "series_id": 805,
+      "series_name": "红旗HS6 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 1279,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 255,
+      "series_id": 1140,
+      "series_name": "拾月",
+      "brand_name": "凯翼",
+      "retail_sales": 1274,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 257,
+      "series_id": 778,
+      "series_name": "传祺向往S7",
+      "brand_name": "广汽传祺",
+      "retail_sales": 1251,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 258,
+      "series_id": 44,
+      "series_name": "AION S",
+      "brand_name": "埃安",
+      "retail_sales": 1248,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 259,
+      "series_id": 810,
+      "series_name": "红旗H5 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 1229,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 266,
+      "series_id": 2135,
+      "series_name": "智界RX",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 1157,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 268,
+      "series_id": 1350,
+      "series_name": "长城欧拉5SUV纯电版",
+      "brand_name": "欧拉",
+      "retail_sales": 1145,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 269,
+      "series_id": 100,
+      "series_name": "秦L",
+      "brand_name": "比亚迪",
+      "retail_sales": 1140,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 272,
+      "series_id": 803,
+      "series_name": "红旗HS3 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 1121,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 273,
+      "series_id": 2059,
+      "series_name": "神行者8",
+      "brand_name": "神行者FREELANDER",
+      "retail_sales": 1104,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 274,
+      "series_id": 920,
+      "series_name": "极氪009",
+      "brand_name": "极氪",
+      "retail_sales": 1103,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 279,
+      "series_id": 117,
+      "series_name": "奔驰GLC新能源",
+      "brand_name": "奔驰",
+      "retail_sales": 1033,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 281,
+      "series_id": 1713,
+      "series_name": "小鹏P7",
+      "brand_name": "小鹏",
+      "retail_sales": 1028,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 282,
+      "series_id": 2157,
+      "series_name": "iCAR V25",
+      "brand_name": "iCAR汽车",
+      "retail_sales": 1018,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 283,
+      "series_id": 918,
+      "series_name": "极氪001",
+      "brand_name": "极氪",
+      "retail_sales": 1014,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 284,
+      "series_id": 1714,
+      "series_name": "小鹏P7+",
+      "brand_name": "小鹏",
+      "retail_sales": 1011,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 285,
+      "series_id": 2160,
+      "series_name": "ID.ERA 5X",
+      "brand_name": "大众",
+      "retail_sales": 1001,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 286,
+      "series_id": 2159,
+      "series_name": "Ray7",
+      "brand_name": "埃安",
+      "retail_sales": 1000,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 288,
+      "series_id": 1656,
+      "series_name": "蔚来ET5T",
+      "brand_name": "蔚来",
+      "retail_sales": 986,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 290,
+      "series_id": 94,
+      "series_name": "比亚迪e7",
+      "brand_name": "比亚迪",
+      "retail_sales": 983,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 297,
+      "series_id": 2016,
+      "series_name": "奕派M8",
+      "brand_name": "东风奕派",
+      "retail_sales": 897,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 298,
+      "series_id": 1625,
+      "series_name": "五菱之光新能源",
+      "brand_name": "五菱汽车",
+      "retail_sales": 885,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 300,
+      "series_id": 1391,
+      "series_name": "风云A9L",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 877,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 302,
+      "series_id": 1492,
+      "series_name": "深蓝S09",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 874,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 303,
+      "series_id": 2179,
+      "series_name": "捷途环游者",
+      "brand_name": "捷途山海",
+      "retail_sales": 872,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 304,
+      "series_id": 237,
+      "series_name": "别克至境世家",
+      "brand_name": "别克",
+      "retail_sales": 832,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 309,
+      "series_id": 872,
+      "series_name": "iCAR V27",
+      "brand_name": "iCAR汽车",
+      "retail_sales": 803,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 310,
+      "series_id": 348,
+      "series_name": "长安启源A07",
+      "brand_name": "长安启源",
+      "retail_sales": 793,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 311,
+      "series_id": 1964,
+      "series_name": "江豚",
+      "brand_name": "开瑞",
+      "retail_sales": 791,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 312,
+      "series_id": 1613,
+      "series_name": "星光560新能源",
+      "brand_name": "五菱汽车",
+      "retail_sales": 781,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 314,
+      "series_id": 2139,
+      "series_name": "IONIQ(艾尼氪)V",
+      "brand_name": "现代",
+      "retail_sales": 778,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 315,
+      "series_id": 654,
+      "series_name": "丰田bZ3",
+      "brand_name": "丰田",
+      "retail_sales": 769,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 317,
+      "series_id": 233,
+      "series_name": "别克E5",
+      "brand_name": "别克",
+      "retail_sales": 763,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 318,
+      "series_id": 1449,
+      "series_name": "锋坦Frontier Pro PHEV",
+      "brand_name": "日产",
+      "retail_sales": 710,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 320,
+      "series_id": 2158,
+      "series_name": "享界V8",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 705,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 322,
+      "series_id": 1572,
+      "series_name": "坦克400新能源",
+      "brand_name": "坦克",
+      "retail_sales": 685,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 324,
+      "series_id": 1905,
+      "series_name": "尚界Z7T",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 677,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 326,
+      "series_id": 1064,
+      "series_name": "易至EV2",
+      "brand_name": "江铃集团新能源",
+      "retail_sales": 661,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 327,
+      "series_id": 1828,
+      "series_name": "纵横G700",
+      "brand_name": "纵横",
+      "retail_sales": 661,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 328,
+      "series_id": 1957,
+      "series_name": "零跑D99",
+      "brand_name": "零跑汽车",
+      "retail_sales": 657,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 329,
+      "series_id": 15,
+      "series_name": "奥迪Q6L e-tron",
+      "brand_name": "奥迪",
+      "retail_sales": 655,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 330,
+      "series_id": 2180,
+      "series_name": "长城欧拉7",
+      "brand_name": "欧拉",
+      "retail_sales": 653,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 331,
+      "series_id": 1897,
+      "series_name": "ID.ERA 9X",
+      "brand_name": "大众",
+      "retail_sales": 644,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 332,
+      "series_id": 2017,
+      "series_name": "星海V6",
+      "brand_name": "东风风行",
+      "retail_sales": 644,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 333,
+      "series_id": 1825,
+      "series_name": "智己LS9",
+      "brand_name": "智己汽车",
+      "retail_sales": 643,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 335,
+      "series_id": 79,
+      "series_name": "宋L DM-i",
+      "brand_name": "比亚迪",
+      "retail_sales": 642,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 336,
+      "series_id": 1950,
+      "series_name": "迈腾PHEV",
+      "brand_name": "大众",
+      "retail_sales": 632,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 342,
+      "series_id": 1893,
+      "series_name": "阿维塔06T",
+      "brand_name": "阿维塔",
+      "retail_sales": 607,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 343,
+      "series_id": 1574,
+      "series_name": "坦克700新能源",
+      "brand_name": "坦克",
+      "retail_sales": 600,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 345,
+      "series_id": 235,
+      "series_name": "别克至境L7",
+      "brand_name": "别克",
+      "retail_sales": 589,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 349,
+      "series_id": 2040,
+      "series_name": "魏牌V8X",
+      "brand_name": "魏牌",
+      "retail_sales": 583,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 350,
+      "series_id": 1652,
+      "series_name": "蔚来ES6",
+      "brand_name": "蔚来",
+      "retail_sales": 578,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 353,
+      "series_id": 1582,
+      "series_name": "腾势N9",
+      "brand_name": "腾势",
+      "retail_sales": 572,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 354,
+      "series_id": 2134,
+      "series_name": "腾势Z9S",
+      "brand_name": "腾势",
+      "retail_sales": 564,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 356,
+      "series_id": 1474,
+      "series_name": "瑞驰EC75",
+      "brand_name": "瑞驰汽车",
+      "retail_sales": 552,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 357,
+      "series_id": 442,
+      "series_name": "ID.4 X",
+      "brand_name": "大众",
+      "retail_sales": 551,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 359,
+      "series_id": 48,
+      "series_name": "阿维塔12",
+      "brand_name": "阿维塔",
+      "retail_sales": 548,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 360,
+      "series_id": 507,
+      "series_name": "奕派007",
+      "brand_name": "东风奕派",
+      "retail_sales": 545,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 362,
+      "series_id": 96,
+      "series_name": "海豹06DM-i旅行版",
+      "brand_name": "比亚迪",
+      "retail_sales": 542,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 364,
+      "series_id": 429,
+      "series_name": "与众06",
+      "brand_name": "大众",
+      "retail_sales": 540,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 365,
+      "series_id": 2020,
+      "series_name": "尊界V800",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 539,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 366,
+      "series_id": 2142,
+      "series_name": "与众09",
+      "brand_name": "大众",
+      "retail_sales": 539,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 367,
+      "series_id": 1388,
+      "series_name": "风云T11",
+      "brand_name": "奇瑞风云",
+      "retail_sales": 535,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 368,
+      "series_id": 1965,
+      "series_name": "悦意08",
+      "brand_name": "奔腾",
+      "retail_sales": 524,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 373,
+      "series_id": 782,
+      "series_name": "传祺向往M8",
+      "brand_name": "广汽传祺",
+      "retail_sales": 481,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 374,
+      "series_id": 822,
+      "series_name": "享界S9T",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 472,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 377,
+      "series_id": 1715,
+      "series_name": "小鹏X9",
+      "brand_name": "小鹏",
+      "retail_sales": 464,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 380,
+      "series_id": 49,
+      "series_name": "奥迪 E5 Sportback",
+      "brand_name": "奥迪AUDI",
+      "retail_sales": 450,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 381,
+      "series_id": 2181,
+      "series_name": "日产NX7",
+      "brand_name": "日产",
+      "retail_sales": 448,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 383,
+      "series_id": 93,
+      "series_name": "驱逐舰05",
+      "brand_name": "比亚迪",
+      "retail_sales": 444,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 384,
+      "series_id": 336,
+      "series_name": "长安UNI-Z新能源",
+      "brand_name": "长安",
+      "retail_sales": 440,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 385,
+      "series_id": 1925,
+      "series_name": "魏牌V9X",
+      "brand_name": "魏牌",
+      "retail_sales": 430,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 389,
+      "series_id": 61,
+      "series_name": "埃尚",
+      "brand_name": "埃尚",
+      "retail_sales": 402,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 390,
+      "series_id": 1949,
+      "series_name": "探岳L PHEV",
+      "brand_name": "大众",
+      "retail_sales": 396,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 392,
+      "series_id": 38,
+      "series_name": "AION V",
+      "brand_name": "埃安",
+      "retail_sales": 385,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 393,
+      "series_id": 811,
+      "series_name": "红旗天工05",
+      "brand_name": "红旗",
+      "retail_sales": 383,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 394,
+      "series_id": 1960,
+      "series_name": "启境GT7",
+      "brand_name": "启境",
+      "retail_sales": 377,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 395,
+      "series_id": 929,
+      "series_name": "山海T1",
+      "brand_name": "捷途山海",
+      "retail_sales": 376,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 397,
+      "series_id": 1459,
+      "series_name": "荣威D7",
+      "brand_name": "荣威",
+      "retail_sales": 370,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 399,
+      "series_id": 1336,
+      "series_name": "猛士M817",
+      "brand_name": "猛士",
+      "retail_sales": 358,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 400,
+      "series_id": 623,
+      "series_name": "e爱丽舍",
+      "brand_name": "东风富康",
+      "retail_sales": 351,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 401,
+      "series_id": 1698,
+      "series_name": "EO 羿欧",
+      "brand_name": "现代",
+      "retail_sales": 349,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 402,
+      "series_id": 1655,
+      "series_name": "蔚来ET5",
+      "brand_name": "蔚来",
+      "retail_sales": 348,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 403,
+      "series_id": 653,
+      "series_name": "丰田bZ5",
+      "brand_name": "丰田",
+      "retail_sales": 348,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 405,
+      "series_id": 1195,
+      "series_name": "领克900",
+      "brand_name": "领克",
+      "retail_sales": 345,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 408,
+      "series_id": 807,
+      "series_name": "红旗天工08",
+      "brand_name": "红旗",
+      "retail_sales": 341,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 409,
+      "series_id": 445,
+      "series_name": "帕萨特 插电混动",
+      "brand_name": "大众",
+      "retail_sales": 338,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 410,
+      "series_id": 1460,
+      "series_name": "荣威M7 DMH",
+      "brand_name": "荣威",
+      "retail_sales": 338,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 411,
+      "series_id": 1888,
+      "series_name": "星途EX7",
+      "brand_name": "星途",
+      "retail_sales": 337,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 412,
+      "series_id": 378,
+      "series_name": "长安欧尚520",
+      "brand_name": "长安欧尚",
+      "retail_sales": 330,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 414,
+      "series_id": 263,
+      "series_name": "宝骏悦也Plus",
+      "brand_name": "宝骏",
+      "retail_sales": 325,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 416,
+      "series_id": 683,
+      "series_name": "豹8",
+      "brand_name": "方程豹",
+      "retail_sales": 319,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 420,
+      "series_id": 1967,
+      "series_name": "红旗H7 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 308,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 421,
+      "series_id": 1709,
+      "series_name": "小鹏G6",
+      "brand_name": "小鹏",
+      "retail_sales": 308,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 422,
+      "series_id": 101,
+      "series_name": "比亚迪e9",
+      "brand_name": "比亚迪",
+      "retail_sales": 307,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 423,
+      "series_id": 45,
+      "series_name": "阿维塔07",
+      "brand_name": "阿维塔",
+      "retail_sales": 298,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 425,
+      "series_id": 529,
+      "series_name": "锐骐6 EV",
+      "brand_name": "东风",
+      "retail_sales": 289,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 426,
+      "series_id": 813,
+      "series_name": "红旗HQ9 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 286,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 428,
+      "series_id": 821,
+      "series_name": "享界S9",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 282,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 430,
+      "series_id": 47,
+      "series_name": "阿维塔06",
+      "brand_name": "阿维塔",
+      "retail_sales": 277,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 434,
+      "series_id": 1461,
+      "series_name": "飞凡F7",
+      "brand_name": "荣威",
+      "retail_sales": 273,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 435,
+      "series_id": 501,
+      "series_name": "东风风神L8",
+      "brand_name": "东风风神",
+      "retail_sales": 273,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 436,
+      "series_id": 531,
+      "series_name": "郑州日产Z9 GE PHEV",
+      "brand_name": "东风",
+      "retail_sales": 263,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 439,
+      "series_id": 265,
+      "series_name": "宝骏云海",
+      "brand_name": "宝骏",
+      "retail_sales": 257,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 440,
+      "series_id": 1630,
+      "series_name": "五菱扬光电卡",
+      "brand_name": "五菱汽车",
+      "retail_sales": 255,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 442,
+      "series_id": 91,
+      "series_name": "秦",
+      "brand_name": "比亚迪",
+      "retail_sales": 248,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 445,
+      "series_id": 1627,
+      "series_name": "五菱E10",
+      "brand_name": "五菱汽车",
+      "retail_sales": 242,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 446,
+      "series_id": 1620,
+      "series_name": "五菱星光",
+      "brand_name": "五菱汽车",
+      "retail_sales": 240,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 447,
+      "series_id": 1651,
+      "series_name": "蔚来EC6",
+      "brand_name": "蔚来",
+      "retail_sales": 237,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 448,
+      "series_id": 999,
+      "series_name": "瑞风E3",
+      "brand_name": "江淮瑞风",
+      "retail_sales": 233,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 453,
+      "series_id": 174,
+      "series_name": "宝马i5",
+      "brand_name": "宝马",
+      "retail_sales": 222,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 454,
+      "series_id": 211,
+      "series_name": "东风本田S7",
+      "brand_name": "本田",
+      "retail_sales": 222,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 455,
+      "series_id": 1710,
+      "series_name": "小鹏G7",
+      "brand_name": "小鹏",
+      "retail_sales": 218,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 456,
+      "series_id": 639,
+      "series_name": "铂智4X",
+      "brand_name": "丰田",
+      "retail_sales": 212,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 459,
+      "series_id": 1882,
+      "series_name": "与众08",
+      "brand_name": "大众",
+      "retail_sales": 201,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 460,
+      "series_id": 480,
+      "series_name": "大家7",
+      "brand_name": "大通",
+      "retail_sales": 199,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 462,
+      "series_id": 2140,
+      "series_name": "红旗天工07",
+      "brand_name": "红旗",
+      "retail_sales": 194,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 464,
+      "series_id": 282,
+      "series_name": "锐胜王牌M7新能源",
+      "brand_name": "北京汽车制造厂",
+      "retail_sales": 193,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 465,
+      "series_id": 173,
+      "series_name": "宝马i3",
+      "brand_name": "宝马",
+      "retail_sales": 192,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 466,
+      "series_id": 107,
+      "series_name": "夏",
+      "brand_name": "比亚迪",
+      "retail_sales": 190,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 472,
+      "series_id": 89,
+      "series_name": "比亚迪e3",
+      "brand_name": "比亚迪",
+      "retail_sales": 179,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 473,
+      "series_id": 823,
+      "series_name": "尊界S800",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 179,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 474,
+      "series_id": 1874,
+      "series_name": "博越REV",
+      "brand_name": "吉利汽车",
+      "retail_sales": 179,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 475,
+      "series_id": 1642,
+      "series_name": "沃尔沃EX30",
+      "brand_name": "沃尔沃",
+      "retail_sales": 178,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 476,
+      "series_id": 2167,
+      "series_name": "钛9",
+      "brand_name": "方程豹",
+      "retail_sales": 177,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 478,
+      "series_id": 914,
+      "series_name": "极氪X",
+      "brand_name": "极氪",
+      "retail_sales": 167,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 479,
+      "series_id": 2137,
+      "series_name": "红旗G919",
+      "brand_name": "红旗",
+      "retail_sales": 165,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 480,
+      "series_id": 505,
+      "series_name": "奕派008",
+      "brand_name": "东风奕派",
+      "retail_sales": 163,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 482,
+      "series_id": 1721,
+      "series_name": "星途ET5",
+      "brand_name": "星途",
+      "retail_sales": 154,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 483,
+      "series_id": 1236,
+      "series_name": "岚图泰山",
+      "brand_name": "岚图汽车",
+      "retail_sales": 152,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 484,
+      "series_id": 482,
+      "series_name": "大家9",
+      "brand_name": "大通",
+      "retail_sales": 150,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 485,
+      "series_id": 1067,
+      "series_name": "羿驰05",
+      "brand_name": "江铃集团新能源",
+      "retail_sales": 146,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 486,
+      "series_id": 1943,
+      "series_name": "昊铂S600",
+      "brand_name": "广汽昊铂",
+      "retail_sales": 146,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 487,
+      "series_id": 1271,
+      "series_name": "凌宝Uni",
+      "brand_name": "凌宝汽车",
+      "retail_sales": 145,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 489,
+      "series_id": 281,
+      "series_name": "锐胜M8新能源",
+      "brand_name": "北京汽车制造厂",
+      "retail_sales": 142,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 492,
+      "series_id": 919,
+      "series_name": "极氪MIX",
+      "brand_name": "极氪",
+      "retail_sales": 135,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 494,
+      "series_id": 1238,
+      "series_name": "岚图追光L",
+      "brand_name": "岚图汽车",
+      "retail_sales": 133,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 495,
+      "series_id": 676,
+      "series_name": "福特智趣烈马",
+      "brand_name": "福特",
+      "retail_sales": 129,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 496,
+      "series_id": 2047,
+      "series_name": "风神E80",
+      "brand_name": "东风风神",
+      "retail_sales": 129,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 497,
+      "series_id": 1498,
+      "series_name": "smart精灵#5",
+      "brand_name": "smart",
+      "retail_sales": 127,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 498,
+      "series_id": 103,
+      "series_name": "汉L",
+      "brand_name": "比亚迪",
+      "retail_sales": 121,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 502,
+      "series_id": 1141,
+      "series_name": "轩度EV",
+      "brand_name": "凯翼",
+      "retail_sales": 116,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 503,
+      "series_id": 504,
+      "series_name": "纳米06",
+      "brand_name": "东风奕派",
+      "retail_sales": 116,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 505,
+      "series_id": 1270,
+      "series_name": "凌宝BOX",
+      "brand_name": "凌宝汽车",
+      "retail_sales": 112,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 506,
+      "series_id": 820,
+      "series_name": "智界S7",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 112,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 507,
+      "series_id": 783,
+      "series_name": "昊铂HT",
+      "brand_name": "广汽昊铂",
+      "retail_sales": 111,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 508,
+      "series_id": 898,
+      "series_name": "银河V900",
+      "brand_name": "吉利银河",
+      "retail_sales": 111,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 511,
+      "series_id": 521,
+      "series_name": "菱智新能源",
+      "brand_name": "东风风行",
+      "retail_sales": 105,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 512,
+      "series_id": 106,
+      "series_name": "比亚迪M9",
+      "brand_name": "比亚迪",
+      "retail_sales": 105,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 514,
+      "series_id": 1881,
+      "series_name": "奥迪A6L e-tron",
+      "brand_name": "奥迪",
+      "retail_sales": 102,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 515,
+      "series_id": 268,
+      "series_name": "宝骏享境",
+      "brand_name": "宝骏",
+      "retail_sales": 102,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 516,
+      "series_id": 1932,
+      "series_name": "极狐问道V9",
+      "brand_name": "ARCFOX极狐",
+      "retail_sales": 102,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 517,
+      "series_id": 522,
+      "series_name": "星海V9",
+      "brand_name": "东风风行",
+      "retail_sales": 98,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 518,
+      "series_id": 1065,
+      "series_name": "易至EV3",
+      "brand_name": "江铃集团新能源",
+      "retail_sales": 97,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 519,
+      "series_id": 1766,
+      "series_name": "仰望U7",
+      "brand_name": "仰望",
+      "retail_sales": 96,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 520,
+      "series_id": 1765,
+      "series_name": "仰望U8L",
+      "brand_name": "仰望",
+      "retail_sales": 95,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 521,
+      "series_id": 444,
+      "series_name": "途观L 插电混动",
+      "brand_name": "大众",
+      "retail_sales": 94,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 522,
+      "series_id": 80,
+      "series_name": "宋L EV",
+      "brand_name": "比亚迪",
+      "retail_sales": 93,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 524,
+      "series_id": 2143,
+      "series_name": "红旗H9 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 92,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 525,
+      "series_id": 1711,
+      "series_name": "小鹏G9",
+      "brand_name": "小鹏",
+      "retail_sales": 90,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 528,
+      "series_id": 2015,
+      "series_name": "北汽泰钽700",
+      "brand_name": "北京越野",
+      "retail_sales": 89,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 530,
+      "series_id": 1235,
+      "series_name": "岚图FREE",
+      "brand_name": "岚图汽车",
+      "retail_sales": 87,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 532,
+      "series_id": 786,
+      "series_name": "昊铂GT",
+      "brand_name": "广汽昊铂",
+      "retail_sales": 83,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 535,
+      "series_id": 441,
+      "series_name": "大众ID.3",
+      "brand_name": "大众",
+      "retail_sales": 79,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 536,
+      "series_id": 221,
+      "series_name": "广汽本田P7",
+      "brand_name": "本田",
+      "retail_sales": 78,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 537,
+      "series_id": 1969,
+      "series_name": "宝马iX3",
+      "brand_name": "宝马",
+      "retail_sales": 76,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 538,
+      "series_id": 479,
+      "series_name": "大通G50 插电混动",
+      "brand_name": "大通",
+      "retail_sales": 75,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 539,
+      "series_id": 2019,
+      "series_name": "尊界V680",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 75,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 541,
+      "series_id": 1824,
+      "series_name": "智己LS7",
+      "brand_name": "智己汽车",
+      "retail_sales": 72,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 542,
+      "series_id": 781,
+      "series_name": "传祺E9",
+      "brand_name": "广汽传祺",
+      "retail_sales": 72,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 543,
+      "series_id": 1469,
+      "series_name": "睿蓝8",
+      "brand_name": "睿蓝汽车",
+      "retail_sales": 71,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 544,
+      "series_id": 2182,
+      "series_name": "银河M8",
+      "brand_name": "吉利银河",
+      "retail_sales": 71,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 545,
+      "series_id": 1410,
+      "series_name": "启辰VX6",
+      "brand_name": "启辰",
+      "retail_sales": 66,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 547,
+      "series_id": 1658,
+      "series_name": "蔚来ET9",
+      "brand_name": "蔚来",
+      "retail_sales": 65,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 548,
+      "series_id": 1764,
+      "series_name": "仰望U8",
+      "brand_name": "仰望",
+      "retail_sales": 62,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 549,
+      "series_id": 414,
+      "series_name": "曹操60",
+      "brand_name": "曹操",
+      "retail_sales": 61,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 551,
+      "series_id": 1138,
+      "series_name": "凯翼昆仑iHD",
+      "brand_name": "凯翼",
+      "retail_sales": 60,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 552,
+      "series_id": 1725,
+      "series_name": "星途ES",
+      "brand_name": "星途",
+      "retail_sales": 60,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 553,
+      "series_id": 515,
+      "series_name": "星海T5",
+      "brand_name": "东风风行",
+      "retail_sales": 60,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 554,
+      "series_id": 1001,
+      "series_name": "瑞风RF8 PHEV",
+      "brand_name": "江淮瑞风",
+      "retail_sales": 58,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 555,
+      "series_id": 779,
+      "series_name": "传祺向往S9",
+      "brand_name": "广汽传祺",
+      "retail_sales": 58,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 556,
+      "series_id": 806,
+      "series_name": "红旗HS7 PHEV",
+      "brand_name": "红旗",
+      "retail_sales": 56,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 559,
+      "series_id": 1462,
+      "series_name": "荣威iMAX8新能源",
+      "brand_name": "荣威",
+      "retail_sales": 52,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 562,
+      "series_id": 404,
+      "series_name": "创维EV6",
+      "brand_name": "创维汽车",
+      "retail_sales": 51,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 563,
+      "series_id": 124,
+      "series_name": "奔驰EQE",
+      "brand_name": "奔驰",
+      "retail_sales": 51,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 564,
+      "series_id": 784,
+      "series_name": "昊铂HL",
+      "brand_name": "广汽昊铂",
+      "retail_sales": 51,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 565,
+      "series_id": 1497,
+      "series_name": "smart精灵#3",
+      "brand_name": "smart",
+      "retail_sales": 47,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 567,
+      "series_id": 1946,
+      "series_name": "smart精灵#6",
+      "brand_name": "smart",
+      "retail_sales": 45,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 569,
+      "series_id": 16,
+      "series_name": "奥迪Q6L Sportback e-tron",
+      "brand_name": "奥迪",
+      "retail_sales": 43,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 570,
+      "series_id": 118,
+      "series_name": "奔驰CLA新能源",
+      "brand_name": "奔驰",
+      "retail_sales": 43,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 572,
+      "series_id": 815,
+      "series_name": "问界M5",
+      "brand_name": "鸿蒙智行",
+      "retail_sales": 41,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 573,
+      "series_id": 1827,
+      "series_name": "智己L7",
+      "brand_name": "智己汽车",
+      "retail_sales": 37,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 574,
+      "series_id": 833,
+      "series_name": "长城大狗PLUS插混版",
+      "brand_name": "哈弗",
+      "retail_sales": 35,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 575,
+      "series_id": 1063,
+      "series_name": "羿驰05S",
+      "brand_name": "江铃集团新能源",
+      "retail_sales": 35,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 578,
+      "series_id": 46,
+      "series_name": "阿维塔11",
+      "brand_name": "阿维塔",
+      "retail_sales": 33,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 579,
+      "series_id": 1646,
+      "series_name": "沃尔沃EM90",
+      "brand_name": "沃尔沃",
+      "retail_sales": 33,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 580,
+      "series_id": 172,
+      "series_name": "宝马iX1",
+      "brand_name": "宝马",
+      "retail_sales": 32,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 582,
+      "series_id": 785,
+      "series_name": "昊铂A800",
+      "brand_name": "广汽昊铂",
+      "retail_sales": 29,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 583,
+      "series_id": 1612,
+      "series_name": "五菱星光S",
+      "brand_name": "五菱汽车",
+      "retail_sales": 28,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 584,
+      "series_id": 804,
+      "series_name": "红旗天工06",
+      "brand_name": "红旗",
+      "retail_sales": 28,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 591,
+      "series_id": 123,
+      "series_name": "奔驰EQE SUV",
+      "brand_name": "奔驰",
+      "retail_sales": 23,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 592,
+      "series_id": 1724,
+      "series_name": "星途揽月C-DM",
+      "brand_name": "星途",
+      "retail_sales": 23,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 596,
+      "series_id": 83,
+      "series_name": "海狮07DM-i",
+      "brand_name": "比亚迪",
+      "retail_sales": 22,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 597,
+      "series_id": 254,
+      "series_name": "悦意07",
+      "brand_name": "奔腾",
+      "retail_sales": 22,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 599,
+      "series_id": 1319,
+      "series_name": "MG Cyberster",
+      "brand_name": "MG",
+      "retail_sales": 16,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 600,
+      "series_id": 1914,
+      "series_name": "凯威德",
+      "brand_name": "凯迪拉克",
+      "retail_sales": 16,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 603,
+      "series_id": 457,
+      "series_name": "ID.4 CROZZ",
+      "brand_name": "大众",
+      "retail_sales": 14,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 604,
+      "series_id": 84,
+      "series_name": "唐L",
+      "brand_name": "比亚迪",
+      "retail_sales": 14,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 606,
+      "series_id": 1194,
+      "series_name": "领克09 EM-P",
+      "brand_name": "领克",
+      "retail_sales": 13,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 607,
+      "series_id": 1937,
+      "series_name": "沃尔沃EX90",
+      "brand_name": "沃尔沃",
+      "retail_sales": 13,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 612,
+      "series_id": 1494,
+      "series_name": "深蓝L07",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 10,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 613,
+      "series_id": 234,
+      "series_name": "微蓝VELITE 6 纯电动",
+      "brand_name": "别克",
+      "retail_sales": 9,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 615,
+      "series_id": 1191,
+      "series_name": "领克06 EM-P",
+      "brand_name": "领克",
+      "retail_sales": 8,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 616,
+      "series_id": 405,
+      "series_name": "创维HT-i",
+      "brand_name": "创维汽车",
+      "retail_sales": 8,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 618,
+      "series_id": 1317,
+      "series_name": "MG ES5",
+      "brand_name": "MG",
+      "retail_sales": 8,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 619,
+      "series_id": 1657,
+      "series_name": "蔚来ET7",
+      "brand_name": "蔚来",
+      "retail_sales": 7,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 620,
+      "series_id": 1291,
+      "series_name": "灵悉L",
+      "brand_name": "灵悉",
+      "retail_sales": 7,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 627,
+      "series_id": 122,
+      "series_name": "奔驰EQB",
+      "brand_name": "奔驰",
+      "retail_sales": 5,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 628,
+      "series_id": 1495,
+      "series_name": "深蓝SL03",
+      "brand_name": "深蓝汽车",
+      "retail_sales": 5,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 629,
+      "series_id": 345,
+      "series_name": "长安启源E07",
+      "brand_name": "长安启源",
+      "retail_sales": 5,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 632,
+      "series_id": 1455,
+      "series_name": "飞凡R7",
+      "brand_name": "荣威",
+      "retail_sales": 4,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 633,
+      "series_id": 1131,
+      "series_name": "IQ锐歌",
+      "brand_name": "凯迪拉克",
+      "retail_sales": 3,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 635,
+      "series_id": 1463,
+      "series_name": "睿蓝7",
+      "brand_name": "睿蓝汽车",
+      "retail_sales": 3,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 636,
+      "series_id": 1968,
+      "series_name": "极石01",
+      "brand_name": "ROX 极石",
+      "retail_sales": 3,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 637,
+      "series_id": 1401,
+      "series_name": "起亚EV5",
+      "brand_name": "起亚",
+      "retail_sales": 3,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 638,
+      "series_id": 1479,
+      "series_name": "瑞驰C5",
+      "brand_name": "瑞驰汽车",
+      "retail_sales": 3,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 641,
+      "series_id": 121,
+      "series_name": "奔驰EQA",
+      "brand_name": "奔驰",
+      "retail_sales": 2,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 644,
+      "series_id": 1767,
+      "series_name": "仰望U9",
+      "brand_name": "仰望",
+      "retail_sales": 2,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 645,
+      "series_id": 1938,
+      "series_name": "沃尔沃ES90",
+      "brand_name": "沃尔沃",
+      "retail_sales": 2,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 646,
+      "series_id": 1069,
+      "series_name": "羿驰01",
+      "brand_name": "江铃集团新能源",
+      "retail_sales": 2,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 647,
+      "series_id": 1948,
+      "series_name": "创维S710",
+      "brand_name": "创维汽车",
+      "retail_sales": 2,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 648,
+      "series_id": 14,
+      "series_name": "奥迪Q4 e-tron",
+      "brand_name": "奥迪",
+      "retail_sales": 1,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 650,
+      "series_id": 1722,
+      "series_name": "星途瑶光C-DM",
+      "brand_name": "星途",
+      "retail_sales": 1,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 651,
+      "series_id": 1070,
+      "series_name": "江淮QX PHEV",
+      "brand_name": "江淮汽车",
+      "retail_sales": 1,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 652,
+      "series_id": 1453,
+      "series_name": "荣威D5X DMH",
+      "brand_name": "荣威",
+      "retail_sales": 1,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    },
+    {
+      "rank": 653,
+      "series_id": 2068,
+      "series_name": "北汽L2H",
+      "brand_name": "北京汽车制造厂",
+      "retail_sales": 1,
+      "energy_type": 1,
+      "coverage": "unregistered",
+      "cases": []
+    }
+  ],
+  "outside": []
+}

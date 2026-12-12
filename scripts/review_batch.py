@@ -1,17 +1,23 @@
 """Review declared source fields and plan WorkBuddy cases. No installation or publishing."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
 
+from arcfox_lease import check_offer
 from byd_order import check_order
 from plan_checks import digest, plan
+from qq3_config import check_configs
 from sales_rank import rankings
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "tests/iteration.json"
+QQ3_TRIMS = {"qq3.share": "420分享版", "qq3.modern": "420摩登版"}
+LIVE_KEYS = set(QQ3_TRIMS) | {"arcfox.offer"}
 
 
 def revision(paths):
@@ -26,6 +32,52 @@ def revision(paths):
             content = re.sub(r'(?m)^  version: "[0-9.]+"$', '', content, count=1)
         parts.append([name, content])
     return digest(parts)
+
+
+def source_summary(item):
+    """Use the same source + payload hash contract as the BYD field reader."""
+    if not isinstance(item, dict):
+        return {"status": "unverified", "reason": "本轮缺少对应的车型或方案"}
+    meta = {k: item[k] for k in ("source", "checked_at", "status") if k in item}
+    # Do not remove effective dates inside notes or quoted offer conditions.
+    # Reader guidance has its own revision. It is not manufacturer evidence.
+    payload = {k: v for k, v in item.items() if k not in meta and k not in ("reason", "sha256", "interpretation")}
+    if item.get("status") != "ok" or not item.get("source") or not payload:
+        return dict(meta, status="unverified", reason=item.get("reason", "本轮字段待核"))
+    return dict(meta, sha256=digest(payload))
+
+
+def refresh_sources(data):
+    products = data.get("products", {})
+    inputs = data["inputs"]
+    live = data.get("live_inputs", [])
+    if (not isinstance(live, list) or any(not isinstance(k, str) or k not in LIVE_KEYS or k not in inputs
+                                          for k in live) or len(set(live)) != len(live)):
+        raise ValueError("live_inputs 只接受已登记且不重复的官网核对项")
+    for key in inputs:
+        product, _, field = key.partition(".")
+        if product.isdecimal() and (product not in products or field not in ("model", "price", "terms", "stock")):
+            raise ValueError(f"未登记商品或字段 {key}")
+
+    result = {}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        # The two QQ3 trims share one reader. Each BYD product already pairs its requests.
+        configs = pool.submit(check_configs) if QQ3_TRIMS.keys() & set(live) else None
+        offer = pool.submit(check_offer) if "arcfox.offer" in live else None
+        for product, model in products.items():
+            for field, evidence in check_order(product, model).items():
+                result[f"{product}.{field}"] = {k: v for k, v in evidence.items() if k != "value"}
+        for key in live:
+            try:
+                if key in QQ3_TRIMS:
+                    pages = configs.result()
+                    item = pages.get(QQ3_TRIMS[key]) if isinstance(pages, dict) else None
+                else:
+                    item = offer.result()
+                result[key] = source_summary(item)
+            except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
+                result[key] = {"status": "unverified", "reason": f"读取失败（{type(exc).__name__}）"}
+    return result
 
 
 def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
@@ -51,23 +103,16 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
             raise ValueError("本月没有可用新能源榜单，另核月份，不自动沿用旧排名")
         rows.sort(key=lambda row: row["rank"])
         index = {str(row["series_id"]): row["rank"] for row in rows}
+        unranked = max(row["rank"] for row in sales["rows"]) + 1
         tracked = {case["series"] for case in ledger["cases"]}
         for case in ledger["cases"]:
-            case["priority"] = index.get(case["series"], len(sales["rows"]) + 1)
+            case["priority"] = index.get(case["series"], unranked)
         report["sales"] = {k: sales[k] for k in ("source", "year", "month", "sale_type")}
         report["sales"]["not_in_ledger"] = [row for row in rows[:top] if str(row["series_id"]) not in tracked]
     if refresh:
-        for key in before:
-            product, _, field = key.partition(".")
-            if product.isdecimal() and (product not in data["products"] or field not in ("model", "price", "terms", "stock")):
-                raise ValueError(f"未登记商品或字段 {key}")
-        for product, model in data["products"].items():
-            result = check_order(product, model)
-            for field, evidence in result.items():
-                key = f"{product}.{field}"
-                report["sources"][key] = {k: v for k, v in evidence.items() if k != "value"}
-                if key not in before:
-                    continue
+        report["sources"] = refresh_sources(data)
+        for key, evidence in report["sources"].items():
+            if key in before:
                 current[key] = (digest([evidence["source"], evidence["sha256"]])
                                 if evidence["status"] == "ok" else None)
     for key, expiry in data.get("valid_through", {}).items():
@@ -85,7 +130,7 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="回访已登记的比亚迪商品，逐字段比较")
+    parser.add_argument("--refresh", action="store_true", help="回访已登记的比亚迪商品、奇瑞版型和极狐方案")
     parser.add_argument("--sales", nargs=2, type=int, metavar=("YEAR", "MONTH"))
     parser.add_argument("--top", type=int, default=20)
     args = parser.parse_args()

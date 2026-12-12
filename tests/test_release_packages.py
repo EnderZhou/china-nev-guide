@@ -24,6 +24,21 @@ from build_packages import check_reference_links
 
 
 class PackageTests(unittest.TestCase):
+    def test_live_reader_paths_and_retrieval_in_three_packages(self):
+        from find_sources import locate
+        for suffix, prefix in (("", ""), ("-workbuddy-skill", ""), ("-workbuddy", f"skills/{SKILL}/")):
+            with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package, TemporaryDirectory() as tmp:
+                package.extractall(tmp)
+                root = Path(tmp) / prefix
+                for query, topic, script in (("奇瑞QQ3", "配置", "qq3_config.py"),
+                                             ("极狐贝塔T1", "权益", "arcfox_lease.py"),
+                                             ("宋Pro", "权益", "byd_order.py")):
+                    hit = locate(root / "references", query, topic, 1)["hits"][0]
+                    self.assertIn(script, hit["preview"])
+                    self.assertTrue(hit["links"])
+                    self.assertEqual((root / "scripts" / script).read_text(encoding="utf-8"),
+                                     (ROOT / "scripts" / script).read_text(encoding="utf-8"))
+
     def test_workbuddy_sales_reader_rejects_incomplete_or_mismatched_month(self):
         row = {"year": 2026, "month": 10, "rank": 1, "series_id": 123, "series_name": "Fixture",
                "brand_name": "Fixture", "retail_sales": 50, "energy_type": 1}
