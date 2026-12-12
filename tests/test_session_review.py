@@ -8,7 +8,7 @@ from session_review import inspect_turns
 
 
 class SessionReviewTests(unittest.TestCase):
-    def test_exact_question_only_paired_events_no_private_output(self):
+    def setUp(self):
         user = {"type": "message", "role": "user", "timestamp": 500,
                 "content": [{"type": "input_text", "text": "private<user_query>example</user_query>"}]}
         call = {"type": "function_call", "callId": "a", "name": "Bash",
@@ -19,7 +19,24 @@ class SessionReviewTests(unittest.TestCase):
                   "timestamp": 1500, "output": {"text": "Stdout: " + json.dumps(data) + "\nExit Code: 0"}}
         answer = {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "private"}]}
         end = {"type": "acp-terminal-state", "stopReason": "end_turn"}
-        cases = [{"id": "x", "question": "example"}]
+        self.events = user, call, result, answer, end
+        self.cases = [{"id": "x", "question": "example"}]
+
+    def test_truncated_or_filtered_stdout_does_not_hide_later_order(self):
+        user, call, result, answer, end = self.events
+        for stdout in ('{"model": {"status": "ok"}', '{"model": {}}', ''):
+            with self.subTest(stdout=stdout):
+                partial = dict(result, callId="partial", output={"text": f"Stdout: {stdout}\nExit Code: 0"})
+                first = [user, dict(call, callId="partial"), partial]
+                self.assertEqual(inspect_turns(first, self.cases)[0]["orders"], [])
+                turn, = inspect_turns(first + [call, result, answer, end], self.cases)
+                self.assertEqual([o["product"] for o in turn["orders"]], ["42"])
+                self.assertTrue(turn["ended"])
+                self.assertEqual(turn["unpaired"], 0)
+
+    def test_exact_question_only_paired_events_no_private_output(self):
+        user, call, result, answer, end = self.events
+        cases = self.cases
         turns = inspect_turns([user, call, result, answer, end, user, result, answer, call], cases)
         self.assertEqual(turns[0]["orders"][0]["directory"], "embedded")
         self.assertEqual(turns[0]["final_chars"], 7)

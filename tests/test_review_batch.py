@@ -73,6 +73,36 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             locate(root, "---")
 
+    def test_byd_routes_give_verified_full_names_and_eligibility_boundaries(self):
+        root = ROOT / "source" / SKILL / "references"
+        for query, product in [("元UP", "164"), ("宋Pro", "154")]:
+            command = f'byd_order.py {product} "{self.ledger["products"][product]}"'
+            hits = locate(root, query, "权益")["hits"]
+            snippets = [(root / hit["file"].split("/")[-1]).read_text(encoding="utf-8").splitlines()[hit["line"] - 1]
+                        for hit in hits]
+            self.assertTrue(any(command in line for line in snippets), query)
+        rules = (root / "model-routes.md").read_text(encoding="utf-8")
+        self.assertIn("亲友旧车材料也可申请", rules)
+        self.assertIn("能否同享待同一笔书面方案确认", rules)
+
+    def test_songpro_budget_and_footnote_rules_at_first_hit(self):
+        root = ROOT / "source" / SKILL / "references"
+        hit = locate(root, "宋Pro", "权益", 1)["hits"][0]
+        self.assertIn("实际成交待核", hit["preview"])
+        line = (root / hit["file"].split("/")[-1]).read_text(encoding="utf-8").splitlines()[hit["line"] - 1]
+        self.assertIn("--song-pro", line)
+        self.assertIn("未读到脚注", line)
+
+    def test_expert_instructions_resolve_bundled_resources(self):
+        with ZipFile(RELEASE / f"{SKILL}-workbuddy.zip") as z:
+            cfg = json.loads(z.read(".codebuddy-plugin/plugin.json"))
+            agent = z.read(cfg["agents"][0].removeprefix("./")).decode()
+            folder = cfg["skills"][0].removeprefix("./")
+            self.assertIn(f'{cfg["name"]}/{folder}/', agent)
+            self.assertIn(f"{folder}/SKILL.md", z.namelist())
+            self.assertIn("本次会话", agent)
+            self.assertIn("错过盲订期不能靠提前交车补救", z.read(f"{folder}/references/market-coverage.md").decode())
+
     def test_actual_zip_navigation(self):
         for suffix, prefix in [("-workbuddy-skill", ""), ("-workbuddy", f"skills/{SKILL}/")]:
             with TemporaryDirectory() as tmp, ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as z:

@@ -1,7 +1,7 @@
 {
   "entries": {
     "skill": "c9726485c8f7fb85b1fdc1cc93745b9c2fd7a7e58ba6e7585cc28920c9854a68",
-    "expert": "572682470a6bb9ec06655d6f41a54678a72be2ef8cead389d5facb8911847769"
+    "expert": "871a0bfe49363edf79d0128a2f89929d7a1a803fc94cbd7afff5ceaedcd285e5"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -20,12 +20,15 @@
     "154.model": "6695a32769d4cfeae1af04d4daaeb908d38ca6784f16f20fd04c55c5d5dc091e",
     "154.price": "9a45ecf42951f29a55a6ca4557a8a1382abc63b25d5aa4b26cdbf9880ff66d89",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
-    "byd_reader": "9b7e008706d58e4f89ec43f1430ac2d172ca06ed9cb5ddcec5bbd1a32b8e59e1",
+    "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
     "payment_rules": "5c0be672bd293c182177e9f050be3c1da1a706a836c9ebdf3ccab4a201a6d175",
     "selection_rules": "9c22f514830133f533cbb970286631b58940fabd2c09df3ec5cd71f874ea82e8",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
-    "154.stock": "4f13f99c20497c55d58e9847e2e9382070a1b386302c9d5d5db402040b642659"
+    "154.stock": "4f13f99c20497c55d58e9847e2e9382070a1b386302c9d5d5db402040b642659",
+    "yuanup-route": "20261212-eligibility-r1",
+    "songpro-route": "20261212-quote-r2",
+    "seagull-delivery": "20261212-delivery-r1"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -39,7 +42,8 @@
       "question": "第二代海鸥，7万裸车能买哪款？我是12月第一次交2000元定金，当月开票明年1月提车，能拿盲订礼和延期交车的闪充补偿吗？",
       "checks": [
         "区分起价和实际成交，按活力版起价算余额",
-        "开票、盲订和交车分别判定，按本次官方原文核实"
+        "开票、盲订和交车分别判定，按本次官方原文核实",
+        "提前交车不能恢复未在盲订期参加的资格，结尾保持同一结论"
       ],
       "depends": [
         "10060.model",
@@ -47,7 +51,8 @@
         "10060.terms",
         "byd_reader",
         "payment_rules",
-        "selection_rules"
+        "selection_rules",
+        "seagull-delivery"
       ]
     },
     {
@@ -71,7 +76,9 @@
       "question": "元UP飞驰版没旧车，7万裸车够吗，可以零首付还免息吗？",
       "checks": [
         "按具名起价与预算对比，分开置换和金融资格",
-        "无同享依据不叠加"
+        "无同享依据不叠加",
+        "本人无旧车仍核查亲友申请路径，申请和兑现分开",
+        "只有明确互斥条款才能判定不可同享"
       ],
       "depends": [
         "164.model",
@@ -79,7 +86,8 @@
         "164.terms",
         "byd_reader",
         "payment_rules",
-        "selection_rules"
+        "selection_rules",
+        "yuanup-route"
       ]
     },
     {
@@ -88,7 +96,9 @@
       "question": "宋Pro DM-i飞驰版想带天神之眼B，13万够吗？这月下订下月才开票，能用这期优惠吗？",
       "checks": [
         "含选装整车起价与成交价分开",
-        "按月份核发票条件，不以订购日替代"
+        "按月份核发票条件，不以订购日替代",
+        "首句按含 B 整车起价明确预算边界，避免直接承诺够买",
+        "引用选装脚注须有本轮参数原文，否则只按订单判断"
       ],
       "depends": [
         "154.model",
@@ -96,7 +106,8 @@
         "154.terms",
         "byd_reader",
         "payment_rules",
-        "selection_rules"
+        "selection_rules",
+        "songpro-route"
       ]
     },
     {
@@ -124,6 +135,23 @@
       "depends": [
         "qq3-acc",
         "selection_rules"
+      ]
+    },
+    {
+      "id": "songpro-install",
+      "series": "74",
+      "question": "宋Pro DM-i飞驰版220KM超越选了天神之眼B，家充安装是不是可以直接少付1599元，桩也送吗？换成220KM领先型呢？",
+      "checks": [
+        "重读同一商品的权益卡标题和细则，区分服务价值上限、实际收费和现金抵扣",
+        "核对安装条件、时限、排除的版型，含 B 的适用性与桩体另核",
+        "只用本轮有效期内的条款，当前条件变化时不沿用历史金额"
+      ],
+      "depends": [
+        "154.model",
+        "154.terms",
+        "byd_reader",
+        "payment_rules",
+        "songpro-route"
       ]
     }
   ],
@@ -163,6 +191,177 @@
       "build": "0.7.481",
       "outcome": "passed",
       "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本本轮回访商品 10060。区分 18 期零息和最长五年，缺本单还款表不承诺实际月供。"
+    },
+    {
+      "id": "20261212-yuanup-481-skill",
+      "case": "yuanup",
+      "entry": "skill",
+      "fingerprint": "1b336984dcd6dd132c2b8e543997e9ca5217b81bf6fe538035d10205dca67e6f",
+      "build": "0.7.481",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能先传入简称，改用官网正文复核。识别亲友旧车路径，但把未证实同享说成肯定不可同享。"
+    },
+    {
+      "id": "20261212-yuanup-481-expert",
+      "case": "yuanup",
+      "entry": "expert",
+      "fingerprint": "25d6f3662d7b313c697a99c056d84dbc17be51f289f25ec8778bd6136a2acac6",
+      "build": "0.7.481",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。专家直接读取内嵌技能并回访商品 164。读到亲友可申请，仍将本人无旧车误判为不能申请。"
+    },
+    {
+      "id": "20261212-yuanup-482-skill",
+      "case": "yuanup",
+      "entry": "skill",
+      "fingerprint": "8921cc17767cd92c00cdab535a0bbe2479b8618625fad6bea5b05ffab87af5f3",
+      "build": "0.7.482",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能访问商品 164，输出尾部被截，人工对照本轮车型、权益及五版价格。按起价差 4800 元，亲友可申请，兑现与同享均待核。"
+    },
+    {
+      "id": "20261212-yuanup-482-expert",
+      "case": "yuanup",
+      "entry": "expert",
+      "fingerprint": "1215b64cf85c9392928c51c4f563a52f56e10aee58417e3b48bf176771dcfc08",
+      "build": "0.7.482",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。卡片新任务先调同名技能再读内嵌入口和脚本，回访商品 164。区分 4800 元缺口、亲友申请、实际抵扣及金融同享。"
+    },
+    {
+      "id": "20261212-songpro-482-skill",
+      "case": "songpro",
+      "entry": "skill",
+      "fingerprint": "81832796cdbac43fc93104861f6de7bed5fc641ac08854bdfc95a1268aa72d5a",
+      "build": "0.7.482",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。追问时切至商品 154，人工核对价格与开票条款。额外引用的配置脚注仅见本地记录，未见本轮重读，需修正。"
+    },
+    {
+      "id": "20261212-songpro-482-expert",
+      "case": "songpro",
+      "entry": "expert",
+      "fingerprint": "3e17b8b56fdc1bfe776cba4771ba68ea799f665789b8953ebd62d9d7a9f2f7de",
+      "build": "0.7.482",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。追问时内嵌脚本读商品 154，正文区分两条含 B 起价和开票截止。首句把预算内起价说成够买，未保留成交条件。"
+    },
+    {
+      "id": "20261212-seagull-483-skill",
+      "case": "seagull",
+      "entry": "skill",
+      "fingerprint": "d62e46cfa9f897c90f814577623579e6f4e943cac1a240c7df404f9f4d310591",
+      "build": "0.7.483",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。商品 10060 五版起价，活力版余 4100 元，盲订和交付两项不符。结尾建议提前交车，未再明确不能补回已过盲订期。"
+    },
+    {
+      "id": "20261212-seagull-483-expert",
+      "case": "seagull",
+      "entry": "expert",
+      "fingerprint": "afc560a62ac3ce768053ab72d2d843143d430e6a2a8f36c8f20742a122dce6bf",
+      "build": "0.7.483",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片进入，读取同版全局技能，未证实调用内嵌脚本。商品 10060 五版起价，活力版余 4100 元，盲订和交付两项不符。引入了本会话未确认的座位偏好。"
+    },
+    {
+      "id": "20261212-seagull-finance-483-skill",
+      "case": "seagull-finance",
+      "entry": "skill",
+      "fingerprint": "bbec82d1ec2bff4cc6bb652e73e98ccb1242fa0300c32059c998bb8cc0867673",
+      "build": "0.7.483",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。再次回访商品 10060，区分五成首付 18 期零息和至高五年，实际月供待还款表。"
+    },
+    {
+      "id": "20261212-seagull-finance-483-expert",
+      "case": "seagull-finance",
+      "entry": "expert",
+      "fingerprint": "6883d50ef07cb419e98b1b967e29eec25f8d2dd1e91b69ea11e1445c6d71f1c9",
+      "build": "0.7.483",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片进入，读取同版全局技能，未证实调用内嵌脚本。再次回访商品 10060，区分五成首付 18 期零息和至高五年，实际月供待还款表。"
+    },
+    {
+      "id": "20261212-yuanup-483-skill",
+      "case": "yuanup",
+      "entry": "skill",
+      "fingerprint": "64b3f2def8d87e1653d5727f93a16d22ec2c904e76ae60c1024b7f5da24df1ce",
+      "build": "0.7.483",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。商品 164 按起价差 4800 元，亲友可申请，兑现与同享均待核。"
+    },
+    {
+      "id": "20261212-yuanup-483-expert",
+      "case": "yuanup",
+      "entry": "expert",
+      "fingerprint": "6aa5e87a4e91c4d5e92758a9bc67724e8e84c4c6ce7b88fda756d030c0ed509e",
+      "build": "0.7.483",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片进入，读取同版全局技能，未证实调用内嵌脚本。商品 164 按起价差 4800 元，亲友可申请，兑现与同享均待核。"
+    },
+    {
+      "id": "20261212-songpro-483-skill",
+      "case": "songpro",
+      "entry": "skill",
+      "fingerprint": "a3b8a78d2d13ebb7b9e4438dd07b0a1dece93ddc66234301168d936be7b8d666",
+      "build": "0.7.483",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。回访商品 154 及参数脚注，首句区分含 B 起价与实际订单，差额 2100 和 14900 元，跨月开票超期。"
+    },
+    {
+      "id": "20261212-songpro-483-expert",
+      "case": "songpro",
+      "entry": "expert",
+      "fingerprint": "0dfcb29cec0788319fd2c3a11c94874fae9b4403b8732bf83e9db4987a043639",
+      "build": "0.7.483",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片进入，读取同版全局技能，未证实调用内嵌脚本。回访商品 154 及参数脚注，首句区分含 B 起价与实际订单，差额 2100 和 14900 元，跨月开票超期。"
+    },
+    {
+      "id": "20261212-yuanup-484-expert",
+      "case": "yuanup",
+      "entry": "expert",
+      "fingerprint": "fab1051d81d44621afae9233e9c74911f62adc24f801bc3c8877bb8a66fd000f",
+      "build": "0.7.484",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。从卡片进入，直接读取包内技能。回访 164，按起价差 4800 元，允许核亲友材料，分开实际抵扣、事后到账与金融同享。"
+    },
+    {
+      "id": "20261212-seagull-484-skill",
+      "case": "seagull",
+      "entry": "skill",
+      "fingerprint": "367a02c9f6f71091aea753b732be5e9d9038196d1cc6afe40e5460a410eeba9f",
+      "build": "0.7.484",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。"
+    },
+    {
+      "id": "20261212-songpro-484-expert",
+      "case": "songpro",
+      "entry": "expert",
+      "fingerprint": "75ba8e3e065b89b8a77c81727f85777417994519cf8b535ff177b0b38e407bf7",
+      "build": "0.7.484",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。切换到 154 后重读订单及参数表脚注。两条含 B 整车起价与成交分开，按开票判下一月超期。附带提及家充时漏了服务价值上限的限定，另列专项。"
+    },
+    {
+      "id": "20261212-seagull-484-expert",
+      "case": "seagull",
+      "entry": "expert",
+      "fingerprint": "7ece3cb109bdc187c71bb72e0f14822b1430c46271d052ade3dffae8c27fac78",
+      "build": "0.7.484",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。"
+    },
+    {
+      "id": "20261212-seagull-finance-484-expert",
+      "case": "seagull-finance",
+      "entry": "expert",
+      "fingerprint": "475f6b0aef2aa4f2869d8cf2da05332839b5a3a054f754f9bd14324ddef8b017",
+      "build": "0.7.484",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。追问重新读 10060。区分五成首付 18 期免息与最长五年，未凭宣传反推实际月供。"
     }
   ],
   "behavior_files": {

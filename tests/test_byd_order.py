@@ -104,6 +104,17 @@ class OrderTests(unittest.TestCase):
         self.assert_unknown(result["stock"])
         self.assertEqual(result["price"]["value"][0]["yuan"], 61000)
 
+    def test_full_order_survives_client_line_limit(self):
+        self.listing["data"] = [dict(self.row, attrId=str(i), name=f"版型{i}") for i in range(18)]
+        with patch.object(sys, "argv", ["byd_order.py", "42", "示例二代"]), redirect_stdout(StringIO()) as output:
+            self.assertEqual(byd_order.main(), 0)
+        lines = output.getvalue().splitlines()
+        self.assertEqual(len(lines), 1)
+        order = json.loads(lines[0])
+        self.assertEqual(set(order), {"model", "price", "terms", "stock"})
+        self.assertEqual(len(order["stock"]["value"]), 18)
+        self.assertEqual(len(order["price"]["value"]), 18)
+
     def test_cli_returns_json_on_partial_failure(self):
         with patch.object(sys, "argv", ["byd_order.py", "42", "示例二代"]):
             with redirect_stdout(StringIO()):

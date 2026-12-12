@@ -63,14 +63,18 @@ def inspect_turns(events, cases):
             elif name == "Bash" and "byd_order.py" in args.get("command", ""):
                 if not result.startswith("Stdout:") or not re.search(r"(?m)^Exit Code: 0\r?$", result):
                     continue
-                payload, _ = json.JSONDecoder().raw_decode(result.removeprefix("Stdout:").strip())
-                fields = [payload[k] for k in ("model", "price", "terms", "stock")]
-                if any(field.get("status") != "ok" for field in fields):
+                try:
+                    payload, _ = json.JSONDecoder().raw_decode(result.removeprefix("Stdout:").strip())
+                    fields = [payload[k] for k in ("model", "price", "terms", "stock")]
+                    if any(field.get("status") != "ok" for field in fields):
+                        continue
+                    product = payload["model"]["value"]["goodsId"]
+                    if not re.fullmatch("[0-9]+", product):
+                        continue
+                    times = [datetime.fromisoformat(f["checked_at"]) for f in fields]
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    # A successful pipeline can still return truncated or filtered JSON.
                     continue
-                product = payload["model"]["value"]["goodsId"]
-                if not re.fullmatch("[0-9]+", product):
-                    continue
-                times = [datetime.fromisoformat(f["checked_at"]) for f in fields]
                 if all(t.tzinfo and start - 999 <= t.timestamp() * 1000 <= event["timestamp"] for t in times):
                     turn["orders"].append({"product": product, "at": max(times).isoformat(),
                                            "directory": source_kind(args["command"])})

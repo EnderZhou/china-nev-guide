@@ -141,7 +141,8 @@ def main():
         result = check_order(args.goods_id, args.expected_model)
     except ValueError as exc:
         parser.error(str(exc))
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    # Keep complete order evidence when a client limits the number of output lines.
+    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if all(field["status"] == "ok" for field in result.values()) else 1
 
 
