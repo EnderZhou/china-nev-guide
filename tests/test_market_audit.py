@@ -68,6 +68,18 @@ class MarketAuditTests(unittest.TestCase):
         expired = audit(self.data, self.board, today=date(2027, 1, 1))
         self.assertEqual(expired["summary"]["ranked_series"]["registered_cases_passed"], 0)
 
+    def test_vehicle_listing_is_distinct_from_specific_case_targets(self):
+        self.data["vehicles"]["2"]["trims"].append("旗舰版")
+        self.data["cases"][0]["target_trims"] = ["标准版"]
+        row = audit(self.data, self.board)["series"][0]
+        self.assertEqual(row["trims_without_targeted_case"], ["旗舰版"])
+        self.assertEqual(row["cases"][0]["target_trims"], ["标准版"])
+        self.assertNotIn("target_trims", row["cases"][1])
+        for targets in (["别的车"], ["标准版", "标准版"], [], "标准版"):
+            self.data["cases"][0]["target_trims"] = targets
+            with self.assertRaises(ValueError):
+                audit(self.data, self.board)
+
     def test_empty_or_duplicate_series_and_wrong_sales_scope_rejected(self):
         for board in [dict(self.board, rows=[], total=0), dict(self.board, sale_type="wholesale"),
                       dict(self.board, total=30)]:

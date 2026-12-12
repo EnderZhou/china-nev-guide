@@ -1,0 +1,272 @@
+"""Offline tests using synthetic prices, dates and model codes."""
+
+from contextlib import redirect_stdout
+from datetime import datetime
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import modely_offer as my
+
+
+def terms(down):
+    return [f"首付￥{down} 起，可申请 1 至 5 年 0 息方案",
+            f"首付￥{down} 起，可申请 5 年 0 息弹性方案，尾款金额￥38,700"]
+
+
+def reward(comparator, amount):
+    return {"condition_sets": [[dict(key="order_placed_date", comparator=comparator,
+                                     value="11-nov-2030 00:00:00")],
+                               [dict(key="model", comparator="CONTAINS_ANY", value="my")],
+                               [dict(key="order_option_codes", comparator="DOES_NOT_CONTAIN_ALL", value="variant0")]],
+            "outcome_sets": [dict(outcome_description="限时尾款立减", outcome_unit="cny", outcome=amount)]}
+
+
+def design():
+    options = {"seat5": dict(group="REAR_SEATS", name="五座版"),
+               "seat6": dict(group="REAR_SEATS", name="六座版")}
+    trims = {}
+    for i, name in enumerate(reversed(my.NAMES)):
+        code, price = f"variant{i}", 300100 + i
+        options[code] = dict(code=code, name=name, group="TRIM", price=price, context=["configurator"],
+                             pricing=[dict(type="base_plus_trim", context="CNY", value=price)])
+        trims[code] = {"configurator": [dict(base_options=[code, "seat6" if name == my.L else "seat5"])]}
+    rules = [reward("LESS_THAN", "7000"), reward("GREATER_THAN_OR_EQUAL_TO", "4500")]
+    lex = dict(market="CN", product="my", active=True, options=options, sku=dict(trims=trims),
+               rewards={"b2c": rules})
+    loan = [dict(title="Model Y L：", details=terms("60,100")),
+            dict(title="Model Y后轮驱动版、长续航后轮驱动版/全轮驱动版：", details=terms("39,100"))]
+    return dict(DSServices={"Lexicon.my": lex}, financeProductDisclaimer={"loan": loan},
+                unrelated="DO_NOT_EMIT")
+
+
+WINDOW = ("活动条件：2030 年 11 月 11 日（含）至 2030 年 12 月 24 日（含）期间下单指定版本，"
+          "并按订单中条款和条件于 12 月 24 日（含）前提车。")
+FIVE = "<br />".join(my.FIVE)
+DISCOUNT = f"""
+<h2>Model 3, Model Y<br>限时尾款立减</h2>{WINDOW}计入订单总价
+<h4>Model 3 限时尾款立减：¥10,000</h4><table><tr><td>Model 3</td></tr></table>
+<h4>Model Y 限时尾款立减：¥4,500</h4><table><tr><td>{FIVE}<br>Model Y L</td></tr>
+<tr><td>Model Y L 2025-09</td></tr></table>包括全新车、准新车、展车和试驾车。不包括认证二手车。
+"""
+FINANCE = f"""
+<h2>Model 3, Model Y<br>限时金融特惠方案</h2>{WINDOW}符合申请资质的客户
+<h4>Model Y 金融特惠方案</h4><table>
+<tr><td>{FIVE}</td><td>① {'<br>② '.join(terms('39,100'))}</td></tr>
+<tr><td>Model Y 后轮驱动版 2025-02</td><td>同上</td></tr>
+<tr><td>Model Y L<br />Model Y L 2025-09</td><td>③ {'<br>④ '.join(terms('60,100'))}</td></tr>
+</table>包括全新车、准新车和展车。不包括试驾车、认证二手车等已上牌车辆。实际审核结果为准。
+<h2>其他活动</h2><h5>往期活动</h5><h4>Model Y 限时尾款立减：¥7,000</h4>
+"""
+
+
+class ModelYTests(unittest.TestCase):
+    def setUp(self):
+        self.data = design()
+        self.lex = self.data["DSServices"]["Lexicon.my"]
+        self.promo = DISCOUNT + FINANCE
+        self.time = datetime.fromisoformat("2030-11-11T00:00:00+08:00")
+        clock = patch.object(my, "now_cn", side_effect=lambda: self.time)
+        client = patch.object(my, "urlopen", side_effect=self.respond)
+        clock.start()
+        self.mock = client.start()
+        self.addCleanup(client.stop)
+        self.addCleanup(clock.stop)
+
+    def respond(self, request, timeout):
+        self.assertEqual(request.get_header("Cache-control"), "no-cache")
+        address = request.full_url
+        if address == my.DESIGN:
+            html = "<script>const state = " + json.dumps(self.data) + ";</script>"
+        else:
+            self.assertEqual(address, my.PROMO)
+            html = self.promo
+        if isinstance(html, Exception):
+            raise html
+        response = BytesIO(html.encode())
+        response.geturl = lambda: address
+        return response
+
+    def run_cli(self, down=None, status=0):
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(my.main([] if down is None else ["--down", str(down)]), status)
+        line = out.getvalue()
+        self.assertEqual(len(line.splitlines()), 1)
+        self.assertEqual(line.count('"checked_at"'), 1)
+        self.assertNotIn("DO_NOT_EMIT", line)
+        return json.loads(line)
+
+    def test_fresh_both_pages_seat_matching_and_conditional_down_payment(self):
+        first = self.run_cli()
+        self.assertNotIn("estimate", first)
+        self.assertEqual(first["source"], my.DESIGN)
+        self.assertEqual(first["promo"]["source"], my.PROMO)
+        self.assertIsNotNone(datetime.fromisoformat(first["checked_at"]).tzinfo)
+        self.assertEqual(first["trims"][my.L], {"seats": 6, "price_yuan": 300101})
+        self.assertEqual(first["trims"][my.PERFORMANCE]["seats"], 5)
+        finance = first["promo"]["finance"]
+        self.assertEqual(finance["order_start"], "2030-11-11")
+        self.assertEqual(finance["delivery_by"], "2030-12-24")
+        self.assertEqual(finance["five_seat"]["min_down_yuan"], 39100)
+        self.assertEqual(finance["model_y_l"]["flexible_balloon_yuan"], 38700)
+        self.assertEqual(finance["not_listed"], [my.PERFORMANCE])
+        self.assertEqual(first["promo"]["discount"]["amount_yuan"], 4500)
+        self.assertEqual(self.run_cli(40000)["estimate"]["shortfall_yuan"], 20100)
+        self.assertEqual(self.run_cli(70000)["estimate"]["shortfall_yuan"], 0)
+        self.assertCountEqual([call.args[0].full_url for call in self.mock.call_args_list],
+                              [my.DESIGN, my.PROMO] * 3)
+
+    def test_down_payment_and_balloon_are_separate_even_below_minimum(self):
+        terms = self.run_cli(40000)["estimate"]
+        self.assertEqual(terms["margin_yuan"], -20100)
+        for fact in ("差 20,100 元", "39,100 元是首付", "38,700 元是到期尾款", "4,500 元立减计入订单总价"):
+            self.assertIn(fact, terms["explanation"])
+        self.assertIn("刚好达到门槛", self.run_cli(60100)["estimate"]["explanation"])
+        report = self.run_cli(60200)
+        self.assertIn("比门槛多 100 元", report["estimate"]["explanation"])
+        self.assertIn("只写月份", report["interpretation"])
+
+    def test_readable_trims_are_not_all_discount_eligible(self):
+        ok = self.run_cli(40000)
+        self.assertIn(my.PERFORMANCE, ok["trims"])
+        self.assertNotIn(my.PERFORMANCE, ok["promo"]["discount"]["trims"])
+        self.assertIn("立减表未列" + my.PERFORMANCE, ok["interpretation"])
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        unknown = self.run_cli(40000, 1)
+        self.assertIn("另有" + my.PERFORMANCE, unknown["interpretation"])
+        self.assertNotIn("立减表未列", unknown["interpretation"])
+        self.assertNotIn("estimate", unknown)
+
+    def test_answer_checks_survive_missing_page_without_reusing_dates(self):
+        notes = self.run_cli(40000)["answer_checks"]
+        for key in ("finance", "discount"):
+            self.assertIn("2030-12-24，均含当天", notes[key])
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        checks = self.run_cli(60000, 1)["answer_checks"]
+        self.assertEqual(set(checks), {"payment", "dates"})
+        self.assertIn("末期金额须看书面还款表", checks["payment"])
+        self.assertNotIn("2030", str(checks))
+
+    def test_unreachable_promo_keeps_only_this_designs_matching_loan_rows(self):
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        self.data["financeProductDisclaimer"]["loan"].reverse()
+        result = self.run_cli(40000, 1)
+        self.assertEqual(result["status"], "unverified")
+        self.assertNotIn("estimate", result)
+        single = result["design_only"]
+        self.assertEqual(single["source"], my.DESIGN)
+        self.assertEqual(single["status"], "unverified")
+        for phrase in ("六座 Model Y L 首付 60,100", "六座 5年弹性零息列尾款 38,700",
+                       "六座常规 1至5年零息未列", "五座三款的 39,100 元是首付"):
+            self.assertIn(phrase, single["comparison"])
+        self.assertNotIn("delivery_by", single)
+        self.data["financeProductDisclaimer"]["loan"][1]["title"] = "Model Y L 旧版："
+        self.assertNotIn("design_only", self.run_cli(40000, 1))
+
+    def test_readable_but_inconsistent_promo_cannot_use_design_fallback(self):
+        for bad in (FINANCE.replace("60,100", "50,100"), FINANCE * 2,
+                    FINANCE.replace("12 月 24 日", "11 月 10 日"), "<p>暂不可用</p>"):
+            self.promo = DISCOUNT + bad
+            result = self.run_cli(40000, 1)
+            self.assertNotIn("estimate", result)
+            self.assertNotIn("design_only", result)
+
+    def test_date_boundaries_and_missing_delivery(self):
+        self.time = datetime.fromisoformat("2030-12-24T23:59:59+08:00")
+        self.run_cli()
+        self.promo = DISCOUNT + FINANCE.replace("（含）前提车", "前提车")
+        self.assertEqual(self.run_cli(status=1)["promo"]["finance"]["status"], "unverified")
+        self.promo = DISCOUNT + FINANCE
+        for day in ("2030-11-10", "2030-12-25"):
+            self.time = datetime.fromisoformat(day + "T12:00:00+08:00")
+            self.assertNotIn("estimate", self.run_cli(40000, 1))
+
+    def test_discount_mismatch_legacy_amount_and_duplicate_campaign(self):
+        for changed in (DISCOUNT.replace("4,500", "7,000"), DISCOUNT * 2,
+                        DISCOUNT.replace("<br>Model Y L", ""), DISCOUNT.replace("不包括", "包括"),
+                        DISCOUNT.replace("包括全新车", "不包括全新车")):
+            self.promo = changed + FINANCE
+            result = self.run_cli(40000, 1)
+            self.assertEqual(result["promo"]["finance"]["status"], "ok")
+            self.assertEqual(result["promo"]["discount"]["status"], "unverified")
+            self.assertNotIn("estimate", result)
+        self.promo = DISCOUNT + FINANCE
+        self.lex["rewards"]["b2c"].append(reward("GREATER_THAN_OR_EQUAL_TO", "7000"))
+        self.assertNotIn("amount_yuan", self.run_cli(status=1)["promo"]["discount"])
+
+    def test_design_conflicting_exclusion_or_repeated_key(self):
+        self.lex["rewards"]["b2c"][1]["condition_sets"][2][0]["value"] = "variant1"
+        self.assertEqual(self.run_cli(status=1)["promo"]["discount"]["status"], "unverified")
+        with self.assertRaises(ValueError):
+            my.field('{"DSServices": {"price": 30, "price": 31}}', "DSServices")
+
+    def test_finance_disagreement_or_only_older_l_listing(self):
+        for changed in (FINANCE.replace("60,100", "39,100"), FINANCE.replace("38,700", "39,100"),
+                        FINANCE.replace("Model Y L<br />", ""), FINANCE.replace("不包括试驾车", "包括试驾车"),
+                        FINANCE.replace(my.FIVE[0], my.PERFORMANCE)):
+            self.promo = DISCOUNT + changed
+            result = self.run_cli(40000, 1)
+            self.assertEqual(result["promo"]["finance"]["status"], "unverified")
+            self.assertEqual(result["promo"]["discount"]["status"], "ok")
+            self.assertNotIn("estimate", result)
+
+    def test_once_only_retry_does_not_refetch_successful_or_conflicting_page(self):
+        attempted = []
+
+        def interrupted(request, timeout):
+            attempted.append(request.full_url)
+            if request.full_url == my.PROMO and attempted.count(my.PROMO) == 1:
+                raise TimeoutError
+            return self.respond(request, timeout)
+
+        self.mock.side_effect = interrupted
+        self.assertEqual(self.run_cli(40000)["promo"]["status"], "ok")
+        self.assertCountEqual(attempted, [my.DESIGN, my.PROMO, my.PROMO])
+        self.promo = DISCOUNT.replace("4,500", "7,000") + FINANCE
+        self.assertEqual(self.run_cli(status=1)["promo"]["discount"]["status"], "unverified")
+        self.assertEqual(attempted.count(my.PROMO), 3)
+
+    def test_http_refusal_is_not_a_conflicting_offer_or_a_reason_to_retry(self):
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        report = self.run_cli(40000, 1)
+        self.assertIn("HTTP 403", report["reason"])
+        self.assertEqual(report["promo"]["reason"], report["reason"])
+        self.assertEqual(report["trims"][my.L]["seats"], 6)
+        self.assertNotIn("estimate", report)
+        self.assertCountEqual([c.args[0].full_url for c in self.mock.call_args_list], [my.DESIGN, my.PROMO])
+        self.assertIn("追问", report["interpretation"])
+
+    def test_design_failure_does_not_infer_price_from_promo(self):
+        respond = self.respond
+
+        def restricted(request, timeout):
+            if request.full_url == my.DESIGN:
+                raise my.HTTPError(my.DESIGN, 403, "DO_NOT_EMIT", {}, None)
+            return respond(request, timeout)
+
+        self.mock.side_effect = restricted
+        report = self.run_cli(60000, 1)
+        self.assertIn("选配页读取失败（HTTP 403）", report["reason"])
+        self.assertFalse(report["trims"])
+        self.assertNotIn("estimate", report)
+
+    def test_missing_promotions_preserve_verified_trims(self):
+        for body in (TimeoutError(), "", f"<!-- {DISCOUNT + FINANCE} -->"):
+            self.promo = body
+            result = self.run_cli(40000, 1)
+            self.assertEqual(result["trims"][my.L]["seats"], 6)
+            self.assertEqual(result["promo"]["status"], "unverified")
+            self.assertNotIn("estimate", result)
+
+    def test_wrong_market_ambiguity_or_seat_mismatch(self):
+        option = self.lex["options"]["variant1"]
+        for obj, key, value in ((self.lex, "market", "US"), (option, "price", 1),
+                                (option, "name", my.FIVE[0]), (self.lex["options"]["seat6"], "name", "五座版")):
+            original = obj[key]
+            obj[key] = value
+            self.assertEqual(self.run_cli(status=1)["trims"], {})
+            obj[key] = original

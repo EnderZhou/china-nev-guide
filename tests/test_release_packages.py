@@ -31,6 +31,8 @@ class PackageTests(unittest.TestCase):
                 package.extractall(tmp)
                 root = Path(tmp) / prefix
                 for query, topic, script in (("奇瑞QQ3", "配置", "qq3_config.py"),
+                                             ("吉利星愿", "配置", "xingyuan_config.py"),
+                                             ("Model Y L", "分期", "modely_offer.py"),
                                              ("极狐贝塔T1", "权益", "arcfox_lease.py"),
                                              ("宋Pro", "权益", "byd_order.py")):
                     hit = locate(root / "references", query, topic, 1)["hits"][0]

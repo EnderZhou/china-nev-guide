@@ -6,13 +6,39 @@ from pathlib import Path
 import re
 
 from arcfox_lease import URL as T1_URL
+from modely_offer import DESIGN, L, NAMES, PROMO
 from qq3_config import HOMES, PAGES
 from review_batch import LEDGER
+from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
-READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py")
+READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py", "modely_offer.py")
 
 
 def live_fields(command, payload):
+    if "xingyuan_config.py" in command:
+        if payload["source"] != XINGYUAN or set(payload["trims"]) != set(TARGETS):
+            return None
+        order = payload["order"]
+        if (not re.fullmatch(r"https://matrix\.geely\.com/mall-design/overview/[0-9]+", order["source"])
+                or order["status"] not in ("ok", "unverified")):
+            return None
+        for row in payload["trims"].values():
+            if (row["price"]["label"] != "上市指导价" or not row["price"]["yuan"]
+                    or not all(row.get(k) for k in ("seats", "panorama", "tailgate"))):
+                return None
+        # A complete configuration read is separate from a confirmed order.
+        return "xingyuan", [payload]
+    if "modely_offer.py" in command:
+        promo = payload["promo"]
+        if (payload["source"] != DESIGN or promo["source"] != PROMO or promo["status"] != "ok"
+                or set(payload["trims"]) != set(NAMES) or payload["trims"][L]["seats"] != 6
+                or not promo["finance"]["model_y_l"]["min_down_yuan"]
+                or not promo["discount"]["amount_yuan"]):
+            return None
+        if not all(promo[k]["status"] == "ok" and promo[k]["delivery_by"]
+                   for k in ("finance", "discount")):
+            return None
+        return "modely", [payload]
     if "qq3_config.py" in command:
         for trim, url in PAGES.items():
             record = payload[trim]
@@ -44,6 +70,51 @@ def source_kind(value):
     if "/.workbuddy/skills/china-nev-guide" in path:
         return "standalone"
     return "unknown"
+
+
+def modely_partial(payload):
+    """Recognize the configurator portion of an incomplete Model Y report only."""
+    promo, trims = payload["promo"], payload["trims"]
+    if (payload["source"] != DESIGN or payload["status"] != "unverified"
+            or promo["source"] != PROMO or promo["status"] != "unverified"
+            or set(trims) != set(NAMES) or "estimate" in payload):
+        return None
+    for name, row in trims.items():
+        if (type(row["seats"]) is not int or row["seats"] != (6 if name == L else 5)
+                or type(row["price_yuan"]) is not int or row["price_yuan"] <= 0):
+            return None
+    missing = False
+    for key in ("finance", "discount"):
+        item = promo[key]
+        if item["status"] == "unverified" and isinstance(item.get("reason"), str) and item["reason"].strip():
+            missing = True
+        elif item["status"] == "ok" and item["delivery_by"]:
+            amount = item["model_y_l"]["min_down_yuan"] if key == "finance" else item["amount_yuan"]
+            if type(amount) is not int or amount <= 0:
+                return None
+        else:
+            return None
+    if missing:
+        return "modely", [payload]
+
+
+def modely_web_hint(url, text):
+    """Recognizable page content is a review hint, not proof that terms apply."""
+    if not isinstance(text, str) or "Model Y L" not in text:
+        return None
+    if url == DESIGN and "预计交付日期" in text and re.search(r"\d+\s*公里", text):
+        return "modely_design"
+    # Older model-routes entries point at this exact variant of the same page.
+    if url in (PROMO, PROMO + "?=a%3A%2F%2Fb") and all(
+            marker in text for marker in ("金融特惠方案", "尾款立减", "提车", "首付")):
+        return "modely_promo"
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("重复字段")
+    return fields
 
 
 def read_observation(command, output):
@@ -106,15 +177,29 @@ def inspect_turns(events, cases):
                 turn["directories"].append(source_kind(result.splitlines()[0] if result else ""))
             elif name == "Read" and any(reader in result for reader in READERS):
                 turn["directories"].append(source_kind(args.get("file_path", "")))
+            elif name == "WebFetch":
+                hint = modely_web_hint(args.get("url"), result)
+                if hint and event.get("timestamp", 0) >= start:
+                    turn.setdefault("web_hints", []).append(hint)
             elif name == "Bash" and any(reader in args.get("command", "") for reader in READERS):
-                if not result.startswith("Stdout:") or not re.search(r"(?m)^Exit Code: 0\r?$", result):
+                if not result.startswith("Stdout:"):
                     continue
+                codes = re.findall(r"(?m)^Exit Code: (\d+)\r?$", result)
+                partial = codes == ["1"] and re.search(
+                    r"""(?:^|[/\\\s"'])modely_offer\.py(?=$|[\s"'])""", args["command"])
                 try:
-                    observation = read_observation(args["command"], result)
+                    if partial:
+                        # Only accept a single intact report, not fields from an unrelated command.
+                        stdout = re.split(r"(?m)^(?:Stderr:|Exit Code:)", result.removeprefix("Stdout:"), maxsplit=1)[0]
+                        observation = modely_partial(json.loads(stdout, object_pairs_hook=unique_fields))
+                    elif "0" in codes:
+                        observation = read_observation(args["command"], result)
+                    else:
+                        continue
                     if not observation:
                         continue
                     product, fields = observation
-                    if any(field.get("status") != "ok" for field in fields):
+                    if not partial and any(field.get("status") != "ok" for field in fields):
                         continue
                     times = [datetime.fromisoformat(f["checked_at"]) for f in fields]
                 except (ValueError, KeyError, TypeError, AttributeError):
@@ -122,8 +207,15 @@ def inspect_turns(events, cases):
                     continue
                 if all(t.tzinfo and start - 999 <= t.timestamp() * 1000 <= event["timestamp"] for t in times):
                     group = "orders" if product.isdecimal() else "readers"
-                    turn[group].append({"product": product, "at": max(times).isoformat(),
-                                        "directory": source_kind(args["command"])})
+                    record = {"product": product, "at": max(times).isoformat(),
+                              "directory": source_kind(args["command"])}
+                    if partial:
+                        record.update(verified=["seats", "price_yuan"], promo_status="unverified")
+                        turn.setdefault("partial_readers", []).append(record)
+                        continue
+                    if product == "xingyuan":
+                        record["order_status"] = fields[0]["order"]["status"]
+                    turn[group].append(record)
     return turns
 
 

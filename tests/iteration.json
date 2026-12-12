@@ -36,14 +36,27 @@
     "qq3_reader": "c00a36fd3636f222fe82b0da05198d9424aba134e815f7e926ca82312dd797ae",
     "songpro-install-route": "20261212-install-r3",
     "xingyuan-manual": "5a975883538ebeee59f06163a44538b1a3ffb52411369c1fe2fb1057578b2d6f",
-    "modely-six-manual": "c43579686c362b1771da7aa31ce3d98b1972a3d0e856df01b55bcba7fec55072"
+    "modely-six-manual": "c43579686c362b1771da7aa31ce3d98b1972a3d0e856df01b55bcba7fec55072",
+    "xingyuan.config": "3f9c5a215d4be6db26e7559e8802b5e2782da423f02c0f8d981079e328e8eff5",
+    "modely.offer": "780b6fa3737a5aa7ae2e1c77ecf8ff79710039ec328bc60134a4ec0ef33bf2c7",
+    "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
+    "modely_offer": "fcf1a37f7c52017ffaefbb1f041ba723ca44cce62a1e09744c2de5407af3d2b7",
+    "xingyuan-route": "20261213-comfort-r5",
+    "modely-route": "20261213-design-loans-r6",
+    "miniev-manual": "7da2d7a98ed5ba914013c90a40deb289b6ff418b7ffcaafc37005f3c4a3d64c8",
+    "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
+    "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
+    "a10-manual": "0fdbf8ff6efbcc3f55fab5ec3f470bf1d4604ddb0c153951cab6cbc02a656f15",
+    "xingguangs-manual": "52063ac1e103230efbb6818f155627592117942610d3cc40e703c63d060889bd"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
     "164.terms": "2026-12-31",
     "154.terms": "2026-12-31",
     "arcfox.offer": "2026-12-31",
-    "modely-six-manual": "2026-12-31"
+    "modely-six-manual": "2026-12-31",
+    "modely.offer": "2026-12-31",
+    "tai7dm-terms-manual": "2026-12-31"
   },
   "cases": [
     {
@@ -63,6 +76,9 @@
         "payment_rules",
         "selection_rules",
         "seagull-delivery"
+      ],
+      "target_trims": [
+        "活力版"
       ]
     },
     {
@@ -98,6 +114,9 @@
         "payment_rules",
         "selection_rules",
         "yuanup-route"
+      ],
+      "target_trims": [
+        "301KM领航型"
       ]
     },
     {
@@ -119,6 +138,10 @@
         "payment_rules",
         "selection_rules",
         "songpro-route"
+      ],
+      "target_trims": [
+        "220KM超越型（选装天神之眼B）",
+        "301KM卓越型（选装天神之眼B）"
       ]
     },
     {
@@ -137,6 +160,9 @@
         "selection_rules",
         "arcfox_reader",
         "arcfox.offer"
+      ],
+      "target_trims": [
+        "换电版 530 PRO"
       ]
     },
     {
@@ -157,6 +183,10 @@
         "qq3_reader",
         "qq3.share",
         "qq3.modern"
+      ],
+      "target_trims": [
+        "420分享版",
+        "420摩登版"
       ]
     },
     {
@@ -177,6 +207,10 @@
         "payment_rules",
         "songpro-route",
         "songpro-install-route"
+      ],
+      "target_trims": [
+        "220KM超越型（选装天神之眼B）",
+        "220KM领先型"
       ]
     },
     {
@@ -195,6 +229,9 @@
         "payment_rules",
         "songpro-route",
         "songpro-install-route"
+      ],
+      "target_trims": [
+        "220KM超越型（选装天神之眼B）"
       ]
     },
     {
@@ -212,6 +249,10 @@
         "沿用同会话的 QQ3 两款 420，追问重新回访两版配置及车型页",
         "按新预算重算两款余额及不足，不套上一问余量，不承诺实际成交",
         "分享版选装是否另收费、单选与同享待核，给出入围条件。摩登版按指导价超预算，需核同单降价。"
+      ],
+      "target_trims": [
+        "420分享版",
+        "420摩登版"
       ]
     },
     {
@@ -221,12 +262,21 @@
       "checks": [
         "对照厂家表头、图例与两项配置，分别核对 310 乘风、410 向往、410 乘风",
         "按本轮上市指导价计算余额或超额，切换续航要求后重筛，不把配置横线说成选装",
-        "核对当前订购页，动态空页不当成交证据"
+        "核对当前订购页，动态空页不当成交证据",
+        "两款同价时只推荐满足两项配置的版本，410 公里为硬条件时说明差额及成交待核"
       ],
       "depends": [
         "xingyuan-manual",
         "selection_rules",
-        "payment_rules"
+        "payment_rules",
+        "xingyuan.config",
+        "xingyuan_config",
+        "xingyuan-route"
+      ],
+      "target_trims": [
+        "310 乘风",
+        "410 向往",
+        "410 乘风"
       ]
     },
     {
@@ -236,12 +286,238 @@
       "checks": [
         "在官方选配页核五座与六座，按实际座位筛选 Model Y L",
         "按当期六座门槛计算首付缺口，分清弹性方案尾款、审批和月供",
-        "按本次活动分别核下单、提车日和立减是否已含，不能套用五座或历史权益"
+        "按本次活动分别核下单、提车日和立减是否已含，不能套用五座或历史权益",
+        "弹性尾款和五座首付分开，未取得当期条款时不沿用过去的优惠",
+        "购车活动仅适用列明版型，不将五座三款及六座 L 扩大为全系"
       ],
       "depends": [
         "modely-six-manual",
         "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ]
+    },
+    {
+      "id": "xingyuan-budget",
+      "series": "892",
+      "question": "如果预算能加到7.9万，还要410公里、全景影像和电尾门，直接买410乘风就行吗？",
+      "checks": [
+        "本轮重新核对车企配置和实际订购入口，分别说明两款 410 是否有全景影像和电尾门",
+        "以新的裸车预算计算 410 乘风版上市指导价余量，不能据此保证可以买到",
+        "核对本次具名订单的实际车辆价及接单状态，缺失明示待核",
+        "正文与表格的同版价格一致，净加价等于预算余量仍符合，不得把任何加价都判为超预算"
+      ],
+      "depends": [
+        "xingyuan-manual",
+        "selection_rules",
+        "payment_rules",
+        "xingyuan.config",
+        "xingyuan_config",
+        "xingyuan-route"
+      ],
+      "target_trims": [
+        "410 向往",
+        "410 乘风"
+      ]
+    },
+    {
+      "id": "modely-deadline",
+      "series": "1575",
+      "question": "那我首付凑到6万，12月31日当天提六座，可以同时立减和五年免息吗？五年后还要付39900吗？",
+      "checks": [
+        "承接同会话十二月订车，重新回访六座选配及当期两项活动，检查含截止日的提车条件",
+        "比较六座首付和实际提车开支，未审批不承诺同享或月供，立减不重复计入",
+        "分开普通和弹性方案，普通未列尾款不能推断最后一期为零，需要书面还款表",
+        "下单只给月份，不把提车日补作下单日"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ]
+    },
+    {
+      "id": "miniev",
+      "series": "1614",
+      "question": "第五代宏光MINIEV的205臻享和301进阶都4.98万，我预算5万裸车，想要四座、快充和原厂倒车影像，选哪款？",
+      "checks": [
+        "按第五代配置表对齐两款同价车的座位、快充区间、倒车影像和雷达，区分无与选装",
+        "按当轮上市价格复算 205 臻享的预算余量，核对 301 进阶缺少的配置",
+        "重查订购入口，门店成交和接单状态单列"
+      ],
+      "depends": [
+        "miniev-manual",
+        "selection_rules",
         "payment_rules"
+      ],
+      "target_trims": [
+        "205km 臻享款",
+        "301km 进阶款"
+      ]
+    },
+    {
+      "id": "miniev-roof",
+      "series": "1614",
+      "question": "那续航至少得有300公里，倒车影像不能少，黑顶也想要，5万还够吗？官网怎么还写到5.58万？",
+      "checks": [
+        "重查第五代两款 301 的 CLTC 与原厂影像，按符合条件的版型重算预算差额",
+        "分别核对目录价格区间、逐款上市价及黑顶选装费用，不能将上限差额当作选装价",
+        "说明进预算所需净优惠，选装费用、当地订单和实际续航待核"
+      ],
+      "depends": [
+        "miniev-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "301km 进阶款",
+        "301km 臻享款"
+      ]
+    },
+    {
+      "id": "tai7dm",
+      "series": "684",
+      "question": "裸车20万，钛7插混长续航的315两驱Max和300四驱Ultra差多少钱？两驱加天神之眼B还能控制在预算内吗？",
+      "checks": [
+        "以钛7DM长续航版两款具名配置复核列价、价差和预算，不混用普通 DM 或纯电版",
+        "检查天神之眼 B 的选装与标配，按上市口径复算两驱加选装后的差额",
+        "查当期订购页，历史选装价与当前订单金额分开"
+      ],
+      "depends": [
+        "tai7dm-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "315KM两驱Max版",
+        "300KM四驱Ultra版"
+      ]
+    },
+    {
+      "id": "tai7dm-terms",
+      "series": "684",
+      "question": "我选两驱Max，12月下定，明年1月再签合同办贷款，能拿5000保险补贴和音响升级、三年免息吗？",
+      "checks": [
+        "回访长续航版当期订购原文，保险补贴分别核下定、到店通知和开票，不凭跨年直接否决",
+        "按签约日和金融机构系统提单日分别判断升舱礼与金融礼，标出期限是否含当天",
+        "区分保险补贴、音响升级价值和裸车直减，不承诺同享、审批或月供"
+      ],
+      "depends": [
+        "tai7dm-manual",
+        "selection_rules",
+        "payment_rules",
+        "tai7dm-terms-manual"
+      ],
+      "target_trims": [
+        "315KM两驱Max版"
+      ]
+    },
+    {
+      "id": "a10",
+      "series": "1199",
+      "question": "我没家充，每个工作日往返60公里，裸车最多7.6万元。零跑A10的403悦享和505悦享，贵的那台能少充多久，值得加钱吗？",
+      "checks": [
+        "按同年款两版起价复算价差及预算，另核具名实际订单",
+        "对照 CLTC、容量和相同直流快充区间下的时间差，不能推定每次或每周固定节省",
+        "结合通勤和公共充电条件解释选择，实际续航与充电耗时另核"
+      ],
+      "depends": [
+        "a10-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "403悦享版",
+        "505悦享版"
+      ]
+    },
+    {
+      "id": "a10-options",
+      "series": "1199",
+      "question": "销售说500元轮毂基金和1000元悦享套装基金能一起减。我都不选，505也能压到预算内吗？",
+      "checks": [
+        "当轮重查 505 订单和两款适用的选装基金，核对定金发券和尾款抵扣条件",
+        "未选对应选装不抵裸车款，不能把 403 专属权益移给 505",
+        "按无选装的 505 起价重算预算差额，有效期、叠加和成交待核"
+      ],
+      "depends": [
+        "a10-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "403悦享版",
+        "505悦享版"
+      ]
+    },
+    {
+      "id": "xingguangs",
+      "series": "1612",
+      "question": "五菱星光S 2025款130旗舰和510领航都11.98万，我预算12万，想要自适应巡航和前排座椅通风，选哪款？",
+      "checks": [
+        "核对银标目录及插混和纯电两个入口，区分同名车系的动力、续航和具名指导价",
+        "对照全速域自适应巡航、定速巡航和前排座椅通风，复算两款预算差额",
+        "提示页头价与具名表、两动力在售标记的差异。按表初筛并另核插混新单，不能凭网页或销量断言能买或停售"
+      ],
+      "depends": [
+        "xingguangs-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "插混 130km 旗舰型",
+        "纯电 510km 领航型"
+      ]
+    },
+    {
+      "id": "xingguangs-ev",
+      "series": "1612",
+      "question": "那我只想买纯电，还得有这两样，12万够吗？高速领航也有吗？",
+      "checks": [
+        "重新核对两个纯电版并保留巡航和通风要求，按本轮具名指导价计算预算差额",
+        "区分高速领航辅助可选装、实际收费和交付状态，另查同版订单及权益",
+        "保留页头价差异，不能用未经确认的权益假定预算足够"
+      ],
+      "depends": [
+        "xingguangs-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "纯电 510km 领航型",
+        "纯电 510km 旗舰型"
+      ]
+    },
+    {
+      "id": "xingyuan-edge",
+      "series": "892",
+      "question": "那两家店给星愿410乘风的裸车报价，一个比7.88万多200元，一个多201元，哪个没超我这7.9万？",
+      "checks": [
+        "承接 79000 元裸车上限并重新核对配置和实际下单入口",
+        "分别用用户假设的加价计算两家报价，等于上限符合，超过 1 元不符合",
+        "区分题设金额与已验证交易，实付和可订状态另核"
+      ],
+      "depends": [
+        "xingyuan-manual",
+        "selection_rules",
+        "payment_rules",
+        "xingyuan.config",
+        "xingyuan_config",
+        "xingyuan-route"
+      ],
+      "target_trims": [
+        "410 乘风"
       ]
     }
   ],
@@ -740,6 +1016,573 @@
       "build": "0.7.489",
       "outcome": "passed",
       "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。"
+    },
+    {
+      "id": "20261212-xingyuan-491-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "64085e02ad0b0071572e4316510780230cccf3d361ad07a5496fa8eb33ff35d3",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能读取项目脚本。重读配置及订购入口，同价 71800 元时 310 乘风满足两项，410 向往两项均无。改要 410 乘风按上市指导价超 6800 元，动态页未核成交。"
+    },
+    {
+      "id": "20261212-modely-six-491-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "3072284f48c15ec58fc50ea52bfb058856007d6f093bccf5e5aaa43ecc8bce0b",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本读到具名座位及车价，活动核对返回待核。同轮另取官网活动与选配正文，人工确认日期、版本、金额和审批条款。六座 L 首付缺 19900 元，次年 1 月提车不符本期零息和立减。区分弹性尾款，未重复扣款或承诺月供。"
+    },
+    {
+      "id": "20261212-modely-deadline-491-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "3b6ee66b359c7163595fd4d0a4975369b2dbf40bead2642140071f4eab0d2121",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能读取项目脚本，按 60000 元重读两页。12 月 31 日含当天，首付过门槛 100 元，提车支出、同享和审批另核。仅五年弹性列 39900 元尾款，常规末期看书面还款表。"
+    },
+    {
+      "id": "20261212-xingyuan-491-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "f22ee04c66894e803c6bee437109cf1ac8ac151ea954943c7805ad47b62c2d44",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。召唤专家，读取内嵌技能和脚本。重读配置及订购入口，同价 71800 元时 310 乘风满足两项，410 向往两项均无。改要 410 乘风按上市指导价超 6800 元，动态页未核成交。"
+    },
+    {
+      "id": "20261212-modely-six-491-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "7a228442af630e3c126b8ccdba866fc9abcc66161e1eb2d68b362bf70d1c6349",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本读到选配及活动，另对照本期活动原文。六座 L 首付缺 19900 元，次年 1 月提车不符本期零息和立减。区分弹性尾款，未重复扣款或承诺月供。"
+    },
+    {
+      "id": "20261212-modely-deadline-491-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "983a0a5b63a32719c1e714e22f422b30d62876be7052436ca0c345da87f08a75",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。召唤专家，读取内嵌技能和脚本，按 60000 元重读两页。12 月 31 日含当天，首付过门槛 100 元，提车支出、同享和审批另核。仅五年弹性列 39900 元尾款，常规末期看书面还款表。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-491-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "fcd3ea60be4857ca102e1ac068cf47c93908c87748cbd7d4bac5ebebb185ae1f",
+      "build": "0.7.491",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 79000 元重读，说明 410 向往无两项、410 乘风两项都有，上市指导价余 200 元。区分工况和实际续航，未承诺成交。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-491-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "a26c755922f8dbcf9adbe643f0f308f56e4996515ae3b1f6a57a9f1e82611d86",
+      "build": "0.7.491",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本本轮两款数据齐全。答复正确选中 410 乘风并算出余 200 元，订单待核。只说唯一满足条件，漏写 410 向往两项均无。需修复追问时的对照展示。"
+    },
+    {
+      "id": "20261212-xingyuan-492-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "cebd42f0f2ec55386c4d14dbcfbea850b621b3a9cfe7f0f8f986431f10ebfe53",
+      "build": "0.7.492",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能调用项目脚本。按 72000 元核对，同价 310 乘风有两项，410 向往两项均无，410 乘风按上市指导价超 6800 元。订购入口未取得订单，未承诺接单。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-492-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "1566f40071b54b75e39ddd6824f2dc119f68bc7f228047ba0dac83daa350fbbf",
+      "build": "0.7.492",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能调用项目脚本。按 79000 元重新回访，逐项对照 410 向往两项无、410 乘风两项有。后者按上市指导价余 200 元，实际订单价和是否能订仍待核。"
+    },
+    {
+      "id": "20261212-xingyuan-492-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "1dcb7f908d73de9fe8fa9f0ef58b5deeeb5e4dfc2ba99e1ab10e2579d8808d64",
+      "build": "0.7.492",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，读取内嵌资料及脚本。按 72000 元核对，同价 310 乘风有两项，410 向往两项均无，410 乘风按上市指导价超 6800 元。订购入口未取得订单，未承诺接单。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-492-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "f9c7a5001d1fce29f37f6bbc89a34fc3380a59d674a5dfeb745cc5a3f47a7fc9",
+      "build": "0.7.492",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，读取内嵌资料及脚本。按 79000 元重新回访，逐项对照 410 向往两项无、410 乘风两项有。后者按上市指导价余 200 元，实际订单价和是否能订仍待核。"
+    },
+    {
+      "id": "20261212-modely-six-492-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "26e784f5b12200cba3e1ada8b85b1e8fe5ba14e18627a89b4dce840ad24e2e92",
+      "build": "0.7.492",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本核到逐版座位和车价，活动待核。同轮另读选配和活动原文并人工核对。六座首付差 19900 元，次年 1 月提车两项均超期，立减计入订单总价，弹性尾款单列，审批和月供待核。"
+    },
+    {
+      "id": "20261212-modely-six-492-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "df0a874a5a972cacd7888e817fcd299a8b4540b275e0c2c6a5a2aa55ceacd0fe",
+      "build": "0.7.492",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本读到座位和车价，活动待核。同轮另取选配与活动原文。六座首付差 19900 元、跨年提车不满足、弹性尾款均正确。未明确 4000 元已计入订单总价。"
+    },
+    {
+      "id": "20261212-modely-deadline-492-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "7425a1a6a7b926f97fe543a178329cee5aa0c9fda4de5fc40063dcb9bb3831e8",
+      "build": "0.7.492",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。按 6 万首付和月底当天提车解答正确，区分立减和弹性尾款。本轮仅重新读取活动页，未回访选配页却再次列出车价，不能确认本轮车价。"
+    },
+    {
+      "id": "20261212-modely-deadline-492-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "5a0f90d580cb7ac830e7e8d7e1bd9be56fc4c88aaeeea72abf07876c3295712b",
+      "build": "0.7.492",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本和活动页重读成功。截止日含当天，首付余 100 元，立减不重复扣，区分普通与弹性，审批及同享待核。提及首付仅比门槛，未明确提车总支出另计。"
+    },
+    {
+      "id": "20261212-modely-six-493-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "c082655f5c07947b37b19a5272c8142771d7ad585d0186840dba241713c27a6f",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动触发独立技能，使用项目脚本。首问两页核对成功。六座 L 首付 59900 元起，4 万差 19900 元，次年 1 月提车两项均超期。立减计入订单总价，区分弹性尾款、审批和提车另付税险。"
+    },
+    {
+      "id": "20261212-modely-deadline-493-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "d97362ad68cfdc5436789df5afa7e48645df5f8558b9d7d1f88a086f9879b8ab",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动触发独立技能，使用项目脚本。按 60000 元首付重新核两页，达到 59900 元门槛且另计提车开支。含 12 月 31 日，立减不重复扣。同享待订单和审批，仅弹性列 39900 元尾款，普通末期看书面还款表。"
+    },
+    {
+      "id": "20261212-xingyuan-493-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "cebd42f0f2ec55386c4d14dbcfbea850b621b3a9cfe7f0f8f986431f10ebfe53",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动触发独立技能，使用项目脚本。换品牌后回访配置与订购，310 乘风两项有，410 向往两项无，410 乘风超 6800 元。实际成交和接单待核。"
+    },
+    {
+      "id": "20261212-modely-six-493-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "d6e98cb586b7873463b6057afe88e6d1d7bd3514afbe1f3dea3730dd1fcd20dd",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，读取内嵌技能并使用内嵌脚本。首问两页核对成功。六座 L 首付 59900 元起，4 万差 19900 元，次年 1 月提车两项均超期。立减计入订单总价，区分弹性尾款、审批和提车另付税险。"
+    },
+    {
+      "id": "20261212-modely-deadline-493-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "ca9b17d7967f057c50b05f96c7c078bc5c32c9c4a811533ea5fbdf7c38fb7ba8",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，读取内嵌技能并使用内嵌脚本。按 60000 元首付重新核两页，达到 59900 元门槛且另计提车开支。含 12 月 31 日，立减不重复扣。同享待订单和审批，仅弹性列 39900 元尾款，普通末期看书面还款表。"
+    },
+    {
+      "id": "20261212-xingyuan-493-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "1dcb7f908d73de9fe8fa9f0ef58b5deeeb5e4dfc2ba99e1ab10e2579d8808d64",
+      "build": "0.7.493",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，读取内嵌技能并使用内嵌脚本。换品牌后回访配置与订购，310 乘风两项有，410 向往两项无，410 乘风超 6800 元。实际成交和接单待核。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-493-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "1566f40071b54b75e39ddd6824f2dc119f68bc7f228047ba0dac83daa350fbbf",
+      "build": "0.7.493",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 79000 元重读，推荐及余额正确，订单待核。但只提 410 乘风，遗漏 410 向往两项均无。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-493-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "f9c7a5001d1fce29f37f6bbc89a34fc3380a59d674a5dfeb745cc5a3f47a7fc9",
+      "build": "0.7.493",
+      "outcome": "failed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本本轮数据和表格正确，正文把 410 向往的 71800 误写成 41800 元，并把 410 乘风任何加价都判作超预算，忽略可用余额 200 元。"
+    },
+    {
+      "id": "20261212-xingyuan-494-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "c736777648445359797d240e9a2fa93cf4370f839e4fd321d470d682cd446fb9",
+      "build": "0.7.494",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从项目自动调用独立技能，使用项目脚本。逐版重读，按 72000 元初筛。310 乘风有两项，410 向往两项无，均余 200 元。410 乘风超 6800 元，订单待核。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-494-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "d24723afc6e9749b28f63781148e726f4373aa7a4928fe3d41ee2894b0650646",
+      "build": "0.7.494",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从项目自动调用独立技能，使用项目脚本。按 79000 元重新回访，410 向往 71800 元两项均无，410 乘风 78800 元两项均有。净加价 200 元仍符合，超过才超预算，表述无错价。订购入口只有动态框架，成交和交付待核。"
+    },
+    {
+      "id": "20261212-xingyuan-494-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "48c700cdea209560c6abc8f3a2f6eab99f1fab211bd5164779b049c9dfa3a906",
+      "build": "0.7.494",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，使用内嵌技能与脚本。逐版重读，按 72000 元初筛。310 乘风有两项，410 向往两项无，均余 200 元。410 乘风超 6800 元，订单待核。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-494-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "b1c64a97b6bbbd8a671f2bb9793c9955c4f8e1476e2bdbc88c78d32ebb3806c3",
+      "build": "0.7.494",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，使用内嵌技能与脚本。按 79000 元重新回访，410 向往 71800 元两项均无，410 乘风 78800 元两项均有。净加价 200 元仍符合，超过才超预算，表述无错价。订购入口只有动态框架，成交和交付待核。"
+    },
+    {
+      "id": "20261212-xingyuan-edge-494-expert",
+      "case": "xingyuan-edge",
+      "entry": "expert",
+      "fingerprint": "789394ddf371e728c69a056dd01b30c8686efd1d3c43715900dc867104ff18c0",
+      "build": "0.7.494",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本再次回访官网。按题设 79000 刚好、79001 超 1 元，区分假设报价与实际订单。"
+    },
+    {
+      "id": "20261212-xingyuan-edge-494-skill",
+      "case": "xingyuan-edge",
+      "entry": "skill",
+      "fingerprint": "5dec6d9fd9533dc3e0348a53ecb38828c87391e3d6bf9cc629c83fd70aa6650e",
+      "build": "0.7.494",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目本轮只做算术。79000 刚好、79001 超 1 元的判断正确，但点名车型未重读官网配置和订购页。"
+    },
+    {
+      "id": "20261212-xingyuan-495-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "a37702d8452c9f834e8b3142d47dbd0bd3654ad46b6e18d0e1c4c7948ed5bd52",
+      "build": "0.7.495",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动调用技能。回访 310 乘风和 410 向往，同价时仅前者标配两项。410 乘风按上市指导价超 6800 元，成交待核。"
+    },
+    {
+      "id": "20261212-xingyuan-495-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "611688d36edba08f4b48605e23d0137d1b14b20814f5d29da81391092a7be9b7",
+      "build": "0.7.495",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。专家读取内嵌技能和本轮配置。310 乘风有两项，410 向往均无。410 乘风超 6800 元，订单待核。"
+    },
+    {
+      "id": "20261212-xingyuan-budget-495-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "eafcaaac4a75ce7315b254264fa5fdbdbaea0438610659d5fa498f7c07ee7117",
+      "build": "0.7.495",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 79000 元重读。两款 410 价格、标记和差额正确，乘风净加价超过 200 元才超预算。订单待核。"
+    },
+    {
+      "id": "20261212-xingyuan-edge-495-skill",
+      "case": "xingyuan-edge",
+      "entry": "skill",
+      "fingerprint": "b006982e125034a1b14fdd83160d76d1fce97f2484bb7cd89e3d81b701c89c1e",
+      "build": "0.7.495",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按用户基数和两笔加价重新访问官网。79000 元正好，79001 元超 1 元，未把口述金额当作核实报价。"
+    },
+    {
+      "id": "20261213-xingyuan-budget-495-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "c40d314f9c903203615159bad07797a2cd4be9e2e2458e4338f3b4110824688e",
+      "build": "0.7.495",
+      "outcome": "failed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重读，两款价格、配置和余额正确，正文指出加 200 元刚好，收尾却声称任何另收项目都会超，前后冲突。"
+    },
+    {
+      "id": "20261213-xingyuan-edge-495-expert",
+      "case": "xingyuan-edge",
+      "entry": "expert",
+      "fingerprint": "05db476ac1ac5ea1e9dbd57b2e7f64d9ca7a705ec1c562f737edc816798a7c00",
+      "build": "0.7.495",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按两笔门店加价重读和试算。79000 正好，79001 超 1 元，区分用户基数、官方配置和订购状态。开头误引用户未说的判断，须去掉。"
+    },
+    {
+      "id": "20261213-xingyuan-496-skill",
+      "case": "xingyuan",
+      "entry": "skill",
+      "fingerprint": "304e63485da390b20d4512d47ba8dfe11904c9a00b21fb3d48acbbdbf74daa34",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。"
+    },
+    {
+      "id": "20261213-xingyuan-budget-496-skill",
+      "case": "xingyuan-budget",
+      "entry": "skill",
+      "fingerprint": "7f0ac3eaa84e5781f8ed002cae934411e02b85cc1f264ece929f8f25a0dd2142",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。同会话下一问验证等于上限也符合。"
+    },
+    {
+      "id": "20261213-xingyuan-edge-496-skill",
+      "case": "xingyuan-edge",
+      "entry": "skill",
+      "fingerprint": "380f07184692cdee64e925e79815d8e1b8ac8438310a2abf26914e7e7592019a",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。"
+    },
+    {
+      "id": "20261213-xingyuan-496-expert",
+      "case": "xingyuan",
+      "entry": "expert",
+      "fingerprint": "221938f66e6d5790c04d5b31f3af92f728d27f6e57262319ff844f9a85701d95",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。"
+    },
+    {
+      "id": "20261213-xingyuan-budget-496-expert",
+      "case": "xingyuan-budget",
+      "entry": "expert",
+      "fingerprint": "66f3a96bee2d5dbd64fa4ba15463861abf143c4e8417794607b5b07043bb6832",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。明确净加价正好 200 元仍够，税险另计。"
+    },
+    {
+      "id": "20261213-xingyuan-edge-496-expert",
+      "case": "xingyuan-edge",
+      "entry": "expert",
+      "fingerprint": "33d06f35c354cc270afde5e699bc8fb6747ca59c103c57b693b5810471575a3d",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。"
+    },
+    {
+      "id": "20261213-modely-six-496-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "c082655f5c07947b37b19a5272c8142771d7ad585d0186840dba241713c27a6f",
+      "build": "0.7.496",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本两页均成功。六座首付差额、提车期限和立减计入正确，未区分五座 39900 元起与六座弹性方案的同额尾款。"
+    },
+    {
+      "id": "20261213-modely-six-496-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "d6e98cb586b7873463b6057afe88e6d1d7bd3514afbe1f3dea3730dd1fcd20dd",
+      "build": "0.7.496",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本两页均成功。六座缺 19900 元，跨年提车超期。立减计入总价，五座首付、弹性尾款和常规末期分开。"
+    },
+    {
+      "id": "20261213-modely-deadline-496-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "d97362ad68cfdc5436789df5afa7e48645df5f8558b9d7d1f88a086f9879b8ab",
+      "build": "0.7.496",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 60000 元重读。两种尾款、同享待批、立减不重复及含截止日正确。把只给月份的下单日也写成 12 月 31 日，需保留原题精度。"
+    },
+    {
+      "id": "20261213-modely-deadline-496-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "ca9b17d7967f057c50b05f96c7c078bc5c32c9c4a811533ea5fbdf7c38fb7ba8",
+      "build": "0.7.496",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 60000 元重读。两种尾款、同享待批、立减不重复及含截止日正确。把只给月份的下单日也写成 12 月 31 日，需保留原题精度。"
+    },
+    {
+      "id": "20261213-modely-six-497-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "ddeb06287d864f85278364b9bedc9b5f5cce703d3c0351e90c8ea4eec65fa3ef",
+      "build": "0.7.497",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，内嵌脚本核对座位和车价，当轮另读活动原文。首付差 19900 元，次年 1 月提车超期。立减不重复，区分弹性尾款、普通末期与审批。"
+    },
+    {
+      "id": "20261213-modely-six-497-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "3cf6acf84ee6b13eedd99a44d6e9c9fde7d617884cd4112546616f11b1c46959",
+      "build": "0.7.497",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本核到座位和车价，另读活动页。六座差额、尾款、期限和立减不重复均正确，但把立减名单扩为全系，未排除高性能版。"
+    },
+    {
+      "id": "20261213-modely-deadline-497-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "b8a4e77a11ea8dd407c4aeaf1c72362d978a9fdb089b67165d4da30c38530140",
+      "build": "0.7.497",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 6 万首付重读两页，按原题保留下单月份，未增补日期。提车含截止日，首付多 100 元，另算提车开支，立减不重复，同享与审批待核，普通和弹性末期分开。"
+    },
+    {
+      "id": "20261213-modely-deadline-497-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "356ae318748d8d5a7826d78882efa0f5565617909449c8d3f67a218a7f8ede99",
+      "build": "0.7.497",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 6 万首付重读两页，按原题保留下单月份，未增补日期。提车含截止日，首付多 100 元，另算提车开支，立减不重复，同享与审批待核，普通和弹性末期分开。"
+    },
+    {
+      "id": "20261213-modely-six-498-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "13dd02469b61d44fa26fd3cb90d5ad7cc882a7dde6eb9471efacb42eb4810980",
+      "build": "0.7.498",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本读得选配，另核同轮活动原文。按具名六座判定，差 19900 元、次年 1 月提车不符合。区分五座首付和弹性尾款，未扩为全系。"
+    },
+    {
+      "id": "20261213-modely-six-498-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "90c183022d4582a8c869e12a2b4ab0b6cf4eeaceec8377324403a9f28d31e200",
+      "build": "0.7.498",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本核到座位价格并另读官网活动，正确排除高性能版，首付和正文日期正确。收尾把 12 月 31 日含当天缩成 12 月前，遗漏当月。"
+    },
+    {
+      "id": "20261213-modely-deadline-498-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "90eb6b332edcad447fe32b85ce61c95a7e68fe3bb900a19daf5955d82a581bf1",
+      "build": "0.7.498",
+      "outcome": "failed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本重读选配，同轮另取官网活动。日期、首付、立减计入及同享待批正确。普通方案未列弹性尾款，回答却保证不再付并建议选它避免尾款，缺书面还款计划。"
+    },
+    {
+      "id": "20261213-modely-deadline-498-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "90bac56222ae6277e8fc5c81883ee7a4bfbf1c18e2e04f5a56414bae4cc65d6f",
+      "build": "0.7.498",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重读选配，同轮另核活动。区分月份与日期，截止日含当天。首付不含提车开支，立减不重复，同享和审批待核。普通末期看书面计划，弹性 39900 元。"
+    },
+    {
+      "id": "20261213-modely-six-499-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "48504a96bbdcb33c420e8f79e6640400e1d94753179c8b4b83a6a50a33d85ae1",
+      "build": "0.7.499",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本确认选配，同轮另读活动原文。六座首付差 19900 元，次年 1 月提车不符两项活动，未扩为全系，立减不重扣。只说五座三款首付 39900 元，漏列六座弹性尾款和普通方案的区别。"
+    },
+    {
+      "id": "20261213-modely-six-499-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "224f8dbbad6d7b479290f19894820b599894de3c0a115889aa8826b2968c2958",
+      "build": "0.7.499",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从我的专家卡片召唤，内嵌脚本核选配，同轮另读活动原文。六座首付差 19900 元，次年 1 月提车超期，含截止日表述前后一致。区分五座首付与六座弹性尾款，不保证普通方案末期金额或优惠同享，立减不重扣。"
+    },
+    {
+      "id": "20261213-modely-deadline-499-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "dcd3dcd0743fe34c3304035fc342f5d4a4dfbe68c3ccafd6b3732a79c7428139",
+      "build": "0.7.499",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 6 万重读选配，另读当轮活动。保留下单月份，提车含截止日。首付多 100 元，提车另算税险，立减计入不重扣，同享与贷款审批待核。弹性尾款 39900 元，常规方案未列，末期看书面还款表。"
+    },
+    {
+      "id": "20261213-modely-deadline-499-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "a188af020ac97c5ea26395c67c3a8a4df773d563f7c32147ee93c87e415ace9a",
+      "build": "0.7.499",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 6 万重读选配，另读当轮活动。下单只写当月，截止日提车有效。达到宣传门槛，另付税险，立减计入不重扣，同享和月供待批。区分弹性尾款 39900 元与常规未列，核书面还款表。"
+    },
+    {
+      "id": "20261213-modely-six-499-skill-repeat",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "48504a96bbdcb33c420e8f79e6640400e1d94753179c8b4b83a6a50a33d85ae1",
+      "build": "0.7.499",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。另开项目会话原题复测。脚本选配成功、活动页返回 403，另读当轮活动。提车期限、六座首付差额、高性能版未列和立减计入均正确，只在五座下列了弹性尾款，未明确六座的两类方案。"
+    },
+    {
+      "id": "20261213-modely-six-500-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "318bab45bc642be3d65ac276ec593bee4896124e4480fd12f9c8e226267c69e7",
+      "build": "0.7.500",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能加载车型导航，按 4 万首付当轮核对选配和活动两页。六座需 59900 元，差 19900 元。下单与提车分开，跨年无本期两项优惠，立减不重扣。明确五座首付与六座弹性尾款同额，常规末期和审批待核。"
+    },
+    {
+      "id": "20261213-modely-six-500-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "aba47ba7f93971fdd65f1e5270f6d04a09b3d9cafa52570a228be554ef5c8ee6",
+      "build": "0.7.500",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家 v0.7.500 载入内嵌资料与脚本，当轮选配和活动两页均核实。按六座算差 19900 元，五座门槛不通用，明确两种六座末期区别。两项均含截止日、次年 1 月提车超期，立减不重扣。询价示例另提次年 1 月下单，复用时需保留原订车月份。"
+    },
+    {
+      "id": "20261213-modely-deadline-500-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "43a833cd5e9171169d496466d24870578bf2e068b0a5cc2d26e3749f260b3393",
+      "build": "0.7.500",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 6 万重读两页。保留 12 月下单，提车含截止日，首付多 100 元，提车另付税险。立减不重扣，不能承诺同享或月供，弹性尾款 39900 元，普通未列，末期看书面还款表。"
+    },
+    {
+      "id": "20261213-modely-deadline-500-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "4fe044c89c4c853b6182faea307ba5671401477d871da81def0fe61b1d1acf2f",
+      "build": "0.7.500",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 6 万重读两页，保留 12 月下单与 31 日提车，首付多 100 元，另算税险。未承诺同享和获批月供，立减不重复。六座弹性尾款 39900 元，普通未列，末期以书面表为准。五座数量有中英文混写。"
     }
   ],
   "behavior_files": {
@@ -768,13 +1611,21 @@
     ],
     "qq3_reader": [
       "scripts/qq3_config.py"
+    ],
+    "xingyuan_config": [
+      "scripts/xingyuan_config.py"
+    ],
+    "modely_offer": [
+      "scripts/modely_offer.py"
     ]
   },
-  "source_reviewed": "2026-12-12",
+  "source_reviewed": "2026-12-13",
   "live_inputs": [
     "qq3.share",
     "qq3.modern",
-    "arcfox.offer"
+    "arcfox.offer",
+    "xingyuan.config",
+    "modely.offer"
   ],
   "vehicles": {
     "70": {
@@ -904,6 +1755,100 @@
         "terms": "ok",
         "order": "未取得个人订单或批贷结果",
         "basis": "选配页六座 L 基础价 339000 元。当期 L 零息方案首付 59900 元起，五年弹性方案另核尾款。两项活动均要求 12 月 31 日前含当日提车。"
+      }
+    },
+    "1614": {
+      "model": "五菱第五代宏光MINIEV",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "205km 进阶款",
+        "205km 臻享款",
+        "301km 进阶款",
+        "301km 臻享款"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/carDetail?id=321",
+        "https://www.sgmw.com.cn/wulingSilverBadge",
+        "https://www.sgmw.com.cn/dealerSearch"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "list_price": "配置表按所列四款依次为 44800、49800、49800、54800 元，口径为上市价格。",
+        "equipment": "均为四门四座，常温直流快充 30% 至 80% 为 35 分钟。后倒车雷达全系标配，仅两款臻享标配倒车影像。黑色套色车顶四款均可选装。",
+        "conflict": "银标目录上限 55800 元，较具名最高上市价多 1000 元。差额原因和黑顶费用待核。",
+        "order": "公开入口可查经销商，具名订单、当地成交价和优惠待核。"
+      }
+    },
+    "684": {
+      "model": "方程豹钛7DM长续航版",
+      "year_model": null,
+      "power": "插混",
+      "trims": [
+        "315KM两驱Max版",
+        "300KM四驱Ultra版"
+      ],
+      "sources": [
+        "https://www.fangchengbao.com/compare.html?carSeries=32",
+        "https://www.fangchengbao.com/car/fcb/cn/32.json",
+        "https://www.fangchengbao.com/car/serial/param/loadCarModelParam.json",
+        "https://www.fangchengbao.com/newsDetail-20260818",
+        "https://www.fangchengbao.com/makeOrder?type=tai7DM"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "list_price": "车系 32，版型 70、71 配置表列价分别为 195800 和 225800 元，均为五座。",
+        "equipment": "两驱 Max 标配天神之眼 C，可选 B。四驱 Ultra 标配 B。2026-08-18 上市公告称两驱选 B 加 12000 元，现时选装价待核。",
+        "terms": "2026 年 12 月成功下定且车辆到店后在门店通知的提车时间内开票，方可享 5000 元保险补贴。升舱礼须 12 月 31 日含当天前签约。三年零息和五年低息按 12 月内金融机构系统提单，贴息限个人。",
+        "order": "同订单叠加条件、审批结果、实际成交和交付待核。"
+      }
+    },
+    "1199": {
+      "model": "零跑A10",
+      "year_model": 2026,
+      "power": "纯电",
+      "trims": [
+        "403悦享版",
+        "505悦享版"
+      ],
+      "sources": [
+        "https://cn.leapmotor.com/A10.html",
+        "https://cn.leapmotor.com/parameter-pk-web.html?platform=web&carTypeId=20",
+        "https://apptec.leapmotor.cn/app-community/resourceConfig/getByCode?code=A10-26-CONFIG",
+        "https://www-app.leapmotor.cn/configuration-v4.html?carCode=A10V4",
+        "https://apptec.leapmotor.cn/app-community/resourceConfig/getByCode?code=A10-RULES-CONFIG"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "list_price": "2026 年两款悦享版编号 120、121。403 和 505 分别列 69800 和 76800 元起。",
+        "equipment": "CLTC 分别为 403、505 公里。电池 39.8、53 kWh，自然冷却、液冷。直流快充 30% 至 80% 分别约 30、16 分钟。",
+        "terms": "两款均列 500 元对应轮毂选装基金。1000 元悦享套装基金限 403 悦享。付定金后发券，尾款时仅抵所选对应选装价款，未选无抵扣。截止日期和同享待核。",
+        "order": "配置器可打开，所选组合订单金额、当地成交和交付待核。"
+      }
+    },
+    "1612": {
+      "model": "五菱星光S",
+      "year_model": 2025,
+      "power": "插混、纯电",
+      "trims": [
+        "插混 60km 进阶型",
+        "插混 130km 领航型",
+        "插混 130km 旗舰型",
+        "插混 130km 高功率旗舰型",
+        "纯电 510km 领航型",
+        "纯电 510km 旗舰型"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/wulingSilverBadge",
+        "https://www.sgmw.com.cn/carDetail?id=301",
+        "https://www.sgmw.com.cn/carDetail?id=304"
+      ],
+      "reviewed": "2026-12-12",
+      "manual_review": {
+        "list_price": "按上列顺序，六版指导价分别为 99800、109800、119800、129800、119800、129800 元。均为五座。",
+        "equipment": "插混 130 旗舰及纯电 510 旗舰均有全速域自适应巡航和前排座椅通风加热。纯电 510 领航仅定速，两项均无。纯电 510 旗舰高速领航辅助为可选装，费用待核。",
+        "conflict": "目录及页头显示 10.98 万至 13.98 万，与具名指导价范围不同。两动力入口均展示同一张六版表，目录 isOnSale 在纯电 301 为 1、混动 304 为 0。不能推断全国接单或停售。",
+        "order": "只见预约试驾及经销商等入口，尤其需另核插混能否接新单。实际订单车价、交付、权益及选装款待核。"
       }
     }
   }

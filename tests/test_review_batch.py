@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from threading import Barrier
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -141,6 +142,13 @@ class LiveSourceTests(unittest.TestCase):
         self.modern = dict(self.share, source="https://example.org/modern", acc={"raw": "●"})
         self.offer = dict(status="ok", source="https://example.org/offer", checked_at="first",
                           family_km=5000, notes={"swap": "月底锁单"})
+        self.xingyuan = dict(status="ok", source="https://example.org/config", checked_at="first",
+                             trims={"310km乘风版": {"seats": 5}},
+                             order={"status": "unverified", "source": "https://example.org/order"})
+        self.modely = dict(status="ok", source="https://example.org/modely", checked_at="first",
+                           trims={"Model Y L": {"seats": 6}},
+                           promo={"status": "ok", "source": "https://example.org/promo",
+                                  "finance": {"delivery_by": "2026-12-31"}})
         keys = ["qq3.share", "qq3.modern", "arcfox.offer"]
         self.data = {
             "entries": {"skill": "a", "expert": "b"}, "live_inputs": keys,
@@ -153,6 +161,16 @@ class LiveSourceTests(unittest.TestCase):
         self.offer_call = offer.start()
         self.addCleanup(configs.stop)
         self.addCleanup(offer.stop)
+        for name, page in (("check_xingyuan_config", self.xingyuan), ("check_modely_offer", self.modely)):
+            reader = patch("review_batch." + name, return_value=page)
+            setattr(self, name, reader.start())
+            self.addCleanup(reader.stop)
+
+    def add_live_cases(self):
+        for key in ("xingyuan.config", "modely.offer"):
+            self.data["live_inputs"].append(key)
+            self.data["inputs"][key] = None
+            self.data["cases"].append(dict(id=key, question=key, checks=["check"], depends=[key]))
 
     def baseline(self):
         report = inspect_batch(self.data, refresh=True)
@@ -163,6 +181,72 @@ class LiveSourceTests(unittest.TestCase):
                                           fingerprint=row["fingerprint"]))
         self.configs.assert_called_once_with()
         self.offer_call.assert_called_once_with()
+
+    def test_all_sources_once_and_order_status_visible_without_blocking_trim(self):
+        self.add_live_cases()
+        together = Barrier(2, timeout=5)
+
+        def fetch_page(page):
+            together.wait()
+            return page
+
+        self.check_xingyuan_config.side_effect = lambda: fetch_page(self.xingyuan)
+        self.check_modely_offer.side_effect = lambda: fetch_page(self.modely)
+        self.data["products"] = {"10": "甲", "20": "乙", "30": "丙"}
+        fields = {k: dict(source="fixture", status="ok", sha256=k) for k in ("model", "price", "terms", "stock")}
+        with patch("review_batch.check_order", return_value=fields) as fetch:
+            report = inspect_batch(self.data, refresh=True)
+            self.assertEqual(fetch.call_count, 3)
+        for reader in (self.configs, self.offer_call, self.check_xingyuan_config, self.check_modely_offer):
+            reader.assert_called_once_with()
+        self.assertEqual(len(report["sources"]), 17)
+        config = report["sources"]["xingyuan.config"]
+        self.assertEqual(config["status"], "ok")
+        self.assertEqual(config["order"], self.xingyuan["order"])
+        self.assertEqual(report["sources"]["modely.offer"]["promo"]["status"], "ok")
+        self.assertNotIn("trims", config)
+        self.assertEqual(report["plan"]["counts"], {"untested": 10})
+
+    def test_time_only_change_is_ignored_and_effective_dates_or_missing_trims_requeue(self):
+        self.add_live_cases()
+        self.baseline()
+        self.xingyuan["checked_at"] = self.modely["checked_at"] = "second"
+        result = inspect_batch(self.data, refresh=True)
+        self.assertEqual(result["changes"], {})
+        self.assertEqual(result["plan"]["counts"], {"passed": 10})
+        self.modely["promo"]["finance"]["delivery_by"] = "2027-01-01"
+        self.xingyuan.update(status="unverified", trims={})
+        result = inspect_batch(self.data, refresh=True)
+        self.assertEqual(set(result["changes"]), {"modely.offer", "xingyuan.config"})
+        self.assertIsNone(result["changes"]["xingyuan.config"]["observed"])
+        self.assertEqual(result["plan"]["counts"], {"passed": 6, "retest": 2, "blocked": 2})
+
+    def test_rejected_promo_keeps_source_but_cannot_validate_existing_offer(self):
+        self.add_live_cases()
+        self.baseline()
+        self.modely.update(status="unverified", reason="活动页读取失败（HTTP 403）")
+        self.modely["promo"].update(status="unverified")
+        report = inspect_batch(self.data, refresh=True)
+        page = report["sources"]["modely.offer"]
+        self.assertEqual(page["promo"], {"source": "https://example.org/promo", "status": "unverified"})
+        self.assertIn("HTTP 403", page["reason"])
+        self.assertNotIn("sha256", page)
+        self.assertEqual(report["plan"]["counts"], {"passed": 8, "blocked": 2})
+
+    @patch("review_batch.check_order")
+    def test_invalid_live_keys_and_products_rejected_before_any_requests(self, fetch):
+        for key in ("xingyuan.config", "modely.offer"):
+            with self.assertRaises(ValueError):
+                inspect_batch(dict(self.data, live_inputs=[key]), refresh=True)
+        self.add_live_cases()
+        for bad in ({"live_inputs": ["xingyuan.config", "xingyuan.config"]},
+                    {"live_inputs": ["modely.offer", "xingyuan.order"]},
+                    {"products": {"154": "车型", "164": ""}}):
+            with self.assertRaises(ValueError):
+                inspect_batch(dict(self.data, **bad), refresh=True)
+        for reader in (self.configs, self.offer_call, self.check_xingyuan_config, self.check_modely_offer):
+            reader.assert_not_called()
+        fetch.assert_not_called()
 
     def test_only_declared_live_inputs_request_and_report(self):
         inspect_batch(self.data)
@@ -179,6 +263,8 @@ class LiveSourceTests(unittest.TestCase):
         self.assertEqual(set(only["sources"]), {"arcfox.offer"})
         self.configs.assert_called_once_with()
         self.offer_call.assert_called_once_with()
+        self.check_xingyuan_config.assert_not_called()
+        self.check_modely_offer.assert_not_called()
 
     def test_new_times_do_not_invalidate_prior_passes_but_offer_notes_and_source_do(self):
         self.baseline()

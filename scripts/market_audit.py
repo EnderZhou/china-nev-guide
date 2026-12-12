@@ -41,11 +41,19 @@ def audit(data, board, refresh=False, today=None):
             "missing": cell["missing"], "fingerprint": cell["fingerprint"],
         }
     cases = defaultdict(list)
-    for case in data["cases"]:
-        cases[str(case["series"])].append({
-            "id": case["id"], "question": case["question"], "entries": entries[case["id"]],
-        })
     vehicles = data.get("vehicles", {})
+    for case in data["cases"]:
+        series_id = str(case["series"])
+        details = {"id": case["id"], "question": case["question"], "entries": entries[case["id"]]}
+        if "target_trims" in case:
+            targets = case["target_trims"]
+            known = vehicles.get(series_id, {}).get("trims", [])
+            if (not isinstance(targets, list) or not targets or
+                    not all(isinstance(t, str) and t in known for t in targets)
+                    or len(set(targets)) != len(targets)):
+                raise ValueError(f"问题 {case['id']} 的目标版型缺失、重复或与车系不符")
+            details["target_trims"] = targets
+        cases[series_id].append(details)
 
     def detail(key):
         questions = cases.get(key, [])
@@ -56,6 +64,9 @@ def audit(data, board, refresh=False, today=None):
         item = {"coverage": status, "cases": questions}
         if key in vehicles:
             item["vehicle"] = vehicles[key]
+            targets = {t for q in questions for t in q.get("target_trims", [])}
+            item["trims_without_targeted_case"] = [
+                t for t in vehicles[key].get("trims", []) if t not in targets]
         return item
 
     series = [dict(row, **detail(str(row["series_id"]))) for row in rows if row["energy_type"] == 1]
@@ -69,7 +80,7 @@ def audit(data, board, refresh=False, today=None):
     counts = {s: sum(r["coverage"] == s for r in series)
               for s in ("unregistered", "pending", "registered_cases_passed")}
     return {
-        "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。",
+        "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
         "date": review["date"], "sales": sales, "ledger_sha256": digest(data),
         "summary": {"ranked_series": counts, "outside": len(outside), "all_ledger_cells": plan["counts"]},
         "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources")},
