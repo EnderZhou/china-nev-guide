@@ -499,6 +499,8 @@ WorkBuddy v0.7.40 在 2026-12-02 渲染官方下定页后，从逐版卡片正�
 
 ### 销量第 10 名补查：海豚两个官网版本
 
+2026-12-12 复查，海豚为 11 月全国零售榜第 15 名、17,902 辆，销量不分配给任一商品或版型。公开逐版起价仍与下方两套记录一致，定金字段均为 2,000 元。2025 款 10011 的活力、时尚、骑士及智驾版 10030 的骑士返回 `no_stock=1`；2025 自由、智驾自由和智驾时尚返回 `no_stock=0`。这些是公开数据的库存信号：前者须核目标城市及门店是否有库存车或可接单，后者也须进订单核对现车、交期及总价。按 11 万元且要全景影像选车时，两套自由版与智驾时尚是已核配置和起价的候选，2025 活力既缺该影像也有缺货信号。两个商品的最新权益正文分别写明 12 月开票窗口和随贷款额变化的年化利率 0–7.95%；零息资格与抵扣按本单核实。 [11 月全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [2025 款列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011) · [智驾版列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)
+
 2026-12-02 复查，两套车型页各自链接到参数与订购入口。2025 款（10011）的官网版型数据依次列活力 99,800 元、自由 106,800 元、时尚 113,800 元、骑士 129,800 元。智驾版（10030）另列自由 99,800 元、时尚 109,800 元、骑士 125,800 元。同名自由、时尚、骑士不得跨页套价或套配置。上述为公开版型列价，接受订单、影像功能、选装与当期权益仍应逐版查证。 [2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011) · [2025 款版型数据](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011) · [智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030) · [智驾版版型数据](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)
 
 海豚影像核验补充：智驾版车型页展示 360° 高清全景影像，可用于定位逐版参数行；2025 款页的全景天幕是车顶配置。答复必须按同一商品页逐列核对影像标配，不能用天幕、后驻车雷达或车系级展示替代。 [智驾版车型展示](https://prod2.byd.com/cn/ocean-home/models/haitun/haitun-zhijia) · [2025 款车型展示](https://www.byd.com/cn/ocean-home/models/haitun/2025haitun)
