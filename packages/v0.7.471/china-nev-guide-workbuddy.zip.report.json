@@ -1,0 +1,9 @@
+{
+  "version": "0.7.471",
+  "zip": "china-nev-guide-workbuddy.zip",
+  "entry": ".codebuddy-plugin/plugin.json",
+  "files": 88,
+  "bytes": 1541276,
+  "sha256": "a3a14da8dd9f3c9e700c1678ca64f9804c758e10fcba60a74525ac0ba5bccdc5",
+  "zip_readback": "passed"
+}
