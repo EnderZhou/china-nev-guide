@@ -499,7 +499,7 @@ WorkBuddy v0.7.40 在 2026-12-02 渲染官方下定页后，从逐版卡片正�
 
 ### 销量第 10 名补查：海豚两个官网版本
 
-2026-12-12 复查，海豚为 11 月全国零售榜第 15 名、17,902 辆，销量不分配给任一商品或版型。公开逐版起价仍与下方两套记录一致，定金字段均为 2,000 元。2025 款 10011 的活力、时尚、骑士及智驾版 10030 的骑士返回 `no_stock=1`；2025 自由、智驾自由和智驾时尚返回 `no_stock=0`。这些是公开数据的库存信号：前者须核目标城市及门店是否有库存车或可接单，后者也须进订单核对现车、交期及总价。按 11 万元且要全景影像选车时，两套自由版与智驾时尚是已核配置和起价的候选，2025 活力既缺该影像也有缺货信号。两个商品的最新权益正文分别写明 12 月开票窗口和随贷款额变化的年化利率 0–7.95%；零息资格与抵扣按本单核实。 [11 月全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [2025 款列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011) · [智驾版列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)
+2026-12-12 复查，海豚为 11 月全国零售榜第 15 名、17,902 辆，销量不分配给任一商品或版型。公开逐版起价仍与下方两套记录一致，定金字段均为 2,000 元。2025 款 10011 的活力、时尚、骑士及智驾版 10030 的骑士返回 `no_stock=1`；2025 自由、智驾自由和智驾时尚返回 `no_stock=0`。这些是公开数据的库存信号：前者须核目标城市及门店是否有库存车或可接单，后者也须进订单核对现车、交期及总价。按 11 万元且要全景影像选车时，可先按起价核对两套自由版与智驾时尚的当期配置；2025 活力有缺货信号，影像见另列历史记录。两个商品的最新权益正文分别写明 12 月开票窗口和随贷款额变化的年化利率 0–7.95%；零息资格与抵扣按本单核实。 [11 月全国零售榜](https://autolink.sae-china.org/api/rankings/series?year=2026&month=11&sale_type=retail&page=1&page_size=20) · [2025 款列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011) · [智驾版列价与库存信号](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)
 
 2026-12-02 复查，两套车型页各自链接到参数与订购入口。2025 款（10011）的官网版型数据依次列活力 99,800 元、自由 106,800 元、时尚 113,800 元、骑士 129,800 元。智驾版（10030）另列自由 99,800 元、时尚 109,800 元、骑士 125,800 元。同名自由、时尚、骑士不得跨页套价或套配置。上述为公开版型列价，接受订单、影像功能、选装与当期权益仍应逐版查证。 [2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011) · [2025 款版型数据](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011) · [智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030) · [智驾版版型数据](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)
 
@@ -507,7 +507,7 @@ WorkBuddy v0.7.40 在 2026-12-02 渲染官方下定页后，从逐版卡片正�
 
 参数页只返回导航时，用可渲染的浏览器分别打开 10011、10030，等待参数表的「车型」行和目标影像行出现。若浏览器工具可读页面结构，从 `.cmp__parameter-comparison-item-body-item` 的 `.name` 和 `.value-item` 读取行名及逐列值，先确认同表列名、顺序及图例，再把「高清倒车影像」「高清全景影像」「全高清全景影像」各自按行对齐。若页面只显示部分车型，先用页面选项或横向控制补齐目标列。直接访问参数页使用的数据地址本轮返回验签错误；可继续使用正常页面渲染。若本轮仍无法读到具名列和对应影像值，把该配置标为待核，历史摘录只作为下次核对线索。 [2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011) · [智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030)
 
-WorkBuddy 任务 474ad78c 的官方逐版数据回访：2025 款 10011 的高清全景影像依活力、自由、时尚、骑士顺序为无、标配、标配、标配。智驾版 10030 的全高清全景影像依自由、时尚、骑士顺序均为标配。按官网列价及 110,000 元裸车上限，两个自由版与智驾时尚符合；2025 时尚超 3,800 元，2025 活力虽在预算内但缺影像。实际订单价格与权益另核。 [2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011) · [智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030)
+项目历史摘录（2026-12-02，WorkBuddy 任务 474ad78c）：2025 款 10011 的高清全景影像依活力、自由、时尚、骑士顺序为无、标配、标配、标配。智驾版 10030 的全高清全景影像依自由、时尚、骑士顺序均为标配。按当时列价及 110,000 元裸车上限，当时符合价格和影像两项条件的是两个自由版与智驾时尚；2025 时尚超 3,800 元，2025 活力虽在预算内但当时表列无全景影像。每轮用新读到的具名版型配置确认是否满足硬条件；缺当前证据时仅做起价初筛，影像与能否订购均按该版核对。 [2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011) · [智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030)
 
 海豚智驾版权益证据：WorkBuddy 官方回访日志的购车权益对象明确绑定商品 10030（海洋网）。该批次适用开票窗口为 2026-12-01 至 2026-12-31 24:00 前；这项窗口只归于该商品，不套给 2025 款 10011。金融卡公开文本有最低 0 首付、最长 5 年贷款，缺完整当期适用版型、利率、费用及同享条款时，不把宣传列为确定报价或计算月供。每次答复需回访当期对象。 [智驾版官方订购](https://www.byd.com/cn/order-optional?goods_id=10030)
 
