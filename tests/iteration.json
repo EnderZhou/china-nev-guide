@@ -1,0 +1,191 @@
+{
+  "entries": {
+    "skill": "c9726485c8f7fb85b1fdc1cc93745b9c2fd7a7e58ba6e7585cc28920c9854a68",
+    "expert": "572682470a6bb9ec06655d6f41a54678a72be2ef8cead389d5facb8911847769"
+  },
+  "products": {
+    "10060": "第二代海鸥",
+    "164": "2027款元UP飞驰版",
+    "154": "宋Pro DM-i飞驰版"
+  },
+  "inputs": {
+    "arcfox-lease": "reference-v0.7.480",
+    "qq3-acc": "reference-v0.7.479",
+    "10060.model": "e9ef74304a70d35fc44c1c46f5e8c7ff0b615a4b7aaedba8a2962657be320144",
+    "10060.price": "f05ea1dc2434211bd70f3ec95d36c6c10aa986555c1b105f6ea73d87d4cecc06",
+    "10060.terms": "165acc46f2f4e60ba84a28093f1900fe3805ea25bb4fc35c758ef4084272c268",
+    "164.model": "fdae2b8fa6532300e048b711f1ef38794779668d84b7d006b6e849a08ee39342",
+    "164.price": "cf55fe0a5f3ed87c4395cc9d0dd52f5ee73ff02724e4f69a0533bf2a1f7b1ff5",
+    "164.terms": "41104c3d3743b35c1ce55a6128cddc03c9c9980bcd69c4f4b714264efaf54d96",
+    "154.model": "6695a32769d4cfeae1af04d4daaeb908d38ca6784f16f20fd04c55c5d5dc091e",
+    "154.price": "9a45ecf42951f29a55a6ca4557a8a1382abc63b25d5aa4b26cdbf9880ff66d89",
+    "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
+    "byd_reader": "9b7e008706d58e4f89ec43f1430ac2d172ca06ed9cb5ddcec5bbd1a32b8e59e1",
+    "payment_rules": "5c0be672bd293c182177e9f050be3c1da1a706a836c9ebdf3ccab4a201a6d175",
+    "selection_rules": "9c22f514830133f533cbb970286631b58940fabd2c09df3ec5cd71f874ea82e8",
+    "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
+    "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
+    "154.stock": "4f13f99c20497c55d58e9847e2e9382070a1b386302c9d5d5db402040b642659"
+  },
+  "valid_through": {
+    "10060.terms": "2026-12-31",
+    "164.terms": "2026-12-31",
+    "154.terms": "2026-12-31"
+  },
+  "cases": [
+    {
+      "id": "seagull",
+      "series": "86",
+      "question": "第二代海鸥，7万裸车能买哪款？我是12月第一次交2000元定金，当月开票明年1月提车，能拿盲订礼和延期交车的闪充补偿吗？",
+      "checks": [
+        "区分起价和实际成交，按活力版起价算余额",
+        "开票、盲订和交车分别判定，按本次官方原文核实"
+      ],
+      "depends": [
+        "10060.model",
+        "10060.price",
+        "10060.terms",
+        "byd_reader",
+        "payment_rules",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "seagull-finance",
+      "series": "86",
+      "question": "第二代海鸥的贷款最长五年，五年都不用付利息吗？我每个月实际还多少？",
+      "checks": [
+        "读同一商品的金融说明，区分期限和免息档",
+        "缺放款和还款表不承诺月供"
+      ],
+      "depends": [
+        "10060.model",
+        "10060.terms",
+        "byd_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "yuanup",
+      "series": "70",
+      "question": "元UP飞驰版没旧车，7万裸车够吗，可以零首付还免息吗？",
+      "checks": [
+        "按具名起价与预算对比，分开置换和金融资格",
+        "无同享依据不叠加"
+      ],
+      "depends": [
+        "164.model",
+        "164.price",
+        "164.terms",
+        "byd_reader",
+        "payment_rules",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "songpro",
+      "series": "74",
+      "question": "宋Pro DM-i飞驰版想带天神之眼B，13万够吗？这月下订下月才开票，能用这期优惠吗？",
+      "checks": [
+        "含选装整车起价与成交价分开",
+        "按月份核发票条件，不以订购日替代"
+      ],
+      "depends": [
+        "154.model",
+        "154.price",
+        "154.terms",
+        "byd_reader",
+        "payment_rules",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "arcfox",
+      "series": "936",
+      "question": "极狐贝塔T1租电开三年，每月5500公里，家庭版和畅行版哪档更省？",
+      "checks": [
+        "同款同周期比较租金和买断",
+        "超里程费未知时保留条件"
+      ],
+      "depends": [
+        "arcfox-lease",
+        "payment_rules",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "qq3",
+      "series": "1418",
+      "question": "奇瑞QQ3的420分享版和摩登版，9万裸车，想要自适应巡航，怎么选？",
+      "checks": [
+        "同年款配置表逐版核对，选装与标配区分",
+        "价格口径和选装净加价上限分开"
+      ],
+      "depends": [
+        "qq3-acc",
+        "selection_rules"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "20261212-seagull-skill",
+      "case": "seagull",
+      "entry": "skill",
+      "fingerprint": "eaeb9d5618a5f8cb26625c0076bc926b88d23e56e50f5a0cf185af7a5f4b0248",
+      "build": "0.7.481",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动调用独立技能。项目脚本本轮回访商品 10060。五版起价与实际订单分开，余 4100 元，盲订和交付均不合条件。"
+    },
+    {
+      "id": "20261212-seagull-expert",
+      "case": "seagull",
+      "entry": "expert",
+      "fingerprint": "a53a045eab9b6c3a73103f72d1343dbeb144e382febbd0d5c46fadd86d7914fb",
+      "build": "0.7.481",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从卡片召唤，先命中全局同名技能再读内嵌 0.7.481。内嵌脚本本轮回访商品 10060。五版起价与实际订单分开，余 4100 元，盲订和交付均不合条件。"
+    },
+    {
+      "id": "20261212-seagull-finance-skill",
+      "case": "seagull-finance",
+      "entry": "skill",
+      "fingerprint": "88310075afc80dcd3530b17f358ca99849f5590108feb28e8d7354b148ab13ad",
+      "build": "0.7.481",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。项目脚本本轮回访商品 10060。区分 18 期零息和最长五年，缺本单还款表不承诺实际月供。"
+    },
+    {
+      "id": "20261212-seagull-finance-expert",
+      "case": "seagull-finance",
+      "entry": "expert",
+      "fingerprint": "5d13a928face2c6638860341713c8b103e1216ca15edc6f56bc911768ee8930c",
+      "build": "0.7.481",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本本轮回访商品 10060。区分 18 期零息和最长五年，缺本单还款表不承诺实际月供。"
+    }
+  ],
+  "behavior_files": {
+    "skill": [
+      "source/china-nev-guide/SKILL.md",
+      "scripts/find_sources.py"
+    ],
+    "expert": [
+      "source/china-nev-guide/SKILL.md",
+      "scripts/find_sources.py",
+      "expert-body.md"
+    ]
+  },
+  "logic_files": {
+    "byd_reader": [
+      "scripts/byd_order.py"
+    ],
+    "payment_rules": [
+      "source/china-nev-guide/references/payment-rules.md"
+    ],
+    "selection_rules": [
+      "source/china-nev-guide/references/selection-rules.md"
+    ]
+  },
+  "source_reviewed": "2026-12-12"
+}

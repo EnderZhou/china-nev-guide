@@ -2,6 +2,7 @@
 import hashlib
 from io import BytesIO
 import json
+import os
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = "china-nev-guide"
 SOURCE = ROOT / "source" / SKILL
 VERSION = json.loads((ROOT / "expert-config.json").read_text(encoding="utf-8"))["version"]
+ARTIFACT_ROOT = Path(os.environ.get("NEV_CANDIDATE_ROOT", ROOT))
+RELEASE = ARTIFACT_ROOT / "packages" / ("v" + VERSION)
 
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -27,13 +30,12 @@ class PackageTests(unittest.TestCase):
         first_page = {"code": 1, "page": 1, "total": 2, "data": [row]}
         second = dict(row, rank=1, series_id=124)
         second_page = {"code": 1, "page": 2, "total": 2, "data": [second]}
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix, prefix in (
             ("-workbuddy-skill.zip", ""),
             ("-workbuddy.zip", f"skills/{SKILL}/"),
         ):
             with self.subTest(archive=suffix):
-                with ZipFile(release / (SKILL + suffix)) as archive:
+                with ZipFile(RELEASE / (SKILL + suffix)) as archive:
                     code = archive.read(prefix + "scripts/sales_rank.py")
                 namespace = {"__name__": "sales_rank"}
                 exec(compile(code, "sales_rank.py", "exec"), namespace)
@@ -70,13 +72,12 @@ class PackageTests(unittest.TestCase):
         }
         payload = {"props": {"pageProps": {"initData": data}}}
         html = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps(payload) + '</script>'
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix, prefix in (
             ("-workbuddy-skill.zip", ""),
             ("-workbuddy.zip", f"skills/{SKILL}/"),
         ):
             with self.subTest(archive=suffix):
-                with ZipFile(release / (SKILL + suffix)) as archive:
+                with ZipFile(RELEASE / (SKILL + suffix)) as archive:
                     code = archive.read(prefix + "scripts/avatr_config.py")
                 namespace = {"__name__": "avatr_config"}
                 exec(compile(code, "avatr_config.py", "exec"), namespace)
@@ -101,13 +102,12 @@ class PackageTests(unittest.TestCase):
                 ]}],
             },
         }
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix, prefix in (
             ("-workbuddy-skill.zip", ""),
             ("-workbuddy.zip", f"skills/{SKILL}/"),
         ):
             with self.subTest(archive=suffix):
-                with ZipFile(release / (SKILL + suffix)) as archive:
+                with ZipFile(RELEASE / (SKILL + suffix)) as archive:
                     code = archive.read(prefix + "scripts/aion_config.py")
                 namespace = {"__name__": "aion_config"}
                 exec(compile(code, "aion_config.py", "exec"), namespace)
@@ -119,18 +119,16 @@ class PackageTests(unittest.TestCase):
                     align(payload, "N60")
 
     def test_workbuddy_release_uses_cross_brand_display_names(self):
-        release = ROOT / "packages" / ("v" + VERSION)
-        with ZipFile(release / (SKILL + "-workbuddy.zip")) as archive:
+        with ZipFile(RELEASE / (SKILL + "-workbuddy.zip")) as archive:
             expert = json.loads(archive.read(".codebuddy-plugin/plugin.json"))
             self.assertEqual(expert["displayName"]["zh"], "中国新能源汽车导购专家")
             self.assertEqual(expert["profession"]["zh"], "中国新能源汽车导购专家")
-        with ZipFile(release / (SKILL + "-workbuddy-skill.zip")) as archive:
+        with ZipFile(RELEASE / (SKILL + "-workbuddy-skill.zip")) as archive:
             entry = archive.read("SKILL.md").decode("utf-8")
             front_matter = entry.split("---", 2)[1]
             self.assertRegex(front_matter, r"(?m)^display_name:\s*[\"']?中国新能源汽车导购专家[\"']?\s*$")
 
     def test_workbuddy_archives_screen_trims_with_current_evidence(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         entry = "scripts/screen_verified_trims.py"
         evidence = {"kind": "current_official_body", "url": "https://example.com", "excerpt": "fixture"}
         payload = {
@@ -174,7 +172,7 @@ class PackageTests(unittest.TestCase):
             ("-workbuddy.zip", f"skills/{SKILL}/"),
         ):
             with self.subTest(archive=suffix), TemporaryDirectory() as directory:
-                with ZipFile(release / (SKILL + suffix)) as archive:
+                with ZipFile(RELEASE / (SKILL + suffix)) as archive:
                     script = archive.extract(prefix + entry, directory)
                 input_path = Path(directory) / "input.json"
                 input_path.write_text(json.dumps(payload), encoding="utf-8")
@@ -192,7 +190,6 @@ class PackageTests(unittest.TestCase):
                 self.assertNotIn("budget_remaining", output["excluded"][-1])
 
     def test_workbuddy_archives_include_required_options_in_budget(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         evidence = {"kind": "current_official_body", "url": "https://example.com"}
         option = dict(evidence, value=1500, excerpt="组合选装价1500元")
         trims = [
@@ -216,7 +213,7 @@ class PackageTests(unittest.TestCase):
             ("-workbuddy.zip", f"skills/{SKILL}/"),
         ):
             with self.subTest(archive=suffix), TemporaryDirectory() as directory:
-                with ZipFile(release / (SKILL + suffix)) as archive:
+                with ZipFile(RELEASE / (SKILL + suffix)) as archive:
                     script = archive.extract(prefix + "scripts/screen_verified_trims.py", directory)
                 input_path = Path(directory) / "input.json"
                 input_path.write_text(
@@ -264,14 +261,36 @@ class PackageTests(unittest.TestCase):
                 check_reference_links(dict(target, **{"SKILL.md": f"[报价]({link})".encode("utf-8")}))
 
 
+    def test_both_workbuddy_entries_match_the_standard_skill(self):
+        with ZipFile(RELEASE / f"{SKILL}.zip") as standard, \
+                ZipFile(RELEASE / f"{SKILL}-workbuddy-skill.zip") as standalone, \
+                ZipFile(RELEASE / f"{SKILL}-workbuddy.zip") as expert:
+            plugin = json.loads(expert.read(".codebuddy-plugin/plugin.json"))
+            self.assertEqual(plugin["skills"], [f"./skills/{SKILL}"])
+            prefix = f"skills/{SKILL}/"
+            self.assertCountEqual(standard.namelist(), standalone.namelist())
+            self.assertCountEqual(standard.namelist(), [
+                name[len(prefix):] for name in expert.namelist() if name.startswith(prefix)
+            ])
+            self.assertEqual(expert.read(plugin["avatar"]), standard.read("avatar.png"))
+            market = json.loads((ROOT / "workbuddy-market.json").read_text(encoding="utf-8"))
+            for name in standard.namelist():
+                with self.subTest(name=name):
+                    expected = standard.read(name)
+                    self.assertEqual(expert.read(prefix + name), expected)
+                    if name == "SKILL.md":
+                        header, body = expected.split(b"\n---\n", 1)
+                        fields = [f"{k}: {json.dumps(v, ensure_ascii=False)}".encode() for k, v in market.items()]
+                        expected = b"\n".join([header, *fields, b"---", body])
+                    self.assertEqual(standalone.read(name), expected)
+
     def test_release_checksums_and_complete_reference_payload(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         archives = {
             SKILL + ".zip": "",
             SKILL + "-workbuddy-skill.zip": "",
             SKILL + "-workbuddy.zip": f"skills/{SKILL}/",
         }
-        checksum_rows = (ROOT / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+        checksum_rows = (ARTIFACT_ROOT / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
         references = {
             path.relative_to(SOURCE).as_posix(): path.read_bytes()
             for path in (SOURCE / "references").iterdir()
@@ -280,11 +299,13 @@ class PackageTests(unittest.TestCase):
         self.assertTrue(references)
         for name, prefix in archives.items():
             with self.subTest(package=name):
-                path = release / name
-                key = path.relative_to(ROOT).as_posix()
+                path = RELEASE / name
+                key = path.relative_to(ARTIFACT_ROOT).as_posix()
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()
                 rows = [row for row in checksum_rows if row.endswith("  " + key)]
                 self.assertEqual(rows, [f"{digest}  {key}"])
+                report = json.loads(path.with_suffix(".zip.report.json").read_text(encoding="utf-8"))
+                self.assertEqual((report["version"], report["zip"], report["sha256"]), (VERSION, name, digest))
                 with ZipFile(path) as archive:
                     bundled = [
                         member[len(prefix):] for member in archive.namelist()
@@ -295,11 +316,10 @@ class PackageTests(unittest.TestCase):
                         self.assertEqual(archive.read(prefix + relative), expected, relative)
 
     def test_packaged_buying_tools_run_from_extracted_archives(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 extracted = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(extracted)
                 skill = extracted / "skills" / SKILL if suffix == "-workbuddy" else extracted
                 result = subprocess.run(
@@ -400,11 +420,10 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("复利年化：4.20%", timing.stdout)
 
     def test_packaged_catalog_keeps_current_and_historical_lafa5_separate(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 root = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(root)
                 script = next(root.rglob("catalog_budget.py"))
                 for options, count, lafa_count, pending in (
@@ -424,11 +443,10 @@ class PackageTests(unittest.TestCase):
                         self.assertEqual(sum("订购待核" in line for line in rows), pending)
 
     def test_lafa5_published_landing_table_matches_packaged_calculator(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 root = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(root)
                 skill = root / "skills" / SKILL if suffix == "-workbuddy" else root
                 evidence = (skill / "references/order-lafa5.md").read_text(encoding="utf-8")
@@ -461,7 +479,6 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("落地约 128,197.35 元，超 3,197.35 元", landing)
 
     def test_packaged_trade_in_quote_keeps_gross_and_conditional_net_separate(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         trade_income = [
             {"bucket": "pending_trade_in", "amount": 20000},
             {"bucket": "pending_rebate", "amount": 8000},
@@ -479,7 +496,7 @@ class PackageTests(unittest.TestCase):
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 extracted = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(extracted)
                 skill = extracted / "skills" / SKILL if suffix == "-workbuddy" else extracted
                 fixture = extracted / "trade-in-test.json"
@@ -509,11 +526,10 @@ class PackageTests(unittest.TestCase):
                 {"bucket": "future", "amount": 2000, "count": 20},
             ], "unquoted": []},
         }
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 root = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(root)
                 script = next(root.rglob("quote_compare.py"))
                 quote = root / "quote.json"
@@ -544,11 +560,10 @@ class PackageTests(unittest.TestCase):
                 {"bucket": "future", "amount": 3333.41},
             ], "unquoted": []},
         }
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 root = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(root)
                 script = next(root.rglob("quote_compare.py"))
                 quote = root / "quote.json"
@@ -565,11 +580,10 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("分期减现金（已知） ￥1,200.00", credit)
 
     def test_packaged_lafa5_zero_interest_and_unquoted_option(self):
-        release = ROOT / "packages" / ("v" + VERSION)
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
             with self.subTest(format=suffix), TemporaryDirectory() as directory:
                 root = Path(directory)
-                with ZipFile(release / f"{SKILL}{suffix}.zip") as archive:
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
                     archive.extractall(root)
                 skill = root / "skills" / SKILL if suffix == "-workbuddy" else root
                 quote = root / "lafa5-640-pro.json"
@@ -706,7 +720,7 @@ class PackageTests(unittest.TestCase):
         }
         for name in names:
             with self.subTest(package=name), ZipFile(
-                ROOT / "packages" / ("v" + VERSION) / (name + ".zip")
+                RELEASE / (name + ".zip")
             ) as archive:
                 self.assertIsNone(archive.testzip())
                 members = set(archive.namelist())

@@ -1,0 +1,119 @@
+"""Offline regression for independent BYD order fields and fresh evidence."""
+
+from contextlib import redirect_stdout
+from datetime import datetime
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import byd_order
+
+
+class OrderTests(unittest.TestCase):
+    def setUp(self):
+        self.item = {"id": "42", "name": "示例二代", "carRights": {
+            "goodsId": "42", "title": "权益", "content": ["审批条件"],
+            "cards": [{"title": "购车礼", "content": ["适用条款"]}]}}
+        self.row = {"goodId": "42", "attrId": "12", "type": "车型", "name": "舒享",
+                    "price": 61000.0, "priceRemark": "61,000起", "priceRemarkView": "61,000",
+                    "no_stock": 0}
+        self.details = {"code": 0, "isSuccess": True, "data": {"goodsinfoList": {"items": [self.item]}}}
+        self.listing = {"code": 0, "isSuccess": True, "data": [self.row]}
+        mock = patch.object(byd_order, "urlopen", side_effect=self.respond)
+        self.request = mock.start()
+        self.addCleanup(mock.stop)
+
+    def respond(self, request, timeout):
+        url = request.full_url
+        value = self.details if "getGoodsInfoById" in url else self.listing
+        if isinstance(value, Exception):
+            raise value
+        response = BytesIO(value if isinstance(value, bytes) else json.dumps(value).encode())
+        response.geturl = lambda: url
+        return response
+
+    def check(self):
+        return byd_order.check_order(42, "示例二代")
+
+    def assert_unknown(self, field):
+        self.assertEqual(field["status"], "unverified")
+        self.assertNotIn("value", field)
+        self.assertNotIn("sha256", field)
+
+    def test_each_call_reads_each_feed_once_and_keeps_both_price_labels(self):
+        result = self.check()
+        self.assertEqual(self.request.call_count, 2)
+        for field in result.values():
+            self.assertEqual(field["status"], "ok")
+            self.assertTrue(field["source"].endswith("?goodsId=42"))
+            self.assertIsNotNone(datetime.fromisoformat(field["checked_at"]).tzinfo)
+            self.assertRegex(field["sha256"], r"^[0-9a-f]{64}$")
+        self.assertTrue(result["price"]["value"][0]["starting_price"])
+        self.assertEqual(result["price"]["value"][0]["priceRemarkView"], "61,000")
+        self.assertEqual(result["stock"]["value"], [{"attrId": "12", "name": "舒享", "no_stock": 0}])
+        self.assertEqual(result["terms"]["value"]["cards"][0]["content"], ["适用条款"])
+        self.listing = TimeoutError()
+        self.assert_unknown(self.check()["price"])
+        self.assertEqual(self.request.call_count, 4)
+
+    def test_only_meaningful_field_changes_update_its_fingerprint(self):
+        self.listing["data"].append(dict(self.row, attrId="11", name="基础"))
+        before = self.check()
+        self.listing["data"].reverse()
+        self.listing["timestamp"] = 12345
+        self.row["no_stock"] = 1
+        self.item["carRights"]["content"] = ["条件变化"]
+        after = self.check()
+        changed = {name for name in before if before[name]["sha256"] != after[name]["sha256"]}
+        self.assertEqual(changed, {"terms", "stock"})
+
+    def test_no_model_match_no_publication_even_with_valid_price_feed(self):
+        for data in (TimeoutError(), b"<html/>", dict(self.details, isSuccess=False),
+                     dict(self.details, data={"goodsinfoList": {"items": []}}),
+                     dict(self.details, data={"goodsinfoList": {"items": [dict(self.item, id=43)]}}),
+                     dict(self.details, data={"goodsinfoList": {"items": [dict(self.item, name="示例")]}})):
+            self.details = data
+            for field in self.check().values():
+                self.assert_unknown(field)
+
+    def test_bad_listing_cannot_erase_verified_terms(self):
+        for data in (TimeoutError(), b"", dict(self.listing, data=[]),
+                     dict(self.listing, data=[dict(self.row, goodId="43")]),
+                     dict(self.listing, data=[self.row, self.row])):
+            self.listing = data
+            result = self.check()
+            self.assert_unknown(result["price"])
+            self.assert_unknown(result["stock"])
+            self.assertEqual(result["terms"]["value"]["content"], ["审批条件"])
+
+    def test_fields_cannot_validate_one_another(self):
+        self.row["price"] = 100
+        self.item["carRights"]["goodsId"] = "43"
+        result = self.check()
+        self.assert_unknown(result["terms"])
+        self.assert_unknown(result["price"])
+        self.assertEqual(result["stock"]["status"], "ok")
+        self.row.update(price=61000, no_stock=None)
+        self.item["carRights"].update(goodsId="42", content=[" "])
+        result = self.check()
+        self.assert_unknown(result["terms"])
+        self.assert_unknown(result["stock"])
+        self.assertEqual(result["price"]["value"][0]["yuan"], 61000)
+
+    def test_cli_returns_json_on_partial_failure(self):
+        with patch.object(sys, "argv", ["byd_order.py", "42", "示例二代"]):
+            with redirect_stdout(StringIO()):
+                self.assertEqual(byd_order.main(), 0)
+            self.listing = TimeoutError()
+            with redirect_stdout(StringIO()) as output:
+                self.assertEqual(byd_order.main(), 1)
+            self.assert_unknown(json.loads(output.getvalue())["price"])
+
+    def test_invalid_id_never_requested(self):
+        with self.assertRaises(ValueError):
+            byd_order.check_order("42&goodsId=77", "示例二代")
+        self.request.assert_not_called()
