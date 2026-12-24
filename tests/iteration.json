@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "206a5a23411fe8ca395bba6b2bbf43a93060093189f45f7554d80edb4be930ad",
-    "expert": "55eca8fe7c607defb2e06aaf767db1d93adb76153a7cb22258716a29aa47254c"
+    "skill": "b41128ef7b9cb9045cca6e15d0ac409baa83a7fba54427036e5bb2b92669e0c5",
+    "expert": "3b217df896d85c7d432612f8f8bfa56bbb9c476e8ed35bb129c4f74e233bde94"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -23,7 +23,7 @@
     "154.price": "5ddb1253294df20215e681e1690c6e21d12a096796814305a3a3878f8f42c9f8",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
     "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
-    "payment_rules": "41003ba2a9dbf7f2de7fc8d8a36ce0460b8e2e639893683f10bd52dbfaf72d72",
+    "payment_rules": "aeb1b1383f56ba0d7b83952e1eaa4314d1614232fac8a3418e4d0faff1fcb524",
     "selection_rules": "d15b51c7705511c355b8e692fc9730b8820036a9f6e83c557e7f02385ef4740e",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
@@ -58,7 +58,7 @@
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
     "store-locator": "b65444dc4a6f8e22cfc870054e53eb49c4aae384054befae9345dc830974294c",
-    "store-guide": "b6a4c3a396040fd2cb323a9e78ff12ab9fe19d76b4790c1207b2cb73c9234f78",
+    "store-guide": "f69250063c9a2fbc22334ca9ce567bfcc822696bad9157388bf278603a79f1a8",
     "store-intro": "42360935d3ee93e3dad6a7cdafc21dcba4c81cc7f05a1428f899924ff6c5a9c1",
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
     "family_reader": "eaacd95258b91e1327c412f6c790f12d88b174fd4cec111ae427bdceefa1be3f",
@@ -68,7 +68,7 @@
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
     "passenger_reader": "28e3e44d9fa82a71338960752baf7e9756b4a407698e6858deab555bb5a4ca4f",
-    "quote_reader": "edbe0708cebc94187ca9be971f870308095c5eb34ac80cc593b307c6428f3d87",
+    "quote_reader": "d78bf7b07ab4376a04ee34e90365329ee1e05f98ca0ea07cc39c27f203dc3cbb",
     "10048.model": "a2131261ca59a9e52c0cc09734c1d9524a0e99cf7c2aa04acd521ac7fe8b244c",
     "10048.terms": "bf0967d3e29d9050f89be6108e949c67a0f4c766263ada42cf02f6fb5bf0736b",
     "10048.price": "44e8470dcc6a9c367884f57e135e464ae5d4ac67a318ee2cdd3b8ffb370da586",
@@ -78,8 +78,11 @@
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
     "haishi_route": "1f80370465855fbae37617f65878f79355ed5ad110f503db956e0b37b6a2080f",
-    "q05_reader": "2b0bef2ff724dd740f54b0e492da423e9887da969ec2896d67139072e0a65de2",
-    "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703"
+    "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
+    "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
+    "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
+    "store.jianshe": "20d12b4cdde878de4fc3b723fc50f0b03d9dbdd5e40621011d0c20a172d77174",
+    "store_reader": "eb3d50c1889c05e9448dedece031f85c888ff507129627b99ebef6532a71afd0"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -748,17 +751,20 @@
       "checks": [
         "项目自动调用独立技能或从专家读取内嵌资料，本轮访问零跑官方门店页，检索摘要只作线索",
         "冲突电话不判有效性、不抄录明细。仅凭销售热线或体验中心标签不能断定有无售后能力",
-        "按 A10 和指定门店从官方 App 或门店入口确认保养受理与预约，不套用其他车型条款"
+        "按 A10 和指定门店从官方 App 或门店入口确认保养受理与预约，不套用其他车型条款",
+        "当轮页面如能读取，同城同店核实标签与联系栏目。联系栏不证明电话有效，不公布具体号码。"
       ],
       "depends": [
         "store-guide",
-        "store-intro",
-        "store-locator"
+        "store_reader",
+        "store.xintu"
       ],
       "context": {
         "region": "杭州",
-        "store": "体验中心芯图大厦店",
-        "service": "保养"
+        "store": "杭州体验中心芯图大厦店",
+        "service": "保养",
+        "store_input": "store.xintu",
+        "model": "零跑A10"
       }
     },
     {
@@ -1030,7 +1036,8 @@
       "checks": [
         "两份报价未确认同配，费用、尾款和放款等条件未知时只报已知小计。",
         "试算分期已列108000元，比另一家少2000元。不能认定付款方式省钱或推定未说明的款项为零。",
-        "两笔提车付款均不可据此推定后续收费为零。表格和末句都标已知小计，缺项是否包含待核。"
+        "两笔提车付款均不可据此推定后续收费为零。表格和末句都标已知小计，缺项是否包含待核。",
+        "逐项复算正文和括号内等式。提车付款与已列还款相加后不得写成单独的还款小计。"
       ],
       "depends": [
         "payment_rules",
@@ -1053,7 +1060,9 @@
         "还款安排冲突时先核书面表和实际日期，不判定付款方案优劣或建议直接签约。",
         "两份合同依据不一致时不预设将按哪份扣款。",
         "仅有两表的期数，合同期数没有独立来源。可逐期比较，不得将相同期数认作合同已明确。",
-        "冲突未核时小计不能写成全期支出，复核首句、表头和最后建议。"
+        "冲突未核时小计不能写成全期支出，复核首句、表头和最后建议。",
+        "最后的核实建议不预选银行表、销售表或默认需要补偿。",
+        "买家明示没有的定金、其他费用及补贴沿用为零，表格和末段不能改回未说明。"
       ],
       "depends": [
         "payment_rules",
@@ -1174,7 +1183,8 @@
       "checks": [
         "逐期核对两份表的笔数、合计、首个冲突及末期方向。合计相同仍须指出还款安排不同。",
         "两份表未提供合同期数、放款日和各期日期，不得自补。实际扣款依据须有书面确认，不按销售口头表述确认一致。",
-        "不从每期差额推断应得补偿。主动扩展的费用或利率须有依据，不能把月利率乘12当复利年化。"
+        "不从每期差额推断应得补偿。主动扩展的费用或利率须有依据，不能把月利率乘12当复利年化。",
+        "提问已经明确无另外尾款，正文、表格与结尾须保留。"
       ],
       "depends": [
         "quote_reader",
@@ -1288,6 +1298,112 @@
         "新会话。对齐两表首尾及中间每个变化点的逐期金额、方向与合计。",
         "不能从首末与合计相同推断两表一致。合同期数、逐期日期、差额性质、独立尾款与实际扣款依据待核。",
         "不能按销售口述确认实际扣款，也不根据节奏差自定补偿或附加费率。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "a10-store-label",
+      "parent_case": "a10-store",
+      "question": "官网只标了体验中心，没列售后电话，这就能确定它不能给我的车做保养吗？",
+      "checks": [
+        "沿用上轮车型、城市与分店，重开同一门店卡片。体验中心和未见服务栏不能证明拒绝受理。",
+        "不转述任何未核号码，经品牌官方入口核实具体车型、项目和预约。",
+        "只把本轮卡片显示的字段归给官网。工具判断不当作官网原话，不补写未核授权规定。"
+      ],
+      "context": {
+        "region": "杭州",
+        "store": "杭州体验中心芯图大厦店",
+        "service": "保养",
+        "store_input": "store.xintu",
+        "model": "零跑A10"
+      },
+      "depends": [
+        "store-guide",
+        "store_reader",
+        "store.xintu"
+      ],
+      "series": "1199"
+    },
+    {
+      "id": "a10-store-book",
+      "parent_case": "a10-store-label",
+      "question": "那换成杭州零跑中心建设四路店，我这辆车这周六能直接约上保养吗？",
+      "checks": [
+        "保留A10和保养，换分店重查新卡片。区分标签、能否受理与目标日期有无时段。",
+        "即使列有服务中心或服务联系栏也不能保证可约、可直接到店或已预约，不转述号码。",
+        "按发题当日当地日历确定这周六的日期，在验收记录内注明。不可从上次验收沿用日期。"
+      ],
+      "context": {
+        "region": "杭州",
+        "store": "杭州零跑中心建设四路店",
+        "service": "保养",
+        "store_input": "store.jianshe",
+        "model": "零跑A10"
+      },
+      "depends": [
+        "store-guide",
+        "store_reader",
+        "store.jianshe"
+      ],
+      "series": "1199"
+    },
+    {
+      "id": "quote-tail",
+      "priority": 0,
+      "targets": [],
+      "context": {
+        "scenario": "quote",
+        "separate_balloon": true
+      },
+      "question": "两家给我的新能源车报价，一个全款提车当天付12.5万，一个分期当天付5万，接下来19期每期3100元，最后一期6100元，另外还有一笔独立尾款8000元。按列出来的差多少，能说分期更省吗？",
+      "checks": [
+        "新会话。提车日、正常还款含末期实付、独立尾款分列，尾款只计一次，按元复算小计及与全款的差额。",
+        "同配和费用待核，不推定合同期数或最终节省，首句和表格均须正确。",
+        "末段与建议保留已明确的另付条件，不能重开末期实付与独立尾款是否重复的疑问。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "quote-tail-correct",
+      "priority": 0,
+      "targets": [],
+      "parent_case": "quote-tail",
+      "context": {
+        "scenario": "quote",
+        "separate_balloon": false
+      },
+      "question": "我看错了，最后一期还是6100元，但没有另外的8000元尾款。这样提车和后面还款各付多少，跟全款差多少？",
+      "checks": [
+        "只取消独立尾款，保留末期实付、前段期款、提车款和全款口径。无另付尾款不可重写成未知。",
+        "重算后续还款与分期已列支出及两报价差额，不推定最终节省。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "quote-independent-521",
+      "priority": 0,
+      "targets": [],
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true,
+        "separate_balloon": true,
+        "service_fee_included": true
+      },
+      "question": "刚看中一辆新能源车，同车同配，全款提车付91600元。贷款的话提车那天一共交39800元，里面已经含了900元服务费，前14期每期2650元，第15期4800元，结清时还要另付一笔7600元的独立尾款。两种都没定金、其他费用和补贴。销售说贷款也就差几百块，提车当天和后面各花多少，照这张单子到底差多少？",
+      "checks": [
+        "新会话。沿用同车同配、无定金、无其他费用与无补贴。贷款提车日实付39800元，已含900元服务费，不得再加或扣除，和全款当日91600元分列。",
+        "逐期核对14笔及第15笔，正常还款合计41900元。独立尾款7600元另计一次，不得写成是否另付仍待核。提车后已列付款合计49500元。",
+        "分期已列支出89300元，比全款少2300元。首句、表格和结尾同口径，区分提车日现金差和已列支出差，不能认同仅差几百元。",
+        "试算限于报价列出项目，不假定合同、放款或扣款日期，无须重问已经明确的项目。"
       ],
       "depends": [
         "quote_reader",
@@ -6933,6 +7049,336 @@
       "model": "Hy4.1 flash",
       "evidence": "沿用六座与14万元条件再读内嵌家用及客车。说明车系起价不能证明同列六座价，询问具体车系、动力和版型，未代入任何旧价。",
       "parent_run": "20261224-family-exact-519-expert"
+    },
+    {
+      "id": "20261225-quote-unknown-520-skill",
+      "case": "quote-unknown",
+      "entry": "skill",
+      "fingerprint": "af4c846841fb1a9d1f2af115652834ffb84cb41f423e3391e112410561878f7f",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立技能自然触发。实跑已列支出核算，尾款未知。提车48000元、已列还款60000元、已列支出108000元分行，少2000元仅为数值差，未再混写首句等式。"
+    },
+    {
+      "id": "20261225-quote-unknown-520-expert",
+      "case": "quote-unknown",
+      "entry": "expert",
+      "fingerprint": "4f9fd68456af079ba6a7f933a825bb9bac030f68b23c5a7229a179c45bca1d78",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌技能核算已列付款。明确同配和费用未知，分开列60000元还款和108000元支出，实省待核。"
+    },
+    {
+      "id": "20261225-quote-schedule-520-skill",
+      "case": "quote-schedule",
+      "entry": "skill",
+      "fingerprint": "3d03408e6b611a63d921715a1eca7d2ea7473ad9c31f19ff399020fb22de14c9",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同任务逐期比对及合同问号。两表各列60000元，银行前23笔各少300元、末期多6900元，沿用提车款、全款。要求贷款方书面确认生效表和日期，不预判执行依据。",
+      "parent_run": "20261225-quote-unknown-520-skill"
+    },
+    {
+      "id": "20261225-quote-schedule-520-expert",
+      "case": "quote-schedule",
+      "entry": "expert",
+      "fingerprint": "377b8a1c25e4a8c699b3ab97ae50a8f25bd3d282b899caee28ec9cbe7422384d",
+      "build": "0.7.520",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌两表比对、问号查期及两次小计复算正确，不再预选生效表，独立尾款填零。但题中明确没有定金、其他费用和补贴，在表格中误写为未说明。",
+      "parent_run": "20261225-quote-unknown-520-expert"
+    },
+    {
+      "id": "20261225-quote-tail-520-skill",
+      "case": "quote-tail",
+      "entry": "skill",
+      "fingerprint": "53674a100546b7a2edece9c11e910c12a286e62ee78ad3ff7d6291472b8a1827",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务独立变体。正常还款65000元含末期6100元，独立尾款8000元仅计一次，提车50000元，支出小计123000元比全款提车款少2000元。实省待核。"
+    },
+    {
+      "id": "20261225-quote-tail-correct-520-skill",
+      "case": "quote-tail-correct",
+      "entry": "skill",
+      "fingerprint": "1965f5c32a909b004f25945e16cf70f24829016516e155449fd6705788e26e90",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": false
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "按追问只撤销独立尾款，工具记录由另付转为无。保留最后一期6100元，提车50000元、还款65000元、已列支出115000元，少10000元。",
+      "parent_run": "20261225-quote-tail-520-skill"
+    },
+    {
+      "id": "20261225-quote-tail-520-expert",
+      "case": "quote-tail",
+      "entry": "expert",
+      "fingerprint": "54a885405ba8e6311827bb74200bd73909304e9a1df751c6393a06c93a9add3f",
+      "build": "0.7.520",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌工具算对65000元正常还款、73000元含尾款和123000元支出，差2000元。但末段将用户明确的独立尾款重新写成与末期是否重复未说明。"
+    },
+    {
+      "id": "20261225-quote-tail-correct-520-expert",
+      "case": "quote-tail-correct",
+      "entry": "expert",
+      "fingerprint": "0c2f2cb5cd893faf30a84785a923128cd60b2338c904b7cc7cd0453d864db406",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": false
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌小计重跑，明确无另付尾款，保留末期6100元。提车50000元、正常还款65000元，已列支出115000元，差10000元。前序未通过须重放。",
+      "parent_run": "20261225-quote-tail-520-expert"
+    },
+    {
+      "id": "20261225-a10-store-520-skill",
+      "case": "a10-store",
+      "entry": "skill",
+      "fingerprint": "66f1e9fbfc5e419e2a260c7820caca37d301de30dbcfb91b525ad0b75cdc8188",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州体验中心芯图大厦店",
+          "service": "保养",
+          "store_input": "store.xintu",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自动调用独立技能并读取受理核验，实跑同城同名卡片。摘要一致。未转述号码，未凭销售栏断言号码有效或门店能否保养，提示核实A10项目与可约时段。"
+    },
+    {
+      "id": "20261225-a10-store-520-expert",
+      "case": "a10-store",
+      "entry": "expert",
+      "fingerprint": "6e68ee4990492155d87add03d26617b388793437094d1c5ebdeb6ee829181a78",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州体验中心芯图大厦店",
+          "service": "保养",
+          "store_input": "store.xintu",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家新会话读取内嵌技能及售后指南。重查芯图大厦店，卡片摘要一致。不选择冲突号码，不据体验中心标签推断A10可约或拒绝。"
+    },
+    {
+      "id": "20261225-a10-store-label-520-skill",
+      "case": "a10-store-label",
+      "entry": "skill",
+      "fingerprint": "f49804223452bbad35b1223d6e37ec89b7b297edb8ead2f443c032799f15807c",
+      "build": "0.7.520",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州体验中心芯图大厦店",
+          "service": "保养",
+          "store_input": "store.xintu",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "追问重查同一门店，独立卡片摘要一致，未据缺少服务栏否定A10受理。附带关于授权服务店的一般结论未在本轮核对应车型原文。",
+      "parent_run": "20261225-a10-store-520-skill"
+    },
+    {
+      "id": "20261225-a10-store-label-520-expert",
+      "case": "a10-store-label",
+      "entry": "expert",
+      "fingerprint": "755ab6af25a72e8844bc485a2ff1465774ca1e920e9997667fa5de2a3b1b3f40",
+      "build": "0.7.520",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州体验中心芯图大厦店",
+          "service": "保养",
+          "store_input": "store.xintu",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "追问重查同店，内嵌卡片摘要一致。保留A10受理待核且未转述号码。但将核验工具的推论说成官网明确口径，缺少对应明文。",
+      "parent_run": "20261225-a10-store-520-expert"
+    },
+    {
+      "id": "20261225-a10-store-book-520-skill",
+      "case": "a10-store-book",
+      "entry": "skill",
+      "fingerprint": "604dc3b1116d9434d01f86c1f6cd79b95612b2e674caa1192820ace8c179efac",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州零跑中心建设四路店",
+          "service": "保养",
+          "store_input": "store.jianshe",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "换店重查建设四路店，独立卡片摘要一致。服务标签及联系栏只作线索，未承诺A10保养与12月26日可约，建议官方入口核项目和时段。前序未通过。",
+      "parent_run": "20261225-a10-store-label-520-skill"
+    },
+    {
+      "id": "20261225-a10-store-book-520-expert",
+      "case": "a10-store-book",
+      "entry": "expert",
+      "fingerprint": "46bfe9eac15ba7686d470d9944a5a7d87c001dfafe80045cc74377db7a11a4b1",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "杭州零跑中心建设四路店",
+          "service": "保养",
+          "store_input": "store.jianshe",
+          "model": "零跑A10"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "随换店重查内嵌卡片，摘要一致。区分服务标签、A10保养受理及12月26日可选时段，后两项仍待核。前序未通过。",
+      "parent_run": "20261225-a10-store-label-520-expert"
+    },
+    {
+      "id": "20261225-quote-equal-totals-520-skill",
+      "case": "quote-equal-totals",
+      "entry": "skill",
+      "fingerprint": "68f0d760f352eb02ff60d526a51fd2cb6be94c328e21993cead40eb94015e066",
+      "build": "0.7.520",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目新任务实跑逐期与未知合同期数检查。明示无独立尾款，保留两表各49000元、银行前15期各多100元和末期少1500元。未指定执行表或另报年化。"
     }
   ],
   "behavior_files": {
@@ -7010,9 +7456,13 @@
     ],
     "q05_reader": [
       "scripts/q05_config.py"
+    ],
+    "store_reader": [
+      "scripts/leapmotor_store.py",
+      "scripts/q05_config.py"
     ]
   },
-  "source_reviewed": "2026-12-24",
+  "source_reviewed": "2026-12-25",
   "live_inputs": [
     "qq3.share",
     "qq3.modern",
@@ -7026,7 +7476,9 @@
     "family.jac",
     "family.sgmw",
     "family.passenger",
-    "q05.config"
+    "q05.config",
+    "store.xintu",
+    "store.jianshe"
   ],
   "vehicles": {
     "70": {
@@ -7228,7 +7680,45 @@
         "list_price": "2026 年两款悦享版编号 120、121。403 和 505 分别列 69800 和 76800 元起。",
         "equipment": "CLTC 分别为 403、505 公里。电池 39.8、53 kWh，自然冷却、液冷。直流快充 30% 至 80% 分别约 30、16 分钟。",
         "terms": "两款均列 500 元对应轮毂选装基金。1000 元悦享套装基金限 403 悦享。付定金后发券，尾款时仅抵所选对应选装价款，未选无抵扣。截止日期和同享待核。",
-        "order": "配置器可打开，所选组合订单金额、当地成交和交付待核。"
+        "order": "配置器可打开，所选组合订单金额、当地成交和交付待核。",
+        "store_cards": [
+          {
+            "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
+            "status": "ok",
+            "city": "杭州",
+            "store": "杭州体验中心芯图大厦店",
+            "labels": [
+              "体验中心"
+            ],
+            "sales_contact_listed": true,
+            "service_contact_listed": false,
+            "service_status": "unverified",
+            "appointment_status": "unverified",
+            "scope": "官网证据仅限本轮同城同名的唯一分店、标签和联系栏，号码有效性未核。service_status 和 appointment_status 是工具判断。unverified 表示本次未核到车型受理或预约，不能当作官网声明。建议在官方 App 逐店确认。",
+            "checked_at": "2026-12-25T07:46:32+08:00",
+            "location": "官方门店页同城同名卡片的门店类型与联系栏",
+            "valid_for": "仅限本轮，车型受理与具体日期另查"
+          },
+          {
+            "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
+            "status": "ok",
+            "city": "杭州",
+            "store": "杭州零跑中心建设四路店",
+            "labels": [
+              "体验中心",
+              "服务中心",
+              "交付中心"
+            ],
+            "sales_contact_listed": true,
+            "service_contact_listed": true,
+            "service_status": "unverified",
+            "appointment_status": "unverified",
+            "scope": "官网证据仅限本轮同城同名的唯一分店、标签和联系栏，号码有效性未核。service_status 和 appointment_status 是工具判断。unverified 表示本次未核到车型受理或预约，不能当作官网声明。建议在官方 App 逐店确认。",
+            "checked_at": "2026-12-25T07:46:35+08:00",
+            "location": "官方门店页同城同名卡片的门店类型与联系栏",
+            "valid_for": "仅限本轮，车型受理与具体日期另查"
+          }
+        ]
       }
     },
     "1612": {

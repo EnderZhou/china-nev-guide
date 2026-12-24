@@ -50,10 +50,16 @@ def locate(root, query, topic=None, limit=6):
     if topic == "售后":
         # The service rules also apply when the store name is missing locally.
         name = "ownership-and-order.md"
-        for n, raw in enumerate((root / name).read_text(encoding="utf-8").splitlines(), 1):
+        lines = (root / name).read_text(encoding="utf-8").splitlines()
+        for n, raw in enumerate(lines, 1):
             if raw.startswith("### 电话冲突或询问能否保养"):
+                intro = next((v for v in lines[n:] if v.strip()), "")
+                # A brand-specific locator must not be used for another maker.
+                if "零跑" in key or "leapmotor" in key:
+                    intro = next((v for v in lines[n:] if "leapmotor_store.py" in v), intro)
+                links = list(dict.fromkeys(URL.findall(intro)))
                 hits.insert(0, (30, dict(file="references/" + name, line=n, heading=raw.lstrip("# "),
-                                        preview=raw.lstrip("# "), links=[], link_count=0)))
+                                        preview=URL.sub("", intro)[:120], links=links, link_count=len(links))))
                 break
     hits.sort(key=lambda item: -item[0])
     return {"scope": "仅供定位。逐个核对同名、年款、动力和版型，本次仍须访问车企官网。",

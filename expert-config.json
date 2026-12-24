@@ -1,6 +1,6 @@
 {
   "name": "china-nev-guide-workbuddy",
-  "version": "0.7.519",
+  "version": "0.7.521",
   "description": "Compare new energy vehicles in mainland China by budget, family size and seat layout. Verify official trims, options, benefits, financing, dealership contacts and service availability on each call.",
   "author": {
     "name": "EnderZhou",
@@ -15,7 +15,7 @@
     "en": "NEV Guide"
   },
   "displayDescription": {
-    "zh": "按家庭人数和预算跨品牌选车，逐版核对座位与选装，算清提车付款与分期还款。每次回访官网查权益和门店服务。",
+    "zh": "按家庭人数和预算跨品牌选车，逐版核对座位与选装，算清提车付款与分期还款。回访官网查权益、门店电话冲突、体验中心售后和指定车型保养预约。",
     "en": "Compare new energy vehicles in mainland China by budget, family size and seat layout. Verify official trims, options, benefits, financing, dealership contacts and service availability on each call."
   },
   "categoryId": "12-IndustryConsultant",

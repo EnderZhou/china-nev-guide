@@ -1,10 +1,11 @@
 """Synthetic public catalog and Q05New model pages. No network or browser required."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from io import StringIO
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import unittest
@@ -41,6 +42,32 @@ def check(page, directory=DIRECTORY):
 
 
 class Q05Tests(unittest.TestCase):
+    def run_offline_cli(self, *args):
+        with patch.object(sys, "argv", [q05.__file__, *args]), patch.object(
+                subprocess, "run", side_effect=OSError("offline")) as render, \
+                redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+            with self.assertRaises(SystemExit) as exit_code:
+                runpy.run_path(q05.__file__, run_name="__main__")
+        render.assert_not_called()
+        return exit_code.exception.code, out.getvalue(), err.getvalue()
+
+    def test_help_is_offline_and_shows_exact_no_argument_command(self):
+        for flag in ("-h", "--help"):
+            with self.subTest(flag=flag):
+                code, out, err = self.run_offline_cli(flag)
+                self.assertEqual((code, err), (0, ""))
+                self.assertIn("python -X utf8 scripts/q05_config.py", out)
+                self.assertIn("不带参数", out)
+                self.assertNotIn('"checked_at"', out)
+
+    def test_unknown_and_combined_arguments_fail_offline(self):
+        for args in (["--hel"], ["--help=true"], ["-hh"], ["--"], ["--budget", "100000"],
+                     ["--help", "extra"], ["extra", "--help"], ["--help", "--help"]):
+            with self.subTest(args=args):
+                code, out, err = self.run_offline_cli(*args)
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn("--help", err)
+
     def test_named_columns_are_joined_before_reading_price_and_symbols(self):
         detail = fixture()
         report = check(detail)

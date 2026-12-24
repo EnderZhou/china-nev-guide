@@ -46,6 +46,9 @@ class PackageTests(unittest.TestCase):
             with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package:
                 for filename in ("sources.json", "ownership-and-order.md"):
                     text = package.read(prefix + "references/" + filename).decode("utf-8")
+                    if filename == "ownership-and-order.md":
+                        self.assertNotIn("按标签理解", text)
+                        self.assertNotRegex(text, r"400[- ]?\d{3}[- ]?\d{4}")
                     notes = [line for line in text.splitlines() if "销售热线" in line and "不一致" in line]
                     self.assertTrue(notes, filename)
                     self.assertFalse(any(re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", line) for line in notes),
@@ -57,7 +60,8 @@ class PackageTests(unittest.TestCase):
             with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package, TemporaryDirectory() as tmp:
                 package.extractall(tmp)
                 root = Path(tmp) / prefix
-                for query, topic, script in (("长安启源Q05", "配置", "q05_config.py"),
+                for query, topic, script in (("零跑A10", "售后", "leapmotor_store.py"),
+                                             ("长安启源Q05", "配置", "q05_config.py"),
                                              ("海狮05", "权益", "byd_order.py"),
                                              ("江淮X8", "配置", "family_seats.py"),
                                              ("家兴版", "选装", "family_seats.py"),
@@ -495,6 +499,11 @@ class PackageTests(unittest.TestCase):
                 second = subprocess.check_output(
                     [sys.executable, "-X", "utf8", str(script), "--compare-payments",
                      "18*1500", "17*1480,1*1840"], cwd=root, encoding="utf-8")
+                amounts = subprocess.check_output(
+                    [sys.executable, "-X", "utf8", str(script), "--listed-cost",
+                     "14200", "8*2400", "0", "37000"], cwd=root, encoding="utf-8")
+                for expected in ("19,200", "33,400", "3,600"):
+                    self.assertIn(expected, amounts)
                 self.assertIn("表二多340.00元", second)
                 self.assertIn("表二少20.00元", second)
                 self.assertIn("少列2期", result)

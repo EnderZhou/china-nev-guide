@@ -17,7 +17,7 @@ from plan_checks import digest, labels, text as nonempty
 from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
 READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
-           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py", "q05_config.py")
+           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py", "q05_config.py", "leapmotor_store.py")
 
 
 def family_filters(command, filters, context, script="family_seats.py"):
@@ -191,6 +191,33 @@ def passenger_observation(command, report, context):
     summary = passenger_summary(dict(report, filters=filters, models=models, counts=audit_counts))
     if summary["status"] == "ok":
         return PASSENGER_KEY, [dict(summary, counts=counts)]
+
+
+def store_observation(command, payload, context):
+    from leapmotor_store import valid_report
+    key = context.get("store_input")
+    location = [context.get("region"), context.get("store")]
+    if (not isinstance(key, str) or not re.fullmatch(r"store\.[a-z0-9-]+", key)
+            or not valid_report(payload) or location != [payload["city"], payload["store"]]):
+        return None
+    words = shlex.split(command.replace(chr(92), "/"))
+    root = ""
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        root = words[1].rstrip("/") + "/"
+        words = words[3:]
+    if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if len(words) != 3 or words[1:] != location:
+        return None
+    script = words[0].removeprefix("./")
+    if not re.match("^([a-zA-Z]:)?/", script):
+        script = root + script
+    if (source_kind(script) == "unknown" or ".." in script.split("/")
+            or not script.lower().endswith("/china-nev-guide/scripts/leapmotor_store.py")):
+        return None
+    return key, [payload]
 
 
 def live_fields(command, payload):
@@ -410,7 +437,7 @@ def stated_eligible_count(answer):
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
-    from quote_compare import check_installments, compare_payments
+    from quote_compare import check_installments, compare_payments, listed_cost
 
     if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
         return None
@@ -424,7 +451,8 @@ def installment_observation(command, output, question):
             return None
         if words[:2] == ["-X", "utf8"]:
             words = words[2:]
-        if len(words) < 2 or (words[1], len(words)) not in (("--check-installments", 6), ("--compare-payments", 4)):
+        if len(words) < 2 or (words[1], len(words)) not in (
+                ("--check-installments", 6), ("--compare-payments", 4), ("--listed-cost", 5), ("--listed-cost", 6)):
             return None
         script = words[0].removeprefix("./")
         if not re.match("^([a-zA-Z]:)?/", script):
@@ -437,6 +465,11 @@ def installment_observation(command, output, question):
         if not location.endswith(prefix + "china-nev-guide/scripts/quote_compare.py"):
             return None
         actual = reader_stdout(output).replace(chr(13), "").strip()
+        if words[1] == "--listed-cost":
+            if listed_cost(*words[2:]) != actual:
+                return None
+            tail = "unknown" if words[4] == "?" else "none" if Decimal(words[4]) == 0 else "separate"
+            return dict(directory=directory, tail=tail)
         if words[1] == "--compare-payments":
             return dict(directory=directory) if compare_payments(*words[2:]) == actual else None
         if check_installments(*words[2:]) != actual:
@@ -536,12 +569,48 @@ def quote_hints(answer, question, checks):
             and re.search(r"全期(?:支出|合计|口径|费用|总额)"
                           r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?待核)", text)):
         hints.append("full_total_with_unverified_term")
+    prompt = re.sub(r"\s+", "", normalize("NFKC", question))
+    if (re.search(r"(?<!有)(?:无|没有|不需(?:要)?)(?:另付|独立|额外|另外的?|单独支付)?"
+                  r"(?:[0-9]+(?:\.[0-9]+)?万?元?)?尾款(?![吗么?])", prompt)
+            and re.search(r"(?<!无)(?<!没有)(?:另付|独立|额外)尾款(?:[、和与及][^，。；:\n]{1,16})?"
+                          r"(?:(?:均|仍|都)?(?:未说明|未提供|未知|待核)|是否(?:另付|另计))", text)):
+        hints.append("explicit_tail_lost")
+    if (re.search(r"(?:不一致|冲突|两张表|银行.{0,6}(?:写|发|列))", question)
+            and re.search(r"(?<!能)(?<!要)确认(?:以)?(?:银行|门店|销售|报价)(?:还款)?表"
+                          r"(?:作为|为|是)(?:最终)?(?:执行|扣款)依据", text)):
+        hints.append("selected_schedule")
+    # A combined "none" statement may be lost when turning a quote into a table.
+    topics = ("定金", "订金", "其他费用", "手续费", "服务费", "补贴")
+    term = "(?:" + "|".join(topics) + ")"
+    no_terms = re.findall(r"(?<!有)(?:没有|没|无)(" + term + r"(?:[、和及与]" + term + r")*)(?![吗么?])", prompt)
+    no_terms.extend(re.findall(r"(" + term + r"(?:[、和及与]" + term + r")*)(?:都|均|全)?(?:为|是)?"
+                               r"(?:零|0(?:\.0+)?)(?:元)?(?=$|[。,!;]|\.(?!\d))", prompt))
+    denied = {name for name in topics if any(name in group for group in no_terms)}
+    if any(re.search(name + r"(?:[、和及与]" + term + r")*(?:\||均|皆|都|仍|为|:){0,3}"
+                            r"(?:未说明|待核|未知|未提供)", text) for name in denied):
+        hints.append("zero_terms_lost")
+    if (re.search(r"(?:另有|另外还有|另付|还需另付|额外支付).{0,16}尾款", prompt)
+            and re.search(r"尾款[^。;|\n]{0,24}是否(?:已含|在最后|另付|重复|包含|另计)", text)):
+        hints.append("separate_tail_lost")
     # Parentheses must enclose the whole equation, never just a factor of an outer sum.
     clauses = re.split(r"[。;!?:|\r\n]|(?<![0-9]),|,(?![0-9])", original)
     if any(_amount_equation_mismatch(c.strip()) or
            any(_amount_equation_mismatch(part) for part in re.findall(r"\(([^()]{1,220})\)", c) if "=" in part)
            for c in clauses if "=" in c):
         hints.append("amount_equation_mismatch")
+    return hints
+
+
+def store_hints(answer):
+    """Review possible attribution or contact leakage. Never return contact details."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    hints = []
+    if (re.search(r"官网(?:口径|原文)?明确[^。;]{0,30}(?:标签(?:不能|无法|仅)|受理|售后(?!联系栏|热线|电话))", text)
+            or re.search(r"(?:官网|卡片)[^。]{0,50}(?:受理|预约)状态[^。]{0,10}未核实", text)):
+        hints.append("inference_attribution")
+    if re.search(r"(?<!\d)(?:1[3-9]\d[- ]?\d{4}[- ]?\d{4}|(?:400|800)[- ]?\d{3}[- ]?\d{4}|"
+                 r"0\d{2,3}[- ]?\d{7,8})(?!\d)", text):
+        hints.append("possible_contact")
     return hints
 
 
@@ -577,6 +646,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 hints = quote_hints(answer, prompts[turn["case"]], turn.get("installment_checks", []))
                 if hints:
                     turn["quote_hints"] = hints
+            if turn["ended"] and answer and contexts[turn["case"]].get("store_input"):
+                flags = store_hints(answer)
+                if flags:
+                    turn["store_hints"] = flags
             if turn["ended"] and gaps and answer:
                 turn["shortfall_hint"] = {"distinct": len(gaps), "mentioned": len(gaps & mentioned_amounts(answer))}
             if turn["ended"] and answer and margin_conflict(answer):
@@ -620,12 +693,13 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 if hint and event.get("timestamp", 0) >= start:
                     turn.setdefault("web_hints", []).append(hint)
             elif (name == "Bash" and any(flag in args.get("command", "")
-                                        for flag in ("--check-installments", "--compare-payments"))
+                                        for flag in ("--check-installments", "--compare-payments", "--listed-cost"))
                   and contexts[turn["case"]].get("scenario") == "quote"
                   and start <= call.get("timestamp", start) <= event.get("timestamp", 0)):
                 check = installment_observation(args["command"], result, prompts[turn["case"]])
                 if check:
-                    key = "schedule_checks" if "--compare-payments" in args["command"] else "installment_checks"
+                    key = ("listed_checks" if "tail" in check else
+                           "schedule_checks" if "--compare-payments" in args["command"] else "installment_checks")
                     turn.setdefault(key, []).append(check)
             elif name == "Bash" and any(reader in args.get("command", "") for reader in READERS):
                 if not result.startswith("Stdout:"):
@@ -647,6 +721,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                             if vehicles is None:
                                 vehicles = json.loads(LEDGER.read_text(encoding="utf-8"))["vehicles"]
                             observation = family_observation(args["command"], report, context, vehicles)
+                    elif "leapmotor_store.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        card = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        observation = store_observation(args["command"], card, contexts[turn["case"]])
                     elif "q05_config.py" in args["command"]:
                         earliest = call.get("timestamp", start)
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
@@ -678,6 +758,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                                   and digest(field["value"]) == field.get("sha256")
                                   and digest([field["source"], field["sha256"]]) == inputs.get(product + "." + key))
                             for key, field in zip(("model", "price", "terms", "stock"), fields, strict=True)}
+                    if product.startswith("store."):
+                        summary = source_summary(fields[0])
+                        token = digest([summary["source"], summary["sha256"]])
+                        record.update(service_status="unverified", appointment_status="unverified", input_digest=token)
+                        if inputs is not None:
+                            record["matches_input"] = token == inputs.get(product)
                     if product == "q05":
                         summary = source_summary(fields[0])
                         token = digest([summary["source"], summary["sha256"]])

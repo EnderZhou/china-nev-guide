@@ -29,7 +29,8 @@ class ReviewTests(unittest.TestCase):
     def setUp(self):
         self.ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         self.ledger['runs'] = []
-        self.ledger["live_inputs"] = []  # The real ledger may enable more readers over time.
+        self.ledger["live_inputs"] = []  # Keep this fixture limited to product requests.
+        self.ledger["cases"] = [c for c in self.ledger["cases"] if not c.get("context", {}).get("store_input")]
         self.day = date(2026, 12, 12)
 
     def test_pass_applies_to_one_entry_until_affected(self):
@@ -68,6 +69,61 @@ class ReviewTests(unittest.TestCase):
         self.assertIsNone(out["changes"]["10060.price"]["observed"])
         self.assertIsNone(out["changes"]["10048.terms"]["observed"])
         self.assertIsNotNone(out["changes"]["10048.price"]["observed"])
+
+    def test_store_refresh_binds_store_and_city_and_keeps_missing_status_separate(self):
+        key = "store.demo"
+        context = dict(store_input=key, region="测试", store="测试体验中心北站店")
+        case = dict(context=context, depends=[key])
+        test = dict(cases=[case, deepcopy(case)], inputs={key: "old"}, live_inputs=[key])
+        with patch("review_batch.check_store_card", return_value=dict(status="unverified")) as read:
+            self.assertEqual(refresh_sources(test)[key]["status"], "unverified")
+            read.assert_called_once_with(context["region"], context["store"])
+            test["cases"][1]["context"]["store"] = "测试体验中心南站店"
+            with self.assertRaises(ValueError):
+                refresh_sources(test)
+            test["cases"].pop()
+            test["cases"][0]["depends"] = []
+            with self.assertRaises(ValueError):
+                refresh_sources(test)
+
+    def test_store_input_may_not_silently_drop_from_refresh(self):
+        key = "store.demo"
+        case = dict(context=dict(region="杭州", store="杭州体验中心测试店", store_input=key), depends=[key])
+        data = dict(cases=[case], inputs={key: "old"}, live_inputs=[])
+        with self.assertRaises(ValueError):
+            refresh_sources(data)
+        data["live_inputs"].append(key)
+        del case["context"]["store_input"]
+        with self.assertRaises(ValueError):
+            refresh_sources(data)
+
+    def test_service_audit_shows_the_checked_card_scope_but_does_not_certify_a_booking(self):
+        from leapmotor_store import SOURCE, SCOPE
+        card = dict(status="ok", source=SOURCE, checked_at="2026-12-01T08:00:00+08:00",
+                    city="杭州", store="杭州体验中心测试店", labels=["体验中心"],
+                    sales_contact_listed=True, service_contact_listed=False, scope=SCOPE,
+                    service_status="unverified", appointment_status="unverified")
+        summary = source_summary(card)
+        self.assertEqual(summary["card"]["labels"], ["体验中心"])
+        for key in ("service_status", "appointment_status"):
+            self.assertEqual(summary["card"][key], "unverified")
+        self.assertNotIn("store", summary["card"])
+        observed = ("city", "store", "labels", "sales_contact_listed", "service_contact_listed")
+        self.assertEqual(summary["sha256"], digest({k: card[k] for k in observed}))
+        self.assertEqual(source_summary(dict(card, city="上海"))["status"], "unverified")
+        for field, change in (("store", "杭州体验中心另一店"),
+                              ("labels", ["服务中心"]), ("service_contact_listed", True)):
+            updated = source_summary(dict(card, **{field: change}))
+            self.assertNotEqual(summary["sha256"], updated["sha256"])
+        self.assertEqual(source_summary(dict(card, appointment_status="ok"))["status"], "unverified")
+
+    def test_service_route_never_attaches_leapmotor_to_another_brand(self):
+        root = ROOT / "source" / SKILL / "references"
+        for name in ("小鹏", "比亚迪", "A10"):
+            result = locate(root, name, "售后", 1)["hits"][0]
+            self.assertIn("标签", result["preview"])
+            self.assertFalse(result["links"])
+        self.assertIn("leapmotor_store.py", locate(root, "零跑", "售后", 1)["hits"][0]["preview"])
 
     def test_expiry_without_change_and_rank_gaps(self):
         self.assertTrue(inspect_batch(self.ledger, today=date(2027, 1, 1))["changes"])

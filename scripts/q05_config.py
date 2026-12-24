@@ -1,5 +1,6 @@
 """Read the public Changan Qiyuan Q05New catalog and one named, rendered configuration table."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -221,11 +222,20 @@ def check_config():
     return result
 
 
-def main():
+def main(argv=()):
+    parser = argparse.ArgumentParser(
+        description="不带参数时联网核对长安启源 Q05 纯电车型目录和配置表，输出一行 JSON。",
+        epilog="查询命令：python -X utf8 scripts/q05_config.py",
+        allow_abbrev=False,
+    )
+    # argparse normally exits on the first help flag, ignoring trailing tokens.
+    if argv and (len(argv) != 1 or argv[0] not in ("-h", "--help")):
+        parser.error("查询时不带参数。查看离线帮助请单独使用 --help。")
+    parser.parse_args(argv)
     report = check_config()
     print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
     return 0 if report["status"] == "ok" else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

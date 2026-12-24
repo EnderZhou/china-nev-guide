@@ -26,6 +26,29 @@ LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "
     f"{series}.config" for series in WULING}
 
 
+def check_store_card(city, store):
+    from leapmotor_store import check_store, valid_report
+    card = check_store(city, store)
+    if not valid_report(card) or (card.get("city"), card.get("store")) != (city, store):
+        return {"status": "unverified", "reason": "当轮没有可核对的同城同名门店卡片"}
+    return card
+
+
+def store_requests(cases):
+    requests = {}
+    for case in cases:
+        ctx = case.get("context", {})
+        key = ctx.get("store_input")
+        if key is None:
+            continue
+        location = ctx.get("region"), ctx.get("store")
+        if (not isinstance(key, str) or not re.fullmatch(r"store\.[a-z0-9-]+", key)
+                or key not in case["depends"] or any(not isinstance(x, str) or not x.strip() for x in location)
+                or requests.setdefault(key, location) != location):
+            raise ValueError("同一门店来源须绑定唯一的城市和门店全称，并列为题目依赖")
+    return requests
+
+
 def check_q05_config():
     from q05_config import check_config, valid_report
     item = check_config()
@@ -96,6 +119,15 @@ def source_summary(item):
     # Do not remove effective dates inside notes or quoted offer conditions.
     # Reader guidance has its own revision. It is not manufacturer evidence.
     payload = {k: v for k, v in item.items() if k not in meta and k not in ("reason", "sha256", "interpretation")}
+    if "appointment_status" in item or "service_contact_listed" in item:
+        from leapmotor_store import valid_report
+        if not valid_report(item):
+            return dict(meta, status="unverified", reason="门店卡片字段或受理状态待核")
+        # Hash only observed fields. A reader's guidance and limits can change independently.
+        payload = {key: item[key] for key in ("city", "store", "labels",
+                   "sales_contact_listed", "service_contact_listed")}
+        meta["card"] = {key: item[key] for key in ("labels", "sales_contact_listed",
+                        "service_contact_listed", "service_status", "appointment_status")}
     # A verified trim table is not a verified order. Keep the secondary source's
     # status visible without copying prices or offer text into the report.
     for part in ("order", "promo", "catalog"):
@@ -268,9 +300,15 @@ def refresh_sources(data):
     products = data.get("products", {})
     inputs = data["inputs"]
     live = data.get("live_inputs", [])
-    if (not isinstance(live, list) or any(not isinstance(k, str) or k not in LIVE_KEYS or k not in inputs
+    stores = store_requests(data.get("cases", []))
+    allowed = LIVE_KEYS | set(stores)
+    if (not isinstance(live, list) or any(not isinstance(k, str) or k not in allowed or k not in inputs
                                           for k in live) or len(set(live)) != len(live)):
         raise ValueError("live_inputs 只接受已登记且不重复的官网核对项")
+    needed = {dep for case in data.get("cases", []) for dep in case.get("depends", [])
+              if isinstance(dep, str) and dep.startswith("store.")}
+    if not needed == set(stores) == {key for key in live if key.startswith("store.")}:
+        raise ValueError("门店依赖、城市分店和每轮回访项必须一一对应")
     if not isinstance(products, dict) or any(
             not isinstance(code, str) or not re.fullmatch("[1-9][0-9]*", code)
             or not isinstance(name, str) or not name.strip() for code, name in products.items()):
@@ -285,7 +323,8 @@ def refresh_sources(data):
                "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
                "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
-    requested = {key: key if key == PASSENGER_KEY else key.partition(".")[0] for key in live}
+    readers.update({key: partial(check_store_card, *store) for key, store in stores.items()})
+    requested = {key: key if key in readers else key.partition(".")[0] for key in live}
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
         # One fetch per reader, even when two QQ3 trims or both entries need it.
         jobs = {name: pool.submit(readers[name]) for name in set(requested.values())}

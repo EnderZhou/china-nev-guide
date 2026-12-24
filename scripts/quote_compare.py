@@ -353,6 +353,8 @@ def compare(cash, credit, *, same_configuration=False, loan_rate_estimate=None):
 
 PLAIN_YUAN = r"(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?"
 SUBTOTAL_ONLY = "表内笔数不能证明合同期数。约定未核清前只报已列小计，全期支出和实际节省待核。"
+CONTEXT_RULE = "定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，已含款不重复计，未说才待核。"
+BALLOON_RULE = "独立尾款按已知条件另计一次，明确无另付则计零，未说明才待核。"
 
 
 def check_installments(term, listed, repayments, net):
@@ -377,9 +379,10 @@ def check_installments(term, listed, repayments, net):
     notice = SUBTOTAL_ONLY if term == "?" else "仅核对已列数据，全期支出和付款优劣待核。"
     return (
         f"{notice}\n"
-        f"{counts}。独立尾款另计金额，不增加期数。\n"
+        f"{counts}。{BALLOON_RULE}独立尾款不增加期数。\n"
         f"已列还款小计{total:,.2f}元，净放款{proceeds:,.2f}元，{amounts}。\n"
-        "不能据此确定未列期款的金额或差额原因。请对照合同和完整还款表逐笔核实日期、金额、尾款及费用。"
+        "不能据此确定未列期款的金额或差额原因。请对照合同和完整还款表核实未明确的日期、金额及费用。"
+        f"{CONTEXT_RULE}"
     )
 
 
@@ -398,14 +401,49 @@ def _payment_runs(spec):
     return runs, total
 
 
+def yuan(cents):
+    return f"{cents // 100:,}.{cents % 100:02d}元"
+
+
+def listed_cost(delivery, payments, balloon, cash=None):
+    """Count each listed outflow once. The schedule excludes sums already paid at delivery."""
+    def cents(value):
+        if not re.fullmatch(PLAIN_YUAN, value):
+            raise ValueError("请用元填写非负金额，最多两位小数，不加千分位或单位")
+        return int(amount(value) * 100)
+
+    today = cents(delivery)
+    runs, regular = _payment_runs(payments)
+    repayments = regular
+    if balloon == "?":
+        tail = "独立尾款待核，未计入已列小计。"
+    else:
+        extra = cents(balloon)
+        repayments += extra
+        tail = f"独立尾款{yuan(extra)}，" + ("另计一次，与表内末期分列。" if extra else "无另付尾款。")
+    subtotal = today + repayments
+    lines = [f"分期提车日实付{yuan(today)}。",
+             f"已列正常还款小计{yuan(regular)}（{runs[-1][0]}笔，含表内末笔）。",
+             tail,
+             f"已列还款小计{yuan(repayments)}。",
+             f"分期已列支出小计{yuan(subtotal)}。"]
+    if cash is not None:
+        upfront = cents(cash)
+        difference = subtotal - upfront
+        lines.append(f"全款提车日实付{yuan(upfront)}。")
+        if difference:
+            lines.append(f"分期已列小计比全款提车日实付{'多' if difference > 0 else '少'}{yuan(abs(difference))}。")
+        else:
+            lines.append("分期已列小计与全款提车日实付相差0.00元。")
+    lines.append(f"仅比较所列金额。{CONTEXT_RULE}条件未齐时，全期支出和实际节省待核。")
+    return "\n".join(lines)
+
+
 def compare_payments(first, second):
     """Compare only the supplied ordinal payment amounts. Never align different final positions."""
     left, left_total = _payment_runs(first)
     right, right_total = _payment_runs(second)
     n, m = left[-1][0], right[-1][0]
-
-    def yuan(cents):
-        return f"{cents // 100:,}.{cents % 100:02d}元"
 
     def difference(a, b):
         delta = ("相差0.00元" if a == b else f"表二{'多' if b > a else '少'}{yuan(abs(b - a))}")
@@ -448,7 +486,8 @@ def compare_payments(first, second):
         if not gaps:
             lines.append("按所列顺序逐笔金额相同。")
         lines.append(f"末笔（第{n}笔），" + difference(left[-1][1], right[-1][1]))
-    lines.append("仅按表内顺序比较金额。末笔差额不能证明补偿义务。逐期日期、独立尾款、费用和实际扣款依据待核。")
+    lines.append(f"仅按表内顺序比较金额。末笔差额不能证明补偿义务。{BALLOON_RULE}{CONTEXT_RULE}"
+                 "实际扣款依据待核。请贷款方书面说明执行哪份表及逐期日期，不预设任何一份生效。")
     return "\n".join(lines)
 
 
@@ -460,9 +499,17 @@ def main():
                         metavar=("合同期数", "已列正常期数", "已列还款总元数", "净放款元数"),
                         help="合同期数未核实填 ?。已列独立尾款计入总金额，不计入正常期数。")
     source.add_argument("--compare-payments", nargs=2, action="append", metavar=("表一", "表二"),
-                        help="两表按顺序列正常还款，格式为 '笔数*单笔元数,笔数*单笔元数'。独立尾款另核。")
+                        help="两表按顺序列正常还款，格式为 '笔数*单笔元数,笔数*单笔元数'。独立尾款不放入表内。")
+    source.add_argument("--listed-cost", nargs="+", action="append", metavar="参数",
+                        help="分期提车日实付 正常还款表 独立尾款 [全款提车日实付]。金额填元，"
+                             "还款表按 '笔数*单笔元数,...' 填，排除提车实付已含款项。独立尾款未知填 ?，明确无填 0。")
     args = parser.parse_args()
     try:
+        if args.listed_cost:
+            if len(args.listed_cost) != 1 or len(args.listed_cost[0]) not in (3, 4):
+                parser.error("请填写一组分期提车日实付、正常还款表、独立尾款，可再填全款提车日实付")
+            print(listed_cost(*args.listed_cost[0]))
+            return
         if args.check_installments:
             if len(args.check_installments) != 1:
                 parser.error("每次只核对一份还款表")

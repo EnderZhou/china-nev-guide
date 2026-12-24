@@ -173,6 +173,69 @@ class QuoteCompareTests(unittest.TestCase):
             for phrase in ("合同9期", "全期合计", "实省", "应补偿", "年化"):
                 self.assertNotIn(phrase, result)
 
+    def test_listed_cost_separates_repayments_from_spending_and_preserves_unknown_tail(self):
+        result = self.inline_cli("--listed-cost", "27400", "13*1800", "?", "51500")
+        for phrase in ("分期提车日实付27,400.00元", "已列正常还款小计23,400.00元",
+                       "独立尾款待核，未计入", "已列还款小计23,400.00元",
+                       "分期已列支出小计50,800.00元", "全款提车日实付51,500.00元",
+                       "分期已列小计比全款提车日实付少700.00元", "实际节省待核"):
+            self.assertIn(phrase, result)
+        for phrase in ("独立尾款0.00", "无另付尾款", "全期合计", "实省", "更省", "打平"):
+            self.assertNotIn(phrase, result)
+        self.assertNotIn("＝", result)
+        self.assertNotIn("=", result)
+
+    def test_declared_zero_is_not_a_missing_balloon_and_variable_final_is_not_duplicated(self):
+        for zero in ("0", "0.00"):
+            text = self.inline_cli("--listed-cost", "15500.14", "7*1245.27,1*4143.96", zero)
+            for phrase in ("已列正常还款小计12,860.85元", "独立尾款0.00元", "无另付尾款",
+                           "已列还款小计12,860.85元", "分期已列支出小计28,360.99元"):
+                self.assertIn(phrase, text)
+            for phrase in ("尾款待核", "尾款未说明", "全款提车日实付"):
+                self.assertNotIn(phrase, text)
+
+    def test_known_balloon_is_added_once_and_small_differences_keep_their_sign(self):
+        from quote_compare import listed_cost
+        for cash, expected in (("40000", "相差0.00元"), ("39999.99", "多0.01元"), ("40000.01", "少0.01元")):
+            args = ("20000.01", "8*1900,1*3000", "1799.99", cash)
+            text = self.inline_cli("--listed-cost", *args)
+            self.assertEqual(text, listed_cost(*args) + "\n")
+            for phrase in ("已列正常还款小计18,200.00元", "独立尾款1,799.99元",
+                           "已列还款小计19,999.99元", "分期已列支出小计40,000.00元", expected):
+                self.assertIn(phrase, text)
+            for phrase in ("尾款待核", "尾款未说明", "打平", "无另付尾款"):
+                self.assertNotIn(phrase, text)
+
+    def test_inline_schedule_checks_respect_stated_balloon_and_do_not_choose_an_execution_table(self):
+        for text in (self.check_listed("?", "3", "12200", "12000"),
+                     self.inline_cli("--compare-payments", "3*750", "2*700,1*850")):
+            self.assertIn("独立尾款按已知条件", text)
+            self.assertNotIn("独立尾款、费用和实际扣款依据待核", text)
+        self.assertIn("不预设", text)
+
+    def test_checks_preserve_known_terms_and_keep_last_installment_separate(self):
+        separate = self.inline_cli("--listed-cost", "10700", "3*215,1*430", "465")
+        for text in (separate, self.check_listed("?", "4", "1540", "1400"),
+                     self.inline_cli("--compare-payments", "4*270", "3*215,1*430")):
+            self.assertIn("定金、费用、补贴", text)
+            self.assertIn("明确没有的记零", text)
+            self.assertNotIn("须分开核对", text)
+        self.assertIn("独立尾款465.00元，另计一次", separate)
+        self.assertIn("与表内末期分列", separate)
+        self.assertIn("分期已列支出小计12,240.00元", separate)
+
+    def test_listed_cost_requires_one_complete_schedule_and_unambiguous_amounts(self):
+        args = ["0", "2*15", "0", "0"]
+        self.assertIn("分期已列支出小计30.00元", self.inline_cli("--listed-cost", *args))
+        for invalid in (args[:2], args + ["100"], args + ["--listed-cost", *args],
+                        args + ["--compare-payments", "1*3", "1*4"],
+                        *[args[:i] + [bad] + args[i + 1:] for i in (0, 2, 3)
+                          for bad in ("-1", "1.002", "1e3", "", "1,000", "NaN", "0元", "00")],
+                        ["?", *args[1:]], [*args[:3], "?"], ["10", "0*18", "?"], ["10", "2*1,000", "0"]):
+            with self.subTest(invalid=invalid), redirect_stderr(StringIO()), self.assertRaises(SystemExit) as ctx:
+                self.inline_cli("--listed-cost", *invalid)
+            self.assertEqual(ctx.exception.code, 2)
+
     def test_equal_first_last_and_total_do_not_hide_middle_payment_differences(self):
         result = self.inline_cli("--compare-payments", "6*950", "1*950,2*945.12,2*954.88,1*950")
         self.assertEqual(result.count("合计5,700.00元"), 2)

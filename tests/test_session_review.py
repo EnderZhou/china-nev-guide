@@ -483,6 +483,99 @@ class SessionReviewTests(unittest.TestCase):
                      "9"*5000+"元＋2元＝1元", "1元+"*1000+"1元=3元"):
             self.assertNotIn("amount_equation_mismatch", quote_hints(text, "", []), text[:80])
 
+    def test_quote_review_distinguishes_unknown_from_denied_and_avoids_preselection(self):
+        from session_review import quote_hints
+        prompt = "没有另付尾款。两家逐期表不一致。"
+        self.assertIn("explicit_tail_lost", quote_hints("独立尾款、费用均未说明。", prompt, []))
+        self.assertIn("explicit_tail_lost", quote_hints("日期、另付尾款和税费仍待核。", prompt, []))
+        self.assertNotIn("explicit_tail_lost", quote_hints("无另付尾款，费用待核。", prompt, []))
+        self.assertNotIn("explicit_tail_lost", quote_hints("另付尾款待核。", "没说有没有尾款。", []))
+        self.assertIn("selected_schedule", quote_hints("确认银行表为最终执行依据后再签。", prompt, []))
+        self.assertNotIn("selected_schedule", quote_hints("询问哪份实际生效。", prompt, []))
+
+    def test_answer_conflicts_with_explicit_fee_and_independent_tail_facts(self):
+        from session_review import quote_hints
+        prompt = "两车一样，没定金、其他费用和补贴。"
+        table = "| 定金、其他费用、补贴 | 未说明 | 未说明 |"
+        self.assertIn("zero_terms_lost", quote_hints(table, prompt, []))
+        self.assertNotIn("zero_terms_lost", quote_hints("| 定金、费用 | 0 | 0 |", prompt, []))
+        self.assertNotIn("zero_terms_lost", quote_hints(table, "有无定金还不清楚。", []))
+        self.assertNotIn("zero_terms_lost", quote_hints("手续费待核。", "没有定金。", []))
+        extra = "另有一笔独立尾款三千元。"
+        self.assertIn("separate_tail_lost", quote_hints("尾款是否已含在最后一期未说明。", extra, []))
+        self.assertNotIn("separate_tail_lost", quote_hints("独立尾款付款日待核。", extra, []))
+        self.assertNotIn("separate_tail_lost", quote_hints("尾款是否重复未说明。", "没有独立尾款。", []))
+
+    def test_explicit_zero_amounts_in_other_word_orders(self):
+        from session_review import quote_hints
+        lost = "定金未知，补贴待核，独立尾款是否另付还得问销售。"
+        for zero in ("都是零", "均为0.00元"):
+            prompt = f"定金和补贴{zero}，没有另外的1万元尾款。"
+            self.assertEqual(set(quote_hints(lost, prompt, [])), {"zero_terms_lost", "explicit_tail_lost"})
+        for uncertain in ("定金和补贴都是零吗？", "补贴是0.01元。", "有没有另外的1万元尾款？"):
+            self.assertFalse(quote_hints(lost, uncertain, []))
+
+    def test_store_hints_distinguish_page_labels_from_inferences(self):
+        user, _, _, answer, end = self.events
+        case = dict(self.cases[0], context={"store_input": "store.demo"})
+        def read(text):
+            final = dict(answer, content=[dict(type="output_text", text=text)])
+            return inspect_turns([user, final, end], [case])[0]
+        self.assertIn("inference_attribution", read("官网口径明确，标签不能证明车型售后受理。")["store_hints"])
+        self.assertIn("inference_attribution", read("官网卡片标明预约状态为未核实。")["store_hints"])
+        self.assertNotIn("store_hints", read("官网卡片标注服务中心，本轮未核到预约时段。"))
+        self.assertNotIn("store_hints", read("官网明确这家店列有售后联系栏，但我不能确认你这款车可以预约。"))
+        phone = "400" + "-000" + "-0000"
+        info = read("未核实的热线 " + phone)
+        self.assertIn("possible_contact", info["store_hints"])
+        self.assertNotIn(phone, json.dumps(info))
+        self.assertNotIn("store_hints", read("2026-12-18 核查，12 月 19 日时段待核。"))
+
+    def test_listed_cost_readback_checks_exact_output_no_quotation_stored(self):
+        from quote_compare import listed_cost
+        user, call, result, answer, end = self.events
+        path = "python /.workbuddy/skills/china-nev-guide/scripts/quote_compare.py --listed-cost "
+        def read(tail, body, extra=""):
+            cmd = path + "17200 '11*2100,1*6450' " + tail + " 47000" + extra
+            reply = dict(result, output={"text": "Stdout: " + body + "\nExit Code: 0"})
+            return inspect_turns([user, dict(call, arguments=dict(command=cmd)), reply, answer, end],
+                                 [dict(self.cases[0], context={"scenario": "quote"})])[0]
+        for tail, state in (("0", "none"), ("?", "unknown"), ("310", "separate")):
+            body = listed_cost("17200", "11*2100,1*6450", tail, "47000")
+            turn = read(tail, body)
+            self.assertEqual(turn["listed_checks"], [dict(directory="standalone", tail=state)])
+            self.assertNotIn("17200", json.dumps(turn))
+            self.assertNotIn("listed_checks", read(tail, body + " altered"))
+            self.assertNotIn("listed_checks", read(tail, body, " && echo ok"))
+
+    def test_store_report_is_bound_to_current_request_entry_and_checked_card(self):
+        from plan_checks import digest
+        from review_batch import source_summary
+        from leapmotor_store import SOURCE, SCOPE
+        user, call, result, answer, end = self.events
+        city, store, field = "杭州", "杭州体验中心测试店", "store.demo"
+        context = dict(region=city, store=store, store_input=field)
+        data = dict(status="ok", source=SOURCE, checked_at="1970-01-01T00:00:01+00:00",
+                    city=city, store=store, labels=["体验中心"], sales_contact_listed=True,
+                    service_contact_listed=False, service_status="unverified", appointment_status="unverified")
+        data["scope"] = SCOPE
+        inputs = {field: digest([SOURCE, source_summary(data)["sha256"]])}
+        def inspect(name=store, extra=""):
+            cmd = f"python /.workbuddy/skills/china-nev-guide/scripts/leapmotor_store.py {city} {name}{extra}"
+            out = dict(result, output={"text": "Stdout: " + json.dumps(data) + "\nExit Code: 0"})
+            return inspect_turns([user, dict(call, arguments=dict(command=cmd)), out, answer, end],
+                                 [dict(self.cases[0], context=context, depends=[field])], inputs=inputs)[0]["readers"]
+        card, = inspect()
+        self.assertTrue(card["matches_input"])
+        self.assertEqual(card["appointment_status"], "unverified")
+        self.assertNotIn(store, json.dumps(card, ensure_ascii=False))
+        self.assertFalse(inspect(store + "分店"))
+        self.assertFalse(inspect(extra=" && echo ok"))
+        data["service_contact_listed"] = True
+        self.assertFalse(inspect()[0]["matches_input"])
+        context["store"] = store + "分店"
+        self.assertFalse(inspect())
+
     def test_q05_rendered_configuration_is_not_an_order(self):
         from test_q05_config import check, fixture
         from review_batch import source_summary
