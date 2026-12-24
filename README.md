@@ -4,7 +4,7 @@
 
 ## 按需查证与迭代
 
-普通购车问题从[技能入口](source/china-nev-guide/SKILL.md)按车型和问题查资料。定位脚本只返回线索，逐次对照所问车企的官方页面。当前已接入比亚迪三个公开商品的批量比对，其他车型依相应的官方来源逐项复核。
+普通购车问题从[技能入口](source/china-nev-guide/SKILL.md)按车型和问题查资料。定位脚本只返回线索，逐次对照所问车企的官方页面。当前已接入比亚迪五个公开商品的批量比对，其他车型依相应的官方来源逐项复核。
 
 维护者从[长期目标提示词](docs/long-term-goal.md)、[迭代指南](docs/iteration.md)和[本批回归清单](tests/iteration.json)开始。按销量排查缺口、比对来源、按原题复验两个入口。使用一次候选构建验证同一批改动。
 
@@ -12,15 +12,15 @@
 
 ## 下载与使用
 
-迭代候选 v0.7.517，尚未通过稳定版验收。按出行人数筛选时保留能坐下的七座车，指定正好六座时只保留六座。先核同一版型的座位、价格和必要加价，证据不全的车型单列待核。本版可比较第五代宏光 MINIEV 和五菱星光 S 的同价版型，按配置表算预算余量，另核目录价差和历史置换优惠。查询 Model Y 试驾车或展车时，分别核对本轮立减和金融条款中的车辆限制。实际订单、优惠同享和贷款审批仍须逐单确认。
+迭代候选 v0.7.519。六人出行可同时比较六座和七座，指定正好六座会重新筛选。长安启源 Q05 可核对具名版型的指导价和配置。比亚迪全新海狮 05 切换动力时分开核价和充电权益。也可核对两份还款表的逐笔差异。实测仍有三份报价答复需要修正，尚未通过稳定版验收。
 
 当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.517/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.517/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.517/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.519/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.519/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.519/china-nev-guide-workbuddy.zip) |
 
 在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
@@ -92,7 +92,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 |---|---|
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
-| v0.7.517 离线回归 | 330 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
+| v0.7.519 离线回归 | 358 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
 | 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
@@ -114,7 +114,7 @@ python -X utf8 scripts/check_candidate.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.517/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.519/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

@@ -351,27 +351,105 @@ def compare(cash, credit, *, same_configuration=False, loan_rate_estimate=None):
     return _evaluate(cash, credit, same_configuration, loan_rate_estimate)[0]
 
 
+PLAIN_YUAN = r"(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?"
+SUBTOTAL_ONLY = "表内笔数不能证明合同期数。约定未核清前只报已列小计，全期支出和实际节省待核。"
+
+
 def check_installments(term, listed, repayments, net):
     """Screen a single schedule without assigning a value to any unlisted payment."""
-    if not re.fullmatch(r"[1-9][0-9]*", term) or not re.fullmatch(r"0|[1-9][0-9]*", listed):
-        raise ValueError("合同期数须为正整数，已列正常期数须为非负整数")
-    if not all(re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?", x) for x in (repayments, net)):
+    if not re.fullmatch(r"\?|[1-9][0-9]*", term) or not re.fullmatch(r"0|[1-9][0-9]*", listed):
+        raise ValueError("合同期数须为正整数，未核实填 ?，已列正常期数须为非负整数")
+    if not all(re.fullmatch(PLAIN_YUAN, x) for x in (repayments, net)):
         raise ValueError("请用元填写非负金额，最多两位小数，不加千分位或单位")
     total, proceeds = amount(repayments), amount(net)
     if not proceeds:
         raise ValueError("净放款须为正数")
-    count_gap = int(listed) - int(term)
+    if term == "?":
+        counts = f"正常还款已列{listed}期，合同期数待核，无法判断是否漏期或缺几期"
+    else:
+        count_gap = int(listed) - int(term)
+        relation = ("期数一致" if not count_gap else
+                    f"{'少' if count_gap < 0 else '多'}列{abs(count_gap)}期")
+        counts = f"正常还款合同{term}期，已列{listed}期，{relation}"
     delta = total - proceeds
-    counts = ("期数一致" if not count_gap else
-              f"{'少' if count_gap < 0 else '多'}列{abs(count_gap)}期")
     amounts = ("与净放款相等" if not delta else
                f"{'低' if delta < 0 else '高'}于净放款{abs(delta):,.2f}元")
+    notice = SUBTOTAL_ONLY if term == "?" else "仅核对已列数据，全期支出和付款优劣待核。"
     return (
-        "仅核对已列数据，全期支出和付款优劣待核。\n"
-        f"正常还款合同{term}期，已列{listed}期，{counts}。独立尾款另计金额，不增加期数。\n"
+        f"{notice}\n"
+        f"{counts}。独立尾款另计金额，不增加期数。\n"
         f"已列还款小计{total:,.2f}元，净放款{proceeds:,.2f}元，{amounts}。\n"
         "不能据此确定未列期款的金额或差额原因。请对照合同和完整还款表逐笔核实日期、金额、尾款及费用。"
     )
+
+
+def _payment_runs(spec):
+    """Return cumulative endpoints and exact cents, without expanding repeated payments."""
+    runs = []
+    count = total = 0
+    for part in spec.split(","):
+        match = re.fullmatch(rf"([1-9][0-9]*)\*({PLAIN_YUAN})", part)
+        if not match:
+            raise ValueError("每段填正整数笔数*单笔元数，金额最多两位小数。段间用英文逗号，金额不加千分位。")
+        size, cents = int(match[1]), int(amount(match[2]) * 100)
+        count += size
+        total += size * cents
+        runs.append((count, cents))
+    return runs, total
+
+
+def compare_payments(first, second):
+    """Compare only the supplied ordinal payment amounts. Never align different final positions."""
+    left, left_total = _payment_runs(first)
+    right, right_total = _payment_runs(second)
+    n, m = left[-1][0], right[-1][0]
+
+    def yuan(cents):
+        return f"{cents // 100:,}.{cents % 100:02d}元"
+
+    def difference(a, b):
+        delta = ("相差0.00元" if a == b else f"表二{'多' if b > a else '少'}{yuan(abs(b - a))}")
+        return f"表一{yuan(a)}，表二{yuan(b)}，{delta}。"
+
+    lines = [SUBTOTAL_ONLY,
+             f"表一已列{n}笔，合计{yuan(left_total)}。",
+             f"表二已列{m}笔，合计{yuan(right_total)}。"]
+    limit = 6
+    gaps = []
+    i = j = checked = 0
+    while checked < min(n, m):
+        end_a, a = left[i]
+        end_b, b = right[j]
+        end = min(end_a, end_b)
+        if a != b:
+            if not gaps:
+                lines.append(f"首个金额差异在第{checked + 1}笔，" + difference(a, b))
+            # A new amount need not change the gap. Merge only contiguous, equal signed gaps.
+            if gaps and gaps[-1][1:] == (checked, b - a):
+                gaps[-1] = (gaps[-1][0], end, b - a)
+            else:
+                gaps.append((checked + 1, end, b - a))
+                if len(gaps) > limit:
+                    break
+        checked = end
+        if checked == end_a:
+            i += 1
+        if checked == end_b:
+            j += 1
+    if len(gaps) > limit:
+        lines.append(f"差异段仅列前{limit}段，其余请逐笔核对。")
+    for start, stop, delta in gaps[:limit]:
+        span = str(start) if start == stop else f"{start}至{stop}"
+        lines.append(f"第{span}笔，表二每笔{'多' if delta > 0 else '少'}{yuan(abs(delta))}。")
+    if n != m:
+        missing = "表一" if n < m else "表二"
+        lines.append(f"按所列顺序，第{min(n, m) + 1}笔起{missing}无对应记录，笔数不同，不比较末笔。")
+    else:
+        if not gaps:
+            lines.append("按所列顺序逐笔金额相同。")
+        lines.append(f"末笔（第{n}笔），" + difference(left[-1][1], right[-1][1]))
+    lines.append("仅按表内顺序比较金额。末笔差额不能证明补偿义务。逐期日期、独立尾款、费用和实际扣款依据待核。")
+    return "\n".join(lines)
 
 
 def main():
@@ -380,13 +458,20 @@ def main():
     source.add_argument("quotes", type=Path, nargs="?")
     source.add_argument("--check-installments", nargs=4, action="append",
                         metavar=("合同期数", "已列正常期数", "已列还款总元数", "净放款元数"),
-                        help="只核期数和已列还款小计。已列独立尾款计入总金额，不计入正常期数。")
+                        help="合同期数未核实填 ?。已列独立尾款计入总金额，不计入正常期数。")
+    source.add_argument("--compare-payments", nargs=2, action="append", metavar=("表一", "表二"),
+                        help="两表按顺序列正常还款，格式为 '笔数*单笔元数,笔数*单笔元数'。独立尾款另核。")
     args = parser.parse_args()
     try:
         if args.check_installments:
             if len(args.check_installments) != 1:
                 parser.error("每次只核对一份还款表")
             print(check_installments(*args.check_installments[0]))
+            return
+        if args.compare_payments:
+            if len(args.compare_payments) != 1:
+                parser.error("每次只比较两份还款表")
+            print(compare_payments(*args.compare_payments[0]))
             return
         data = json.loads(args.quotes.read_text(encoding="utf-8"))
         (a, b, diff, verdict), audit = _evaluate(

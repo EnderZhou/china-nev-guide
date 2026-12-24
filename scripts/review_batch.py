@@ -22,8 +22,16 @@ WULING = ("miniev", "xingguangs")
 PASSENGER_KEY = "family.passenger"
 PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
 FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
-LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch"} | {
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config"} | {
     f"{series}.config" for series in WULING}
+
+
+def check_q05_config():
+    from q05_config import check_config, valid_report
+    item = check_config()
+    if item.get("status") == "ok" and not valid_report(item):
+        return {"status": "unverified", "reason": "车型、版型列或配置图例不一致"}
+    return item
 
 
 def check_wuling_config(series):
@@ -273,7 +281,7 @@ def refresh_sources(data):
             raise ValueError(f"未登记商品或字段 {key}")
 
     result = {}
-    readers = {"qq3": check_configs, "arcfox": check_offer,
+    readers = {"q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
                "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
                "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
@@ -281,9 +289,17 @@ def refresh_sources(data):
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
         # One fetch per reader, even when two QQ3 trims or both entries need it.
         jobs = {name: pool.submit(readers[name]) for name in set(requested.values())}
-        for product, model in products.items():
-            for field, evidence in check_order(product, model).items():
-                result[f"{product}.{field}"] = {k: v for k, v in evidence.items() if k != "value"}
+        # Each product already fetches two pages. Bound simultaneous product checks.
+        with ThreadPoolExecutor(max_workers=2) as orders:
+            pending = {pid: orders.submit(check_order, pid, name) for pid, name in products.items()}
+            for product, task in pending.items():
+                try:
+                    fields = task.result()
+                except (OSError, HTTPException, ValueError, KeyError, TypeError):
+                    fields = {}
+                for field in ("model", "price", "terms", "stock"):
+                    evidence = fields.get(field, {"status": "unverified", "reason": "该商品字段未返回"})
+                    result[f"{product}.{field}"] = {k: v for k, v in evidence.items() if k != "value"}
         for key in live:
             try:
                 item = jobs[requested[key]].result()

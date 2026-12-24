@@ -109,6 +109,43 @@ class SessionReviewTests(unittest.TestCase):
                     raw.replace("00:00:01", "00:00:02"), raw.replace("+00:00", ""), raw.replace("120000", "120000.0")]:
             self.assertFalse(self.family_readers(cmd, bad, vehicles))
 
+    def test_family_grouped_fields_must_match_rows_and_evidence_scope(self):
+        from copy import deepcopy
+        cmd, report, vehicles = self.family_fixture("--min-seats", "6")
+        for change in (
+                lambda r: r["by_model"]["江淮X8 E家"]["eligible"][0].update(yuan=100),
+                lambda r: r["by_model"]["江淮X8 E家"]["eligible"][0].update(body="5门6座SUV"),
+                lambda r: r["by_model"]["星光730"]["eligible"][0].update(seat_layout="2-2-3"),
+                lambda r: r["by_model"]["星光L"]["over_budget"][0].update(independent_second_row=True),
+                lambda r: r["by_model"].pop("星光L"),
+                lambda r: r.pop("by_model"),
+                lambda r: r.update(by_model_version=True),
+                lambda r: r["eligible"][0].update(independent_second_row=True),
+                lambda r: r["eligible"][0].update(seat_layout="2-2-3"),
+        ):
+            edited = deepcopy(report)
+            change(edited)
+            self.assertFalse(self.family_readers(cmd, edited, vehicles))
+        for model, body in (("江淮X8 E家", "5门6座SUV"), ("五菱宏光纯电版", "5门7座MPV"),
+                            ("星光730", "5门6座SUV"), ("星光730", None)):
+            edited = deepcopy(report)
+            row = next(row for row in edited["eligible"] if row["model"] == model)
+            row["body"] = edited["by_model"][model]["eligible"][0]["body"] = body
+            self.assertFalse(self.family_readers(cmd, edited, vehicles))
+
+    def test_family_legacy_grouped_amounts_still_checked_without_optional_fields(self):
+        cmd, report, vehicles = self.family_fixture("--min-seats", "6")
+        report.pop("by_model_version", None)
+        for group in report["by_model"].values():
+            for row in group["eligible"] + group["over_budget"]:
+                for key in ("body", "seat_layout", "independent_second_row"):
+                    row.pop(key, None)
+        self.assertTrue(self.family_readers(cmd, report, vehicles))
+        report["by_model"]["星光730"]["eligible"][0]["yuan"] += 1
+        self.assertFalse(self.family_readers(cmd, report, vehicles))
+        report.pop("by_model")
+        self.assertTrue(self.family_readers(cmd, report, vehicles))
+
     def test_family_totals_are_verified_not_trusted(self):
         cmd, report, vehicles = self.family_fixture("--min-seats", "6")
         counts = {"eligible": 7, "models": 3, "by_seats": {"6": 2, "7": 5}, "pending": 1, "excluded": 5}
@@ -362,6 +399,156 @@ class SessionReviewTests(unittest.TestCase):
         for body in (output.replace("少列1期", "已列齐"), output[:-1] + "1", output + "\nExit Code: 0"):
             self.assertNotIn("installment_checks", run("合同33期", body=body))
         self.assertNotIn("installment_checks", run("合同33期", at=450))
+
+    def test_final_quote_hints_never_copy_rates_or_intermediate_answers(self):
+        user, call, result, answer, end = self.events
+        def report(text, question="example", stop="end_turn"):
+            prompt = user["content"][0]
+            data = dict(user, content=[dict(prompt, text=prompt["text"].replace("example", question))])
+            case = dict(self.cases[0], question=question, context={"scenario": "quote"})
+            reply = dict(answer, content=[dict(type="output_text", text=text)])
+            return inspect_turns([data, reply, dict(end, stopReason=stop)], [case])[0]
+
+        text = "完整试算复利年化约 4.6％，全期支出10万元。合同约定期数待核。"
+        row = report(text)
+        self.assertEqual(row["quote_hints"], ["extra_annual_rate", "full_total_with_unverified_term"])
+        self.assertNotIn("4.6", json.dumps(row))
+        self.assertNotIn("quote_hints", report(text, stop="cancelled"))
+        self.assertNotIn("quote_hints", report("复利年化估计 4.6%。", question="实际年化是多少？"))
+        self.assertNotIn("quote_hints", report("合同期数待核，只报已列小计。"))
+        self.assertNotIn("quote_hints", report("还款金额多了 5%，年化另核。"))
+
+    def test_quote_amount_equations_use_same_unit_precedence_and_redact_operands(self):
+        from session_review import quote_hints
+        for text in ("已列小计：48,000 元＋24 期×2,500 元＝60,000 元。",
+                     "分期 **3.12 万元**＋0.18 万元×11 期＝**4.98 万元**。",
+                     "8,800.55元（首付）＋5期×620元＝11,900.54元（待核）",
+                     "63,000元 ÷ 18期 ＝ 3,100元", "每月 ２，６００ 元＊１２期－１，０００元＝３０，０００元",
+                     "差额 51,000 元 − 52,030 元 = −1,020 元。",
+                     "4,000 + 20 × 2,100 = 42,000 元", "3万元－1万元＝1万元"):
+            self.assertEqual(quote_hints(text, "", []), ["amount_equation_mismatch"], text)
+
+        user, call, _, answer, end = self.events
+        body = "48,000 元＋24 期×2,500 元＝60,000 元"
+        reply = dict(answer, content=[dict(type="output_text", text=body)])
+        cases = [dict(self.cases[0], context={"scenario": "quote"})]
+        row, = inspect_turns([user, reply, end], cases)
+        self.assertEqual(row["quote_hints"], ["amount_equation_mismatch"])
+        for fragment in ("48,000", "60,000", "24期", "2,500"):
+            self.assertNotIn(fragment, json.dumps(row, ensure_ascii=False))
+        for events, prompts in (([user, reply, call, end], cases), ([user, reply, end], self.cases),
+                                ([user, reply, dict(end, stopReason="cancelled")], cases)):
+            self.assertNotIn("quote_hints", inspect_turns(events, prompts)[0])
+
+    def test_parenthesized_quote_equations_are_checked_only_when_self_contained(self):
+        from session_review import quote_hints
+        context = ("**结论**：按你给的数字对账，全款已列小计 110,000 元，"
+                   "分期已列小计 108,000 元（48,000 元＋24 期×2,500 元＝60,000 元），两者数值差 2,000 元。")
+        for body in (context, "已付 9 万元（**4 万元＋6 期×1 万元＝9 万元**）。",
+                     "未含选装 (2,200元 - 930元 = 1,230元)，另核实际收费。"):
+            self.assertEqual(quote_hints(body, "", []), ["amount_equation_mismatch"])
+        for body in (context.replace("60,000 元", "108,000 元"),
+                     "48,000元＋（24期×2,500元）＝108,000元",
+                     "首付48,000元（另加24期×2,500元）＝108,000元",
+                     "首付48,000元＋（24期×2,500元＝60,000元）合计108,000元",
+                     "首付（24期×2,500元＝\n108,000元）", "首付（24期×2,500元＝|108,000元）"):
+            self.assertEqual(quote_hints(body, "", []), [])
+
+    def test_pending_full_spend_is_not_a_claim_of_complete_payment(self):
+        from session_review import quote_hints
+        checks = [{"contract_unverified": True}]
+        for body in ("全期支出与实际节省待核", "实际全期支出与能否省钱待核",
+                     "约定未核清前只报已列小计，全期支出和实际节省待核。",
+                     "已列 9 万元。**全期支出待核**，请核对合同。"):
+            self.assertEqual(quote_hints(body, "", checks), [])
+            self.assertEqual(quote_hints(body + "。但全期支出共9万元。", "", checks),
+                             ["full_total_with_unverified_term"])
+        self.assertEqual(quote_hints("全期支出10万元，其他费用待核", "", checks),
+                         ["full_total_with_unverified_term"])
+
+    def test_quote_equations_skip_correct_ambiguous_or_incomplete_expressions(self):
+        from session_review import quote_hints
+        for text in ("48,000 元＋24 期×2,500 元＝108,000 元", "48,000元－50,000元＝−2,000元",
+                     "3.12万元＋0.18万元×11期＝5.10万元", "100元÷3期＝33.33元",
+                     "1,200元（首付）＋3期×600元＝3,000元（不含税）", "2025年＋2年＝2028年",
+                     "2025-12-01=2026元", "2024年款 + 7座 = 3000元", "2025＋2＝2028",
+                     "2025-2024=3000元", "2026/12=9999元", "12**3元+2元=4元",
+                     "销售说不对3元+4元=1元", "12元+=1元", "4期×2期=9元",
+                     "约3万元+2万元=4万元", "2期+3期=4元", "3元×8元=2元",
+                     "3元+4万元=5元", "3000元 + 30% = 3300元", "3元÷0期＝1元",
+                     "首付待核＋3期×200元＝1000元", "3元+4元=5元+待核", "3元+4元=",
+                     "12,34元+1元=2元", "78元+\n2元=3元", "多付的部分≈2万元+1万元=2万元",
+                     "3元+4元=5元+2元", "1元＋2元（约3元）＝4元",
+                     "1元+2元=3元；另有 4元 + 5元 = 9元", "1元+2元=__import__('os')",
+                     "9"*5000+"元＋2元＝1元", "1元+"*1000+"1元=3元"):
+            self.assertNotIn("amount_equation_mismatch", quote_hints(text, "", []), text[:80])
+
+    def test_q05_rendered_configuration_is_not_an_order(self):
+        from test_q05_config import check, fixture
+        from review_batch import source_summary
+        from plan_checks import digest
+        data = dict(check(fixture()), checked_at="1970-01-01T00:00:01+00:00")
+        user, call, result, answer, end = self.events
+        token = digest([data["source"], source_summary(data)["sha256"]])
+
+        def read(extra=""):
+            cmd = "python -X utf8 /.workbuddy/skills/china-nev-guide/scripts/q05_config.py" + extra
+            out = dict(result, output={"text": "Stdout: " + json.dumps(data) + "\nExit Code: 0"})
+            return inspect_turns([user, dict(call, arguments=dict(command=cmd)), out, answer, end],
+                                 self.cases, inputs={"q05.config": token})[0]["readers"]
+
+        row, = read()
+        self.assertEqual((row["product"], row["directory"], row["order_status"]), ("q05", "standalone", "unverified"))
+        self.assertTrue(row["matches_input"])
+        self.assertFalse(read(" && echo ok"))
+        data["trims"]["2027款 506舒享版"]["price"]["yuan"] += 1
+        self.assertFalse(read()[0]["matches_input"])
+        data["order"]["status"] = "ok"
+        self.assertFalse(read())
+
+    def test_schedule_comparison_and_explicitly_unknown_contract(self):
+        from quote_compare import check_installments, compare_payments
+        user, call, result, answer, end = self.events
+        def run(args, body):
+            cmd = "python /.workbuddy/skills/china-nev-guide/scripts/quote_compare.py " + args
+            reply = dict(result, output={"text": "Stdout: " + body + "\nExit Code: 0"})
+            records = [user, dict(call, arguments=dict(command=cmd)), reply, answer, end]
+            return inspect_turns(records, [dict(self.cases[0], context={"scenario": "quote"})])[0]
+
+        spec = "--check-installments '?' 13 23100 22700"
+        output = check_installments("?", "13", "23100", "22700")
+        checked = run(spec, output)["installment_checks"]
+        self.assertEqual(checked, [dict(directory="standalone", contract_unverified=True)])
+        first, second = "9*1820", "8*1800,1*1980"
+        args = f'--compare-payments "{first}" "{second}"'
+        body = compare_payments(first, second)
+        turn = run(args, body)
+        self.assertEqual(turn["schedule_checks"], [dict(directory="standalone")])
+        self.assertNotIn("1820", json.dumps(turn))
+        self.assertNotIn("installment_checks", turn)
+        self.assertNotIn("schedule_checks", run(args, body.replace("1,820", "1,800")))
+        self.assertNotIn("schedule_checks", run(args + " && echo ok", body))
+
+    def test_byd_checked_fields_require_same_product_and_actual_content(self):
+        from byd_order import BASE, evidence
+        from plan_checks import digest
+        user, call, result, answer, end = self.events
+        inputs, payload = {}, {}
+        for key in ("model", "terms", "price", "stock"):
+            method = "getGoodsInfoById" if key in ("model", "terms") else "getFinanceGoodsAttrListByPid"
+            url = BASE + method + "?goodsId=42"
+            value = {"goodsId": "42", "name": "test"} if key == "model" else ["example"]
+            payload[key] = evidence(dict(source=url, checked_at="1970-01-01T00:00:01+00:00"), value)
+            inputs["42." + key] = digest([url, payload[key]["sha256"]])
+        def read():
+            reply = dict(result, output={"text": "Stdout: " + json.dumps(payload) + "\nExit Code: 0"})
+            return inspect_turns([user, call, reply, answer, end], self.cases, inputs=inputs)[0]["orders"][0]
+        self.assertTrue(all(read()["matches_fields"].values()))
+        payload["price"]["value"] = ["altered"]
+        self.assertFalse(read()["matches_fields"]["price"])
+        payload["terms"]["source"] += "9"
+        self.assertFalse(read()["matches_fields"]["terms"])
+        self.assertNotIn("altered", json.dumps(read()))
 
     def test_quote_documents_are_redacted_and_do_not_count_as_a_calculation(self):
         user, call, result, answer, end = self.events

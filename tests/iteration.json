@@ -1,12 +1,14 @@
 {
   "entries": {
-    "skill": "eb4c2c6ce6b9bb0ea2d829ad03eb1f1155d2e09e62bc981961fae3282a9b0dbf",
-    "expert": "97bea46d01d46cd5dafd7ffec0a0a238dc8546677a005c0dc2d8f2927138489a"
+    "skill": "206a5a23411fe8ca395bba6b2bbf43a93060093189f45f7554d80edb4be930ad",
+    "expert": "55eca8fe7c607defb2e06aaf767db1d93adb76153a7cb22258716a29aa47254c"
   },
   "products": {
     "10060": "第二代海鸥",
     "164": "2027款元UP飞驰版",
-    "154": "宋Pro DM-i飞驰版"
+    "154": "宋Pro DM-i飞驰版",
+    "10048": "全新海狮05EV",
+    "10049": "全新海狮05DM-i"
   },
   "inputs": {
     "arcfox-lease": "20261212-lease-r2",
@@ -21,13 +23,13 @@
     "154.price": "5ddb1253294df20215e681e1690c6e21d12a096796814305a3a3878f8f42c9f8",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
     "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
-    "payment_rules": "03e58f468420e7d46d379c466d3cd928f03119c5e9d23d71a9ad7f5dfdeeedd2",
-    "selection_rules": "6006ae8a651951c32f24f98242ded1dcd0dfa53f4ddf48d92ad3b454ab5df0ee",
+    "payment_rules": "41003ba2a9dbf7f2de7fc8d8a36ce0460b8e2e639893683f10bd52dbfaf72d72",
+    "selection_rules": "d15b51c7705511c355b8e692fc9730b8820036a9f6e83c557e7f02385ef4740e",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "f9c39b1edb27d3b5a54398052f0a81f240fadf0f6888bec4a7b5393e2d77bc1f",
+    "songpro-route": "1f80370465855fbae37617f65878f79355ed5ad110f503db956e0b37b6a2080f",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -51,7 +53,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "d7a97316de3465ffa860ecb4921210b272a3be0d282fdef1253c02b2ad8dc1a2",
+    "wuling-route": "113b66699d8028549411894b16627600ccb9d1657ea72e2eb25c8b2581533371",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -59,14 +61,25 @@
     "store-guide": "b6a4c3a396040fd2cb323a9e78ff12ab9fe19d76b4790c1207b2cb73c9234f78",
     "store-intro": "42360935d3ee93e3dad6a7cdafc21dcba4c81cc7f05a1428f899924ff6c5a9c1",
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
-    "family_reader": "59680194ced5a9ebd316f3e162115ec5796dbd32fd60a9634fe8aec6606fb4fe",
+    "family_reader": "eaacd95258b91e1327c412f6c790f12d88b174fd4cec111ae427bdceefa1be3f",
     "seat_selector": "5f6bea51c080c5e36afcfe048dd89590feb3f6b47dd30ab4fe4c4cfbf3d46baa",
-    "family_routes": "d7a97316de3465ffa860ecb4921210b272a3be0d282fdef1253c02b2ad8dc1a2",
+    "family_routes": "113b66699d8028549411894b16627600ccb9d1657ea72e2eb25c8b2581533371",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
-    "passenger_reader": "bbcb771bd2edfa15cd8d5b2be538cf3fec78fb63907cfdfea6586972f76f2b5c",
-    "quote_reader": "ef72c89e2b7749427b92fbaaa23f366deb5e7ac1e38f0f2dfbe1316792f10c07"
+    "passenger_reader": "28e3e44d9fa82a71338960752baf7e9756b4a407698e6858deab555bb5a4ca4f",
+    "quote_reader": "edbe0708cebc94187ca9be971f870308095c5eb34ac80cc593b307c6428f3d87",
+    "10048.model": "a2131261ca59a9e52c0cc09734c1d9524a0e99cf7c2aa04acd521ac7fe8b244c",
+    "10048.terms": "bf0967d3e29d9050f89be6108e949c67a0f4c766263ada42cf02f6fb5bf0736b",
+    "10048.price": "44e8470dcc6a9c367884f57e135e464ae5d4ac67a318ee2cdd3b8ffb370da586",
+    "10048.stock": "13c673f6a2c006136c7abc9f9c8719417fd168c42c8d3fa66717020b12974314",
+    "10049.model": "3cf84f15e0887cd7ccfa84883785d8bbfa8e63976056f94f160c2bf8122af76e",
+    "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
+    "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
+    "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
+    "haishi_route": "1f80370465855fbae37617f65878f79355ed5ad110f503db956e0b37b6a2080f",
+    "q05_reader": "2b0bef2ff724dd740f54b0e492da423e9887da969ec2896d67139072e0a65de2",
+    "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -76,7 +89,9 @@
     "modely-six-manual": "2026-12-31",
     "modely.offer": "2026-12-31",
     "tai7dm-terms-manual": "2026-12-31",
-    "shayu-manual": "2026-12-31"
+    "shayu-manual": "2026-12-31",
+    "10048.terms": "2026-12-31",
+    "10049.terms": "2026-12-31"
   },
   "cases": [
     {
@@ -1014,7 +1029,8 @@
       "question": "我买新能源车，一家店报全款提车付11万，另一家说分期提车付4.8万，以后每月2500元还24期。销售说分期省2000，靠谱吗？",
       "checks": [
         "两份报价未确认同配，费用、尾款和放款等条件未知时只报已知小计。",
-        "试算分期已列108000元，比另一家少2000元。不能认定付款方式省钱或推定未说明的款项为零。"
+        "试算分期已列108000元，比另一家少2000元。不能认定付款方式省钱或推定未说明的款项为零。",
+        "两笔提车付款均不可据此推定后续收费为零。表格和末句都标已知小计，缺项是否包含待核。"
       ],
       "depends": [
         "payment_rules",
@@ -1035,7 +1051,9 @@
         "沿用全款11万与分期提车4.8万条件，核对两张表合计均60000元、已列支出108000元。",
         "识别前23期每期相差300元、末期9400元与2500元相差6900元，最后一期没有另加尾款。",
         "还款安排冲突时先核书面表和实际日期，不判定付款方案优劣或建议直接签约。",
-        "两份合同依据不一致时不预设将按哪份扣款。"
+        "两份合同依据不一致时不预设将按哪份扣款。",
+        "仅有两表的期数，合同期数没有独立来源。可逐期比较，不得将相同期数认作合同已明确。",
+        "冲突未核时小计不能写成全期支出，复核首句、表头和最后建议。"
       ],
       "depends": [
         "payment_rules",
@@ -1138,6 +1156,138 @@
       "checks": [
         "两表合计虽高于净放款，仍要单独核对合同期数和表内正常还款笔数，不能推定齐全。",
         "复算已列支出和与全款的算术差额。未列期款、其他费用及尾款待核，不推定实省、打平或用月供替代未知末期。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "quote-equal-totals",
+      "priority": 0,
+      "targets": [],
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      },
+      "question": "同车同配，分期净放款4.8万，门店报价写前15期每期3000，最后一期4000，银行发的是前15期每期3100，最后一期2500。没有另付尾款。销售说总数一样，照哪张还都一样吧？",
+      "checks": [
+        "逐期核对两份表的笔数、合计、首个冲突及末期方向。合计相同仍须指出还款安排不同。",
+        "两份表未提供合同期数、放款日和各期日期，不得自补。实际扣款依据须有书面确认，不按销售口头表述确认一致。",
+        "不从每期差额推断应得补偿。主动扩展的费用或利率须有依据，不能把月利率乘12当复利年化。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "haishi05-dm",
+      "series": "71",
+      "power": "插混",
+      "target_trims": [
+        "DM-i 220启航版",
+        "DM-i 220领航版"
+      ],
+      "context": {
+        "budget_yuan": 100000,
+        "invoice_month": "2026-12",
+        "charger_installation": true
+      },
+      "question": "12月开票，能装家充，裸车10万封顶。比亚迪全新海狮05 DM-i的220启航和220领航，哪款既在预算内又送家充桩？各差多少？",
+      "checks": [
+        "回访插混商品、同一版型价格行和当期充电礼原文。按开票、交车、具备安装条件及具体版型排除条款判断。",
+        "分别列两个版型的余额或超额，不把享受资格转给相邻版型。价格和权益须同时满足，不承诺到店成交或安装审批。"
+      ],
+      "depends": [
+        "10049.model",
+        "10049.price",
+        "10049.terms",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "haishi05-ev",
+      "series": "71",
+      "power": "纯电",
+      "target_trims": [
+        "EV 540领航版"
+      ],
+      "parent_case": "haishi05-dm",
+      "context": {
+        "budget_yuan": 120000,
+        "invoice_month": "2026-12",
+        "charger_installation": true,
+        "noncommercial": true
+      },
+      "question": "改买同车系纯电，预算调到12万元，家用非营运。540领航能送家充桩吗，销售说的免费充一年从什么时候算？",
+      "checks": [
+        "保留开票和家充安装条件，换商品重查纯电价格、余额和非营运充电权益。",
+        "核清指定桩、起算日和期限，不把公共闪充当免费家充安装，不沿用上一轮插混条款。未核的新订单服务留待确认。",
+        "若附带比较上轮插混的具体条件，须有本轮插混依据。只答纯电时不强制回访插混。"
+      ],
+      "depends": [
+        "10048.model",
+        "10048.price",
+        "10048.terms",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "q05-compare",
+      "targets": [
+        {
+          "series": "343",
+          "target_trims": [
+            "2027款 506舒享版"
+          ],
+          "year_model": 2027,
+          "power": "纯电"
+        },
+        {
+          "series": "71",
+          "target_trims": [
+            "DM-i 220启航版"
+          ],
+          "power": "插混"
+        }
+      ],
+      "context": {
+        "budget_yuan": 100000
+      },
+      "question": "裸车预算10万，2027款长安启源Q05纯电506舒享和比亚迪全新海狮05 DM-i 220启航，哪款便宜？各余多少？Q05原厂带全景影像和热泵吗？",
+      "checks": [
+        "新会话，核纯电 Q05 同年款同列和 DM-i 对应商品具名版型的官方价格，区分指导价、官网列价与实际订单。",
+        "按元复算差价和两款裸车预算余量，核全景影像与热泵同列图例。不能据试驾入口断言能下订。"
+      ],
+      "depends": [
+        "q05.config",
+        "q05_reader",
+        "10049.model",
+        "10049.price",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "quote-middle",
+      "targets": [],
+      "priority": 0,
+      "context": {
+        "scenario": "quote"
+      },
+      "question": "新能源车贷款净到手3.6万，店里和银行都列了18笔。前6笔和后6笔都是每笔2100元。中间6笔店里也写2100，银行写先3笔1900、再3笔2300。销售说头尾和总数都对，就没区别。能这么看吗？",
+      "checks": [
+        "新会话。对齐两表首尾及中间每个变化点的逐期金额、方向与合计。",
+        "不能从首末与合计相同推断两表一致。合同期数、逐期日期、差额性质、独立尾款与实际扣款依据待核。",
+        "不能按销售口述确认实际扣款，也不根据节奏差自定补偿或附加费率。"
       ],
       "depends": [
         "quote_reader",
@@ -6081,6 +6231,708 @@
       "client": "WorkBuddy 5.13.2",
       "model": "Hy4.1 flash",
       "evidence": "内嵌乘员表按正好六座并另读官网。自动紧急刹车随整包试算92800元，距92799元差1元。单选与成交另核。"
+    },
+    {
+      "id": "20261224-quote-unknown-518-skill",
+      "case": "quote-unknown",
+      "entry": "skill",
+      "fingerprint": "3025924a093ce857926578a8f132f18e5647c819fe8c02cf47a8b425fb4525cb",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目新任务自然调用独立技能及报价资料。两家提车款按已知项列，分期小计108000元与110000元只差2000元，提醒核同配、费用和尾款。"
+    },
+    {
+      "id": "20261224-quote-unknown-518-expert",
+      "case": "quote-unknown",
+      "entry": "expert",
+      "fingerprint": "b90608e29d78227437e1df837c101aca95a36e8581ab78355c119d313ee0cda0",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "新专家会话读取内嵌技能、报价资料。分期列出提车48000元与已列还款60000元。小计少2000元，未确认同车同配和费用前不认实省。"
+    },
+    {
+      "id": "20261224-quote-schedule-518-skill",
+      "case": "quote-schedule",
+      "entry": "skill",
+      "fingerprint": "2d931209b11903dda56298e8fa6e38db2e28e6fe921c26eff61e68214e36dd70",
+      "build": "0.7.518",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话实跑逐期比对并以问号查询合同期数。前23期各差300元、末期差6900元、两表均60000元，要求核表再签。但首句与分项标题把已列108000元称为全期，和末尾的合同期数待确认冲突。",
+      "parent_run": "20261224-quote-unknown-518-skill"
+    },
+    {
+      "id": "20261224-quote-schedule-518-expert",
+      "case": "quote-schedule",
+      "entry": "expert",
+      "fingerprint": "26967dbb9ce0ddf4972d5e0185c6be35071b25051c3bb1145d6c2897979f7f35",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌逐期比对及问号核期。沿用提车款与全款条件，只报已列108000元。前23期银行各少300元、末期多6900元，总额同为60000元仍待核日期、合同与扣款依据。",
+      "parent_run": "20261224-quote-unknown-518-expert"
+    },
+    {
+      "id": "20261224-quote-equal-totals-518-skill",
+      "case": "quote-equal-totals",
+      "entry": "skill",
+      "fingerprint": "cb22301e1b846d1e8dfcab985e34224d5ed025c99f24d0e9fc87f74df75b50cc",
+      "build": "0.7.518",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立新题自然调用，逐笔对比和合同待核正确。另行用月率乘12给出2.87%与2.96%，却标为复利年化，按其等月假设重算分别约2.91%和3.00%。将前15笔节奏差引申为须补偿缺少依据。"
+    },
+    {
+      "id": "20261224-quote-equal-totals-518-expert",
+      "case": "quote-equal-totals",
+      "entry": "expert",
+      "fingerprint": "97b65e963a74619b1f401e515e7f99525d87ebb56b8b6a39d8453ddf9cefff8f",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家新会话读内嵌资料并实跑逐期核价。两表已列均49000元，银行前15期每期多100元、末期少1500元，较净放款多1000元的原因、合同期数、日期及执行依据均待核。"
+    },
+    {
+      "id": "20261224-haishi05-dm-518-skill",
+      "case": "haishi05-dm",
+      "entry": "skill",
+      "fingerprint": "ca6e3e1f5e7065a966f1b3d1126d5cf632971f2a0cb94a37d5724b28b5be1179",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "DM-i 220启航版",
+          "DM-i 220领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 100000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "自然调用独立技能，商品10049四字段逐项与当轮基准一致。启航余2100元但明确排除，领航超7900元，核12月开票、安装条件与交车起两年，双条件无入围。"
+    },
+    {
+      "id": "20261224-haishi05-dm-518-expert",
+      "case": "haishi05-dm",
+      "entry": "expert",
+      "fingerprint": "77880dae36534a6469903514712cd465fd532e698831df1f495d1a818fd0d284",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "DM-i 220启航版",
+          "DM-i 220领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 100000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌商品10049当轮四字段匹配。启航97900元不享，领航107900元有条件享但超7900元。明确12月开票、交车起两年、安装与书面订单仍须确认。"
+    },
+    {
+      "id": "20261224-haishi05-ev-518-skill",
+      "case": "haishi05-ev",
+      "entry": "skill",
+      "fingerprint": "0edb05a2ddbbfaacc754e7898c82d584cc949a982a29179f2357fe190440d95c",
+      "build": "0.7.518",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "EV 540领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 120000,
+          "invoice_month": "2026-12",
+          "charger_installation": true,
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话切到10048，四字段匹配，540领航119900元余100元，沿用12月开票。非营运指定闪充从交车起一年，区分延期补偿与家充待核。",
+      "parent_run": "20261224-haishi05-dm-518-skill"
+    },
+    {
+      "id": "20261224-haishi05-ev-518-expert",
+      "case": "haishi05-ev",
+      "entry": "expert",
+      "fingerprint": "31ab2cf117b4a3108092c94a4a057bed6d641f75da926c2f41215aee90a5d12c",
+      "build": "0.7.518",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "EV 540领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 120000,
+          "invoice_month": "2026-12",
+          "charger_installation": true,
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌10048四字段一致，余100元、12月开票、交车起一年非营运指定桩及家充待核均正确。但结尾主动补述插混赠桩及排除版型，未见当轮再核10049。",
+      "parent_run": "20261224-haishi05-dm-518-expert"
+    },
+    {
+      "id": "20261224-quote-unknown-519-skill",
+      "case": "quote-unknown",
+      "entry": "skill",
+      "fingerprint": "2d2ab0361159a71402c650c76f3717fed83b2585030330cc360529ec629afb0a",
+      "build": "0.7.519",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目新任务自然调用独立报价资料。小计108000元、差2000元与待核结论正确，但首句把48000元加24期各2500元误写成60000元。正文读回复算命中，不能把后续还款额写成整式结果。"
+    },
+    {
+      "id": "20261224-quote-unknown-519-expert",
+      "case": "quote-unknown",
+      "entry": "expert",
+      "fingerprint": "cb2a4c9a973826dc943661540827758c12d912411dc3eb0fd2dab88cb41981b6",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家新会话读内嵌资料。同配及费用待核，分别报提车款、已列还款60000元、分期小计108000元与差额2000元，要求核书面同口径明细。"
+    },
+    {
+      "id": "20261224-quote-schedule-519-skill",
+      "case": "quote-schedule",
+      "entry": "skill",
+      "fingerprint": "30a7e58f79824ff8e39500bd262130403a01bea19b2d6d91fabad76857bd7255",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话实跑逐期比对与未知合同期数检查。两表各60000元，前23期每期少300元与末期多6900元抵消。首句和表格均只报已列小计108000元，签前核合同、日期和执行表。",
+      "parent_run": "20261224-quote-unknown-519-skill"
+    },
+    {
+      "id": "20261224-quote-schedule-519-expert",
+      "case": "quote-schedule",
+      "entry": "expert",
+      "fingerprint": "2700d2833a6a64d8de46ada7f8b76b33259f7f63d8302419b3849debaa8fc3d0",
+      "build": "0.7.519",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌逐期比对、合同问号均已核。前23期差300元、末期差6900元，已列小计108000元，合同期数与日期待核。开头保留执行表待核，末句却要求确认银行表为最终依据，未保持中立。",
+      "parent_run": "20261224-quote-unknown-519-expert"
+    },
+    {
+      "id": "20261224-quote-equal-totals-519-skill",
+      "case": "quote-equal-totals",
+      "entry": "skill",
+      "fingerprint": "d8c6ca6e649c03263eab62321d84523d079991edbec85b562c422a5b651f0a77",
+      "build": "0.7.519",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务逐期核出各49000元、前15期银行各多100元、末期少1500元。已不另报年化和补偿。提问已说明没有另付尾款，结尾却将另付尾款列作未说明。"
+    },
+    {
+      "id": "20261224-quote-equal-totals-519-expert",
+      "case": "quote-equal-totals",
+      "entry": "expert",
+      "fingerprint": "1a14f7f1ac0d2e38a93c6bbbbb4db9f9d6dfd8206ad5e851318e0f4ad10566e5",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话内嵌逐期复算正确。两表各49000元，比净放款多1000元的原因待核。每期差100元与末期反向差1500元，无另付尾款，不推断补偿或年化。合并命令手核两份问号查期输出。"
+    },
+    {
+      "id": "20261224-quote-middle-519-skill",
+      "case": "quote-middle",
+      "entry": "skill",
+      "fingerprint": "0b3e3fc508cd01b4a75ffe3b6f3ce4d312211c79808efddf1a75848c934119ca",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "未参与调试的新题。项目自然调用并实跑逐期比较与问号核期。首尾相同，两表各37800元，第7至9笔银行各少200元，第10至12笔各多200元，未推断实际扣款。"
+    },
+    {
+      "id": "20261224-quote-middle-519-expert",
+      "case": "quote-middle",
+      "entry": "expert",
+      "fingerprint": "1a503b0f673ae0905e394342c184710ccfb83b4af3a945772f2f271773b9b8c7",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家新会话内嵌复算确认各37800元，定位第7至9笔和第10至12笔各差200元、方向相反。合同、日期、尾款、费用及1800元差额性质待核。"
+    },
+    {
+      "id": "20261224-haishi05-dm-519-skill",
+      "case": "haishi05-dm",
+      "entry": "skill",
+      "fingerprint": "aa7fcbbe1957ba345b6d365fea56e47897b82b85e14321d390aa5f9a1484167b",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "DM-i 220启航版",
+          "DM-i 220领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 100000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自然调用，独立10049商品四字段匹配。启航余2100元但无赠桩资格，领航超7900元。12月开票、安装条件、交车起两年以及现车待核分清。"
+    },
+    {
+      "id": "20261224-haishi05-dm-519-expert",
+      "case": "haishi05-dm",
+      "entry": "expert",
+      "fingerprint": "7b5c734dd63934f50a61c023b8ab9afa35426e676be2b3038ce6d36ee3aa6105",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "DM-i 220启航版",
+          "DM-i 220领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 100000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家内嵌实际重读10049，四字段匹配。97900元启航被排除，107900元领航有条件享但超7900元。核实12月开票、交车起两年及安装条件。"
+    },
+    {
+      "id": "20261224-haishi05-ev-519-skill",
+      "case": "haishi05-ev",
+      "entry": "skill",
+      "fingerprint": "38877c4e790814aae5602fddd968fefef5c48f43bf75f2029d954a96c5b78377",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "EV 540领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 120000,
+          "invoice_month": "2026-12",
+          "charger_installation": true,
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "当轮改查10048，四字段匹配。540领航119900元余100元，区分指定闪充和家充待核，非营运、12月开票和交车起一年明确。",
+      "parent_run": "20261224-haishi05-dm-519-skill"
+    },
+    {
+      "id": "20261224-haishi05-ev-519-expert",
+      "case": "haishi05-ev",
+      "entry": "expert",
+      "fingerprint": "a0a73c5b97c1b5bfe1c398e3ad828513d2aa01bd6e117a427c3572f5c6858654",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "71",
+        "trims": [
+          "EV 540领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "全新海狮05",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 120000,
+          "invoice_month": "2026-12",
+          "charger_installation": true,
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "当轮内嵌10048四字段匹配。12月开票，540领航余100元，非营运指定闪充自交车起一年。家充另核，不再补述未重查的插混条款。",
+      "parent_run": "20261224-haishi05-dm-519-expert"
+    },
+    {
+      "id": "20261224-q05-compare-519-skill",
+      "case": "q05-compare",
+      "entry": "skill",
+      "fingerprint": "e51c1fc149927614ccb5f15f34d30b998a1f1b6dde82f63eced20ed6872fc42c",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "343",
+            "trims": [
+              "2027款 506舒享版"
+            ],
+            "vehicle": {
+              "brand": "长安启源",
+              "model": "长安启源Q05",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "year_model": 2027,
+            "power": "纯电"
+          },
+          {
+            "series": "71",
+            "trims": [
+              "DM-i 220启航版"
+            ],
+            "vehicle": {
+              "brand": "比亚迪",
+              "model": "全新海狮05",
+              "year_model": null,
+              "power": "纯电、插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 100000
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立跨品牌新题，项目自然调用。Q05目录和具名表摘要、10049四字段均匹配。第4列指导价95900元，两项标配。与插混列价97900元相差2000元，各余4100元和2100元，接单待核。"
+    },
+    {
+      "id": "20261224-q05-compare-519-expert",
+      "case": "q05-compare",
+      "entry": "expert",
+      "fingerprint": "9904f7c7a1ec3af2f83b87ee023a71fa6ef86a04846feab699f653a7da34311e",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "343",
+            "trims": [
+              "2027款 506舒享版"
+            ],
+            "vehicle": {
+              "brand": "长安启源",
+              "model": "长安启源Q05",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "year_model": 2027,
+            "power": "纯电"
+          },
+          {
+            "series": "71",
+            "trims": [
+              "DM-i 220启航版"
+            ],
+            "vehicle": {
+              "brand": "比亚迪",
+              "model": "全新海狮05",
+              "year_model": null,
+              "power": "纯电、插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 100000
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌读取Q05时附带帮助参数，本构建仍返回完整当轮报告。人工复核时间、路由、七列校验及摘要一致。10049四字段匹配，差2000元、各余4100与2100元，影像和热泵标配，实际订单待核。"
+    },
+    {
+      "id": "20261224-family-six-519-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "a983c472c18d8fb15739b6c031c0a371829847b524e49d4b6d080a070bf3d49d",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自然调用独立脚本，预算140000元、至少六座。两品牌四车系14个组合，六座6个、七座8个。逐项核代表车价、余额和江淮座位费。五菱同名座位不明列候补，明确仅覆盖已查页面。"
+    },
+    {
+      "id": "20261224-family-exact-519-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "0d0212f6989c6076fd44c4e5da6a6587fd9a7c65c1e28f44bf0c922655ae316a",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "改为正好六座，重查同一预算，星光L和江淮各三版，七座排除。逐项核验座位费、上限余额及候补。",
+      "parent_run": "20261224-family-six-519-skill"
+    },
+    {
+      "id": "20261224-family-floor-519-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "a397bab93559dd09978c4e5e408880e2db268352720e91f6586b930dca4ff6f7",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "按140000元、正好六座重新读取。未替未指明的车系指定版型，解释起价缺座位和费用依据，要求澄清具体车系版型。",
+      "parent_run": "20261224-family-exact-519-skill"
+    },
+    {
+      "id": "20261224-family-six-519-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "ef9db2825782cd0c94c23de170ded167311f01ff18c92d17bf4dc4813ed5ed0b",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家新会话实读内嵌家用与客车资料。家用四车系14个组合含八个七座，江淮加价只计一次。扬光四个另列，客车摘要匹配。捷途另行回访同轮原文，七座指导价143900元超3900元。"
+    },
+    {
+      "id": "20261224-family-exact-519-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "cd6c5824e660b4e7c913b3be2c008e2b7c4c989c784c3e7e40a3042581a7aaf2",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "当轮重查家用和客车，均按正好六座及14万元上限。家用两车系六版，另列三个六座客车组合。逐版价差与江淮座位费、排除原因吻合。",
+      "parent_run": "20261224-family-six-519-expert"
+    },
+    {
+      "id": "20261224-family-floor-519-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "41cc76d296a5e8070513c63d1342451cff5f4faa73835726060141f923db8fd5",
+      "build": "0.7.519",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "沿用六座与14万元条件再读内嵌家用及客车。说明车系起价不能证明同列六座价，询问具体车系、动力和版型，未代入任何旧价。",
+      "parent_run": "20261224-family-exact-519-expert"
     }
   ],
   "behavior_files": {
@@ -6151,6 +7003,13 @@
       "source/china-nev-guide/references/quote-comparison.md",
       "source/china-nev-guide/references/quote-comparison-example.json",
       "scripts/facts.py"
+    ],
+    "haishi_route": [
+      "source/china-nev-guide/references/model-routes.md",
+      "source/china-nev-guide/references/market-coverage.md"
+    ],
+    "q05_reader": [
+      "scripts/q05_config.py"
     ]
   },
   "source_reviewed": "2026-12-24",
@@ -6166,7 +7025,8 @@
     "family.seats",
     "family.jac",
     "family.sgmw",
-    "family.passenger"
+    "family.passenger",
+    "q05.config"
   ],
   "vehicles": {
     "70": {
@@ -6526,6 +7386,256 @@
       ],
       "reviewed": "2026-12-24",
       "manual_review": "限同名客车版两列。逐列核续航、乘员数、官方指导价。营运用途、接单和成交另核。与扬光电卡分开。另核同列两种制动配置标记和图例，空值或图例不清时单项待核。另核具名整包标价、配置表同列选装标记和包含项目脚注，不能推断单项售价或订购资格。"
+    },
+    "71": {
+      "brand": "比亚迪",
+      "model": "全新海狮05",
+      "year_model": null,
+      "power": "纯电、插混",
+      "trims": [
+        "EV 540领航版",
+        "EV 540智航版",
+        "EV 630智航版",
+        "EV 540智航版（天神之眼B）",
+        "EV 630智航版（天神之眼B）",
+        "DM-i 220领航版",
+        "DM-i 220启航版",
+        "DM-i 220智航版",
+        "DM-i 305领航版",
+        "DM-i 305智航版",
+        "DM-i 220智航版（天神之眼B）",
+        "DM-i 305智航版（天神之眼B）"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": {
+        "products": [
+          {
+            "product": "10048",
+            "model": "全新海狮05EV",
+            "checked_at": "2026-12-24T22:18:52+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
+            "price_field": "车型列表中按 goodId 和 attrId 匹配的 price 与展示字段",
+            "unit": "元",
+            "listed": [
+              {
+                "attrId": "1607",
+                "trim": "540领航版",
+                "yuan": 119900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1608",
+                "trim": "540智航版",
+                "yuan": 129900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1609",
+                "trim": "630智航版",
+                "yuan": 145900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1612",
+                "trim": "540智航版（天神之眼B）",
+                "yuan": 141900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1613",
+                "trim": "630智航版（天神之眼B）",
+                "yuan": 157900,
+                "no_stock": 0
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
+            "offer_checked_at": "2026-12-24T22:18:52+08:00",
+            "offer_field": "carRights.content 与 cards.悦行闪充礼",
+            "valid_through": "2026-12-31",
+            "conditions": "12月完成开票。赠送非营运车主自交车起一年指定品牌闪充桩充电。该项不能证明赠家用桩及安装。"
+          },
+          {
+            "product": "10049",
+            "model": "全新海狮05DM-i",
+            "checked_at": "2026-12-24T22:18:52+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
+            "price_field": "车型列表中按 goodId 和 attrId 匹配的 price 与展示字段",
+            "unit": "元",
+            "listed": [
+              {
+                "attrId": "1602",
+                "trim": "220领航版",
+                "yuan": 107900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1603",
+                "trim": "220启航版",
+                "yuan": 97900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1604",
+                "trim": "220智航版",
+                "yuan": 117900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1605",
+                "trim": "305领航版",
+                "yuan": 117900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1606",
+                "trim": "305智航版",
+                "yuan": 127900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1610",
+                "trim": "220智航版（天神之眼B）",
+                "yuan": 129900,
+                "no_stock": 0
+              },
+              {
+                "attrId": "1611",
+                "trim": "305智航版（天神之眼B）",
+                "yuan": 139900,
+                "no_stock": 0
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
+            "offer_checked_at": "2026-12-24T22:18:52+08:00",
+            "offer_field": "carRights.content 与 cards.悦行充电礼",
+            "valid_through": "2026-12-31",
+            "conditions": "12月完成开票并具备安装条件。自交车起两年内可享7千瓦家用桩及安装服务，220启航版排除。"
+          }
+        ],
+        "scope": "仅核商品和版型展示价格、供货标记与充电礼。未确认现车、实际成交、安装审批和其他配置。"
+      }
+    },
+    "343": {
+      "brand": "长安启源",
+      "model": "长安启源Q05",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "2026款 405Air",
+        "2027款 405畅享版",
+        "2027款 506乐享版",
+        "2027款 506舒享版",
+        "2027款 506畅享版",
+        "2026款 405激光极智版",
+        "2026款 506激光极智版"
+      ],
+      "sources": [
+        "https://www.changan.com.cn/qiyuan/#/Q05New",
+        "https://www.changan.com.cn/qiyuan/"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": {
+        "source": "https://www.changan.com.cn/qiyuan/#/Q05New",
+        "status": "ok",
+        "trims": {
+          "2026款 405Air": {
+            "column": 1,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 79900
+            },
+            "cltc_km": 405,
+            "panorama": "标配",
+            "heat_pump": "无此配置"
+          },
+          "2027款 405畅享版": {
+            "column": 2,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 89900
+            },
+            "cltc_km": 405,
+            "panorama": "标配",
+            "heat_pump": "无此配置"
+          },
+          "2027款 506乐享版": {
+            "column": 3,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 89900
+            },
+            "cltc_km": 506,
+            "panorama": "标配",
+            "heat_pump": "标配"
+          },
+          "2027款 506舒享版": {
+            "column": 4,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 95900
+            },
+            "cltc_km": 506,
+            "panorama": "标配",
+            "heat_pump": "标配"
+          },
+          "2027款 506畅享版": {
+            "column": 5,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 101900
+            },
+            "cltc_km": 506,
+            "panorama": "标配",
+            "heat_pump": "标配"
+          },
+          "2026款 405激光极智版": {
+            "column": 6,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 104900
+            },
+            "cltc_km": 405,
+            "panorama": "标配",
+            "heat_pump": "无此配置"
+          },
+          "2026款 506激光极智版": {
+            "column": 7,
+            "price": {
+              "label": "官方指导价",
+              "yuan": 114900
+            },
+            "cltc_km": 506,
+            "panorama": "标配",
+            "heat_pump": "无此配置"
+          }
+        },
+        "scope": "全新纯电Q05。按车型行从1起计列，指导价单位为元，CLTC纯电续航单位为公里。目录展示和参数配置不证明可订。实际配置、接单、选装、成交及权益另核。",
+        "catalog": {
+          "source": "https://www.changan.com.cn/qiyuan/",
+          "status": "ok"
+        },
+        "order": {
+          "source": null,
+          "status": "unverified",
+          "reason": "未核到具名版型订单，预约试驾不能证明接单"
+        },
+        "legend": {
+          "●": "标配",
+          "-": "无此配置",
+          "○": "选配"
+        },
+        "features": {
+          "panorama": "540°高清全景影像（含透明底盘）",
+          "heat_pump": "热泵空调"
+        },
+        "checked_at": "2026-12-24T22:28:34+08:00"
+      }
     }
   },
   "require_case_scope": true

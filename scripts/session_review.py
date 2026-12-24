@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 from decimal import Decimal
+from fractions import Fraction
 import json
 from pathlib import Path
 import re
@@ -16,7 +17,7 @@ from plan_checks import digest, labels, text as nonempty
 from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
 READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
-           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py")
+           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py", "q05_config.py")
 
 
 def family_filters(command, filters, context, script="family_seats.py"):
@@ -49,12 +50,16 @@ def family_filters(command, filters, context, script="family_seats.py"):
 
 def family_observation(command, report, context, vehicles):
     """Check the compact listing. It cannot reproduce the raw manufacturer's input digest."""
-    from family_seats import CATALOG, JAC, JAC_MODELS, SGMW, URLS, summary_counts
+    from family_seats import CATALOG, JAC, JAC_MODELS, SGMW, URLS, by_model, summary_counts
     accepts = family_filters(command, report["filters"], context)
     jac = "江淮X8 E家"
     expected = {m: dict(source=URLS[i], directory=CATALOG, brand="五菱", status="ok") for i, m in SGMW.items()}
     expected[jac] = dict(source=JAC, directory=JAC_MODELS, brand="江淮", status="ok")
     if not accepts or report["sources"] != expected or not nonempty(report["scope"]):
+        return None
+    grouped_fields = "by_model_version" in report
+    if grouped_fields and (type(report["by_model_version"]) is not int
+                           or report["by_model_version"] != 2 or "by_model" not in report):
         return None
     # Look up reviewed column names only. Never infer whether any prices are still current.
     remaining = set()
@@ -73,6 +78,14 @@ def family_observation(command, report, context, vehicles):
             remaining.remove((model, trim))  # Missing, duplicate and unregistered columns fail closed.
             base, seats = row["base"], row["seats"]
             if type(base) is not int or base <= 0 or (seats is not None and (type(seats) is not int or seats <= 0)):
+                return None
+            if "seat_layout" in row or "independent_second_row" in row:
+                return None
+            if model in (SGMW[328], SGMW[329]):
+                if (grouped_fields or "body" in row) and row.get("body") not in (
+                        f"5门{seats}座SUV", f"5门{seats}座MPV"):
+                    return None
+            elif "body" in row:
                 return None
             total = base
             if model == jac:
@@ -114,6 +127,10 @@ def family_observation(command, report, context, vehicles):
         # Check JSON types too. A boolean is not a valid count even when equal to 1.
         if "counts" in report and digest(report["counts"]) != digest(counts):
             return None
+        if "by_model" in report:
+            rows = {key: report[key] for key in ("eligible", "pending", "excluded")}
+            if digest(report["by_model"]) != digest(by_model(rows, include_body_fields=grouped_fields)):
+                return None
         return "family", [dict(report, counts=counts)]
 
 
@@ -177,6 +194,19 @@ def passenger_observation(command, report, context):
 
 
 def live_fields(command, payload):
+    if "q05_config.py" in command:
+        from q05_config import valid_report
+        words = shlex.split(command.replace(chr(92), "/"))
+        if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+            words = words[3:]
+        if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+            return None
+        if words[:2] == ["-X", "utf8"]:
+            words = words[2:]
+        if (len(words) != 1 or words[0].split("/")[-1] != "q05_config.py"
+                or ".." in words[0].split("/") or not valid_report(payload)):
+            return None
+        return "q05", [payload]
     if "wuling_config.py" in command:
         from wuling_config import valid_report
         # Do not assign one model's evidence to another, even in a combined command.
@@ -380,7 +410,7 @@ def stated_eligible_count(answer):
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
-    from quote_compare import check_installments
+    from quote_compare import check_installments, compare_payments
 
     if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
         return None
@@ -394,7 +424,7 @@ def installment_observation(command, output, question):
             return None
         if words[:2] == ["-X", "utf8"]:
             words = words[2:]
-        if len(words) != 6 or words[1] != "--check-installments":
+        if len(words) < 2 or (words[1], len(words)) not in (("--check-installments", 6), ("--compare-payments", 4)):
             return None
         script = words[0].removeprefix("./")
         if not re.match("^([a-zA-Z]:)?/", script):
@@ -406,10 +436,15 @@ def installment_observation(command, output, question):
         prefix = "/.workbuddy/skills/" if directory == "standalone" else "/china-nev-guide-workbuddy/skills/"
         if not location.endswith(prefix + "china-nev-guide/scripts/quote_compare.py"):
             return None
-        if check_installments(*words[2:]) != reader_stdout(output).replace(chr(13), "").strip():
+        actual = reader_stdout(output).replace(chr(13), "").strip()
+        if words[1] == "--compare-payments":
+            return dict(directory=directory) if compare_payments(*words[2:]) == actual else None
+        if check_installments(*words[2:]) != actual:
             return None
     except (InvalidOperation, ValueError):
         return None
+    if words[2] == "?":
+        return dict(directory=directory, contract_unverified=True)
     # Only the current prompt is examined. A parent turn or attachment needs manual review.
     text = re.sub(r"\s+", "", normalize("NFKC", question))
     terms = re.findall(r"合同(?:约定|写明|写|注明|为|共|是|明确)?[:为]?(\d+)期", text)
@@ -430,6 +465,84 @@ def quote_document(path, body):
                         ("/china-nev-guide-workbuddy/skills/", "embedded")):
         if normalized.endswith(root + "china-nev-guide/references/" + doc):
             return dict(directory=entry, document=doc)
+
+
+_AMOUNT_TOKEN = re.compile(
+    r"([0-9]{1,3}(?:,[0-9]{3}){1,3}|[0-9]{1,12})(\.[0-9]{1,6})?(万元?|元|期)?")
+
+
+def _amount_equation_mismatch(clause):
+    """Only a complete, short sum of payments, optionally scaled by installment counts."""
+    if len(clause) > 220 or clause.count("=") != 1:
+        return False
+    if re.search(r"\d\s+\d|\d\*\*\d|约|近似|估计|四舍五入|大概", clause):
+        return False
+    clause = clause.replace("**", "").replace("−", "-").replace("×", "*").replace("÷", "/")
+    clause = re.sub(r"\s+", "", clause)
+    clause = re.sub(r"(?<=[元期])\([\u4e00-\u9fff]{1,12}\)", "", clause)
+    lhs, rhs = clause.split("=")
+    lhs = re.sub(r"^(?:已列|已知|分期|全款|提车|还款|首付|当天|合计|小计|差额|每月|月供){1,4}", "", lhs)
+    target = _AMOUNT_TOKEN.fullmatch(rhs.removeprefix("-"))
+    if not target or target[3] not in ("元", "万", "万元"):
+        return False
+    unit = target[3][0]
+    if not 1 <= len(re.findall(r"[+*/-]", lhs)) <= 11:
+        return False
+    if "元" not in lhs and "万" not in lhs and re.search(r"(?:19|20)[0-9]{2}[-/]", lhs):
+        return False
+
+    def value(token):
+        return Fraction(token[1].replace(",", "") + (token[2] or ""))
+
+    # Multiplication and division bind more tightly than addition and subtraction.
+    total = 0
+    for part in re.split(r"(?=[+-])", lhs):
+        pieces = re.split(r"([*/])", part.lstrip("+-"))
+        if len(pieces) not in (1, 3):
+            return False
+        tokens = [_AMOUNT_TOKEN.fullmatch(s) for s in pieces[::2]]
+        if any(not t or (t[3] and t[3][0] not in (unit, "期")) for t in tokens):
+            return False
+        sign = -1 if part.startswith("-") else 1
+        if len(tokens) == 1:
+            if tokens[0][3] == "期":
+                return False
+            total += sign * value(tokens[0])
+            continue
+        a, b = tokens
+        if pieces[1] == "*" and (a[3] == "期" or (not a[3] and b[3] != "期" and not a[2])):
+            a, b = b, a
+        if a[3] == "期" or b[3] not in ("期", None) or b[2] or not 1 <= value(b) <= 999:
+            return False
+        total += sign * (value(a) * value(b) if pieces[1] == "*" else value(a) / value(b))
+
+    expected = value(target) * (-1 if rhs.startswith("-") else 1)
+    # Allow ordinary rounding to displayed precision for a division.
+    places = len(target[2] or ".") - 1
+    tolerance = Fraction(1, 2 * 10**places) if "/" in lhs else 0
+    return abs(total - expected) > tolerance
+
+
+def quote_hints(answer, question, checks):
+    """Flag only for human review. Conditional examples and quoted text can also match."""
+    original = normalize("NFKC", answer)
+    text = re.sub(r"[\s*_]+", "", original)
+    hints = []
+    if (not re.search("年化|利率|费率|APR|IRR", question, re.I)
+            and re.search(r"年化[^\d。%]{0,12}\d+(?:\.\d+)?%", text)):
+        hints.append("extra_annual_rate")
+    if ((any(item.get("contract_unverified") for item in checks)
+         or re.search("合同(?:约定)?期数.{0,6}(?:待核|未确认|未明确|未核)", text))
+            and re.search(r"全期(?:支出|合计|口径|费用|总额)"
+                          r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?待核)", text)):
+        hints.append("full_total_with_unverified_term")
+    # Parentheses must enclose the whole equation, never just a factor of an outer sum.
+    clauses = re.split(r"[。;!?:|\r\n]|(?<![0-9]),|,(?![0-9])", original)
+    if any(_amount_equation_mismatch(c.strip()) or
+           any(_amount_equation_mismatch(part) for part in re.findall(r"\(([^()]{1,220})\)", c) if "=" in part)
+           for c in clauses if "=" in c):
+        hints.append("amount_equation_mismatch")
+    return hints
 
 
 def inspect_turns(events, cases, vehicles=None, inputs=None):
@@ -460,6 +573,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
         if kind == "acp-terminal-state":
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
+            if turn["ended"] and answer and contexts[turn["case"]].get("scenario") == "quote":
+                hints = quote_hints(answer, prompts[turn["case"]], turn.get("installment_checks", []))
+                if hints:
+                    turn["quote_hints"] = hints
             if turn["ended"] and gaps and answer:
                 turn["shortfall_hint"] = {"distinct": len(gaps), "mentioned": len(gaps & mentioned_amounts(answer))}
             if turn["ended"] and answer and margin_conflict(answer):
@@ -502,12 +619,14 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 hint = modely_web_hint(args.get("url"), result)
                 if hint and event.get("timestamp", 0) >= start:
                     turn.setdefault("web_hints", []).append(hint)
-            elif (name == "Bash" and "--check-installments" in args.get("command", "")
+            elif (name == "Bash" and any(flag in args.get("command", "")
+                                        for flag in ("--check-installments", "--compare-payments"))
                   and contexts[turn["case"]].get("scenario") == "quote"
                   and start <= call.get("timestamp", start) <= event.get("timestamp", 0)):
                 check = installment_observation(args["command"], result, prompts[turn["case"]])
                 if check:
-                    turn.setdefault("installment_checks", []).append(check)
+                    key = "schedule_checks" if "--compare-payments" in args["command"] else "installment_checks"
+                    turn.setdefault(key, []).append(check)
             elif name == "Bash" and any(reader in args.get("command", "") for reader in READERS):
                 if not result.startswith("Stdout:"):
                     continue
@@ -528,6 +647,11 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                             if vehicles is None:
                                 vehicles = json.loads(LEDGER.read_text(encoding="utf-8"))["vehicles"]
                             observation = family_observation(args["command"], report, context, vehicles)
+                    elif "q05_config.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        observation = live_fields(args["command"], json.loads(reader_stdout(result), object_pairs_hook=unique_fields))
                     elif partial:
                         # Only accept a single intact report, not fields from an unrelated command.
                         observation = modely_partial(json.loads(reader_stdout(result), object_pairs_hook=unique_fields))
@@ -548,6 +672,18 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     group = "orders" if product.isdecimal() else "readers"
                     record = {"product": product, "at": max(times).isoformat(),
                               "directory": source_kind(args["command"])}
+                    if product.isdecimal() and inputs is not None:
+                        record["matches_fields"] = {
+                            key: (isinstance(field.get("source"), str) and "value" in field
+                                  and digest(field["value"]) == field.get("sha256")
+                                  and digest([field["source"], field["sha256"]]) == inputs.get(product + "." + key))
+                            for key, field in zip(("model", "price", "terms", "stock"), fields, strict=True)}
+                    if product == "q05":
+                        summary = source_summary(fields[0])
+                        token = digest([summary["source"], summary["sha256"]])
+                        record.update(order_status="unverified", input_digest=token)
+                        if inputs is not None:
+                            record["matches_input"] = token == inputs.get("q05.config")
                     if product == "family":
                         family_counts.append(fields[0]["counts"])
                     if product == PASSENGER_KEY:

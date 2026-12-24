@@ -153,6 +153,24 @@ class FamilySeatsTests(unittest.TestCase):
             else:
                 self.assertNotIn("body", row)
 
+    def test_grouped_fields_do_not_borrow_body_layout_or_infer_independent_seats(self):
+        pages = {**jac_pages(), **sgmw_pages()}
+        # An armrest or sliding mechanism does not establish an independent seat.
+        rows = [["二排独立扶手（6座）", *(["●"] * 5)],
+                ["第二排2/3个座(六座前后滑动，靠背角度可调)", *(["●（5座无）"] * 5)]]
+        pages[family.JAC] = pages[family.JAC].replace("<tr><td>注：", table(rows)[7:-8] + "<tr><td>注：")
+        result = family.shortlist(read(pages), 120000, min_seats=6)
+        groups = family.by_model(result)
+        self.assertEqual(groups["星光L"]["over_budget"][0]["body"], "5门6座SUV")
+        self.assertEqual(groups["星光730"]["eligible"][0]["body"], "5门7座MPV")
+        for name, group in groups.items():
+            for row in group["eligible"] + group["over_budget"]:
+                if name in ("江淮X8 E家", "五菱宏光纯电版"):
+                    self.assertIsNone(row["body"])
+                self.assertIsNone(row["seat_layout"])
+                self.assertIsNone(row["independent_second_row"])
+        self.assertEqual(family.summary_counts(result)["eligible"], 7)
+
     def test_options_join_by_name_and_positive_margin_includes_equality(self):
         pages = {**jac_pages(), **sgmw_pages()}
         # The order in the separate manufacturer directory is reversed.

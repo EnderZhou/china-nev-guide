@@ -202,6 +202,8 @@ Model Y 与六座 Model Y L 用 `python -X utf8 scripts/modely_offer.py --down 4
 | 6 · 20,022 辆 | 长安启源Q05 | 长安启源官网索引有同名车型。2026-12-01 回访品牌页未取得可读的逐版参数。长安汽车 2023 年报描述的是同名早期插混车型。 | 先区分纯电与早期插混，再查目标车型页及订单页。勿用年报中的早期插混续航给当期车型补值。 [长安启源](https://www.changan.com.cn/qiyuan/) · [长安汽车 2023 年年报](https://www.changan.com.cn/uploads/chan_reportreportfile/b057648a293411e1305f1cf76a665c33.pdf#page=14) |
 ### 长安启源 Q05 同名动力核对
 
+长安启源Q05 纯电配置当轮用 `scripts/q05_config.py` 对照[官方目录](https://www.changan.com.cn/qiyuan/)及[新纯电车型配置表](https://www.changan.com.cn/qiyuan/#/Q05New)。逐列确认年款、指导价、全景影像和热泵。官网展示与下订分开，旧款插混不能移用下列纯电资料。
+
 长安汽车 2025 年报将全新 Q05 列为纯电 SUV，并记录当时车系纯电续航最高 506 公里。2023 年报的 Q05 是插混车型。2026-12-01 WorkBuddy 回访全新 Q05 页面未读到逐版座位数、续航与价格。媒体列出的具体在售版型只能作为定位线索，不能归为该次从长安官网逐列核实。 长安天枢领航页可用于定位全新 Q05 的驾驶辅助资料与安心包入口；该页面为多车系介绍，仍须从目标版型及有效期条款确认是否适用。 [天枢领航](https://www.changan.com.cn/SDAPilot) [全新 Q05 车型入口](https://www.changan.com.cn/qiyuan/#/Q05New) · [长安汽车 2025 年报](https://static.cninfo.com.cn/finalpage/2026-04-11/1225093372.PDF#page=13)
 
 长安汽车 2025 ESG 报告另确认全新纯电 Q05 在报告涵盖的系列中标配宁德时代电芯并支持 3C 快充，车系标称纯电续航最高 506 公里。3C 不能直接换成实际充电分钟数；当前配置、逐版续航、影像或辅助驾驶配置及成交仍须看具体版型。泰国与欧洲版资料不能替代中国在售版的配置。 [长安全新 Q05 官方报告](https://www.globalchangan.com/static/clientlibs/changancms/pdf/ChangAn_Automobile_ESG_Report_2025_cn.pdf#page=72)

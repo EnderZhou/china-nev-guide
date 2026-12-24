@@ -57,7 +57,9 @@ class PackageTests(unittest.TestCase):
             with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package, TemporaryDirectory() as tmp:
                 package.extractall(tmp)
                 root = Path(tmp) / prefix
-                for query, topic, script in (("江淮X8", "配置", "family_seats.py"),
+                for query, topic, script in (("长安启源Q05", "配置", "q05_config.py"),
+                                             ("海狮05", "权益", "byd_order.py"),
+                                             ("江淮X8", "配置", "family_seats.py"),
                                              ("家兴版", "选装", "family_seats.py"),
                                              ("江淮X8 E家", "选装", "family_seats.py"),
                                              ("五菱星光730", "配置", "family_seats.py"),
@@ -486,6 +488,15 @@ class PackageTests(unittest.TestCase):
                 result = subprocess.check_output(
                     [sys.executable, "-X", "utf8", str(script), "--check-installments",
                      "17", "15", "39100.47", "39000"], cwd=root, encoding="utf-8")
+                first = subprocess.check_output(
+                    [sys.executable, "-X", "utf8", str(script), "--check-installments",
+                     "?", "17", "39000", "39000"], cwd=root, encoding="utf-8")
+                self.assertIn("合同期数待核", first)
+                second = subprocess.check_output(
+                    [sys.executable, "-X", "utf8", str(script), "--compare-payments",
+                     "18*1500", "17*1480,1*1840"], cwd=root, encoding="utf-8")
+                self.assertIn("表二多340.00元", second)
+                self.assertIn("表二少20.00元", second)
                 self.assertIn("少列2期", result)
                 self.assertIn("高于净放款100.47元", result)
                 self.assertIn("全期支出和付款优劣待核", result)

@@ -63,8 +63,10 @@ class MarketAuditTests(unittest.TestCase):
             self.assertEqual(report["summary"]["all_ledger_cells"], {"blocked": 10})
             self.assertEqual(report["series"][-1]["coverage"], "pending")
             fetch.return_value = {}
-            with self.assertRaises(ValueError):
-                audit(self.data, self.board, refresh=True)
+            missing = audit(self.data, self.board, refresh=True)
+            self.assertEqual(missing["summary"]["all_ledger_cells"], {"blocked": 10})
+            self.assertIsNone(missing["review"]["changes"]["42.price"]["observed"])
+            self.assertEqual(missing["series"][-1]["coverage"], "pending")
         self.data["valid_through"] = {"42.price": "2026-12-31"}
         expired = audit(self.data, self.board, today=date(2027, 1, 1))
         self.assertEqual(expired["summary"]["ranked_series"]["registered_cases_passed"], 0)

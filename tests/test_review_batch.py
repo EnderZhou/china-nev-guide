@@ -48,7 +48,7 @@ class ReviewTests(unittest.TestCase):
         bad = {"status": "unverified", "source": "https://example.org"}
         ok = dict(bad, status="ok", sha256="new")
         self.ledger["runs"] = []
-        with patch("review_batch.check_order", return_value={"price": bad, "terms": ok}) as fetch:
+        with patch("review_batch.check_order", return_value={"price": bad, "terms": ok, "model": ok, "stock": ok}) as fetch:
             result = inspect_batch(self.ledger, refresh=True, today=self.day)
             self.assertEqual(fetch.call_count, len(self.ledger["products"]))
         self.assertEqual(result["changes"]["10060.price"]["review"], "待核")
@@ -56,6 +56,18 @@ class ReviewTests(unittest.TestCase):
         unverified = {r["case"] for r in result["plan"]["queue"] if r["status"] == "blocked"}
         self.assertIn("seagull", unverified)
         self.assertNotIn("seagull-finance", unverified)
+
+    def test_missing_order_fields_and_failed_product_are_isolated(self):
+        def order(code, name):
+            if code == "10060":
+                raise OSError("offline")
+            return {"price": {"status": "ok", "source": "mock", "sha256": "new"}}
+
+        with patch("review_batch.check_order", side_effect=order):
+            out = inspect_batch(self.ledger, refresh=True, today=self.day)
+        self.assertIsNone(out["changes"]["10060.price"]["observed"])
+        self.assertIsNone(out["changes"]["10048.terms"]["observed"])
+        self.assertIsNotNone(out["changes"]["10048.price"]["observed"])
 
     def test_expiry_without_change_and_rank_gaps(self):
         self.assertTrue(inspect_batch(self.ledger, today=date(2027, 1, 1))["changes"])

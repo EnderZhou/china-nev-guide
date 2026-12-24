@@ -125,12 +125,105 @@ class QuoteCompareTests(unittest.TestCase):
         return output.getvalue()
 
     def check_listed(self, *args):
+        return self.inline_cli("--check-installments", *args)
+
+    def inline_cli(self, *args):
         output = StringIO()
-        with patch("sys.argv", ["quote_compare.py", "--check-installments", *args]), patch(
+        with patch("sys.argv", ["quote_compare.py", *args]), patch(
             "quote_compare.Path.read_text", side_effect=AssertionError("file read")
         ), redirect_stdout(output):
             main()
         return output.getvalue()
+
+    def test_term_unknown_cannot_be_inferred_from_count_or_proceeds(self):
+        for total, relation in (("40100.01", "高于净放款0.01元"), ("40100", "与净放款相等"),
+                                ("40099.99", "低于净放款0.01元")):
+            result = self.check_listed("?", "16", total, "40100")
+            for phrase in ("已列16期", "合同期数待核", "无法判断是否漏期", relation):
+                self.assertIn(phrase, result)
+            for phrase in ("合同16期", "少列", "多列", "期数一致", "打平", "优惠", "更省"):
+                self.assertNotIn(phrase, result)
+
+    def test_compare_payments_uses_first_difference_and_final_payment_even_at_equal_totals(self):
+        result = self.inline_cli("--compare-payments", "11*1800", "3*1800,7*1700.12,1*2499.16")
+        for phrase in ("表一已列11笔，合计19,800.00元", "表二已列11笔，合计19,800.00元",
+                       "首个金额差异在第4笔", "表二少99.88元", "末笔（第11笔）", "表二多699.16元",
+                       "合同期数", "日期", "独立尾款", "实际扣款依据待核"):
+            self.assertIn(phrase, result)
+        for phrase in ("合同11期", "打平", "优惠", "更省", "已核净支出", "年化"):
+            self.assertNotIn(phrase, result)
+
+    def test_compare_payments_matches_runs_without_assuming_dates_or_contract(self):
+        result = self.inline_cli("--compare-payments", "1*123.00,3*123", "4*123")
+        self.assertIn("所列顺序逐笔金额相同", result)
+        self.assertIn("末笔（第4笔）", result)
+        self.assertIn("相差0.00元", result)
+        result = self.inline_cli("--compare-payments", "1*501,2*502", "1*500,2*502")
+        self.assertIn("首个金额差异在第1笔", result)
+        self.assertIn("表二少1.00元", result)
+        self.assertIn("末笔（第3笔）", result)
+        self.assertIn("相差0.00元", result)
+
+    def test_inline_unknown_terms_restrict_every_comparison_to_subtotals(self):
+        for result in (self.check_listed("?", "9", "16200", "16200"),
+                       self.inline_cli("--compare-payments", "9*1800", "9*1800"),
+                       self.inline_cli("--compare-payments", "9*1800", "8*1800")):
+            for phrase in ("笔数不能证明合同期数", "只报已列小计", "全期支出和实际节省待核"):
+                self.assertIn(phrase, result)
+            for phrase in ("合同9期", "全期合计", "实省", "应补偿", "年化"):
+                self.assertNotIn(phrase, result)
+
+    def test_equal_first_last_and_total_do_not_hide_middle_payment_differences(self):
+        result = self.inline_cli("--compare-payments", "6*950", "1*950,2*945.12,2*954.88,1*950")
+        self.assertEqual(result.count("合计5,700.00元"), 2)
+        self.assertIn("首个金额差异在第2笔", result)
+        self.assertIn("第2至3笔，表二每笔少4.88元", result)
+        self.assertIn("第4至5笔，表二每笔多4.88元", result)
+        self.assertIn("末笔（第6笔）", result)
+        self.assertIn("相差0.00元", result)
+        self.assertNotIn("逐笔金额相同", result)
+
+    def test_payment_segments_merge_equal_gaps_but_never_bridge_an_equal_payment(self):
+        result = self.inline_cli("--compare-payments", "2*100,1*200,2*300", "1*100,1*110,1*210,1*300,1*310")
+        self.assertIn("第2至3笔，表二每笔多10.00元", result)
+        self.assertNotIn("第2至5笔", result)
+        self.assertIn("末笔（第5笔）", result)
+
+    def test_payment_segment_limit_preserves_both_ends_and_discloses_omissions(self):
+        schedule = ",".join(f"1*{n}" for n in range(501, 531))
+        result = self.inline_cli("--compare-payments", "30*500", schedule)
+        self.assertIn("首个金额差异在第1笔", result)
+        self.assertIn("仅列前6段", result)
+        self.assertIn("末笔（第30笔）", result)
+        self.assertIn("表二多30.00元", result)
+        self.assertNotIn("第12笔", result)
+        self.assertNotIn("仅列前6段", self.inline_cli("--compare-payments", "6*500", "3*501,3*499"))
+
+    def test_different_lengths_do_not_align_final_payments_or_supply_an_unlisted_amount(self):
+        for first, second, unmatched in (("2*500", "3*500", "表一"), ("1*502,2*500", "2*500", "表二")):
+            result = self.inline_cli("--compare-payments", first, second)
+            self.assertIn("第3笔起" + unmatched + "无对应记录", result)
+            self.assertIn("不比较末笔", result)
+            self.assertNotIn("末笔（", result)
+            self.assertNotIn("补0", result)
+            self.assertNotIn("相差500.00元", result)
+            if first == "2*500":
+                self.assertNotIn("首个金额差异", result)
+            else:
+                self.assertIn("首个金额差异在第1笔", result)
+
+    def test_compare_payments_requires_two_unambiguous_ordered_schedules(self):
+        option = "--compare-payments"
+        good = [option, "2*1550", "2*1500"]
+        for args in (good[:2], good + ["file.json"], good + good,
+                     good + ["--check-installments", "?", "2", "3000", "2900"],
+                     *[[option, bad, good[2]] for bad in (
+                         "", "2", "*15", "2*", "0*15", "01*12", "2.0*12", "1*1.235",
+                         "1*1e2", "1*0.2,1*3,", "1*1,000", "1*-5", "1*+20", "2*nan",
+                         "1*12,,3*15", "1*Infinity", "1*?", "1*12元", "1*12*12", "1*2 1*2")]):
+            with self.subTest(args=args), redirect_stderr(StringIO()), self.assertRaises(SystemExit) as ctx:
+                self.inline_cli(*args)
+            self.assertEqual(ctx.exception.code, 2)
 
     def test_missing_installments_do_not_imply_a_missing_amount(self):
         result = self.check_listed("17", "15", "40300.01", "43000")
@@ -527,6 +620,27 @@ class QuoteCompareTests(unittest.TestCase):
         section = doc.split("## 五年分期", 1)[1].split("## 计划提前结清", 1)[0]
         for value in (result["future"], result["future"] - 150000, 150000 - 24 * 2500):
             self.assertIn(f"**{value:,.0f} 元**", section)
+
+    def test_equal_repayment_totals_have_distinct_compounded_rates_when_the_last_payment_changes(self):
+        for regular, last, expected, nominal in ((1900, 3100, "6.22%", "6.05%"),
+                                                (2100, 900, "6.79%", "6.58%")):
+            payments = [regular] * 11 + [last]
+            self.assertEqual(sum(payments), 24000)
+            self.monthly_offer()
+            credit = self.quotes["credit"]
+            credit.update(term_months=12, net_proceeds=23200)
+            credit["lines"][1:2] = [
+                dict(bucket="future", amount=regular, count=11, loan_repayment=True),
+                dict(bucket="future", amount=last, loan_repayment=True),
+            ]
+            self.quotes["loan_rate_estimate"] = dict(net_proceeds=23200, monthly_payments=payments)
+            result = self.run_cli()
+            self.assertIn("复利年化：" + expected, result)
+            self.assertNotIn(nominal, result)
+            rate = effective_annual_rate(23200, payments)
+            present = sum(payment / (1 + float(rate)) ** (i / 12)
+                          for i, payment in enumerate(payments, 1))
+            self.assertAlmostEqual(present, 23200, places=7)
 
     def test_packaged_effective_annual_rate_examples(self):
         root = Path(__file__).resolve().parents[1]
