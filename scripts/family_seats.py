@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import json
 import re
+from unicodedata import normalize
 from urllib.parse import urlsplit
 
 from screen_verified_trims import screen
@@ -35,6 +36,30 @@ def tables(page):
 def wan(text):
     require(re.fullmatch(r"[1-9]\d?(?:\.\d{1,4})?", text))
     return int(Decimal(text) * 10000)
+
+
+def declared_seats(text):
+    """Recognize explicit layouts, including spaced and full-width labels, not seat features."""
+    text = re.sub(r"\s+", "", normalize("NFKC", text)).translate(
+        str.maketrans("一二三四五六七八九两", "1234567892"))
+    groups = re.findall(r"([0-9十]+(?:[/、或和及][0-9十]+)*)座(?!椅)", text)
+    return {n for group in groups for n in re.split(r"[/、或和及]", group)}
+
+
+def extra_layout_terms(note, labels):
+    """Keep unrelated accessories and general disclaimers out of the layout price."""
+    affected = set()
+    for clause in re.split(r"[；;。\n]", note):
+        clause = re.sub(r"^\s*\d+、", "", normalize("NFKC", clause))
+        layouts = declared_seats(clause)
+        if not layouts or not re.search(
+                r"\d\s*万?元|另收|另付|加收|加价|另购|收费|免费|必选|须搭配|需搭配|需加装|基础上增加", clause):
+            continue
+        if re.search(r"自愿|可另选|可选装|可选配", clause) and not re.search(r"强制|必须|必选|另购|需搭配", clause):
+            continue
+        named = {label for label in labels if label[6:].removesuffix("版") in clause}
+        affected.update((label, seat) for label in named or labels for seat in layouts)
+    return affected
 
 
 def jac_options(names, equipment, note):
@@ -78,10 +103,9 @@ def jac_trims(page, directory):
     by_trim = unique(list(zip(names, prices[1:], strict=True)))
     # The note supplies a charge for a specific seat choice, not a discount
     # on all variants. Never extend a five-seat baseline to 6/7-only columns.
-    notes = [c for row in equipment for c in row if "5座价格" in c or "基础上增加" in c]
+    notes = [c for row in equipment for c in row if "表上价格为5座价格" in c]
     note, = notes
-    fee_text, = re.findall(r"(?:^|；)2、对应配置可选6座/7座，表上价格为5座价格，6座/7座价格在5座基础上增加([1-9]\d*)元；(?=3、|$)", note)
-    require(note.count("基础上增加") == 1)
+    fee_clause, = re.finditer(r"(?:^|；)2、对应配置可选6座/7座，表上价格为5座价格，6座/7座价格在5座基础上增加([1-9]\d*)元；(?=3、|$)", note)
     cards = [b for b in directory.split('<div class="item">')
              if "<h6>江淮X8 E家</h6>" in b and 'href="/jhX8Ej/"' in b]
     card, = cards
@@ -90,14 +114,18 @@ def jac_trims(page, directory):
     listed = unique(matrix[1:])
     require(set(listed) == {"5/6/7座" + n + "版" for n in ("家享", "家兴", "家和", "家悦")})
     options = jac_options(names, equipment, note) or {}
+    other_terms = [note[:fee_clause.start()], note[fee_clause.end():]]
+    other_terms.extend(r[0] for r in equipment if len(r) == 1 and r[0] != note)
+    unresolved = extra_layout_terms("；".join(other_terms), listed)
     rows = []
     for label, floor in listed.items():
         base = wan(by_trim[label])
         price, = re.findall(r"^([\d.]+)万元\s*起$", floor)
         require(wan(price) == base)
         for seats in (6, 7):
+            fee = None if (label, str(seats)) in unresolved else int(fee_clause[1])
             rows.append(dict(trim=f"{label[6:]} {seats}座", power="插混", seats=seats,
-                             column=label, base=base, fee=int(fee_text), equipment=options.get(label),
+                             column=label, base=base, fee=fee, equipment=options.get(label),
                              label="参数表价格", seat_field="座位数", seat_cell=str(seats)))
     return rows
 
@@ -198,7 +226,7 @@ def shortlist(report, budget, **seats):
                          price=dict(meta, value=t["base"], excerpt=t["label"] + str(t["base"]) + "元"),
                          seats=dict(meta, value=t["seats"], excerpt=t["seat_field"] + t["seat_cell"]))
             if "fee" in t:
-                proof["required_options"] = [dict(meta, option=str(t["seats"]) + "座",
+                proof["required_options"] = [] if t["fee"] is None else [dict(meta, option=str(t["seats"]) + "座",
                     value=t["fee"], excerpt=f"选装价{t['fee']}元")]
             if "equipment" in t:
                 proof["equipment"] = t["equipment"]
@@ -283,7 +311,7 @@ def main():
         counts=summary_counts(result), by_model=by_model(result),
         scope="仅核所列厂家页面的部分新能源版型，人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
               "按 by_model 逐车系核对，over_budget 只含所需座位的超预算版型。比较各版分别列余额。车型指代不清时先问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
-              "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。座位数无法证明座椅排列。车身结构只引 body 原文。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。未证实同价的多座位列留待核。",
+              "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。座位数无法证明座椅排列。车身结构只引 body 原文。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。另有布局收费条件或未证实同价的多座位列留待核。",
         sources=sources, **result), ensure_ascii=False, separators=(",", ":")))
     return 0 if report["status"] == "ok" else 1
 

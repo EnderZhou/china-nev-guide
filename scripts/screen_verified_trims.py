@@ -81,7 +81,7 @@ def current_evidence(row, item, *, minimum=1):
         if not text(row.get(field)) or row[field] != item.get(field):
             return False
     # Never silently drop a discriminator that appeared in only one source.
-    for field in ("year_model", "power", "region", "trim_id"):
+    for field in ("brand", "year_model", "power", "region", "trim_id", "column"):
         if field in row or field in item:
             key, observed = row.get(field), item.get(field)
             if not (text(key) or type(key) is int) or type(key) is not type(observed) or key != observed:

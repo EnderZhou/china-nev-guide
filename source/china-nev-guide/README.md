@@ -2,6 +2,9 @@
 
 面向中国大陆在售新能源汽车的独立导购技能。每次查询重新核对相关车企官网。见[跨品牌资料与覆盖顺序](references/market-coverage.md)。按家庭人数、指定座位和预算比较车型时，参考[跨品牌多座筛选](references/selection-rules.md#按人数和布局跨品牌筛选)。[查询脚本](scripts/family_seats.py)按厂家配置列和必要费用筛选，分开统计入围组合与待核项。选装以同版配置为准，未列价格的项目须再核订单。
 
+[同名客车版型核对](scripts/wuling_passenger.py)按相同表头列读取乘员数、车价和制动配置。标配和可选分开核对。
+[全款与分期对账](references/quote-comparison.md)分别列出提车当天和全期支出。报价未确认同配或还款计划冲突时只列已知小计，即使还款合计相同也要比较逐期金额、日期与尾款。
+
 以下为保留的零跑专项资料。
 
 全系指导价和购车入口见[官网购车目录](references/official-buying-catalog.md)。

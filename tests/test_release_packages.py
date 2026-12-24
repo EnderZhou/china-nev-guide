@@ -456,13 +456,15 @@ class PackageTests(unittest.TestCase):
                 )
                 self.assertIn("分期减现金（已知） ￥5,000.00", quotes.stdout)
                 self.assertIn("分期减现金（已知项目） ￥-1,000.00", quotes.stdout)
+                self.assertIn("现金已核净支出较低", quotes.stdout)
                 timing_quote = extracted / "delivery-timing-test.json"
                 timing_quote.write_text(json.dumps({
-                    "cash": {"lines": [{"bucket": "today", "amount": 100000}], "unquoted": []},
-                    "credit": {"lines": [
-                        {"bucket": "delivery_timing_unknown", "amount": 52000},
+                    "same_configuration": True,
+                    "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 100000}], "unquoted": []},
+                    "credit": {"repayment_timing": "monthly", "term_months": 24, "balloon": 0, "lines": [
+                        {"bucket": "delivery_timing_unknown", "role": "down_payment", "amount": 52000},
                         {"bucket": "delivery_timing_unknown", "amount": 2000},
-                        {"bucket": "future", "amount": 2000, "count": 24},
+                        {"bucket": "future", "amount": 2000, "count": 24, "loan_repayment": True},
                     ], "unquoted": []},
                     "loan_rate_estimate": {"net_proceeds": 46000, "monthly_payments": [2000] * 24},
                 }), encoding="utf-8")
@@ -473,6 +475,21 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("与提车日的先后待核 ￥54,000.00", timing.stdout)
                 self.assertIn("总支出 ￥102,000.00", timing.stdout)
                 self.assertIn("复利年化：4.20%", timing.stdout)
+
+    def test_packaged_installment_check_separates_count_and_amount(self):
+        for suffix in ("", "-workbuddy-skill", "-workbuddy"):
+            with self.subTest(format=suffix), TemporaryDirectory() as directory:
+                root = Path(directory)
+                with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as archive:
+                    archive.extractall(root)
+                script, = root.rglob("quote_compare.py")
+                result = subprocess.check_output(
+                    [sys.executable, "-X", "utf8", str(script), "--check-installments",
+                     "17", "15", "39100.47", "39000"], cwd=root, encoding="utf-8")
+                self.assertIn("少列2期", result)
+                self.assertIn("高于净放款100.47元", result)
+                self.assertIn("全期支出和付款优劣待核", result)
+                self.assertNotIn("打平", result)
 
     def test_packaged_catalog_keeps_current_and_historical_lafa5_separate(self):
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
@@ -539,11 +556,12 @@ class PackageTests(unittest.TestCase):
             {"bucket": "pending_rebate", "amount": 8000},
         ]
         scenario = {
-            "cash": {"lines": [{"bucket": "today", "amount": 100000}, *trade_income],
+            "same_configuration": True,
+            "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 100000}, *trade_income],
                      "unquoted": []},
-            "credit": {"lines": [
-                {"bucket": "today", "amount": 50000},
-                {"bucket": "future", "amount": 2500, "count": 20},
+            "credit": {"repayment_timing": "monthly", "term_months": 20, "balloon": 0, "lines": [
+                {"bucket": "today", "role": "down_payment", "amount": 50000},
+                {"bucket": "future", "amount": 2500, "count": 20, "loan_repayment": True},
                 *trade_income,
             ], "unquoted": []},
             "loan_rate_estimate": {"net_proceeds": 50000, "monthly_payments": [2500] * 20},
@@ -573,12 +591,13 @@ class PackageTests(unittest.TestCase):
     def test_packaged_a10_quotation_counts_fee_on_zero_interest_offer(self):
         scenario = {
             "same_configuration": True,
-            "cash": {"lines": [{"bucket": "today", "amount": 75800}], "unquoted": []},
-            "credit": {"lines": [
-                {"bucket": "today", "amount": 30800},
+            "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 75800}], "unquoted": []},
+            "credit": {"repayment_timing": "monthly", "term_months": 20,
+                       "net_proceeds": 39400, "balloon": 0, "lines": [
+                {"bucket": "today", "role": "down_payment", "amount": 30800},
                 {"bucket": "today", "amount": 5000},
                 {"bucket": "today", "amount": 600},
-                {"bucket": "future", "amount": 2000, "count": 20},
+                {"bucket": "future", "amount": 2000, "count": 20, "loan_repayment": True},
             ], "unquoted": []},
         }
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
@@ -606,13 +625,14 @@ class PackageTests(unittest.TestCase):
         ]
         scenario = {
             "same_configuration": True,
-            "cash": {"lines": [*common, {"bucket": "today", "amount": 109100}], "unquoted": []},
-            "credit": {"lines": [
+            "cash": {"lines": [*common, {"bucket": "today", "role": "purchase", "amount": 109100}], "unquoted": []},
+            "credit": {"repayment_timing": "monthly", "term_months": 24,
+                       "net_proceeds": 78800, "balloon": 0, "lines": [
                 *common,
-                {"bucket": "today", "amount": 29100},
+                {"bucket": "today", "role": "down_payment", "amount": 29100},
                 {"bucket": "today", "amount": 1200},
-                {"bucket": "future", "amount": 3333.33, "count": 23},
-                {"bucket": "future", "amount": 3333.41},
+                {"bucket": "future", "amount": 3333.33, "count": 23, "loan_repayment": True},
+                {"bucket": "future", "amount": 3333.41, "loan_repayment": True},
             ], "unquoted": []},
         }
         for suffix in ("", "-workbuddy-skill", "-workbuddy"):
@@ -643,9 +663,10 @@ class PackageTests(unittest.TestCase):
                 skill = root / "skills" / SKILL if suffix == "-workbuddy" else root
                 quote = root / "lafa5-640-pro.json"
                 scenario = {
-                    "cash": {"lines": [{"bucket": "today", "amount": 108800}], "unquoted": []},
-                    "credit": {"lines": [
-                        {"bucket": "today", "amount": 28800},
+                    "same_configuration": True,
+                    "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 108800}], "unquoted": []},
+                    "credit": {"repayment_timing": "monthly", "term_months": 24, "balloon": 0, "lines": [
+                        {"bucket": "today", "role": "down_payment", "amount": 28800},
                         {"bucket": "future", "amount": "3333.33", "count": 23, "loan_repayment": True},
                         {"bucket": "future", "amount": "3333.41", "loan_repayment": True},
                     ], "unquoted": []},
@@ -663,6 +684,16 @@ class PackageTests(unittest.TestCase):
                 self.assertIn("复利年化：0.00%", output)
                 self.assertNotIn("最终融资成本待核", output)
 
+                term = scenario["credit"].pop("term_months")
+                quote.write_text(json.dumps(scenario), encoding="utf-8")
+                output = subprocess.check_output(command, cwd=root, encoding="utf-8")
+                self.assertIn("合同期数待核", output)
+                self.assertIn("总支出（已知小计） ￥108,800.00", output)
+                self.assertIn("复利年化：0.00%", output)
+                self.assertIn("最终融资成本待核", output)
+                self.assertNotIn("已核净支出相同", output)
+                scenario["credit"]["term_months"] = term
+
                 scenario["cash"]["lines"][0]["amount"] = 109800
                 scenario["same_configuration"] = False
                 quote.write_text(json.dumps(scenario), encoding="utf-8")
@@ -673,8 +704,21 @@ class PackageTests(unittest.TestCase):
                 self.assertNotIn("才打平", output)
                 del scenario["same_configuration"]
                 scenario["cash"]["lines"][0]["amount"] = 108800
+                quote.write_text(json.dumps(scenario), encoding="utf-8")
+                output = subprocess.check_output(command, cwd=root, encoding="utf-8")
+                self.assertIn("配置不同或尚未确认一致", output)
+                self.assertNotIn("已核净支出相同", output)
                 self.assertNotIn("贷款还款表合计", output)
 
+                scenario["same_configuration"] = True
+                payments = scenario["loan_rate_estimate"]["monthly_payments"]
+                payments.reverse()
+                quote.write_text(json.dumps(scenario), encoding="utf-8")
+                output = subprocess.check_output(command, cwd=root, encoding="utf-8")
+                self.assertIn("第1笔还款金额与报价不一致", output)
+                self.assertIn("最终融资成本待核", output)
+                self.assertNotIn("已核净支出相同", output)
+                payments.reverse()
                 scenario["credit"]["unquoted"] = ["舒适套装实际增价"]
                 quote.write_text(json.dumps(scenario, ensure_ascii=False), encoding="utf-8")
                 output = subprocess.check_output(command, cwd=root, encoding="utf-8")

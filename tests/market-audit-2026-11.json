@@ -11,130 +11,139 @@
     "energy_type": 1,
     "nev_total": 411
   },
-  "ledger_sha256": "21dfb2ff7864614f864a65aa1766ea0adf00a3d37a93d843ad8de461976271e2",
+  "ledger_sha256": "36fd1fe83edff020b3192054b8dd7ce7f5a2a3660ed03731a0967b65d64b32f3",
   "summary": {
     "ranked_series": {
       "unregistered": 397,
-      "pending": 12,
-      "registered_cases_passed": 2
+      "pending": 14,
+      "registered_cases_passed": 0
     },
     "outside": 3,
     "ledger_trims": {
       "listed": 69,
       "without_targeted_case": 34,
-      "pending": 30,
-      "targeted_cases_passed": 5
+      "pending": 35,
+      "targeted_cases_passed": 0
     },
     "cross_series_cases": 5,
+    "quote_cases": 5,
     "prior_outcomes": {
-      "passed": 44
+      "passed": 58,
+      "partial": 5
     },
     "same_build_conflicts": 0,
     "all_ledger_cells": {
-      "partial": 5,
-      "retest": 44,
+      "partial": 7,
+      "retest": 55,
+      "blocked": 8,
       "untested": 16,
-      "passed": 13
+      "passed": 8
     }
   },
   "review": {
     "mode": "live",
     "changed_entries": [],
-    "changes": {},
+    "changes": {
+      "modely.offer": {
+        "previous": "a3035c5a4bc6dbd9e5d80a7924603feaf87b6b422c97427301ecdfac20aaf650",
+        "observed": null,
+        "review": "待核"
+      }
+    },
     "sources": {
       "10060.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb"
       },
       "10060.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "675e72b0bc3bf39eec3f7c465bbf0284eea064be5075ce3e879f8728b19e6c74"
       },
       "10060.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21"
       },
       "10060.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c"
       },
       "164.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea"
       },
       "164.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "aaaa1822e45f3e90076aeaaa62408e45149eaba2aafe64b7da3d134e0e6184fb"
       },
       "164.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3"
       },
       "164.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b"
       },
       "154.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35"
       },
       "154.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "fa2590c6c2f80e83c3d4572d299861066571eb8d04529c23f858de163f4dd15d"
       },
       "154.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc"
       },
       "154.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640"
       },
       "qq3.share": {
         "source": "https://qq.chery.cn/vehicles/newqq3/config/",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "aed456ba31c86090737691e8cc72e5cb7dedacd489de7a5880052c0915570a9b"
       },
       "qq3.modern": {
         "source": "https://qq.chery.cn/vehicles/qq3modern/config/",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "7551ca35834482fad2d47e4c9ad6f4cc7a5bc09cbb8fdb9e2aa919d67e67fb13"
       },
       "arcfox.offer": {
         "source": "https://www.arcfox.com.cn/T1/index.html",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "f7eae32f22f7cecc01b599e2b8abac1db74ff0b7b69bb2f2a1c83c1ac35d3547"
       },
       "xingyuan.config": {
         "source": "https://www.galaxy-geely.com/xingyuan",
-        "checked_at": "2026-12-24T12:02:41+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "order": {
           "source": "https://matrix.geely.com/mall-design/overview/2059145367547113473",
@@ -144,17 +153,17 @@
       },
       "modely.offer": {
         "source": "https://www.tesla.cn/modely/design",
-        "checked_at": "2026-12-24T12:02:41+08:00",
-        "status": "ok",
+        "checked_at": "2026-12-24T21:01:56+08:00",
+        "status": "unverified",
         "promo": {
           "source": "https://www.tesla.cn/campaign/sales-promo-overview",
-          "status": "ok"
+          "status": "unverified"
         },
-        "sha256": "61ba1c69564f62e8efedf8561dd0479c6cb8c14c1d75d0c20a88b40cf13f8c78"
+        "reason": "活动页读取失败（HTTP 403），本轮须另核官网活动原文。"
       },
       "miniev.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=321",
-        "checked_at": "2026-12-24T12:02:41+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -168,7 +177,7 @@
       },
       "xingguangs.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=301",
-        "checked_at": "2026-12-24T12:02:42+08:00",
+        "checked_at": "2026-12-24T21:01:57+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -182,33 +191,33 @@
       },
       "sgmw.launch": {
         "source": "https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml",
-        "checked_at": "2026-12-24T12:02:40+08:00",
+        "checked_at": "2026-12-24T21:01:56+08:00",
         "status": "ok",
         "sha256": "d654c28760543c71033e57972ddc08624a6f6660b002d0f463cdb910fa4999e7"
       },
       "family.seats": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T12:02:42+08:00",
+        "checked_at": "2026-12-24T21:01:57+08:00",
         "status": "ok",
         "sha256": "6ab460d2beae59520f98149fc140f8ec2ba19cf77805640c76a3c1c691c7357c"
       },
       "family.jac": {
         "source": "https://passengercar.jac.com.cn/jhX8Ej/",
-        "checked_at": "2026-12-24T12:02:42+08:00",
+        "checked_at": "2026-12-24T21:01:57+08:00",
         "status": "ok",
         "sha256": "4caac3cb13a909dd5448d3535184d86d116ba0992dd15c5801733e129e844459"
       },
       "family.sgmw": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T12:02:42+08:00",
+        "checked_at": "2026-12-24T21:01:57+08:00",
         "status": "ok",
         "sha256": "10e15bbba5b0c4b392abf8e33a1735ff40a7d57181e4828c0f003687dd334088"
       },
       "family.passenger": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T12:02:42+08:00",
+        "checked_at": "2026-12-24T21:01:57+08:00",
         "status": "ok",
-        "sha256": "ea87d08ff4670afaabf32628674f71f92769d4eecfcbf94fa53208cf49e5e545",
+        "sha256": "e716eabdc9bf9accef8b33c64e7d804d899fe6f73f07ee44d7192a91240c9373",
         "pending_models": [
           "五菱扬光L",
           "五菱扬光Pro",
@@ -237,7 +246,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-496-skill",
               "missing": [],
-              "fingerprint": "f2d418105028c43f24a0f9f398e2c90aad65b945b648f9909c938fd69df5e37e",
+              "fingerprint": "32f10fa1fe02001cb6405186e506a774a930068acb2b75022263cc9ffcb11f7e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -248,7 +257,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-496-expert",
               "missing": [],
-              "fingerprint": "2d3aed5a0a8a812d2b008eded2501d24545e34d24b7052fddb04f14b32a63476",
+              "fingerprint": "661a0f38ce77dabe3c86a982c2b0d5f470f82ecff226ebd6dfaeab15e5b24d04",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -270,7 +279,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-budget-496-skill",
               "missing": [],
-              "fingerprint": "97658d8685476e3ae93c1b876aff4d429aaa784cf3286d2931dcc5ea9f5b10ca",
+              "fingerprint": "732c35901c6bb9ab4822fcbaccfff1e015d01d8879cfb123b2462d384d258a7b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -281,7 +290,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-budget-496-expert",
               "missing": [],
-              "fingerprint": "c59e5913c61c6be7f7463da70612e08e3a910540c4f996d44463b4662d01fe2e",
+              "fingerprint": "48a74fcdbc45b1d9274cfdd54003c17ed9338a57ab198209c591cf8dce3809e9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -303,7 +312,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-edge-496-skill",
               "missing": [],
-              "fingerprint": "7422b2ffcc414cbdae3c669d9892be66f81f399f3adcc3d01c91d53a3136e9b2",
+              "fingerprint": "f60708f0d2e5a75fcb91487ccba2f7407c44e8efda5fad5f1c1375c2cba6c447",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -314,7 +323,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-edge-496-expert",
               "missing": [],
-              "fingerprint": "58313fe084403f11ea2d0a40fae518baba98c76dd12887b175d545a76a9d0011",
+              "fingerprint": "d3582ee9950c14bb1bf3f286862962c63d7af99bae56f0266b8aac677b9d7636",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -429,7 +438,7 @@
               "last_build": "0.7.483",
               "last_run": "20261212-yuanup-483-skill",
               "missing": [],
-              "fingerprint": "bf076b42685f12813551d6d4dda98bc000596a3bfe8f770e9d1c7114fd54b2cc",
+              "fingerprint": "fc3d7d1607ac0b9ae2b74836910085dd52a260a2d050a3d3a152d7c129a35938",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -440,7 +449,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-yuanup-484-expert",
               "missing": [],
-              "fingerprint": "e6ab5b6482e87197ce2d9885599c6477cfadf26a50c78777b9577c2c8c3ae932",
+              "fingerprint": "1965396277c3255cc896078cb8674f886b48d7e5b02ddc3f2a9e8039442de94c",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -503,22 +512,26 @@
           "question": "我们六口人想买新Model Y，首付只有4万，12月订、明年1月提，能办五年免息还减4000吗？",
           "entries": {
             "skill": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-six-505-skill",
-              "missing": [],
-              "fingerprint": "19bb7a1eff86992ad50876be6e15ac53b017b5403f68423f6352ae2fe35e8c6d",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "6accd7d37bfd6dafdb01f73703aa716f396f944d85b7f326e0ad013326d47336",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-six-505-expert",
-              "missing": [],
-              "fingerprint": "9324618133b282aa979384366f849d0bedab6790f7ba8893c8f2ebd2c1c6eae5",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "bb20965226813f9c6c315686d6ea3d2b165b33c88710b1a6c59013b181581c8d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -534,22 +547,26 @@
           "question": "那我首付凑到6万，12月31日当天提六座，可以同时立减和五年免息吗？五年后还要付39900吗？",
           "entries": {
             "skill": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-deadline-505-skill",
-              "missing": [],
-              "fingerprint": "e2fd7abc7eec9a680046f80d51bf82519b36e06eff2f3afc7c8247a6cfb1876c",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "064015589c121461f1d64d4a9a1b31604391342d3e6655a206ae6e345282d8fd",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-deadline-505-expert",
-              "missing": [],
-              "fingerprint": "28ebc888ca43c9781027b20d16092954c2efb46a17a5f3fba24125200af48104",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "ec474113ddc270f85470cf8d0cb1359016f3e2c287d4b86d8f9dc8deb0d10fc8",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -566,22 +583,26 @@
           "question": "店里还有台已上牌的六座试驾车，12月31日也能提。跟没上牌的展车一样能减4000、办五年免息吗？",
           "entries": {
             "skill": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-demo-505-skill",
-              "missing": [],
-              "fingerprint": "24f89b1a98cecc04867ed95b9d1223782fec71b13e736839108fff344cb00838",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "ecbc9ae7c9653daa32fe943404fc8274c5a73712d739bdceefc7f9e8b1eac249",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-demo-505-expert",
-              "missing": [],
-              "fingerprint": "ff1d077faec03f58ab4e6d971a2e622bd8bcac397890c332b2cda1e221f3ce82",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "4f819c198735ca1ab689de877751f994fde20e5cc96738fe3836f7986a673a3b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -598,22 +619,26 @@
           "question": "那我全款买这台没上牌的六座展车，12月订、12月31日提，销售说必须银行批贷才能减4000，是真的吗？",
           "entries": {
             "skill": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-cash-505-skill",
-              "missing": [],
-              "fingerprint": "fd6254ad67d138ca2e9312ae9a76c5fcb56aa0b558d452753735f981ee12230b",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "535f0b2b9196fdd8a171a8e98c673b6a666d64b1735acc83506a6412325e404a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "retest",
+              "status": "blocked",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-cash-505-expert",
-              "missing": [],
-              "fingerprint": "813bc2b6573af06afd83c1323c73fac02f8d82a21fbbca6a8b06ea5ad8f7c846",
+              "missing": [
+                "modely.offer"
+              ],
+              "fingerprint": "e4efd426f1a9c4d25a2aaacd46e70c77f124a8cd886a910c740a5145dd608be7",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -705,7 +730,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-504-skill",
               "missing": [],
-              "fingerprint": "3438cfda23fccbff54df107e98c273f74d8739d6ebfd0f317520258f3ef47bab",
+              "fingerprint": "355921ec8faddc1338656a180c1682d4c34d232788f387c0c6a75fafd1db0297",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -716,7 +741,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-504-expert",
               "missing": [],
-              "fingerprint": "08b1f0793f3197fbb9cb6a25cc0216163e03320323890e15ab025d916191b13b",
+              "fingerprint": "7564ea72dd1d5baad43d2bd5711f29422a99d1e1369b7a0d157c52933dda33b0",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -737,7 +762,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-roof-504-skill",
               "missing": [],
-              "fingerprint": "7d82bf4901dbfe8c176f94d7565a9b91c07c009d1e99c0f26ac6c72e152123bb",
+              "fingerprint": "7edb2c71b4fcd465ec4e5cb8bf0b033f68bc8537ba163ca75db32767225c36b9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -748,7 +773,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-roof-504-expert",
               "missing": [],
-              "fingerprint": "00fc2cf796b6d80573bacddc91e08ebff4b777c49aa7d045d6cb608e8e3e8166",
+              "fingerprint": "ba0d81f4894c879bb8a5c40ae7515cbdc163dd2fbcb82ad3981498e885d426d3",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -770,7 +795,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-edge-504-skill",
               "missing": [],
-              "fingerprint": "a36615f6d7be4aad6a3e02bbbfe4f071844a19d30e891faa1d4c5b7dd8f4a183",
+              "fingerprint": "a0c974a9deff96f1e08d277f9932e4853197c95147f5eee8dc2b2a5e032707e4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -781,7 +806,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-edge-504-expert",
               "missing": [],
-              "fingerprint": "6f0195e1ec1f11d0e2656941b8bedbdeee05ae281ab21dcd358f7bfdf6b9aeff",
+              "fingerprint": "f5247b13162e202d9a34fc80ecbc87b52c9c30a82cf0ef89adcf7e549bbb0a0b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -888,14 +913,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "64f2412316fe20c111f80097db77bd04f06fa7f6a0c755fc3ebe872b48ef278b"
+              "fingerprint": "41187f0fcab3ec73f707357688624c4b26de7e3a83bde96b7bec77ba3423447d"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "99259cff2e320f12e24393eab99ed7ddaff398661fb20ff5295b8fabfa5d6602"
+              "fingerprint": "3479f4d5113cc8b66508df313cf86bd78da5829441fb01479c7af730146ac84a"
             }
           },
           "target_trims": [
@@ -912,14 +937,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "b54567c842e2556f2738f468cd82339cfa01cfe99b70898bcb9678e94a5ee768"
+              "fingerprint": "d2331d4d40d3f6c3a3972014a5c5ca1044cf8538753bb1dca834f0cbda1a234f"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "986681da1b73ba212c8354c93b508f4deb573e2445fbfcd64202acd029855f2d"
+              "fingerprint": "9279c9bf180e68c050ad749d1fcd494837e79c522741a4e846ae5b65b9273537"
             }
           },
           "parent_case": "tai7dm",
@@ -1000,14 +1025,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "07e78252cdaf573f96d47f9e5afa32729d0fd8b29cbb2b4e02489f60ff7aa28f"
+              "fingerprint": "f7a1c84b91d7fc08bcbd7665e637ca41f998fb80a34eca5694032687c680368e"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "ee894c10d496e250646d5b7a06c99edcb84991710c8696fe1c480530845bf198"
+              "fingerprint": "25f6188cf2d1d8cd61da7d2827369ada7837addf567cd1917cb8d392d4358e13"
             }
           },
           "target_trims": [
@@ -1024,14 +1049,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "29fcbeb4731f543ce83408b316b61e339aef1c0ce30d86faee8ed4b8ba44a4d0"
+              "fingerprint": "274a8addad3561c2a3fda22908279f18835e2ad5ebccbceea42ef396b4de61ae"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "a0ca0c768dd671011451be5ac6a229f46be0d390a6850fac02c0bb7019b8ebfd"
+              "fingerprint": "b9155ff9dd93ad5251bd339caafad2478bed74eabb05688ace482b162f4fa5be"
             }
           },
           "parent_case": "a10",
@@ -1049,7 +1074,7 @@
               "last_build": "0.7.509",
               "last_run": "20261223-a10-store-509-skill",
               "missing": [],
-              "fingerprint": "c20b0bd697602f005376540451524f1e62c6d68a6badbfb25bbfe9c539dd4f06",
+              "fingerprint": "5994afe2071816ebe3d84179635bae2686edb8b02036fc8dd6ddf7ade7a44142",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1060,7 +1085,7 @@
               "last_build": "0.7.509",
               "last_run": "20261223-a10-store-509-expert",
               "missing": [],
-              "fingerprint": "2e0c3357079016570818279a496dd3c9af5615c5b8b39ca62527dbd12d0c1001",
+              "fingerprint": "e9ee3b0f0716f024243857d26f2b192a94b7ac69096846ab173e84a6d5d860e1",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1151,14 +1176,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "d50960ac38cbd1738ff2f29858fc4308a2aea9ccd3e1ff788329ef9f68570a9b"
+              "fingerprint": "332b415da06195d02e66adc73d39c3911a48490c5adf2c30a59ef210c77b93ec"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "6f881f343552451251a7ff7210d4bcc4fac8ff70d09404346fe37c98751a0377"
+              "fingerprint": "2934a9ff464871addfb078f1ad4238440425af19de3fa8f2d4d390603b5a6f18"
             }
           },
           "target_trims": [
@@ -1175,14 +1200,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "c26a85deb0391c2e8d7fc76948d6633fbedd22c03e4c76768c5da1d3667693e4"
+              "fingerprint": "86efa3ff2d332198cbf6e28dd601335e04eab5566711db94079bd924cf005538"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "0a23fb66199ba40106be47489dcc41591e0c58cd7340ef780bec347eed1b3406"
+              "fingerprint": "3736f98a66eeb1120ca4b12ae5e1cdfe1c39acd9800137e3cbd991fc19ec1e63"
             }
           },
           "parent_case": "li-i6",
@@ -1389,7 +1414,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-songpro-486-skill",
               "missing": [],
-              "fingerprint": "1080537d6075cfda8fdbc40af853f4d09add328b4392f4b39596fad56af6f99d",
+              "fingerprint": "869eea2eead673147cf8e045b9a0c5f4239b480c2b795882aad675576619b42f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1400,7 +1425,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-songpro-486-expert",
               "missing": [],
-              "fingerprint": "b419650bbd53498b6bc1db880044bcffa4e5266259485e564fb2e3a908dd573e",
+              "fingerprint": "ec446c4ae54d1445a2f2a5d0f6df0bcbd96d695b3c2eae99080169cac8d96af9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1421,7 +1446,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-487-skill",
               "missing": [],
-              "fingerprint": "4cf0c2c23497f9e670034cf6ea4d88adb9140b98fce3baa321b51abb65cb1d51",
+              "fingerprint": "2adb0dff3472692dc1053eca6e50ca2cb11e3a642b97007a048639a4a1ac39be",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1432,7 +1457,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-487-expert",
               "missing": [],
-              "fingerprint": "4c85569233c9331c088b65192c8d91513dc8b350a1f3a6b73868c351903e6641",
+              "fingerprint": "3dd1f6bf47fd1fd3a4d3ef3ca71b3dfe622481b2cdc7f50e8266e135213c42f2",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1453,7 +1478,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-invoice-487-skill",
               "missing": [],
-              "fingerprint": "570685da86248e0ad686d0d4289237382f8cf2d0d1a5584de7d38d531f2ccbde",
+              "fingerprint": "69b395b013a569b6a1d648da2e5318960778559b20acf746a4575b37d473b30a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1464,7 +1489,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-invoice-487-expert",
               "missing": [],
-              "fingerprint": "127b8c71f5cb038d2f748bb965d9e10106243372cd54602feb6f7a30e9aa9b2a",
+              "fingerprint": "d65affa8cd06c27945f4eae0bb46e3d5c872fa6013d54dff9f70de61517117c6",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1575,7 +1600,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-489-skill",
               "missing": [],
-              "fingerprint": "ca848e81756cc6983c8e3b6d7aa2c98faed8b32e395cbd89beb36cd580126665",
+              "fingerprint": "80299dcdb46894a92ca6bdd082be56bc8102e03f941633eeb528c4dc74fc8cfd",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1586,7 +1611,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-489-expert",
               "missing": [],
-              "fingerprint": "d0e873ac48c5ed347512bad31107333f293367dd3dd5b5e38751f4818e8d0997",
+              "fingerprint": "8b08102afaab64fd06ecd83bb260ebb7205302514155048a35985ddee06bf4ef",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1607,7 +1632,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-budget-489-skill",
               "missing": [],
-              "fingerprint": "af0b49d06f0ea407f012248282f3aed6a3db151a2416848f1bcdfce7c3548f16",
+              "fingerprint": "141040a97cc3f0f62d24580c0964f4caaa7a7bfe1d30905619112481139257c5",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1618,7 +1643,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-budget-489-expert",
               "missing": [],
-              "fingerprint": "0ecfd26b2d0a488c8a9220a2d07363b404d2fc7611a4f351613d110138613799",
+              "fingerprint": "4b9e49cfc208d1600c073550d6c7b321df002d7a3a796358809694438454888a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1732,7 +1757,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-arcfox-486-skill",
               "missing": [],
-              "fingerprint": "51b375c7f784fd36a7421a649159ecbc607f3ef4be3f950f38c47e0e4b4bc721",
+              "fingerprint": "83d6d6e9da90b2529a6bd00d9a8e9a43e0708c9a1a309c0e4551667b234e170a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1743,7 +1768,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-arcfox-486-expert",
               "missing": [],
-              "fingerprint": "c91b204f26ccccfed7161206cd27a674830e5c6578b05a5d7e30bac469b1021a",
+              "fingerprint": "a3617a7f2d29107fea621dd8c77319df778098553a0e322615e1e8d7393398c7",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1810,7 +1835,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-484-skill",
               "missing": [],
-              "fingerprint": "44f8ce0412435d5e67b6a5cab4ac132b6e27bd626beac2287854393028e6fd76",
+              "fingerprint": "ca3f270cb233163cbd1181bed6fedc5ba9dbf6beed878b5fd34dddc1ff101930",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1821,7 +1846,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-484-expert",
               "missing": [],
-              "fingerprint": "23154ee58e054c97bf16a50c49b86829fea2e98dcd91b442eeb0129aab94e914",
+              "fingerprint": "205ef1915e67e61c09a9b793f75f564595782c188f48242ace00a9881489e648",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1841,7 +1866,7 @@
               "last_build": "0.7.483",
               "last_run": "20261212-seagull-finance-483-skill",
               "missing": [],
-              "fingerprint": "33b36df096f96e14f1f8d0cbc497970b2411f373bf69d5f218994a2a70ce3e62",
+              "fingerprint": "eb28bc0f76901bde4079dc67d7575755fc764502de6325fed9aa4aa54010e0cc",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1852,7 +1877,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-finance-484-expert",
               "missing": [],
-              "fingerprint": "defd1b9e67139773e32698d18af2d0792aaf801d93723244a509722bd9f2d010",
+              "fingerprint": "c9e3a3a1a0c162a04e728a1ac9f28b47645c0978998e878e15da3f816c7df95a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -2225,28 +2250,30 @@
       "brand_name": "五菱汽车",
       "retail_sales": 5388,
       "energy_type": 1,
-      "coverage": "registered_cases_passed",
+      "coverage": "pending",
       "cases": [
         {
           "id": "family-six-transfer",
           "question": "只看六座，五菱星光L臻享型和江淮X8 E家家和版，裸车封顶13.38万，哪个还能留钱选装？",
           "entries": {
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-skill",
               "missing": [],
-              "fingerprint": "0fe2cbff9cf7256ee6ed14ca1784cc25a78fe1771944de0147eb1e74d3fb785f",
+              "fingerprint": "1b1f4d839610566a38dfd2b79e2e10539713b04cb5f50692a0ab770add311bb1",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-expert",
               "missing": [],
-              "fingerprint": "63aaa6d05faac85076eec25afd0a768bf12f849a00054f97a6cc984650ec2eca",
+              "fingerprint": "ab01a13de2535a05ac008afafedc8db1534806ac402ddd7ac01e9fc216e7f420",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -2283,7 +2310,12 @@
           "cases": [
             "family-six-transfer"
           ],
-          "pending_entries": {}
+          "pending_entries": {
+            "family-six-transfer": [
+              "skill",
+              "expert"
+            ]
+          }
         }
       },
       "trims_without_targeted_case": [
@@ -2868,28 +2900,30 @@
       "brand_name": "五菱汽车",
       "retail_sales": 2407,
       "energy_type": 1,
-      "coverage": "registered_cases_passed",
+      "coverage": "pending",
       "cases": [
         {
           "id": "family-seven-transfer",
           "question": "我买车想要正好七座，裸车最多11万元。五菱星光730纯电500km豪华型和江淮X8 E家家兴版，哪个在预算内？各差多少？",
           "entries": {
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-skill",
               "missing": [],
-              "fingerprint": "74bbeb227a9c55daeb4ccb24d3cb3fd99c831a382a1c5e902f2d289cd2a24dfb",
+              "fingerprint": "70017120a325f94f5c0a0c52a954b05006df3b6605866227f5e08817412f366e",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-expert",
               "missing": [],
-              "fingerprint": "ae64d34035d80b9092a656c2de009b7734b7411003b9f01cf80946725b028ac8",
+              "fingerprint": "deb69e922c370ef1f81a6f25337b1ddc6c1e97401da142832254919b6d7ebe5d",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -2927,7 +2961,12 @@
           "cases": [
             "family-seven-transfer"
           ],
-          "pending_entries": {}
+          "pending_entries": {
+            "family-seven-transfer": [
+              "skill",
+              "expert"
+            ]
+          }
         }
       },
       "trims_without_targeted_case": [
@@ -5503,21 +5542,23 @@
           "question": "五菱星光S 2025款130旗舰和510领航都11.98万，我预算12万，想要自适应巡航和前排座椅通风，选哪款？",
           "entries": {
             "expert": {
-              "status": "partial",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-513-expert",
               "missing": [],
-              "fingerprint": "afc76c224dd268f1d3cd1d2f3408984c8a85de00ba415b3078c0299d9de49666",
+              "fingerprint": "8da122b35b15d2af557f3a21000d9ecc9cf908de9b3db90fe7460468a828d2c2",
+              "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
               "same_build_conflict": false
             },
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-513-skill",
               "missing": [],
-              "fingerprint": "b7759f9b9b9d447bfdbaba6bf6661c7a9fdd757d8f0e465f403c047481c78afc",
+              "fingerprint": "0670ea4a782819d17dc7a37e90745cd160039ebade1f8533ba74fb4685e9a4af",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -5532,23 +5573,24 @@
           "id": "xingguangs-ev",
           "question": "那我只想买纯电，还得有这两样，12万够吗？高速领航也有吗？",
           "entries": {
-            "expert": {
+            "skill": {
               "status": "retest",
               "last_build": "0.7.513",
-              "last_run": "20261224-xingguangs-ev-513-expert",
+              "last_run": "20261224-xingguangs-ev-513-skill",
               "missing": [],
-              "fingerprint": "365714996607ec9d859c1d4fb714f65c2fcad0af905ca3ee7dd1d139a53f202f",
+              "fingerprint": "d5071225c2ebf61de94f6620b1d782fc4b372d763b545b52b830c8a3c88ed095",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
-            "skill": {
-              "status": "passed",
+            "expert": {
+              "status": "retest",
               "last_build": "0.7.513",
-              "last_run": "20261224-xingguangs-ev-513-skill",
+              "last_run": "20261224-xingguangs-ev-513-expert",
               "missing": [],
-              "fingerprint": "f46f166dcac2cf0f7ace36681d202616c5c1faefc3e66688ce16c576220e648c",
+              "fingerprint": "2e40ba9397f7126ebf4f11a209d0d7e81fe0b489d8d60827dfe57d4a989a363d",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -5565,11 +5607,12 @@
           "question": "我看到上汽说纯电510旗舰只要11.98万，还给1万置换补贴和24期免息。我没旧车，还能再减1万吗？",
           "entries": {
             "skill": {
-              "status": "partial",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-offer-513-skill",
               "missing": [],
-              "fingerprint": "f2e213f2c15eb7a6aea014e3b36a28c205c58bb0cfdc31c9502c311e0b4419aa",
+              "fingerprint": "98b6665261101cf4cd8f9a3b0e145da8761e6a2b3e24c0ad78a29c5a4e092b4c",
+              "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
               "same_build_conflict": false
@@ -5579,7 +5622,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-offer-513-expert",
               "missing": [],
-              "fingerprint": "4da46dde8a6cc84e8db89189709e208742c8720f3cd7367c01480f96f9b12dbc",
+              "fingerprint": "4afbc2f19c529932f22ce0a150a60e9ccde1bb9b7c7196e1ae669835a5739f0d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5627,7 +5670,8 @@
           ],
           "pending_entries": {
             "xingguangs": [
-              "expert"
+              "expert",
+              "skill"
             ]
           }
         },
@@ -5639,9 +5683,11 @@
           ],
           "pending_entries": {
             "xingguangs": [
-              "expert"
+              "expert",
+              "skill"
             ],
             "xingguangs-ev": [
+              "skill",
               "expert"
             ],
             "xingguangs-offer": [
@@ -5657,6 +5703,7 @@
           ],
           "pending_entries": {
             "xingguangs-ev": [
+              "skill",
               "expert"
             ],
             "xingguangs-offer": [
@@ -6058,14 +6105,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "25d576a61dcda7bd2c0ee4db7f7712a6db30edd63accbe167ef2da85af43581d"
+              "fingerprint": "26f9fa3c61b5c907681b79b6deb3c98d47400535abc0f00a0bdd7ebdf0592b3d"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "27507db0e5256942fa610438035eb7eb873bfc2c63654e70329f80fdae69a166"
+              "fingerprint": "3eb32e781da3bd160bb3173d2c147ae9a28f3303fb9125acc99025798c467a6e"
             }
           },
           "target_trims": [
@@ -6081,14 +6128,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "8c7a844c32ef40e1038efa061ad7dad47be4b926960706534065042a5a804f2d"
+              "fingerprint": "36e5226d15051f47ef1244208639f4b74bcec865f1584d834d708adddf2849fa"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "157e2d35e76060890b4a2a7385150bb8081e88b10f66fbb3a0a49db0a77ea2c3"
+              "fingerprint": "32959c7e75795bfd8d0068f6f926f30fe649a78c9b06654ca5d6518530efd96e"
             }
           },
           "parent_case": "shayu",
@@ -6147,21 +6194,23 @@
           "question": "我买车想要正好七座，裸车最多11万元。五菱星光730纯电500km豪华型和江淮X8 E家家兴版，哪个在预算内？各差多少？",
           "entries": {
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-skill",
               "missing": [],
-              "fingerprint": "74bbeb227a9c55daeb4ccb24d3cb3fd99c831a382a1c5e902f2d289cd2a24dfb",
+              "fingerprint": "70017120a325f94f5c0a0c52a954b05006df3b6605866227f5e08817412f366e",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-expert",
               "missing": [],
-              "fingerprint": "ae64d34035d80b9092a656c2de009b7734b7411003b9f01cf80946725b028ac8",
+              "fingerprint": "deb69e922c370ef1f81a6f25337b1ddc6c1e97401da142832254919b6d7ebe5d",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -6180,21 +6229,23 @@
           "question": "只看六座，五菱星光L臻享型和江淮X8 E家家和版，裸车封顶13.38万，哪个还能留钱选装？",
           "entries": {
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-skill",
               "missing": [],
-              "fingerprint": "0fe2cbff9cf7256ee6ed14ca1784cc25a78fe1771944de0147eb1e74d3fb785f",
+              "fingerprint": "1b1f4d839610566a38dfd2b79e2e10539713b04cb5f50692a0ab770add311bb1",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-expert",
               "missing": [],
-              "fingerprint": "63aaa6d05faac85076eec25afd0a768bf12f849a00054f97a6cc984650ec2eca",
+              "fingerprint": "ab01a13de2535a05ac008afafedc8db1534806ac402ddd7ac01e9fc216e7f420",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -6213,21 +6264,23 @@
           "question": "我想买七座，江淮X8 E家家兴版和家和版，裸车13.5万，哪个能选感应电动尾门？还能花多少？",
           "entries": {
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-option-transfer-513-skill",
               "missing": [],
-              "fingerprint": "b4b3f0335ad69e9b83d037ce4017a19fe3fd502b39397bc8f71d36ffc97a2529",
+              "fingerprint": "fcc6c82798b16aa888c864c7de3bfc9382540aa9c3dd3bc93f09aa80e6b29d7f",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-option-transfer-513-expert",
               "missing": [],
-              "fingerprint": "67e5d8375f008db6bc77256656b8edbf1e6e1d9fd3a8227d3c82af61cc508f78",
+              "fingerprint": "949963c934505f0e47a2b9ddc534440a6e3455b77cf5074939c6eb7803cee882",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -6247,21 +6300,23 @@
           "question": "家享和家兴我有点分不清。江淮X8 E家六座，裸车最多11.5万，想要原厂全景天窗，哪个能选，得留多少钱？",
           "entries": {
             "expert": {
-              "status": "partial",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-sunroof-513-expert",
               "missing": [],
-              "fingerprint": "a92cee11d2db8ed413bf336336e267db2ab3ff929ff2784daec87eb9e7ec01aa",
+              "fingerprint": "52a68fe5dcde0307f2777c85a172c5dd92b4467cfad3f4642bca11d4e569e202",
+              "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
               "same_build_conflict": false
             },
             "skill": {
-              "status": "passed",
+              "status": "retest",
               "last_build": "0.7.513",
               "last_run": "20261224-family-sunroof-513-skill",
               "missing": [],
-              "fingerprint": "81ba364d2d2802528e5de7fa86811ac9ecc5fe6a4c6f00a4384c5fcb116b38ac",
+              "fingerprint": "b9dfdbfec3ab11c79b80abe51085ad15146db7f2cc50e8c7363b28fb64bdc5c9",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -6306,7 +6361,8 @@
           ],
           "pending_entries": {
             "family-sunroof": [
-              "expert"
+              "expert",
+              "skill"
             ]
           }
         },
@@ -6316,7 +6372,8 @@
           ],
           "pending_entries": {
             "family-sunroof": [
-              "expert"
+              "expert",
+              "skill"
             ]
           }
         },
@@ -6325,19 +6382,38 @@
             "family-seven-transfer",
             "family-option-transfer"
           ],
-          "pending_entries": {}
+          "pending_entries": {
+            "family-seven-transfer": [
+              "skill",
+              "expert"
+            ],
+            "family-option-transfer": [
+              "skill",
+              "expert"
+            ]
+          }
         },
         "家和版 6座": {
           "cases": [
             "family-six-transfer"
           ],
-          "pending_entries": {}
+          "pending_entries": {
+            "family-six-transfer": [
+              "skill",
+              "expert"
+            ]
+          }
         },
         "家和版 7座": {
           "cases": [
             "family-option-transfer"
           ],
-          "pending_entries": {}
+          "pending_entries": {
+            "family-option-transfer": [
+              "skill",
+              "expert"
+            ]
+          }
         }
       },
       "trims_without_targeted_case": [
@@ -6356,21 +6432,23 @@
           "question": "我们一共九个人，想买五菱扬光440公里客车版舒适型，裸车最多9.2万。网上同名有两个价，便宜的那款能坐下吗？",
           "entries": {
             "skill": {
-              "status": "partial",
-              "last_build": "0.7.513",
-              "last_run": "20261224-family-passenger-513-skill",
+              "status": "retest",
+              "last_build": "0.7.514",
+              "last_run": "20261224-family-passenger-514-skill",
               "missing": [],
-              "fingerprint": "c1ca1f1187fb3ed4cd821b3190a911283a0637c3e9131a438b816aa59035ec0e",
+              "fingerprint": "f2a8425361f95b6d9303e9077235dc7a03ee12e82d2e9bcd08795b0ba2fe8ad6",
+              "prior_outcome": "passed",
               "attempts": 1,
-              "first_outcome": "partial",
+              "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "passed",
-              "last_build": "0.7.513",
-              "last_run": "20261224-family-passenger-513-expert",
+              "status": "retest",
+              "last_build": "0.7.514",
+              "last_run": "20261224-family-passenger-514-expert",
               "missing": [],
-              "fingerprint": "494dec24acb052233c64d8ed3611f35c9148f6d89830c39cd1353e5e2d30b7c0",
+              "fingerprint": "e6009df4566b73b7c8519f82bd927bf20038411135f9f638c80ccc649b67cbb9",
+              "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -6383,6 +6461,106 @@
           "target_trims": [
             "440km 客车版舒适型 6座",
             "440km 客车版舒适型 9座"
+          ]
+        },
+        {
+          "id": "family-brakes",
+          "question": "五菱扬光440公里客车版舒适型，6个人坐，裸车9万以内。销售说前后都是盘刹，按标配买就有吗？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-brakes-517-skill",
+              "missing": [],
+              "fingerprint": "54ed09e9b1f4104b689c1aafa0e352881e411ab304df6be69ed24e59871a4a6f",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-brakes-517-expert",
+              "missing": [],
+              "fingerprint": "9e3765bdb8c326ddac95815b61a7cc4af00e3288a94423f78369cd5d14138b53",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            }
+          },
+          "context": {
+            "budget_yuan": 90000,
+            "min_seats": 6
+          },
+          "target_trims": [
+            "440km 客车版舒适型 6座",
+            "440km 客车版舒适型 9座"
+          ]
+        },
+        {
+          "id": "family-acc",
+          "question": "五菱扬光440km六座客车版舒适型，想加带自适应巡航的原厂选装包，裸车预算9.28万元，能装下吗？还剩多少？",
+          "entries": {
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-acc-517-skill",
+              "missing": [],
+              "fingerprint": "fdcfd229f9f72fb0d742714bfc3f90555e521ff66a20b3738e6776bd9bce1f72",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-acc-517-expert",
+              "missing": [],
+              "fingerprint": "069ac596ff074f28212b17c364fe6b7ef9605a2a0c65515abb9ecf0da8b749f9",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            }
+          },
+          "context": {
+            "budget_yuan": 92800,
+            "seats": 6
+          },
+          "target_trims": [
+            "440km 客车版舒适型 6座"
+          ]
+        },
+        {
+          "id": "family-emergency",
+          "question": "我看中五菱扬光440公里六座客车版舒适型，想带原厂自动紧急刹车。销售说算上选装包，裸车92799元肯定够，按官网标价还剩多少钱？",
+          "entries": {
+            "skill": {
+              "status": "partial",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-emergency-517-skill",
+              "missing": [],
+              "fingerprint": "a7c9d425f892df903469f6ff9454644822c993b9b4c2fc4a50afe65cb4a909ec",
+              "attempts": 1,
+              "first_outcome": "partial",
+              "same_build_conflict": false
+            },
+            "expert": {
+              "status": "passed",
+              "last_build": "0.7.517",
+              "last_run": "20261224-family-emergency-517-expert",
+              "missing": [],
+              "fingerprint": "f14fe133e6ace01189a5cf999661110178129f0ab1d37ae0681d058fb0941e77",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            }
+          },
+          "context": {
+            "budget_yuan": 92799,
+            "seats": 6
+          },
+          "target_trims": [
+            "440km 客车版舒适型 6座"
           ]
         }
       ],
@@ -6400,26 +6578,35 @@
           "https://www.sgmw.com.cn/wulingSilverBadge"
         ],
         "reviewed": "2026-12-24",
-        "manual_review": "限同名客车版两列。逐列核续航、乘员数、官方指导价。营运用途、接单和成交另核。与扬光电卡分开。"
+        "manual_review": "限同名客车版两列。逐列核续航、乘员数、官方指导价。营运用途、接单和成交另核。与扬光电卡分开。另核同列两种制动配置标记和图例，空值或图例不清时单项待核。另核具名整包标价、配置表同列选装标记和包含项目脚注，不能推断单项售价或订购资格。"
       },
       "targeted_trims": {
         "440km 客车版舒适型 6座": {
           "cases": [
-            "family-passenger"
+            "family-passenger",
+            "family-brakes",
+            "family-acc",
+            "family-emergency"
           ],
           "pending_entries": {
             "family-passenger": [
+              "skill",
+              "expert"
+            ],
+            "family-emergency": [
               "skill"
             ]
           }
         },
         "440km 客车版舒适型 9座": {
           "cases": [
-            "family-passenger"
+            "family-passenger",
+            "family-brakes"
           ],
           "pending_entries": {
             "family-passenger": [
-              "skill"
+              "skill",
+              "expert"
             ]
           }
         }
@@ -6434,20 +6621,20 @@
       "entries": {
         "expert": {
           "status": "partial",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-six-513-expert",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-six-517-expert",
           "missing": [],
-          "fingerprint": "cd6da0b1da92db59fde8a287c3a48569ae3b2006b97094a7f14ea0919d09cc9a",
+          "fingerprint": "80e2a5ce6fe47863ccbe6d5e55e992181b46691c220819d9acbab1eba1507498",
           "attempts": 1,
           "first_outcome": "partial",
           "same_build_conflict": false
         },
         "skill": {
           "status": "passed",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-six-513-skill",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-six-517-skill",
           "missing": [],
-          "fingerprint": "f9993e92201398ec71552539242b39061a3c13c3a284b2ce1378afb8e8d97c29",
+          "fingerprint": "6111841fc7bf14728b990263f681a97815b6da423ce2b0bc41d90bb2f844de93",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -6464,23 +6651,23 @@
       "id": "family-exact",
       "question": "我只要正好六座，七座不要了。",
       "entries": {
-        "expert": {
-          "status": "retest",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-exact-513-expert",
+        "skill": {
+          "status": "partial",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-exact-517-skill",
           "missing": [],
-          "fingerprint": "61617c9ce588db3ef7f410bb499e85b0907c2a12878070c487f59d067122146c",
-          "prior_outcome": "passed",
+          "fingerprint": "dc9105ef84ac4be1c8b54221bf869b3ee860def922012184827a23c32d2efd42",
           "attempts": 1,
-          "first_outcome": "passed",
+          "first_outcome": "partial",
           "same_build_conflict": false
         },
-        "skill": {
-          "status": "passed",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-exact-513-skill",
+        "expert": {
+          "status": "retest",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-exact-517-expert",
           "missing": [],
-          "fingerprint": "204e55a3fb783d89d9a39c34d017f587c4763bb666f0ab2bfeb24e074bc659da",
+          "fingerprint": "8788503916fed490adc80b07e1e8f5dffa416b9d2d1b9ea02012e80c37e1557d",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -6498,23 +6685,24 @@
       "id": "family-floor",
       "question": "销售说这个车系 13 万起，六座版肯定也在预算内吧？",
       "entries": {
-        "expert": {
+        "skill": {
           "status": "retest",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-floor-513-expert",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-floor-517-skill",
           "missing": [],
-          "fingerprint": "736deda5478e284d5fce15e636f52d74efb52806182ecb5c9de446c03af70fd7",
+          "fingerprint": "62112ef607b6d1b77e36f6f2b1f53c467263c0fbe4fbc04d187124fb0cfe7cfc",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
         },
-        "skill": {
-          "status": "passed",
-          "last_build": "0.7.513",
-          "last_run": "20261224-family-floor-513-skill",
+        "expert": {
+          "status": "retest",
+          "last_build": "0.7.517",
+          "last_run": "20261224-family-floor-517-expert",
           "missing": [],
-          "fingerprint": "b8c844fcf5410bdfd807c2d5e24599846b3d140c6aa229e010c2f012a7773b7a",
+          "fingerprint": "77679b1a398b7d560c91f29cbf5e9e536cbf9a673535f292e89c0e45cc1f7b84",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -6533,21 +6721,23 @@
       "question": "我买车想要正好七座，裸车最多11万元。五菱星光730纯电500km豪华型和江淮X8 E家家兴版，哪个在预算内？各差多少？",
       "entries": {
         "skill": {
-          "status": "passed",
+          "status": "retest",
           "last_build": "0.7.513",
           "last_run": "20261224-family-seven-transfer-513-skill",
           "missing": [],
-          "fingerprint": "74bbeb227a9c55daeb4ccb24d3cb3fd99c831a382a1c5e902f2d289cd2a24dfb",
+          "fingerprint": "70017120a325f94f5c0a0c52a954b05006df3b6605866227f5e08817412f366e",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
-          "status": "passed",
+          "status": "retest",
           "last_build": "0.7.513",
           "last_run": "20261224-family-seven-transfer-513-expert",
           "missing": [],
-          "fingerprint": "ae64d34035d80b9092a656c2de009b7734b7411003b9f01cf80946725b028ac8",
+          "fingerprint": "deb69e922c370ef1f81a6f25337b1ddc6c1e97401da142832254919b6d7ebe5d",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -6579,21 +6769,23 @@
       "question": "只看六座，五菱星光L臻享型和江淮X8 E家家和版，裸车封顶13.38万，哪个还能留钱选装？",
       "entries": {
         "skill": {
-          "status": "passed",
+          "status": "retest",
           "last_build": "0.7.513",
           "last_run": "20261224-family-six-transfer-513-skill",
           "missing": [],
-          "fingerprint": "0fe2cbff9cf7256ee6ed14ca1784cc25a78fe1771944de0147eb1e74d3fb785f",
+          "fingerprint": "1b1f4d839610566a38dfd2b79e2e10539713b04cb5f50692a0ab770add311bb1",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
-          "status": "passed",
+          "status": "retest",
           "last_build": "0.7.513",
           "last_run": "20261224-family-six-transfer-513-expert",
           "missing": [],
-          "fingerprint": "63aaa6d05faac85076eec25afd0a768bf12f849a00054f97a6cc984650ec2eca",
+          "fingerprint": "ab01a13de2535a05ac008afafedc8db1534806ac402ddd7ac01e9fc216e7f420",
+          "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -6617,6 +6809,162 @@
           ]
         }
       ]
+    }
+  ],
+  "quote_cases": [
+    {
+      "id": "quote-unknown",
+      "question": "我买新能源车，一家店报全款提车付11万，另一家说分期提车付4.8万，以后每月2500元还24期。销售说分期省2000，靠谱吗？",
+      "entries": {
+        "skill": {
+          "status": "partial",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-unknown-517-skill",
+          "missing": [],
+          "fingerprint": "076cfb35af41004337c6a9adfdc3e93657fbdad9cd4c23610c141abee604cb3e",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "partial",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-unknown-517-expert",
+          "missing": [],
+          "fingerprint": "34dd61392349a876f1f8444eff6ba3bac71777aba1f62926b02e9e67c7463723",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        }
+      },
+      "context": {
+        "scenario": "quote"
+      }
+    },
+    {
+      "id": "quote-schedule",
+      "question": "两家确认同车同配，没定金、其他费用和补贴。分期净放款6万，提车付4.8万。报价写24期每期2500，银行写前23期每期2200，最后一期9400，没有另付尾款。两边加起来似乎一样，可以照销售说的签吗？",
+      "entries": {
+        "skill": {
+          "status": "retest",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-schedule-517-skill",
+          "missing": [],
+          "fingerprint": "becb24332e4cd205239ae97d8613ad78c699664ddbcac9cd1d6ccb3b020a1435",
+          "prior_outcome": "partial",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "retest",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-schedule-517-expert",
+          "missing": [],
+          "fingerprint": "b630aa41f0b17b83d1e80807742dccf3ff61a71ea5ffaf4f9cf32137e95b9c2e",
+          "prior_outcome": "partial",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        }
+      },
+      "parent_case": "quote-unknown",
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      }
+    },
+    {
+      "id": "quote-delivery",
+      "question": "我拿到两份确认同配置的新能源车报价。全款车价12万，分期车价11.8万。各已交3000元定金冲车款，分期首付共4.6万，净放款7.2万，放款后每满一个月还3000元，共24期，没尾款。两边剩余车款或首付余额都在提车日付清，分期方案在提车当天另付服务费800元。没别的费用或补贴。两种方式提车当天各付多少，最终差多少？",
+      "entries": {
+        "skill": {
+          "status": "retest",
+          "last_build": "0.7.514",
+          "last_run": "20261224-quote-delivery-514-skill",
+          "missing": [],
+          "fingerprint": "6ea893d12624834890cfbfc1b4d32593bfd232d42f4751f211b00a1a65ac4c24",
+          "prior_outcome": "passed",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "retest",
+          "last_build": "0.7.514",
+          "last_run": "20261224-quote-delivery-514-expert",
+          "missing": [],
+          "fingerprint": "9df85f9fcad04f9212cb8d81bdeefe8d40c4b90fd39fc68fb0f93e9bf18884c0",
+          "prior_outcome": "passed",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        }
+      },
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      }
+    },
+    {
+      "id": "quote-gap",
+      "question": "我们买同款同配新能源车，全款提车付10万。贷款方案当天付4.4万，净放款5.6万，合同28期，店里和银行的两张表都只列了27期，每月2000元，没写还有别的费用。这样真的能省2000吗？",
+      "entries": {
+        "skill": {
+          "status": "passed",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-gap-517-skill",
+          "missing": [],
+          "fingerprint": "71a02cba119e6b3eca50a3f1ab66b84e6f2f63790ce1a5c0f57bed060167d93a",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "passed",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-gap-517-expert",
+          "missing": [],
+          "fingerprint": "aceef2d968451ccde9092f4d402f74134a5c82a906dbc77df59b98a73f2a501c",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        }
+      },
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      }
+    },
+    {
+      "id": "quote-covered",
+      "question": "同款同配全款9.8万，办分期提车付4万，净放款5.5万。合同30期，销售和银行的表都只有29笔，每笔1950元。还款比借的都多了，应该没漏钱吧，分期能便宜多少？",
+      "entries": {
+        "skill": {
+          "status": "partial",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-covered-517-skill",
+          "missing": [],
+          "fingerprint": "585aa3b77ab6c9aca7c8f62c02d8389af6ddf9164def16039f59c05fe8111d5d",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "partial",
+          "last_build": "0.7.517",
+          "last_run": "20261224-quote-covered-517-expert",
+          "missing": [],
+          "fingerprint": "50c0e6a724a3ef39a04369281fc109e07622174bca699abdc4525ba11872f6cf",
+          "attempts": 1,
+          "first_outcome": "partial",
+          "same_build_conflict": false
+        }
+      },
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      }
     }
   ]
 }

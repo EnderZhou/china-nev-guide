@@ -66,6 +66,10 @@ def revision(paths):
         content = path.read_text(encoding="utf-8")
         if name.endswith("/SKILL.md"):
             content = re.sub(r'(?m)^  version: "[0-9.]+"$', '', content, count=1)
+        elif name in ("workbuddy-market.json", "expert-config.json"):
+            # Invocation and expert card text can change natural triggering.
+            content = json.loads(content)
+            del content["version"]
         parts.append([name, content])
     return digest(parts)
 
@@ -141,7 +145,8 @@ def _sgmw_row(car_id, row):
 
 def _passenger_model(car_id, item):
     """Use the original column, never the potentially duplicated trim name, as the join key."""
-    from wuling_passenger import BUCKETS, URLS
+    from family_seats import declared_seats
+    from wuling_passenger import BUCKETS, URLS, valid_brakes, package_info
     reasons = item["reasons"]
     if (item["source"] != URLS[car_id] or item["power"] != ("增程" if car_id == 278 else "纯电")
             or item["seat_field"] != ("乘员数（人）" if car_id == 278 else "乘员数(人)")
@@ -155,15 +160,24 @@ def _passenger_model(car_id, item):
         for row in item[bucket]:
             index, name, seats, yuan = (row[k] for k in ("column", "trim", "seats", "yuan"))
             if (type(index) is not int or index in columns or not isinstance(name, str) or not name.strip()
+                    or not valid_brakes(car_id, row["brakes"])
                     or type(seats) is not int or not 1 <= seats <= 9
                     or type(yuan) is not int or not 10_000 <= yuan <= PASSENGER_BUDGET
                     or len(re.findall(r"[0-9]+km", name.lower())) != 1
-                    or any(n != str(seats) for n in re.findall(r"([0-9]+)座", name))
+                    or declared_seats(name) - {str(seats)}
                     or (car_id == 278 and not name.startswith("增程式混动 "))
                     or (bucket == "pending") != bool(reasons or "营运" in name)):
                 raise ValueError
-            columns[index] = dict(column=index, trim=name, seats=seats, yuan=yuan, status=bucket)
-    if not columns or set(columns) != set(range(1, len(columns) + 1)):
+            bundle = row["package"]
+            if bundle is not None:
+                if (car_id != 16 or digest(bundle) != digest(
+                        package_info(row, bundle["label"], bundle["note"], PASSENGER_BUDGET))):
+                    raise ValueError
+                bundle = package_info(row, bundle["label"], bundle["note"])
+            columns[index] = dict(column=index, trim=name, seats=seats, yuan=yuan, status=bucket,
+                                  brakes=row["brakes"], package=bundle)
+    if (not columns or set(columns) != set(range(1, len(columns) + 1))
+            or sum(c["package"] is not None for c in columns.values()) > 1):
         raise ValueError
     return dict(source=item["source"], power=item["power"], seat_field=item["seat_field"],
                 reasons=sorted(reasons), columns=[columns[i] for i in sorted(columns)])

@@ -8,7 +8,7 @@
 
 ## 五菱星光 L、五菱星光 730 和五菱宏光纯电版
 
-五菱扬光、五菱扬光 L、五菱扬光 Pro、五菱宏光增程版的座位、配置及订单先运行 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5`，按实际条件替换金额和人数，指定布局改用 `--seats`。核对[品牌目录](https://www.sgmw.com.cn/wulingSilverBadge)及[扬光](https://www.sgmw.com.cn/carDetail?id=16)、[扬光 L](https://www.sgmw.com.cn/carDetail?id=334)、[扬光 Pro](https://www.sgmw.com.cn/carDetail?id=331)、[宏光增程版](https://www.sgmw.com.cn/carDetail?id=278)配置表。车型名称相同仍须按列号、乘员数和同列价格逐项对应。按车系说明用途和分组，pending 不计入选。不要混入名称相近的电卡。
+五菱扬光、五菱扬光 L、五菱扬光 Pro、五菱宏光增程版的座位、配置及订单先运行 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5`，按实际条件替换金额和人数，指定布局改用 `--seats`。核对[品牌目录](https://www.sgmw.com.cn/wulingSilverBadge)及[扬光](https://www.sgmw.com.cn/carDetail?id=16)、[扬光 L](https://www.sgmw.com.cn/carDetail?id=334)、[扬光 Pro](https://www.sgmw.com.cn/carDetail?id=331)、[宏光增程版](https://www.sgmw.com.cn/carDetail?id=278)配置表。车型名称相同仍须按列号、乘员数和同列价格逐项对应。按车系说明用途和分组，pending 不计入选。只问人数和车价时无需扩展到其他配置。若问制动，按该列 brakes 读标配和可选方案，核对 package 内具名包脚注、选装标记、含包总价和选后余量。单项能否选、实际成交净价另核。空值、图例不明或行列不齐的部分待核。不要混入名称相近的电卡。
 
 五菱星光 L、五菱星光 730、五菱宏光纯电版核座位、配置及预算时先运行 `python -X utf8 scripts/family_seats.py --budget 150000 --min-seats 5`，按实际条件替换参数，指定正好几座改为 `--seats`。对照[五菱官网](https://www.sgmw.com.cn/wulingSilverBadge)与[星光 L](https://www.sgmw.com.cn/carDetail?id=328)、[星光 730](https://www.sgmw.com.cn/carDetail?id=329)、[宏光纯电](https://www.sgmw.com.cn/carDetail?id=265)各自具名列。扩展配置单独查证。
 
@@ -18,7 +18,7 @@
 
 ## 五菱星光 S 2025 款插混与纯电
 
-五菱星光 S 配置与订单每轮先用 `python -X utf8 scripts/wuling_config.py --series xingguangs --budget 120000`。按 budget_limits 说明同价两款的净加价上限，等于上限仍够。结尾不要再写任何加价都会超。首问按 estimate.sale_note 在同一句列出插混与纯电的在售标记及接单限制。追问上汽上市价、置换或免息时在本轮命令末尾加 `--launch`，另读[上汽上市原文](https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml)，核到期日并解释置换价内含的补贴，区分同一金额对应的领航指导价和旗舰历史置换价。以前的活动不能当成本轮优惠，预算换为当轮元数。追问也重读[插混](https://www.sgmw.com.cn/carDetail?id=304)、[纯电](https://www.sgmw.com.cn/carDetail?id=301)和[目录](https://www.sgmw.com.cn/wulingSilverBadge)。两页均有六列，按动力、续航和全名认列。各列对照定速、全速域自适应巡航和前排通风，领航型的名字不代表高速领航辅助。区分 130 旗舰与高功率旗舰，分别核对高速领航辅助一行。纯电追问也逐项说明 estimate.price_note 的两组价格。按具名指导价算差额，成交和落地总额待核。高速领航辅助若为选装，说明收费、搭配和开通待核，超预算时参照 estimate.option_gaps 说明两种假设。只有订单确认收费时才加进缺口，不能断言一定加钱或免费。说明目录中两个动力的在售标记，不能凭此断言已停售或能接新单。预约试驾不能确认订单。权益、实际成交和交付待核。
+五菱星光 S 配置与订单每轮先用 `python -X utf8 scripts/wuling_config.py --series xingguangs --budget 120000`。按 budget_limits 说明同价两款的净加价上限，等于上限仍够。结尾不要再写任何加价都会超。首问按 estimate.sale_note 在同一句列出插混与纯电的在售标记及接单限制。追问上汽上市价、置换或免息时在本轮命令末尾加 `--launch`，另读[上汽上市原文](https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml)，核到期日并解释置换价内含的补贴，区分同一金额对应的领航指导价和旗舰历史置换价。以前的活动不能当成本轮优惠，预算换为当轮元数。问厂家的补贴和免息时，只核该活动，另问政府补贴资格时须重读官方细则。追问也重读[插混](https://www.sgmw.com.cn/carDetail?id=304)、[纯电](https://www.sgmw.com.cn/carDetail?id=301)和[目录](https://www.sgmw.com.cn/wulingSilverBadge)。两页均有六列，按动力、续航和全名认列。各列对照定速、全速域自适应巡航和前排通风，领航型、旗舰型均为版型名称。续航读数和高速领航辅助须分别读取对应行，不能从名字推断。区分 130 旗舰与高功率旗舰，分别核对高速领航辅助一行。纯电追问也逐项说明 estimate.price_note 的两组价格。按具名指导价算差额，成交和落地总额待核。高速领航辅助若为选装，说明收费、搭配和开通待核，超预算时参照 estimate.option_gaps 说明两种假设。只有订单确认收费时才加进缺口，不能断言一定加钱或免费。说明目录中两个动力的在售标记，不能凭此断言已停售或能接新单。预约试驾不能确认订单。权益、实际成交和交付待核。
 
 ## 吉利星愿 310 与 410 同价选车
 

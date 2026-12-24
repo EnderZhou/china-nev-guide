@@ -4,6 +4,7 @@ import argparse
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
+import re
 
 from facts import parse_date, q2
 
@@ -13,6 +14,38 @@ def amount(value):
     if not result.is_finite() or result < 0 or result != q2(result):
         raise ValueError("金额须为非负、精确到分")
     return result
+
+
+def _delivery_conflict(rows, buckets, monthly):
+    """Ordered repayments must agree on the single day the car is delivered."""
+    positions = {"paid_before": 0, "today": 1, "future": 2}
+    last = -1
+    delivery = None
+    month = 0
+    known = {}
+    for (_, count, day, separate, due_month), bucket in zip(rows, buckets):
+        if monthly:
+            if not separate:
+                month += count
+            when = due_month if separate else month
+            if type(when) is not int:
+                when = None  # The separate balloon check reports its missing month.
+        else:
+            when = parse_date(day) if day else None
+        if bucket == "delivery_timing_unknown":
+            continue
+        position = positions[bucket]
+        if position < last:
+            return True
+        last = position
+        if when is not None and known.setdefault(when, bucket) != bucket:
+            return True
+        if bucket == "today":
+            if count > 1 or (delivery is not None and when is not None and delivery != when):
+                return True
+            if when is not None:
+                delivery = when
+    return False
 
 
 def summarize(quote):
@@ -26,6 +59,11 @@ def summarize(quote):
         raise ValueError("付款及补贴须以清单提供")
     line_ids = set()
     marked_repayments = None
+    balloon_total = Decimal(0)
+    repayments = []
+    repayment_buckets = []
+    roles = set()
+    paid_buckets = set()
     for item in lines:
         if "id" in item:
             line_id = item["id"]
@@ -43,15 +81,37 @@ def summarize(quote):
             raise ValueError("笔数须为正整数")
         line_total = amount(item["amount"]) * count
         is_repayment = item.get("loan_repayment", False)
-        if type(is_repayment) is not bool:
-            raise ValueError("贷款还款标记必须为 true 或 false")
+        balloon = item.get("balloon", False)
+        if type(is_repayment) is not bool or type(balloon) is not bool:
+            raise ValueError("贷款还款与独立尾款标记必须为 true 或 false")
+        if balloon and not is_repayment:
+            raise ValueError("独立贷款尾款须同时标记 loan_repayment")
+        role = item.get("role")
+        if role in ("purchase", "down_payment"):
+            if is_repayment or bucket not in ("paid_before", "today", "delivery_timing_unknown"):
+                raise ValueError("车款或首付须标记在实际支付的非还款行")
+            if role == "down_payment" or line_total:
+                roles.add(role)
+        paid_buckets.add(bucket)
         if is_repayment:
             if bucket not in (
                 "paid_before", "today", "future", "delivery_timing_unknown"
             ):
                 raise ValueError("贷款还款标记仅适用于付款行")
             marked_repayments = (marked_repayments or Decimal(0)) + line_total
+            if balloon:
+                balloon_total += line_total
+            repayments.append((amount(item["amount"]), count, item.get("date"), balloon, item.get("due_month")))
+            repayment_buckets.append(bucket)
         totals[bucket] += line_total
+    conflict = _delivery_conflict(repayments, repayment_buckets, quote.get("repayment_timing") == "monthly")
+    if conflict:
+        # Preserve all payments exactly once without inventing a delivery amount.
+        for (value, count, *_), bucket in zip(repayments, repayment_buckets):
+            totals[bucket] -= value * count
+        totals["delivery_timing_unknown"] += marked_repayments
+        paid_buckets = {line["bucket"] for line in lines if not line.get("loan_repayment")}
+        paid_buckets.add("delivery_timing_unknown")
     gross = sum(totals[key] for key in ("paid_before", "today", "future", "delivery_timing_unknown"))
     if gross == 0 and not unquoted:
         raise ValueError("缺少购车付款金额，未确认的费用请列为待报价")
@@ -60,22 +120,15 @@ def summarize(quote):
         **totals,
         "gross": gross,
         "marked_repayments": marked_repayments,
+        "repayments": repayments,
+        "delivery_conflict": conflict,
+        "balloon_total": balloon_total,
+        "roles": roles,
+        "paid_buckets": paid_buckets,
         "net_received": net_received,
         "net_if_pending_arrives": net_received - totals["pending_rebate"] - totals["pending_trade_in"],
         "unquoted": unquoted,
     }
-
-
-def compare(cash, credit):
-    """Known subtotals; suppress the cheaper verdict when charges are missing."""
-    a, b = summarize(cash), summarize(credit)
-    difference = b["net_received"] - a["net_received"]
-    if a["unquoted"] or b["unquoted"]:
-        verdict = "存在待报价金额，仅比较已知小计"
-    else:
-        verdict = ("现金已核净支出较低" if difference > 0 else
-                   "分期已核净支出较低" if difference < 0 else "已核净支出相同")
-    return a, b, difference, verdict
 
 
 def conditional_difference(cash, credit):
@@ -92,6 +145,9 @@ def effective_annual_rate(net_proceeds, monthly_payments=None, *, disbursement_d
     if dated_payments is not None or disbursement_date is not None:
         if monthly_payments is not None or not isinstance(dated_payments, list) or not dated_payments:
             raise ValueError("实际日期试算需要放款日和完整付款清单，请只选一种还款表")
+        if any(not isinstance(row, dict) or type(row.get("balloon", False)) is not bool
+               or type(row.get("count", 1)) is not int or row.get("count", 1) != 1 for row in dated_payments):
+            raise ValueError("实际日期还款表须逐笔列出，独立尾款标记必须为布尔值")
         start = parse_date(disbursement_date)
         schedule = [
             ((parse_date(item["date"]) - start).days, amount(item["amount"]))
@@ -130,28 +186,215 @@ def effective_annual_rate(net_proceeds, monthly_payments=None, *, disbursement_d
     return discount ** -periods_per_year - 1
 
 
+def _repayment_check(credit, summary, estimate):
+    """Match payments in contract order; a total alone does not specify a schedule."""
+    rows = summary["repayments"]
+    if not rows:
+        return "分期逐期还款尚未标记"
+    if credit.get("balloon") is None:
+        return "独立尾款是否另付待核"
+    if amount(credit["balloon"]) != summary["balloon_total"]:
+        return "独立尾款与单列还款不一致"
+    monthly = credit.get("repayment_timing") == "monthly"
+    if credit.get("repayment_timing") not in (None, "dated", "monthly"):
+        raise ValueError("repayment_timing 须为 monthly 或 dated")
+    if monthly:
+        for index, (_, count, day, separate, month) in enumerate(rows):
+            if day is not None or (not separate and month is not None):
+                return "指定还款日须按实际日期逐笔核对"
+            if separate:
+                if estimate:
+                    return "单列尾款与年化表须按实际日期逐笔核对"
+                if (type(month) is not int or month < 1 or count != 1 or index != len(rows) - 1
+                        or month != sum(row[1] for row in rows[:-1])):
+                    return "独立尾款与最后一期的付款时间待核"
+    else:
+        if any(not day or count != 1 or month is not None for _, count, day, _, month in rows):
+            return "还款日期待核，逐笔填写日期或确认放款后每满一个月还款"
+        dates = [parse_date(row[2]) for row in rows]
+        if dates != sorted(dates):
+            return "报价的还款日期顺序有误"
+        if credit.get("disbursement_date") and dates[0] <= parse_date(credit["disbursement_date"]):
+            return "报价还款日期未晚于放款日"
+    if not estimate:
+        return None
+    if (credit.get("disbursement_date") and estimate.get("disbursement_date")
+            and credit["disbursement_date"] != estimate["disbursement_date"]):
+        return "两份放款日不一致"
+    dated = estimate.get("dated_payments")
+    if monthly != (dated is None):
+        return "报价和还款表的还款日期口径不同"
+    plan = estimate["monthly_payments"] if monthly else dated
+    if sum(row[1] for row in rows) != len(plan):
+        return "贷款还款笔数与报价不一致"
+    index = 0
+    for value, count, day, separate, _ in rows:
+        for _ in range(count):
+            payment = plan[index]
+            index += 1
+            if value != amount(payment if monthly else payment["amount"]):
+                return f"第{index}笔还款金额与报价不一致"
+            if not monthly:
+                if day != payment["date"]:
+                    return f"第{index}笔还款日期与报价不一致"
+                if separate != payment.get("balloon", False):
+                    return f"第{index}笔独立尾款标记与报价不一致"
+    return None
+
+
+def _audit(credit, summary, estimate):
+    """Keep the loan's own annual estimate separate from reconciliation with the quote."""
+    reasons = []
+    if summary["delivery_conflict"]:
+        reasons.append("还款与提车日的先后矛盾，逐笔核对后再分配还款，当前还款时间整体待核")
+    # Count contractual installments on each side, even for exact dates and
+    # when both tables omit the same payment but still cover the net proceeds.
+    term = credit.get("term_months")
+    if "term_months" in credit:
+        if type(term) is not int or term < 1:
+            raise ValueError("合同月供期数须为正整数")
+        count = sum(row[1] for row in summary["repayments"] if not row[3])
+        if term != count:
+            reasons.append(f"已列月供笔数与合同期数不一致（报价 {count} 期，合同 {term} 期），独立尾款另计")
+    else:
+        reasons.append("合同期数待核，请独立核实约定的正常还款期数，不能用已列笔数或免息期代替")
+    proceeds = credit.get("net_proceeds")
+    if proceeds is not None and amount(proceeds) <= 0:
+        raise ValueError("分期净放款须为正数")
+    loan_total = rate = basis = None
+    if estimate is not None:
+        if not isinstance(estimate, dict):
+            raise ValueError("贷款年化试算须为对象")
+        if proceeds is None:
+            proceeds = estimate.get("net_proceeds")
+        elif estimate.get("net_proceeds") is not None and amount(proceeds) != amount(estimate["net_proceeds"]):
+            reasons.append("净放款与报价不一致")
+        dated = estimate.get("dated_payments")
+        monthly = estimate.get("monthly_payments")
+        if dated is not None and monthly is not None:
+            raise ValueError("请只选一种还款表")
+        if dated is not None and (not isinstance(dated, list) or any(not isinstance(row, dict) for row in dated)):
+            raise ValueError("实际日期还款表须逐笔列出日期和金额")
+        if (estimate.get("net_proceeds") is None or not (dated or monthly)
+                or (dated and (not estimate.get("disbursement_date")
+                               or any(not row.get("date") or row.get("amount") is None for row in dated)))
+                or (monthly and any(payment is None for payment in monthly))):
+            reasons.append("还款表缺净放款、放款日或逐期金额与日期，年化待核")
+            estimate = None
+        else:
+            rate = effective_annual_rate(**estimate)
+            if dated is not None:
+                basis = "实际日期，按 365 天折算"
+                loan_total = sum(amount(row["amount"]) for row in dated)
+                installments = sum(not row.get("balloon", False) for row in dated)
+            else:
+                basis = "放款后每满一个月还款"
+                loan_total = sum(amount(payment) for payment in monthly)
+                installments = len(monthly)
+            if term is not None and installments != term:
+                rate = None
+                reasons.append(f"还款表月供笔数与合同期数不一致（表内 {installments} 期，合同 {term} 期），年化待核")
+    if proceeds is None:
+        reasons.append("净放款待核")
+    schedule_issue = _repayment_check(credit, summary, estimate)
+    if schedule_issue:
+        reasons.append(schedule_issue)
+    # An unmarked future subtotal can reveal a gap but cannot prove a match.
+    marked = summary["marked_repayments"]
+    quoted = summary["future"] if marked is None else marked
+    # Even identical schedules can omit an installment. A rebate or an unrelated
+    # payment is not evidence that the lender waived part of the principal.
+    quote_gap = amount(proceeds) - marked if proceeds is not None and marked is not None else 0
+    plan_gap = amount(estimate["net_proceeds"]) - loan_total if loan_total is not None else 0
+    if quote_gap > 0:
+        reasons.append(f"报价已标记还款合计比净放款少 ￥{quote_gap:,.2f}")
+    if plan_gap > 0:
+        if plan_gap != quote_gap or loan_total != marked:
+            reasons.append(f"还款表合计比净放款少 ￥{plan_gap:,.2f}")
+        rate = None
+        reasons.append("还款表的缺口未解释，年化待核")
+    if quote_gap > 0 or plan_gap > 0:
+        reasons.append("请核对是否漏期、漏列独立尾款或有贷款方书面确认的本金减免，核实前仅比较已知小计")
+    if loan_total is not None and loan_total != quoted:
+        reasons.insert(0, "贷款还款与报价不一致，仅比较已知小计")
+    return dict(rate=rate, basis=basis, loan_total=loan_total, quoted=quoted, reasons=reasons)
+
+
+def _evaluate(cash, credit, same_configuration=False, loan_rate_estimate=None):
+    if type(same_configuration) is not bool:
+        raise ValueError("same_configuration 须为 true 或 false")
+    a, b = summarize(cash), summarize(credit)
+    difference = b["net_received"] - a["net_received"]
+    audit = _audit(credit, b, loan_rate_estimate)
+    issues = list(audit["reasons"])
+    if a["unquoted"] or b["unquoted"]:
+        issues.append("存在待报价金额，仅比较已知小计")
+    if not same_configuration:
+        issues.append("配置不同或尚未确认一致，不能判断付款方式哪个更省")
+    if "purchase" not in a["roles"]:
+        issues.append("全款车款待核")
+    if "down_payment" not in b["roles"]:
+        issues.append("首付余款待核，确认零首付请明确填零")
+    if a["repayments"] or "down_payment" in a["roles"] or "purchase" in b["roles"]:
+        issues.append("全款与分期的车款或还款归属待核")
+    if issues:
+        verdict = "。".join(issues)
+    else:
+        verdict = ("现金已核净支出较低" if difference > 0 else
+                   "分期已核净支出较低" if difference < 0 else "已核净支出相同")
+    audit["comparable"] = not issues
+    return (a, b, difference, verdict), audit
+
+
+def compare(cash, credit, *, same_configuration=False, loan_rate_estimate=None):
+    """Use the same guards for the Python API and CLI."""
+    return _evaluate(cash, credit, same_configuration, loan_rate_estimate)[0]
+
+
+def check_installments(term, listed, repayments, net):
+    """Screen a single schedule without assigning a value to any unlisted payment."""
+    if not re.fullmatch(r"[1-9][0-9]*", term) or not re.fullmatch(r"0|[1-9][0-9]*", listed):
+        raise ValueError("合同期数须为正整数，已列正常期数须为非负整数")
+    if not all(re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]{1,2})?", x) for x in (repayments, net)):
+        raise ValueError("请用元填写非负金额，最多两位小数，不加千分位或单位")
+    total, proceeds = amount(repayments), amount(net)
+    if not proceeds:
+        raise ValueError("净放款须为正数")
+    count_gap = int(listed) - int(term)
+    delta = total - proceeds
+    counts = ("期数一致" if not count_gap else
+              f"{'少' if count_gap < 0 else '多'}列{abs(count_gap)}期")
+    amounts = ("与净放款相等" if not delta else
+               f"{'低' if delta < 0 else '高'}于净放款{abs(delta):,.2f}元")
+    return (
+        "仅核对已列数据，全期支出和付款优劣待核。\n"
+        f"正常还款合同{term}期，已列{listed}期，{counts}。独立尾款另计金额，不增加期数。\n"
+        f"已列还款小计{total:,.2f}元，净放款{proceeds:,.2f}元，{amounts}。\n"
+        "不能据此确定未列期款的金额或差额原因。请对照合同和完整还款表逐笔核实日期、金额、尾款及费用。"
+    )
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("quotes", type=Path)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("quotes", type=Path, nargs="?")
+    source.add_argument("--check-installments", nargs=4, action="append",
+                        metavar=("合同期数", "已列正常期数", "已列还款总元数", "净放款元数"),
+                        help="只核期数和已列还款小计。已列独立尾款计入总金额，不计入正常期数。")
     args = parser.parse_args()
     try:
+        if args.check_installments:
+            if len(args.check_installments) != 1:
+                parser.error("每次只核对一份还款表")
+            print(check_installments(*args.check_installments[0]))
+            return
         data = json.loads(args.quotes.read_text(encoding="utf-8"))
-        same_configuration = data.get("same_configuration", True)
-        if type(same_configuration) is not bool:
-            raise ValueError("same_configuration 须为 true 或 false")
-        a, b, diff, verdict = compare(data["cash"], data["credit"])
-        rate = None
-        if "loan_rate_estimate" in data:
-            estimate = data["loan_rate_estimate"]
-            rate = effective_annual_rate(**estimate)
-            dated = estimate.get("dated_payments")
-            if dated is not None:
-                rate_basis = "实际日期，按 365 天折算"
-                repayment_total = sum(amount(row["amount"]) for row in dated)
-            else:
-                rate_basis = "放款后每满一个月还款"
-                repayment_total = sum(amount(payment) for payment in estimate["monthly_payments"])
-    except (OSError, InvalidOperation, KeyError, TypeError, ValueError) as exc:
+        (a, b, diff, verdict), audit = _evaluate(
+            data["cash"], data["credit"], data.get("same_configuration", False),
+            data.get("loan_rate_estimate"))
+        rate, rate_basis = audit["rate"], audit["basis"]
+        repayment_total, quote_repayments = audit["loan_total"], audit["quoted"]
+    except (OSError, InvalidOperation, KeyError, TypeError, ValueError, AttributeError) as exc:
         parser.error(str(exc))
     labels = {"paid_before": "已付", "today": "提车当天", "future": "提车后",
               "delivery_timing_unknown": "与提车日的先后待核", "gross": "总支出", "received_rebate": "已到补贴",
@@ -168,44 +411,41 @@ def main():
         for key, label in labels.items():
             if key == "delivery_timing_unknown" and not result[key]:
                 continue
+            if key == "today" and key not in result["paid_buckets"] and not audit["comparable"]:
+                print("  提车当天金额待核")
+                continue
             if key in {"today", "future"} and result["delivery_timing_unknown"]:
                 if not result[key]:
                     print(f"  {label}金额待核")
                     continue
                 label = f"{label}（已知小计）"
-            elif result["unquoted"] and key in {"paid_before", "today", "future", "gross",
+            elif not audit["comparable"] and key in {"paid_before", "today", "future", "gross",
                                                "net_received", "net_if_pending_arrives"}:
                 label = f"{label}（已知小计）"
             print(f"  {label} ￥{result[key]:,.2f}")
         if result["unquoted"]:
             print("  待报价 " + "、".join(result["unquoted"]))
-    quote_repayments = b["marked_repayments"]
-    comparison_label = "分期报价的已标记贷款还款"
-    if quote_repayments is None:
-        quote_repayments = b["future"]
-        comparison_label = "分期报价的提车后已列款项"
-    repayment_mismatch = rate is not None and repayment_total != quote_repayments
-    if repayment_mismatch:
-        verdict = "贷款还款与报价不一致，仅比较已知小计"
-    if not same_configuration:
-        verdict = "配置不同或尚未确认一致，差额包含配置影响，不能判断付款方式哪个更省"
+    comparison_label = ("分期报价的已标记贷款还款" if b["marked_repayments"] is not None else
+                        "分期报价的提车后已列款项")
+    repayment_mismatch = repayment_total is not None and repayment_total != quote_repayments
     print(f"分期减现金（已知） ￥{diff:,.2f}，{verdict}")
     if rate is not None:
-        if repayment_mismatch or b["unquoted"]:
+        if audit["reasons"] or b["unquoted"]:
             rate_basis += "，仅按已填现金流试算，最终融资成本待核"
         print(f"按所填贷款现金流估算的复利年化：{rate:.2%}（{rate_basis}）")
         if b["unquoted"]:
             print("分期仍有款项待报价；最终融资成本须核对这些款项与贷款的关系及完整还款表。")
-        if repayment_mismatch:
-            repayment_gap = repayment_total - quote_repayments
-            direction = "少" if repayment_gap > 0 else "多"
-            print(f"贷款还款表合计 ￥{repayment_total:,.2f}，{comparison_label} ￥{quote_repayments:,.2f}。"
-                  f"报价已列金额比还款表{direction} ￥{abs(repayment_gap):,.2f}。"
-                  "请核对独立尾款、贷款费用与其他款项；年化仅对应所填还款表。")
+    if repayment_mismatch:
+        repayment_gap = repayment_total - quote_repayments
+        direction = "少" if repayment_gap > 0 else "多"
+        rate_note = "年化仅对应所填还款表。" if rate is not None else ""
+        print(f"贷款还款表合计 ￥{repayment_total:,.2f}，{comparison_label} ￥{quote_repayments:,.2f}。"
+              f"报价已列金额比还款表{direction} ￥{abs(repayment_gap):,.2f}。"
+              f"请核对独立尾款、贷款费用与其他款项。{rate_note}")
     if any(row["pending_rebate"] or row["pending_trade_in"] for row in (a, b)):
         conditional = conditional_difference(a, b)
         print(f"两方案的待到账{pending_label}均全额到账时，分期减现金（已知项目） ￥{conditional:,.2f}")
-        if not (a["unquoted"] or b["unquoted"]) and not repayment_mismatch and same_configuration and diff:
+        if audit["comparable"] and diff:
             higher, lower = ("分期", "现金") if diff > 0 else ("现金", "分期")
             higher_quote = b if diff > 0 else a
             higher_pending = higher_quote["pending_rebate"] + higher_quote["pending_trade_in"]

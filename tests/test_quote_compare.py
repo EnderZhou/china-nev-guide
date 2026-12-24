@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from decimal import Decimal
 from io import StringIO
 import json
@@ -124,6 +124,332 @@ class QuoteCompareTests(unittest.TestCase):
             main()
         return output.getvalue()
 
+    def check_listed(self, *args):
+        output = StringIO()
+        with patch("sys.argv", ["quote_compare.py", "--check-installments", *args]), patch(
+            "quote_compare.Path.read_text", side_effect=AssertionError("file read")
+        ), redirect_stdout(output):
+            main()
+        return output.getvalue()
+
+    def test_missing_installments_do_not_imply_a_missing_amount(self):
+        result = self.check_listed("17", "15", "40300.01", "43000")
+        for phrase in ("合同17期", "已列15期", "少列2期", "已列还款小计40,300.01元",
+                       "低于净放款2,699.99元", "不能据此确定未列期款的金额或差额原因"):
+            self.assertIn(phrase, result)
+        for phrase in ("打平", "优惠", "更省", "已核净支出", "年化", "假设"):
+            self.assertNotIn(phrase, result)
+
+    def test_check_installments_counts_and_totals_are_independent(self):
+        for count, total, difference, relation in (
+                ("16", "43000.01", "少列1期", "高于净放款0.01元"),
+                ("18", "43000", "多列1期", "与净放款相等"),
+                ("17", "42999.99", "期数一致", "低于净放款0.01元"),
+                ("17", "43000", "期数一致", "与净放款相等"),
+                ("0", "0", "少列17期", "低于净放款43,000.00元")):
+            with self.subTest(count=count, total=total):
+                result = self.check_listed("17", count, total, "43000")
+                self.assertIn(difference, result)
+                self.assertIn(relation, result)
+                self.assertIn("全期支出和付款优劣待核", result)
+
+    def test_inline_check_requires_exactly_one_unambiguous_input(self):
+        good = ["17", "16", "45000", "43000"]
+        for args in (good[:3], good + ["file.json"], good + ["--check-installments"] + good,
+                     ["0", *good[1:]], [*good[:3], "0"],
+                     *[good[:i] + [bad] + good[i+1:] for i in range(4)
+                       for bad in ("-1", "nan", "Infinity", "1_000", "1e3", "1.125", "1,000", "")],
+                     ["17.0", *good[1:]], ["17", "16.0", *good[2:]]):
+            with self.subTest(args=args), redirect_stderr(StringIO()), self.assertRaises(SystemExit) as ctx:
+                self.check_listed(*args)
+            self.assertEqual(ctx.exception.code, 2)
+
+    def check_pending(self, reason):
+        self.assertIn(reason, compare(**self.quotes)[-1])
+        result = self.run_cli()
+        self.assertIn(reason, result)
+        self.assertIn("总支出（已知小计）", result)
+        for label in ("已核净支出", "才打平", "才能追平"):
+            self.assertNotIn(label, result)
+        return result
+
+    def monthly_offer(self):
+        self.quotes = {
+            "same_configuration": True,
+            "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 100000}], "unquoted": []},
+            "credit": {"net_proceeds": 57000, "balloon": 0, "repayment_timing": "monthly",
+                       "term_months": 24, "lines": [
+                {"bucket": "today", "role": "down_payment", "amount": 42400},
+                {"bucket": "future", "amount": 2500, "count": 24, "loan_repayment": True},
+                {"bucket": "pending_rebate", "amount": 3500},
+            ], "unquoted": []},
+            "loan_rate_estimate": {"net_proceeds": 57000, "monthly_payments": [2500] * 24},
+        }
+
+    def dated_offer(self):
+        self.monthly_offer()
+        payments = [
+            {"date": "2026-02-01", "amount": 20000},
+            {"date": "2026-07-01", "amount": 20000},
+            {"date": "2026-07-01", "amount": 20000, "balloon": True},
+        ]
+        credit = self.quotes["credit"]
+        credit.pop("repayment_timing")
+        credit["term_months"] = 2
+        credit["balloon"] = 20000
+        credit["lines"][1:2] = [dict(row, bucket="future", loan_repayment=True) for row in payments]
+        self.quotes["loan_rate_estimate"] = dict(
+            net_proceeds=57000, disbursement_date="2026-01-01", dated_payments=payments)
+
+    def test_same_configuration_must_be_explicit_even_if_both_quotes_are_complete(self):
+        self.monthly_offer()
+        self.assertIn("才打平", self.run_cli())
+        self.quotes.pop("same_configuration")
+        self.check_pending("配置不同或尚未确认一致")
+        self.quotes["same_configuration"] = False
+        self.check_pending("配置不同或尚未确认一致")
+        for value in (1, "true", None):
+            self.quotes["same_configuration"] = value
+            with self.assertRaises(ValueError):
+                compare(**self.quotes)
+
+    def test_monthly_payments_alone_cannot_establish_zero_on_delivery(self):
+        self.monthly_offer()
+        self.quotes["credit"]["lines"] = [
+            {"bucket": "future", "amount": 2000, "count": 24, "loan_repayment": True}]
+        self.quotes["credit"]["net_proceeds"] = 48000
+        del self.quotes["loan_rate_estimate"]
+        credit = self.check_pending("首付余款待核").partition("\n分期\n")[2]
+        self.assertIn("提车当天金额待核", credit)
+        self.assertNotIn("提车当天 ￥0", credit)
+        self.assertIn("总支出（已知小计） ￥48,000.00", credit)
+        self.quotes["credit"]["lines"].append({"bucket": "today", "amount": 1000})
+        self.check_pending("首付余款待核")
+        self.quotes["credit"]["lines"].append({"bucket": "today", "role": "down_payment", "amount": 0})
+        self.assertIn("提车当天 ￥1,000.00", self.run_cli())
+
+    def test_missing_installment_even_when_both_schedules_agree(self):
+        self.monthly_offer()
+        credit = self.quotes["credit"]
+        plan = self.quotes["loan_rate_estimate"]
+        credit["net_proceeds"] = plan["net_proceeds"] = 60000
+        self.assertIn("复利年化：0.00%", self.run_cli())
+        self.assertIn("现金已核净支出较低", self.run_cli())
+        credit["lines"][1]["count"] = 23
+        plan["monthly_payments"].pop()
+        self.assertEqual(compare(**self.quotes)[2], -100)
+        result = self.check_pending("还款合计比净放款少 ￥2,500.00")
+        self.assertIn("漏期", result)
+        self.assertIn("本金减免", result)
+        self.assertIn("年化待核", result)
+        self.assertNotIn("复利年化", result)
+        del credit["net_proceeds"]
+        self.check_pending("还款合计比净放款少 ￥2,500.00")
+        credit["net_proceeds"] = 60000
+        del self.quotes["loan_rate_estimate"]
+        credit["lines"].append({"bucket": "future", "amount": 2500, "label": "其他费用"})
+        self.check_pending("还款合计比净放款少 ￥2,500.00")
+
+    def test_short_rate_schedule_keeps_mismatch_but_withholds_rate(self):
+        self.monthly_offer()
+        plan = self.quotes["loan_rate_estimate"]
+        plan["monthly_payments"] = [2500] * 22
+        result = self.check_pending("还款表合计比净放款少 ￥2,000.00")
+        self.assertIn("贷款还款笔数与报价不一致", result)
+        self.assertIn("报价已列金额比还款表多 ￥5,000.00", result)
+        self.assertNotIn("复利年化", result)
+        self.assertNotIn("年化仅对应", result)
+
+    def test_omitted_installment_can_still_cover_proceeds(self):
+        self.monthly_offer()
+        self.quotes["credit"]["lines"][1]["count"] = 23
+        self.quotes["loan_rate_estimate"]["monthly_payments"].pop()
+        result = self.check_pending("月供笔数与合同期数不一致")
+        self.assertIn("年化待核", result)
+        self.assertNotIn("复利年化", result)
+
+    def test_matching_tables_cannot_establish_the_contract_term(self):
+        self.monthly_offer()
+        credit = self.quotes["credit"]
+        del credit["term_months"]
+        credit["lines"][1]["count"] = 23
+        self.quotes["loan_rate_estimate"]["monthly_payments"].pop()
+        result = self.check_pending("合同期数待核")
+        self.assertIn("总支出（已知小计） ￥99,900.00", result)
+        self.assertIn("复利年化：0.88%", result)
+        self.assertIn("仅按已填现金流试算，最终融资成本待核", result)
+        self.assertNotIn("核净支出较低", result)
+        credit["net_proceeds"] = self.quotes["loan_rate_estimate"]["net_proceeds"] = 60000
+        result = self.check_pending("合同期数待核")
+        self.assertIn("还款合计比净放款少 ￥2,500.00", result)
+        self.assertNotIn("复利年化", result)
+
+    def test_dated_repayments_do_not_replace_an_independent_term(self):
+        self.dated_offer()
+        del self.quotes["credit"]["term_months"]
+        result = self.check_pending("合同期数待核")
+        self.assertIn("复利年化", result)
+        self.assertIn("最终融资成本待核", result)
+        del self.quotes["loan_rate_estimate"]
+        self.assertNotIn("复利年化", self.check_pending("合同期数待核"))
+
+    def test_dated_tables_may_omit_the_same_payment_and_reverse_the_comparison(self):
+        self.monthly_offer()
+        credit = self.quotes["credit"]
+        credit["lines"][0]["amount"] = 41400
+        credit.pop("repayment_timing")
+        payments = [{"date": f"{2026 + i // 12}-{i % 12 + 1:02d}-01", "amount": 2500} for i in range(24)]
+        credit["lines"][1:2] = [dict(row, bucket="future", loan_repayment=True) for row in payments[:-1]]
+        self.quotes["loan_rate_estimate"] = dict(
+            net_proceeds=57000, disbursement_date="2025-12-01", dated_payments=payments[:-1])
+        for mode in ("implicit", "dated"):
+            with self.subTest(mode=mode):
+                if mode == "dated":
+                    credit["repayment_timing"] = mode
+                self.assertEqual(compare(**self.quotes)[2], -1100)
+                result = self.check_pending("月供笔数与合同期数不一致")
+                self.assertIn("年化待核", result)
+                self.assertNotIn("复利年化", result)
+        self.quotes["loan_rate_estimate"]["dated_payments"].append(payments[-1])
+        result = self.check_pending("月供笔数与合同期数不一致")
+        self.assertIn("复利年化", result)
+        self.assertIn("最终融资成本待核", result)
+        credit["lines"].append(dict(payments[-1], bucket="future", loan_repayment=True))
+        self.assertEqual(compare(**self.quotes)[2:], (1400, "现金已核净支出较低"))
+
+    def test_contract_counts_regular_payments_independently_of_balloon(self):
+        self.dated_offer()
+        credit = self.quotes["credit"]
+        self.assertIn("现金已核净支出较低", self.run_cli())
+        plan = self.quotes["loan_rate_estimate"]["dated_payments"]
+        plan[-1].pop("balloon")
+        result = self.check_pending("还款表月供笔数与合同期数不一致")
+        self.assertNotIn("复利年化", result)
+        plan[-1]["balloon"] = True
+        credit["term_months"] = 3
+        self.assertNotIn("复利年化", self.check_pending("月供笔数与合同期数不一致"))
+        del self.quotes["loan_rate_estimate"]
+        self.check_pending("月供笔数与合同期数不一致")
+        for invalid in (0, True, None, 2.0):
+            credit["term_months"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "合同月供期数"):
+                compare(**self.quotes)
+
+    def test_multiple_months_cannot_all_be_due_on_delivery(self):
+        self.monthly_offer()
+        credit = self.quotes["credit"]
+        payment = credit["lines"][1]
+        payment["bucket"] = "today"
+        result = self.check_pending("还款与提车日的先后矛盾")
+        self.assertIn("提车当天（已知小计） ￥42,400.00", result)
+        self.assertIn("与提车日的先后待核 ￥60,000.00", result)
+        self.assertNotIn("提车当天（已知小计） ￥102,400.00", result)
+        self.assertEqual(compare(**self.quotes)[1]["gross"], 102400)
+        self.assertEqual(payment["bucket"], "today")
+        credit["lines"][1:2] = [dict(payment, count=1), dict(payment, count=23, bucket="future")]
+        self.assertIn("提车当天 ￥44,900.00", self.run_cli())
+        credit["lines"][1:3] = [dict(payment, count=1), dict(payment, count=1),
+                               dict(payment, count=22, bucket="future")]
+        self.check_pending("还款与提车日的先后矛盾")
+
+    def test_dated_delivery_buckets_must_be_monotonic_and_agree_on_the_same_day(self):
+        self.dated_offer()
+        lines = self.quotes["credit"]["lines"]
+        for first, second, last in (("future", "today", "today"), ("today", "today", "today"),
+                                    ("paid_before", "today", "future"),
+                                    ("future", "delivery_timing_unknown", "paid_before")):
+            with self.subTest(buckets=(first, second, last)):
+                lines[1]["bucket"], lines[2]["bucket"], lines[3]["bucket"] = first, second, last
+                result = self.check_pending("还款与提车日的先后矛盾")
+                self.assertIn("提车当天（已知小计） ￥42,400.00", result)
+        lines[1]["bucket"], lines[2]["bucket"], lines[3]["bucket"] = "paid_before", "today", "today"
+        self.assertIn("提车当天 ￥82,400.00", self.run_cli())
+
+    def test_monthly_balloon_shares_its_final_installments_delivery_bucket(self):
+        lines = self.quotes["credit"]["lines"]
+        lines[5]["bucket"] = "today"
+        self.check_pending("还款与提车日的先后矛盾")
+        lines[4:5] = [dict(lines[4], count=23, bucket="paid_before"),
+                      dict(lines[4], count=1, bucket="today")]
+        self.assertIn("提车当天 ￥53,500.00", self.run_cli())
+
+    def test_dated_shortfall_checks_cents_after_including_balloon(self):
+        self.dated_offer()
+        self.quotes["credit"]["net_proceeds"] = "60000.01"
+        self.quotes["loan_rate_estimate"]["net_proceeds"] = "60000.01"
+        result = self.check_pending("还款合计比净放款少 ￥0.01")
+        self.assertNotIn("复利年化", result)
+        self.assertNotIn("独立尾款与单列还款不一致", result)
+
+    def test_equal_totals_different_schedule_or_inverted_order(self):
+        self.monthly_offer()
+        self.assertIn("复利年化：5.09%", self.run_cli())
+        self.quotes["loan_rate_estimate"]["monthly_payments"] = [2000] * 23 + [14000]
+        result = self.check_pending("第1笔还款金额与报价不一致")
+        self.assertIn("复利年化：4.28%", result)
+        self.assertIn("最终融资成本待核", result)
+        self.quotes["credit"]["lines"][1:2] = [
+            {"bucket": "future", "amount": 14000, "loan_repayment": True},
+            {"bucket": "future", "amount": 2000, "count": 23, "loan_repayment": True},
+        ]
+        self.check_pending("第1笔还款金额与报价不一致")
+        self.quotes["loan_rate_estimate"]["monthly_payments"] = [3000] * 20
+        self.check_pending("笔数与报价不一致")
+
+    def test_equal_totals_different_dates_and_balloon_tags(self):
+        self.dated_offer()
+        result = self.run_cli()
+        self.assertIn("现金已核净支出较低", result)
+        self.assertNotIn("最终融资成本待核", result)
+        plan = self.quotes["loan_rate_estimate"]["dated_payments"]
+        plan[1]["date"] = "2026-06-01"
+        self.check_pending("第2笔还款日期与报价不一致")
+        plan[1]["date"] = "2026-07-01"
+        del plan[2]["balloon"]
+        self.check_pending("第3笔独立尾款标记与报价不一致")
+        self.quotes["credit"]["balloon"] = 0
+        self.check_pending("独立尾款与单列还款不一致")
+
+    def test_missing_dates_or_loan_proceeds_do_not_create_a_final_rate(self):
+        self.dated_offer()
+        del self.quotes["credit"]["lines"][1]["date"]
+        self.assertIn("最终融资成本待核", self.check_pending("还款日期待核"))
+        del self.quotes["loan_rate_estimate"]["dated_payments"][0]["date"]
+        self.assertNotIn("复利年化", self.check_pending("年化待核"))
+        self.monthly_offer()
+        del self.quotes["loan_rate_estimate"]["net_proceeds"]
+        self.assertNotIn("复利年化", self.check_pending("年化待核"))
+        self.quotes["loan_rate_estimate"]["net_proceeds"] = 57001
+        self.check_pending("净放款与报价不一致")
+        del self.quotes["loan_rate_estimate"]
+        del self.quotes["credit"]["net_proceeds"]
+        self.check_pending("净放款待核")
+
+    def test_aggregate_unmarked_future_is_not_a_repayment_schedule(self):
+        self.monthly_offer()
+        credit = self.quotes["credit"]
+        credit["lines"].append({"bucket": "future", "amount": 500})
+        self.assertIn("现金已核净支出较低", self.run_cli())
+        credit["lines"][1:3] = [{"bucket": "future", "amount": 60000}]
+        result = self.check_pending("逐期还款尚未标记")
+        self.assertIn("最终融资成本待核", result)
+
+    def test_missing_balloon_terms_and_missing_purchase_hold_back_comparison(self):
+        self.quotes["credit"]["lines"][5].pop("due_month")
+        self.check_pending("付款时间待核")
+        del self.quotes["credit"]["balloon"]
+        self.check_pending("独立尾款是否另付待核")
+        self.monthly_offer()
+        self.quotes["cash"]["lines"][0].pop("role")
+        self.check_pending("全款车款待核")
+
+    def test_examples_stay_in_sync_and_handle_a_separate_balloon_once(self):
+        sample = Path(__file__).resolve().parents[1] / "source/china-nev-guide/references/quote-comparison-example.json"
+        self.assertEqual(json.loads(sample.read_text(encoding="utf-8")), self.quotes)
+        credit = summarize(self.quotes["credit"])
+        self.assertEqual((credit["marked_repayments"], credit["balloon_total"]), (77000, 17000))
+        self.assertIn("现金已核净支出较低", self.run_cli())
+
     def test_cli_labels_subtotals_and_skips_break_even_with_unknown_fee(self):
         self.quotes["credit"]["unquoted"] = ["尾款是否另付"]
         result = self.run_cli()
@@ -147,7 +473,9 @@ class QuoteCompareTests(unittest.TestCase):
         self.assertNotIn("净支出较低", result)
 
     def test_cli_reports_break_even_when_finance_is_cheaper(self):
-        self.quotes["cash"], self.quotes["credit"] = self.quotes["credit"], self.quotes["cash"]
+        # Move the pending refund, not the financing schedule, to the cash offer.
+        self.quotes["cash"]["lines"].append(self.quotes["credit"]["lines"].pop())
+        self.quotes["cash"]["lines"][2]["amount"] = 111000
         result = self.run_cli()
         self.assertIn("现金待到账补贴需比分期多到账 ￥5,000.00 才打平", result)
 
@@ -161,7 +489,7 @@ class QuoteCompareTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "缺少购车付款金额"):
             compare({"lines": [], "unquoted": []}, self.quotes["credit"])
         result = compare({"lines": [], "unquoted": ["现金车价"]}, self.quotes["credit"])
-        self.assertEqual(result[-1], "存在待报价金额，仅比较已知小计")
+        self.assertIn("存在待报价金额，仅比较已知小计", result[-1])
 
     def test_same_rebate_cannot_be_both_received_and_pending(self):
         quote = self.quotes["credit"]
@@ -229,11 +557,12 @@ class QuoteCompareTests(unittest.TestCase):
 
     def test_zero_interest_with_upfront_credit_fee(self):
         self.quotes = {
-            "cash": {"lines": [{"bucket": "today", "amount": 100000}], "unquoted": []},
-            "credit": {"lines": [
-                {"bucket": "delivery_timing_unknown", "amount": 52000},
+            "same_configuration": True,
+            "cash": {"lines": [{"bucket": "today", "role": "purchase", "amount": 100000}], "unquoted": []},
+            "credit": {"repayment_timing": "monthly", "term_months": 24, "balloon": 0, "lines": [
+                {"bucket": "delivery_timing_unknown", "role": "down_payment", "amount": 52000},
                 {"bucket": "delivery_timing_unknown", "amount": 2000},
-                {"bucket": "future", "amount": 2000, "count": 24},
+                {"bucket": "future", "amount": 2000, "count": 24, "loan_repayment": True},
             ], "unquoted": []},
             "loan_rate_estimate": {"net_proceeds": 46000, "monthly_payments": [2000] * 24},
         }
@@ -247,12 +576,13 @@ class QuoteCompareTests(unittest.TestCase):
         self.assertNotIn("请核对独立尾款", result)
 
     def test_rate_estimate_cli_and_input_checks(self):
+        self.quotes["credit"].pop("term_months", None)  # Independent 60-payment illustration.
         payments = [2500] * 24 + [2700] * 36
         self.quotes["loan_rate_estimate"] = {"net_proceeds": 148000, "monthly_payments": payments}
         result = self.run_cli()
         self.assertIn("复利年化：2.38%", result)
         self.assertIn("最终融资成本待核", next(line for line in result.splitlines() if "复利年化" in line))
-        self.assertIn("贷款还款表合计 ￥157,200.00，分期报价的提车后已列款项 ￥77,000.00", result)
+        self.assertIn("贷款还款表合计 ￥157,200.00，分期报价的已标记贷款还款 ￥77,000.00", result)
         self.quotes["credit"]["lines"] = [{"bucket": "future", "amount": 157200}]
         self.assertNotIn("请核对独立尾款", self.run_cli())
         self.assertEqual(f"{effective_annual_rate(150000, payments):.2%}", "1.84%")
@@ -263,6 +593,7 @@ class QuoteCompareTests(unittest.TestCase):
                 effective_annual_rate(proceeds, schedule)
 
     def test_dated_rate_uses_actual_days_and_rejects_ambiguous_input(self):
+        self.quotes["credit"].pop("term_months", None)  # Independent two-payment illustration.
         dated = [{"date": "2026-07-02", "amount": 500}, {"date": "2027-01-01", "amount": 550}]
         options = {"disbursement_date": "2026-01-01", "dated_payments": dated}
         rate = effective_annual_rate(1000, **options)

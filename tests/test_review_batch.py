@@ -70,6 +70,18 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(priorities["yuanup"], 2)
         self.assertEqual(priorities["seagull"], 51)
 
+    def test_card_and_market_text_are_tracked_but_version_only_changes_are_not(self):
+        from review_batch import revision
+        for entry, filename in [("skill", "workbuddy-market.json"), ("expert", "expert-config.json")]:
+            self.assertIn(filename, self.ledger["behavior_files"][entry])
+            initial = revision([filename])
+            card = json.loads((ROOT / filename).read_text(encoding="utf8"))
+            with patch("review_batch.Path.read_text", return_value=json.dumps(dict(card, version="9.0.0"))):
+                self.assertEqual(revision([filename]), initial)
+            key = "description_zh" if entry == "skill" else "description"
+            with patch("review_batch.Path.read_text", return_value=json.dumps(dict(card, **{key: "新场景"}))):
+                self.assertNotEqual(revision([filename]), initial)
+
     def test_changed_expert_body_only_requeues_expert_and_bad_product_is_rejected(self):
         self.ledger["behavior_files"]["expert"] = ["README.md"]
         result = inspect_batch(self.ledger, today=self.day)
@@ -264,6 +276,33 @@ class PassengerReviewTests(unittest.TestCase):
         a["column"], b["column"] = b["column"], a["column"]
         self.assertNotEqual(family_summary(self.report, self.key)["sha256"], summary["sha256"])
 
+    def test_passenger_audit_binds_brake_marks_to_the_correct_column(self):
+        original = family_summary(self.report, self.key)["sha256"]
+        first, second = self.report["models"]["五菱扬光"]["eligible"]
+        first["brakes"], second["brakes"] = second["brakes"], first["brakes"]
+        self.assertNotEqual(family_summary(self.report, self.key)["sha256"], original)
+        first["brakes"]["前盘后盘式制动"] = "标配"
+        self.assertEqual(family_summary(self.report, self.key)["status"], "unverified")
+
+    def test_package_cannot_claim_items_are_individually_orderable(self):
+        from review_batch import PASSENGER_BUDGET, passenger_summary
+        from test_wuling_passenger import PassengerTests, check
+        for key, value in (("standalone_availability", "可选"), ("bundle_required", "必须"),
+                           ("standalone_price_yuan", 0)):
+            report = check(PassengerTests.option_pages(), PASSENGER_BUDGET, min_seats=1)
+            row, = [r for r in report["models"]["五菱扬光"]["eligible"] if r["package"]]
+            row["package"][key] = value
+            self.assertEqual(passenger_summary(report)["status"], "unverified")
+
+    def test_package_price_and_footnote_both_trigger_review(self):
+        from review_batch import PASSENGER_BUDGET, passenger_summary
+        from test_wuling_passenger import PassengerTests, check
+        def read(**fields):
+            report = check(PassengerTests.option_pages(**fields), PASSENGER_BUDGET, min_seats=1)
+            return passenger_summary(report)["sha256"]
+        self.assertNotEqual(read(), read(label="舒适选装包（1751元）"))
+        self.assertNotEqual(read(), read(note="123km 9座测试版 舒适选装包：包含通风+后盘式制动"))
+
     def test_bad_columns_counts_directory_or_unavailable_model_block_reuse(self):
         for change in (lambda r, m, row: r.update(directory="https://example.org/"),
                        lambda r, m, row: r.pop("checked_at"),
@@ -280,6 +319,7 @@ class PassengerReviewTests(unittest.TestCase):
                        lambda r, m, row: row.update(column=3),
                        lambda r, m, row: row.update(column=True),
                        lambda r, m, row: row.update(trim=""),
+                       lambda r, m, row: row.update(trim="123km 八 座测试版"),
                        lambda r, m, row: row.update(seats=True),
                        lambda r, m, row: row.update(yuan=0)):
             report = deepcopy(self.report)

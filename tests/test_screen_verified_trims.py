@@ -83,6 +83,21 @@ class ScreenVerifiedTrimsTests(unittest.TestCase):
                     del row[where][field]
                     self.check_bucket(row, "pending")
 
+    def test_same_name_different_column_or_brand_cannot_join_without_trim_id(self):
+        row = with_options("舒适包")
+        for obj in (row, row["seats"], row["price"], *row["required_options"]):
+            del obj["trim_id"]
+            obj.update(brand="甲牌", column=7)
+        self.check_bucket(row, "eligible")
+        for source in (row, row["price"], row["seats"], *row["required_options"]):
+            for field, wrong in (("column", 6), ("column", "7"), ("brand", "乙牌")):
+                expected = source[field]
+                source[field] = wrong
+                self.check_bucket(row, "pending")
+                del source[field]
+                self.check_bucket(row, "pending")
+                source[field] = expected
+
     def test_https_and_a_self_reported_label_are_not_sufficient(self):
         for field in ("model", "trim", "lookup_id", "official_hosts"):
             row = fixture()

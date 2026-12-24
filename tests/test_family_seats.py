@@ -103,6 +103,33 @@ class FamilySeatsTests(unittest.TestCase):
                 result = family.shortlist(report, 150000, seats=6)
                 self.assertEqual([r["model"] for r in result["eligible"]], ["星光L"])
 
+    def test_later_layout_fee_holds_only_the_affected_layout_and_trim(self):
+        for note, held in (("6座另收2000元", 4), ("家享版六座需搭配其他套装", 1),
+                           ("六座价格在原基础上增加2000元", 4),
+                           ("６ / ７ 座加价待定", 8)):
+            pages = {**jac_pages(), **sgmw_pages()}
+            pages[family.JAC] = pages[family.JAC].replace("其他说明", note)
+            report = read(pages)
+            result = family.shortlist(report, 150000, min_seats=6)
+            pending = [r for r in result["pending"] if r["model"] == "江淮X8 E家"]
+            self.assertEqual(len(pending), held)
+            self.assertTrue(all("balance" not in r and "total" not in r for r in pending))
+            self.assertEqual(sum(r["model"] == "江淮X8 E家" for r in result["eligible"]), 8 - held)
+            self.assertTrue(any(r["model"] == "星光L" for r in result["eligible"]))
+            boundary = family.shortlist(report, 104500, seats=6)
+            self.assertFalse(boundary["eligible"])
+            self.assertTrue(any(r["trim"] == "家享版 6座" for r in boundary["pending"]))
+            self.assertEqual(review_batch.family_summary(report, "family.seats")["status"], "unverified")
+
+    def test_unrelated_footnote_keeps_layout_fee(self):
+        for note in ("全景天窗另收2000元", "6座和7座请以实车为准", "3座另收1000元",
+                     "6座可选装天窗，在原基础上增加2000元"):
+            pages = {**jac_pages(), **sgmw_pages()}
+            pages[family.JAC] = pages[family.JAC].replace("其他说明", note)
+            result = family.shortlist(read(pages), 104500, min_seats=6)
+            self.assertEqual({r["trim"] for r in result["eligible"] if r["model"] == "江淮X8 E家"},
+                             {"家享版 6座", "家享版 7座"})
+
     def test_sgmw_skip_petrol_and_hold_mixed_capacity(self):
         report = read({**jac_pages(), **sgmw_pages()})
         broad = family.shortlist(report, 150000, min_seats=6)

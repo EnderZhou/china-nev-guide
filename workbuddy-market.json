@@ -1,8 +1,8 @@
 {
   "display_name": "中国新能源汽车导购专家",
   "display_name_en": "NEV Guide",
-  "description_zh": "按预算、家庭人数和六座七座布局跨品牌选新能源车，查续航、配置、选装、购车权益、分期和交付。查询门店电话、售后网点和保养预约也用此技能。每次回访车企官网。",
+  "description_zh": "按预算、家庭人数和六座七座布局跨品牌选新能源车，查续航、配置、选装与权益，对比全款和分期报价，核对提车日付款、逐期还款与独立尾款。查询门店电话、售后网点和保养预约也用此技能。每次回访车企官网。",
   "description_en": "Compare new energy vehicles in mainland China by budget, family size and seat layout. Verify official trims, options, benefits, financing, dealership contacts and service availability on each call.",
-  "version": "0.7.513",
+  "version": "0.7.517",
   "author": "EnderZhou"
 }

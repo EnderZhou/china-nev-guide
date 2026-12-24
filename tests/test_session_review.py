@@ -216,6 +216,33 @@ class SessionReviewTests(unittest.TestCase):
             self.assertFalse(row["matches_input"])
             self.assertNotIn("score", row)
 
+    def test_passenger_recheck_detects_optional_equipment_changed_on_excluded_row(self):
+        cmd, report, expected_digest = self.passenger_fixture(seats=6)
+        item = report["models"]["五菱扬光"]["excluded"][0]
+        item["brakes"]["前盘后盘式制动"] = "无"
+        row, = self.family_readers(cmd + "--seats 6", report, {},
+                                   inputs={"family.passenger": expected_digest})
+        self.assertFalse(row["matches_input"])
+        del item["brakes"]
+        self.assertFalse(self.family_readers(cmd + "--seats 6", report, {}))
+
+    def test_passenger_package_recomputes_both_costs_and_audit_from_custom_budget(self):
+        from plan_checks import digest
+        from review_batch import PASSENGER_BUDGET, passenger_summary
+        from test_wuling_passenger import PassengerTests, check
+        pages = PassengerTests.option_pages()
+        audit = passenger_summary(check(pages, PASSENGER_BUDGET, min_seats=1))
+        expected = digest([audit["source"], audit["sha256"]])
+        for n in (101750, 101751, 101752):
+            report = check(pages, n, min_seats=6)
+            report["checked_at"] = "1970-01-01T00:00:01+00:00"
+            cmd = f"python scripts/wuling_passenger.py --min-seats 6 --budget {n}"
+            result, = self.family_readers(cmd, report, {}, inputs={"family.passenger": expected})
+            self.assertTrue(result["matches_input"])
+            item = report["models"]["五菱扬光"]["eligible"][1]
+            item["package"]["balance_yuan"] += 1
+            self.assertFalse(self.family_readers(cmd, report, {}))
+
     def test_passenger_rejects_wrong_command_context_or_stale_results(self):
         cmd, report, _ = self.passenger_fixture(min_seats=6)
         cmd += "--min-seats 6"
@@ -290,6 +317,7 @@ class SessionReviewTests(unittest.TestCase):
             return dict(answer, content=[dict(type="output_text", text=body)])
 
         for body in ("甲仅余315元，电动尾门等为选装（○），任何付费选装都会超预算。",
+                     "该车仅余200元，该选装是否收费仍待核；若另收费就会超预算，建议确认费用。",
                      "只有甲符合，但**余量仅 315 元**，任何付费选装或加价都会超上限。",
                      "还剩0.0315万元，因此任何一笔加价就会超过预算。",
                      "| 甲 | 余 1,315 元 | 任何收费选配均会超出预算 |"):
@@ -300,6 +328,79 @@ class SessionReviewTests(unittest.TestCase):
             for suffix in [[], [call, end], [answer, end], [dict(end, stopReason="cancelled")]]:
                 turn, = inspect_turns([user, reply(body), *suffix], self.cases)
                 self.assertNotIn("budget_hint", turn)
+
+    def test_installment_check_requires_direct_contract_evidence_for_a_clean_hint(self):
+        from quote_compare import check_installments
+        user, call, result, answer, end = self.events
+        args = ["33", "32", "64222", "63500"]
+        output = "Stdout: " + check_installments(*args).replace("\n", "\r\r\n") + "\nExit Code: 0"
+        cmd = ('cd "D:/private folder/.workbuddy/skills/china-nev-guide" && '
+               'python -X utf8 scripts/quote_compare.py --check-installments ' + " ".join(args))
+        def run(question, command=cmd, body=output, at=850):
+            events = [dict(user, content=[dict(type="input_text", text=user["content"][0]["text"].replace("example", question))]),
+                      dict(call, arguments={"command": command}, timestamp=at),
+                      dict(result, output={"text": body}), answer, end]
+            return inspect_turns(events, [dict(self.cases[0], question=question, context={"scenario": "quote"})])[0]
+
+        for prompt, review in [("合同约定33期，两张表都列32期。", False),
+                               ("合同34期，表列32期。", True),
+                               ("报价33期，合同还没签，表列32期。", True),
+                               ("销售说33期，合同呢？", True)]:
+            turn = run(prompt)
+            self.assertEqual(turn["installment_checks"], [
+                {"directory": "standalone", "review_contract_term": review}])
+            self.assertFalse(turn["readers"])
+            for fragment in ("private", "64222", "63500", "33期", "32期"):
+                self.assertNotIn(fragment, json.dumps(turn, ensure_ascii=False))
+
+        direct = "python /.workbuddy/plugins/china-nev-guide-workbuddy/skills/china-nev-guide/scripts/quote_compare.py"
+        alt = direct + " --check-installments " + " ".join(args)
+        self.assertEqual(run("合同33期", alt)["installment_checks"][0]["directory"], "embedded")
+        for other in (cmd + " && echo ok", cmd.replace("64222", "64223"), "echo " + cmd,
+                      cmd.replace("/.workbuddy/", "/.other/"), cmd.replace("scripts/", "elsewhere/")):
+            self.assertNotIn("installment_checks", run("合同33期", other))
+        for body in (output.replace("少列1期", "已列齐"), output[:-1] + "1", output + "\nExit Code: 0"):
+            self.assertNotIn("installment_checks", run("合同33期", body=body))
+        self.assertNotIn("installment_checks", run("合同33期", at=450))
+
+    def test_quote_documents_are_redacted_and_do_not_count_as_a_calculation(self):
+        user, call, result, answer, end = self.events
+        for folder, entry in (("/.workbuddy/skills/china-nev-guide", "standalone"),
+                              ("/china-nev-guide-workbuddy/skills/china-nev-guide", "embedded")):
+            for filename, token in (("payment-rules.md", "订单、报价、分期和权益判断"),
+                                    ("quote-comparison.md", "新手怎么比较现金价和分期价")):
+                args = dict(file_path="C:/private" + folder + "/references/" + filename)
+                start = dict(call, name="Read", arguments=args)
+                read = dict(result, name="Read", output={"text": "1→# " + token + "\n2→private"})
+                def inspect(action, response):
+                    return inspect_turns([user, action, response, answer, end], self.cases)[0]
+                turn = inspect(start, read)
+                self.assertEqual(turn["quote_guides"], [{"directory": entry, "document": filename}])
+                self.assertEqual(turn["readers"], [])
+                self.assertNotIn("private", json.dumps(turn))
+                for other in (dict(read, status="failed"), dict(read, output={"text": "private"}),
+                              dict(read, timestamp=200)):
+                    self.assertNotIn("quote_guides", inspect(start, other))
+                wrong = dict(start, arguments=dict(file_path="C:/private/references/" + filename))
+                self.assertNotIn("quote_guides", inspect(wrong, read))
+
+    def test_zero_balance_and_discount_contradiction_is_a_redacted_hint_only(self):
+        user, call, _, answer, end = self.events
+        def review(body, suffix):
+            reply = dict(answer, content=[dict(type="output_text", text=body)])
+            return inspect_turns([user, reply, *suffix], self.cases)[0]
+
+        for body in ("余 0 元。只要另收费或没有优惠，就会超出 9.31 万元。",
+                     "选装后余额为 **0.00 元**，不打折就超预算。"):
+            turn = review(body, [end])
+            self.assertEqual(turn["budget_hint"], "zero_balance_discount_required")
+            self.assertNotIn("9.31", json.dumps(turn))
+            for suffix in ([], [call, end], [dict(end, stopReason="cancelled")]):
+                self.assertNotIn("budget_hint", review(body, suffix))
+        for body in ("剩余0元，另收费才会超预算。", "余0元，没有优惠也不会超预算。",
+                     "余额为0元，无优惠就已足够。",
+                     "还剩0.01元，没有优惠就会超预算。"):
+            self.assertNotIn("budget_hint", review(body, [end]))
 
     def test_margin_hint_skips_thresholds_negation_zero_and_other_models(self):
         user, _, _, answer, end = self.events

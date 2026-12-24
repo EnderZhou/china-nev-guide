@@ -53,11 +53,15 @@ def from_review(data, board, review):
         }
     cases = defaultdict(list)
     cross_series = []
+    quote_cases = []
     vehicles = data.get("vehicles", {})
     for case in data["cases"]:
         details = {"id": case["id"], "question": case["question"], "entries": entries[case["id"]]}
         details.update({k: case[k] for k in ("parent_case", "context") if k in case})
-        if "targets" in case:
+        if case.get("context", {}).get("scenario") == "quote" and case.get("targets") == []:
+            # A quote-only exercise tests a cash-flow rule, not vehicle coverage.
+            quote_cases.append(details)
+        elif "targets" in case:
             # Open queries stay here. A named comparison also appears under each
             # relevant series with only that series' explicitly tested trims.
             cross_series.append(dict(details, targets=case["targets"]))
@@ -119,11 +123,11 @@ def from_review(data, board, review):
         "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
         "date": review["date"], "sales": sales, "ledger_sha256": ledger_sha256,
         "summary": {"ranked_series": counts, "outside": len(outside), "ledger_trims": trims,
-                    "cross_series_cases": len(cross_series),
+                    "cross_series_cases": len(cross_series), "quote_cases": len(quote_cases),
                     "prior_outcomes": plan["prior_outcomes"], "same_build_conflicts": plan["same_build_conflicts"],
                     "all_ledger_cells": plan["counts"]},
         "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources")},
-        "series": series, "outside": outside, "cross_series": cross_series,
+        "series": series, "outside": outside, "cross_series": cross_series, "quote_cases": quote_cases,
     }
 
 

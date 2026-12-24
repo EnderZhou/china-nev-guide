@@ -85,6 +85,17 @@ class MarketAuditTests(unittest.TestCase):
         updated = audit(self.data, self.board)
         self.assertEqual(updated["summary"]["all_ledger_cells"]["retest"], 2)
 
+    def test_quote_only_scenarios_do_not_count_as_market_coverage(self):
+        initial = audit(self.data, self.board)
+        self.data["cases"].append(dict(id="quote", question="首付还差多少？", targets=[],
+                                       context={"scenario": "quote"}, checks=["冲抵"], depends=["42.price"]))
+        result = audit(self.data, self.board)
+        self.assertEqual(len(result["quote_cases"]), 1)
+        self.assertEqual(set(result["quote_cases"][0]["entries"]), {"skill", "expert"})
+        self.assertEqual(result["summary"]["quote_cases"], 1)
+        for key in ("ranked_series", "ledger_trims", "cross_series_cases"):
+            self.assertEqual(result["summary"][key], initial["summary"][key])
+
     def test_vehicle_listing_is_distinct_from_specific_case_targets(self):
         self.data["vehicles"]["2"]["trims"].append("旗舰版")
         self.data["cases"][0]["target_trims"] = ["标准版"]

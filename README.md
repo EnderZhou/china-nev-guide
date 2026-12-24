@@ -8,17 +8,19 @@
 
 维护者从[长期目标提示词](docs/long-term-goal.md)、[迭代指南](docs/iteration.md)和[本批回归清单](tests/iteration.json)开始。按销量排查缺口、比对来源、按原题复验两个入口。使用一次候选构建验证同一批改动。
 
+还款表缺项时，可用 `python -X utf8 scripts/quote_compare.py --check-installments 18 16 31965.78 32000.80` 做初步核对。四个示例数字依次是合同正常还款期数、已列正常还款笔数、已列还款总额和净放款，金额单位为元。另付尾款计入已列金额，笔数不并入正常期数。缺少输入时先核实，不自行补零。完整比较见[报价对账](source/china-nev-guide/references/quote-comparison.md)。
+
 ## 下载与使用
 
-迭代候选 v0.7.513，尚未通过稳定版验收。按出行人数筛选时保留能坐下的七座车，指定正好六座时只保留六座。先核同一版型的座位、价格和必要加价，证据不全的车型单列待核。本版可比较第五代宏光 MINIEV 和五菱星光 S 的同价版型，按配置表算预算余量，另核目录价差和历史置换优惠。查询 Model Y 试驾车或展车时，分别核对本轮立减和金融条款中的车辆限制。实际订单、优惠同享和贷款审批仍须逐单确认。
+迭代候选 v0.7.517，尚未通过稳定版验收。按出行人数筛选时保留能坐下的七座车，指定正好六座时只保留六座。先核同一版型的座位、价格和必要加价，证据不全的车型单列待核。本版可比较第五代宏光 MINIEV 和五菱星光 S 的同价版型，按配置表算预算余量，另核目录价差和历史置换优惠。查询 Model Y 试驾车或展车时，分别核对本轮立减和金融条款中的车辆限制。实际订单、优惠同享和贷款审批仍须逐单确认。
 
 当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.513/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.513/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.513/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.517/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.517/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.517/china-nev-guide-workbuddy.zip) |
 
 在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
@@ -82,7 +84,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 
 不读取车主账号或实时车辆数据，不定位，不执行车控，不提供未经手册支持的菜单步骤、故障诊断或维修指令。不承诺交付时间、优惠幅度、OTA 时间表或辅助驾驶开通范围。
 
-[同名版型核对脚本](scripts/wuling_passenger.py)适用于五菱扬光、扬光 L、扬光 Pro 和宏光增程版。用 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5` 按预算和出行人数筛选，指定布局时将人数参数换成 `--seats` 加目标座位数。列号从配置表第一个版型起算。目录在售标志、价格范围或用途待核的结果不纳入已核候选。脚本未核的其他选装和成交金额须另查。当前 WorkBuddy 实测仍有额外配置描述错误，详见[客户端记录](tests/client-test-all-models.md)。
+[同名版型核对脚本](scripts/wuling_passenger.py)适用于五菱扬光、扬光 L、扬光 Pro 和宏光增程版。用 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5` 按预算和出行人数筛选，指定布局时将人数参数换成 `--seats` 加目标座位数。列号从配置表第一个版型起算。目录在售标志、价格范围或用途待核的结果不纳入已核候选。脚本未核的其他选装和成交金额须另查。整包标价可用于试算，单项能否选购以及实际加价还需核对书面订单。实测进度详见[客户端记录](tests/client-test-all-models.md)。
 
 ## 验证状态
 
@@ -90,7 +92,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 |---|---|
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
-| v0.7.513 离线回归 | 286 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
+| v0.7.517 离线回归 | 330 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
 | 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
@@ -112,7 +114,7 @@ python -X utf8 scripts/check_candidate.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.513/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.517/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

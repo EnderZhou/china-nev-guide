@@ -119,7 +119,7 @@ def family_observation(command, report, context, vehicles):
 
 def passenger_observation(command, report, context):
     """Validate the actual screening, then recover the unfiltered audit by column."""
-    from wuling_passenger import BUCKETS
+    from wuling_passenger import BUCKETS, package_info
     accepts = family_filters(command, report["filters"], context, "wuling_passenger.py")
     if not accepts or not nonempty(report["scope"]):
         return None
@@ -150,8 +150,13 @@ def passenger_observation(command, report, context):
                 if group != ("excluded" if reasons else unrestricted):
                     return None
                 # A vehicle-level hold has no per-column reason unless it is for commercial use.
-                values = {k: row[k] for k in ("column", "trim", "seats", "yuan")}
+                values = {k: row[k] for k in ("column", "trim", "seats", "yuan", "brakes")}
                 expected = values.copy()
+                bundle = row["package"]
+                values["package"] = expected["package"] = None
+                if bundle is not None:
+                    expected["package"] = package_info(row, bundle["label"], bundle["note"], budget)
+                    values["package"] = package_info(row, bundle["label"], bundle["note"], PASSENGER_BUDGET)
                 if group == "eligible":
                     expected["balance"] = budget - amount
                 elif group == "excluded":
@@ -322,6 +327,16 @@ def mentioned_amounts(answer):
             for value, unit in re.findall(pattern, clean) if len(value) < 20}
 
 
+def zero_balance_conflict(answer):
+    """Flag conflicting advice for manual review, never infer a score from wording."""
+    clean = re.sub(r"[ \t*_\x60]", "", normalize("NFKC", answer))
+    zero = r"(?:余量|余额|剩余|还剩|余)(?:仅有|仅|为|有)?[:+]?0(?:\.0+)?(?:万元?|元)"
+    exceeds = (r"(?:未打折|不打折|没(?:有)?优惠|无优惠|不优惠|没有折扣)"
+               r"[,]?(?:就|也|将|仍|便)(?:会|要|将)?超(?:过|出)?"
+               r"(?:裸车)?(?:预算|上限|[\d,.]+(?:万元?|元))")
+    return bool(re.search(zero, clean) and re.search(exceeds, clean))
+
+
 def margin_conflict(answer):
     """Hint only: one sentence gives positive headroom, then rules out every surcharge."""
     clean = re.sub(r"[ \t*_\x60]", "", normalize("NFKC", answer))
@@ -334,6 +349,11 @@ def margin_conflict(answer):
     all_extras = (r"(?:任何|任意)(?:一项|一笔)?(?:额外|付费|收费|正)?(?:选装|选配|加价)"
                   r"(?:(?:或|和|、|/)(?:付费|收费)?(?:选装|选配|加价))?"
                   r"(?:都|均|就)(?:会|将)?超(?:出|过)?(?:裸车)?(?:预算|上限)")
+    extra = (r"(?:若|如果|只要)(?:另|再|额外)?(?:收费|加价|付费)(?:就|都)(?:会)?超(?:出|过)?预算")
+    for match in re.finditer(margin + r",(?:该(?:选装|选配)[^，。!?;|\r\n]{1,30};)?" + extra
+                             + r"(?=[,。;!\r\n]|$)", clean):
+        if re.search("[1-9]", match["amount"]):
+            return True
     for sentence in re.findall(r"[^。!?\r\n;]+[!?]?", clean):
         if re.search(r"\?|吗|是否|并非|不是|不代表|不成立|不对|错误|不准确|不严谨|[“”「」]|~~"
                      r"|(?:超过|高于|大于|多于|>)\d|元(?:以上|起)", sentence):
@@ -357,8 +377,64 @@ def stated_eligible_count(answer):
     return values[0] if len(values) == 1 else None
 
 
+def installment_observation(command, output, question):
+    """Verify the result without retaining amounts. Flag terms needing independent review."""
+    from decimal import InvalidOperation
+    from quote_compare import check_installments
+
+    if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
+        return None
+    try:
+        words = shlex.split(command.replace(chr(92), "/"))
+        root = ""
+        if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+            root = words[1].rstrip("/") + "/"
+            words = words[3:]
+        if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+            return None
+        if words[:2] == ["-X", "utf8"]:
+            words = words[2:]
+        if len(words) != 6 or words[1] != "--check-installments":
+            return None
+        script = words[0].removeprefix("./")
+        if not re.match("^([a-zA-Z]:)?/", script):
+            script = root + script
+        location = script.lower()
+        directory = source_kind(location)
+        if directory == "unknown" or ".." in script.split("/"):
+            return None
+        prefix = "/.workbuddy/skills/" if directory == "standalone" else "/china-nev-guide-workbuddy/skills/"
+        if not location.endswith(prefix + "china-nev-guide/scripts/quote_compare.py"):
+            return None
+        if check_installments(*words[2:]) != reader_stdout(output).replace(chr(13), "").strip():
+            return None
+    except (InvalidOperation, ValueError):
+        return None
+    # Only the current prompt is examined. A parent turn or attachment needs manual review.
+    text = re.sub(r"\s+", "", normalize("NFKC", question))
+    terms = re.findall(r"合同(?:约定|写明|写|注明|为|共|是|明确)?[:为]?(\d+)期", text)
+    return dict(directory=directory, review_contract_term=set(terms) != {words[2]})
+
+
+def quote_document(path, body):
+    """Identify the actual guide read. Do not log quotes, filenames outside the bundle, or paths."""
+    guides = {"payment-rules.md": "订单、报价、分期和权益判断",
+              "quote-comparison.md": "新手怎么比较现金价和分期价"}
+    if not isinstance(path, str) or not isinstance(body, str):
+        return None
+    normalized = path.replace(chr(92), "/").lower()
+    doc = normalized.split("/")[-1]
+    if doc not in guides or guides[doc] not in body or ".." in normalized.split("/"):
+        return None
+    for root, entry in (("/.workbuddy/skills/", "standalone"),
+                        ("/china-nev-guide-workbuddy/skills/", "embedded")):
+        if normalized.endswith(root + "china-nev-guide/references/" + doc):
+            return dict(directory=entry, document=doc)
+
+
 def inspect_turns(events, cases, vehicles=None, inputs=None):
     questions = {c["question"]: c["id"] for c in cases}
+    prompts = {c["id"]: c["question"] for c in cases}
     targets = {c["id"]: c.get("target_trims", []) for c in cases}
     contexts = {c["id"]: c.get("context", {}) for c in cases}
     turns = []
@@ -388,6 +464,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["shortfall_hint"] = {"distinct": len(gaps), "mentioned": len(gaps & mentioned_amounts(answer))}
             if turn["ended"] and answer and margin_conflict(answer):
                 turn["budget_hint"] = "positive_margin_any_surcharge"
+            elif turn["ended"] and answer and zero_balance_conflict(answer):
+                turn["budget_hint"] = "zero_balance_discount_required"
             if turn["ended"] and answer and len(family_counts) == 1:
                 counts, = family_counts
                 turn["family_counts"] = counts
@@ -412,6 +490,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
             args = call["arguments"]
             if isinstance(args, str):
                 args = json.loads(args)
+            if name == "Read" and start <= call.get("timestamp", start) <= event.get("timestamp", 0):
+                doc = quote_document(args.get("file_path"), result)
+                if doc and doc not in turn.setdefault("quote_guides", []):
+                    turn["quote_guides"].append(doc)
             if name == "Skill" and args.get("skill") == "china-nev-guide":
                 turn["directories"].append(source_kind(result.splitlines()[0] if result else ""))
             elif name == "Read" and any(reader in result for reader in READERS):
@@ -420,6 +502,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 hint = modely_web_hint(args.get("url"), result)
                 if hint and event.get("timestamp", 0) >= start:
                     turn.setdefault("web_hints", []).append(hint)
+            elif (name == "Bash" and "--check-installments" in args.get("command", "")
+                  and contexts[turn["case"]].get("scenario") == "quote"
+                  and start <= call.get("timestamp", start) <= event.get("timestamp", 0)):
+                check = installment_observation(args["command"], result, prompts[turn["case"]])
+                if check:
+                    turn.setdefault("installment_checks", []).append(check)
             elif name == "Bash" and any(reader in args.get("command", "") for reader in READERS):
                 if not result.startswith("Stdout:"):
                     continue
