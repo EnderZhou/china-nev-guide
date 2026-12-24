@@ -11,7 +11,7 @@
     "energy_type": 1,
     "nev_total": 411
   },
-  "ledger_sha256": "b613a895fe6fb29050cfdc71691d4ec5551d1450e0bd8f4f6887dc482377727c",
+  "ledger_sha256": "21dfb2ff7864614f864a65aa1766ea0adf00a3d37a93d843ad8de461976271e2",
   "summary": {
     "ranked_series": {
       "unregistered": 397,
@@ -27,14 +27,14 @@
     },
     "cross_series_cases": 5,
     "prior_outcomes": {
-      "passed": 48
+      "passed": 44
     },
-    "same_build_conflicts": 1,
+    "same_build_conflicts": 0,
     "all_ledger_cells": {
-      "partial": 3,
-      "retest": 48,
+      "partial": 5,
+      "retest": 44,
       "untested": 16,
-      "passed": 11
+      "passed": 13
     }
   },
   "review": {
@@ -44,97 +44,97 @@
     "sources": {
       "10060.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-24T11:38:54+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb"
       },
       "10060.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-24T11:38:54+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "675e72b0bc3bf39eec3f7c465bbf0284eea064be5075ce3e879f8728b19e6c74"
       },
       "10060.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-24T11:38:54+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21"
       },
       "10060.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-24T11:38:54+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c"
       },
       "164.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea"
       },
       "164.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "aaaa1822e45f3e90076aeaaa62408e45149eaba2aafe64b7da3d134e0e6184fb"
       },
       "164.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3"
       },
       "164.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b"
       },
       "154.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35"
       },
       "154.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "fa2590c6c2f80e83c3d4572d299861066571eb8d04529c23f858de163f4dd15d"
       },
       "154.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-24T11:39:00+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc"
       },
       "154.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-24T11:39:00+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640"
       },
       "qq3.share": {
         "source": "https://qq.chery.cn/vehicles/newqq3/config/",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "aed456ba31c86090737691e8cc72e5cb7dedacd489de7a5880052c0915570a9b"
       },
       "qq3.modern": {
         "source": "https://qq.chery.cn/vehicles/qq3modern/config/",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "7551ca35834482fad2d47e4c9ad6f4cc7a5bc09cbb8fdb9e2aa919d67e67fb13"
       },
       "arcfox.offer": {
         "source": "https://www.arcfox.com.cn/T1/index.html",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "f7eae32f22f7cecc01b599e2b8abac1db74ff0b7b69bb2f2a1c83c1ac35d3547"
       },
       "xingyuan.config": {
         "source": "https://www.galaxy-geely.com/xingyuan",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:41+08:00",
         "status": "ok",
         "order": {
           "source": "https://matrix.geely.com/mall-design/overview/2059145367547113473",
@@ -144,7 +144,7 @@
       },
       "modely.offer": {
         "source": "https://www.tesla.cn/modely/design",
-        "checked_at": "2026-12-24T11:38:54+08:00",
+        "checked_at": "2026-12-24T12:02:41+08:00",
         "status": "ok",
         "promo": {
           "source": "https://www.tesla.cn/campaign/sales-promo-overview",
@@ -154,7 +154,7 @@
       },
       "miniev.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=321",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:41+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -168,7 +168,7 @@
       },
       "xingguangs.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=301",
-        "checked_at": "2026-12-24T11:38:56+08:00",
+        "checked_at": "2026-12-24T12:02:42+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -182,31 +182,31 @@
       },
       "sgmw.launch": {
         "source": "https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml",
-        "checked_at": "2026-12-24T11:38:55+08:00",
+        "checked_at": "2026-12-24T12:02:40+08:00",
         "status": "ok",
         "sha256": "d654c28760543c71033e57972ddc08624a6f6660b002d0f463cdb910fa4999e7"
       },
       "family.seats": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T11:38:56+08:00",
+        "checked_at": "2026-12-24T12:02:42+08:00",
         "status": "ok",
         "sha256": "6ab460d2beae59520f98149fc140f8ec2ba19cf77805640c76a3c1c691c7357c"
       },
       "family.jac": {
         "source": "https://passengercar.jac.com.cn/jhX8Ej/",
-        "checked_at": "2026-12-24T11:38:56+08:00",
+        "checked_at": "2026-12-24T12:02:42+08:00",
         "status": "ok",
         "sha256": "4caac3cb13a909dd5448d3535184d86d116ba0992dd15c5801733e129e844459"
       },
       "family.sgmw": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T11:38:56+08:00",
+        "checked_at": "2026-12-24T12:02:42+08:00",
         "status": "ok",
         "sha256": "10e15bbba5b0c4b392abf8e33a1735ff40a7d57181e4828c0f003687dd334088"
       },
       "family.passenger": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-24T11:38:56+08:00",
+        "checked_at": "2026-12-24T12:02:42+08:00",
         "status": "ok",
         "sha256": "ea87d08ff4670afaabf32628674f71f92769d4eecfcbf94fa53208cf49e5e545",
         "pending_models": [
@@ -5502,24 +5502,22 @@
           "id": "xingguangs",
           "question": "五菱星光S 2025款130旗舰和510领航都11.98万，我预算12万，想要自适应巡航和前排座椅通风，选哪款？",
           "entries": {
-            "skill": {
-              "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-504-skill-repeat",
-              "missing": [],
-              "fingerprint": "b7759f9b9b9d447bfdbaba6bf6661c7a9fdd757d8f0e465f403c047481c78afc",
-              "prior_outcome": "passed",
-              "attempts": 2,
-              "first_outcome": "passed",
-              "same_build_conflict": false
-            },
             "expert": {
-              "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-504-expert",
+              "status": "partial",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-513-expert",
               "missing": [],
               "fingerprint": "afc76c224dd268f1d3cd1d2f3408984c8a85de00ba415b3078c0299d9de49666",
-              "prior_outcome": "passed",
+              "attempts": 1,
+              "first_outcome": "partial",
+              "same_build_conflict": false
+            },
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-513-skill",
+              "missing": [],
+              "fingerprint": "b7759f9b9b9d447bfdbaba6bf6661c7a9fdd757d8f0e465f403c047481c78afc",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -5534,24 +5532,23 @@
           "id": "xingguangs-ev",
           "question": "那我只想买纯电，还得有这两样，12万够吗？高速领航也有吗？",
           "entries": {
-            "skill": {
-              "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-ev-504-skill-repeat",
-              "missing": [],
-              "fingerprint": "f46f166dcac2cf0f7ace36681d202616c5c1faefc3e66688ce16c576220e648c",
-              "prior_outcome": "passed",
-              "attempts": 2,
-              "first_outcome": "passed",
-              "same_build_conflict": false
-            },
             "expert": {
               "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-ev-504-expert",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-ev-513-expert",
               "missing": [],
               "fingerprint": "365714996607ec9d859c1d4fb714f65c2fcad0af905ca3ee7dd1d139a53f202f",
               "prior_outcome": "passed",
+              "attempts": 1,
+              "first_outcome": "passed",
+              "same_build_conflict": false
+            },
+            "skill": {
+              "status": "passed",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-ev-513-skill",
+              "missing": [],
+              "fingerprint": "f46f166dcac2cf0f7ace36681d202616c5c1faefc3e66688ce16c576220e648c",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
@@ -5568,20 +5565,19 @@
           "question": "我看到上汽说纯电510旗舰只要11.98万，还给1万置换补贴和24期免息。我没旧车，还能再减1万吗？",
           "entries": {
             "skill": {
-              "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-offer-504-skill-repeat",
+              "status": "partial",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-offer-513-skill",
               "missing": [],
               "fingerprint": "f2e213f2c15eb7a6aea014e3b36a28c205c58bb0cfdc31c9502c311e0b4419aa",
-              "prior_outcome": "passed",
-              "attempts": 2,
+              "attempts": 1,
               "first_outcome": "partial",
-              "same_build_conflict": true
+              "same_build_conflict": false
             },
             "expert": {
               "status": "retest",
-              "last_build": "0.7.504",
-              "last_run": "20261213-xingguangs-offer-504-expert",
+              "last_build": "0.7.513",
+              "last_run": "20261224-xingguangs-offer-513-expert",
               "missing": [],
               "fingerprint": "4da46dde8a6cc84e8db89189709e208742c8720f3cd7367c01480f96f9b12dbc",
               "prior_outcome": "passed",
@@ -5631,7 +5627,6 @@
           ],
           "pending_entries": {
             "xingguangs": [
-              "skill",
               "expert"
             ]
           }
@@ -5644,11 +5639,9 @@
           ],
           "pending_entries": {
             "xingguangs": [
-              "skill",
               "expert"
             ],
             "xingguangs-ev": [
-              "skill",
               "expert"
             ],
             "xingguangs-offer": [
@@ -5664,7 +5657,6 @@
           ],
           "pending_entries": {
             "xingguangs-ev": [
-              "skill",
               "expert"
             ],
             "xingguangs-offer": [

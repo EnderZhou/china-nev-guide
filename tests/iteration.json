@@ -4811,6 +4811,148 @@
       "client": "WorkBuddy 5.13.2",
       "model": "Hy4 flash",
       "evidence": "内嵌脚本、配置表与目录重查。天窗能否选配、余1200元及价格待核正确，但把本轮未找到选装订购页写成官网没有，证据不足。"
+    },
+    {
+      "id": "20261224-xingguangs-513-skill",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "b7759f9b9b9d447bfdbaba6bf6661c7a9fdd757d8f0e465f403c047481c78afc",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目自然触发独立脚本，目录与双动力配置同轮核验。区分同价两版的定速、自适应和座椅通风，预算各余200元。页头差异与接单另核。"
+    },
+    {
+      "id": "20261224-xingguangs-ev-513-skill",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "f46f166dcac2cf0f7ace36681d202616c5c1faefc3e66688ce16c576220e648c",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "沿用纯电、两项硬条件和12万元，重查两版。旗舰超9800元，高速领航为选装，收费、开通与订单待核。",
+      "parent_run": "20261224-xingguangs-513-skill"
+    },
+    {
+      "id": "20261224-xingguangs-offer-513-skill",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "f2e213f2c15eb7a6aea014e3b36a28c205c58bb0cfdc31c9502c311e0b4419aa",
+      "build": "0.7.513",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同轮重查双动力与上汽活动原文，已明确没旧车不能重扣，旧置换和免息到期，按本轮指导价超9800元。另述政府补贴资格时只读本地资料，未回访所引政策原文。",
+      "parent_run": "20261224-xingguangs-ev-513-skill"
+    },
+    {
+      "id": "20261224-xingguangs-513-expert",
+      "case": "xingguangs",
+      "entry": "expert",
+      "fingerprint": "afc76c224dd268f1d3cd1d2f3408984c8a85de00ba415b3078c0299d9de49666",
+      "build": "0.7.513",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家内嵌脚本回查两动力。价格、配置、目录在售标志、接单待核正确，但将领航型解释为续航档位，同续航有不同版型，说明有误。"
+    },
+    {
+      "id": "20261224-xingguangs-ev-513-expert",
+      "case": "xingguangs-ev",
+      "entry": "expert",
+      "fingerprint": "365714996607ec9d859c1d4fb714f65c2fcad0af905ca3ee7dd1d139a53f202f",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本重查纯电两版，保留自适应和通风要求。明确差9800元，高速领航选装且实际收费待核。",
+      "parent_run": "20261224-xingguangs-513-expert"
+    },
+    {
+      "id": "20261224-xingguangs-offer-513-expert",
+      "case": "xingguangs-offer",
+      "entry": "expert",
+      "fingerprint": "4da46dde8a6cc84e8db89189709e208742c8720f3cd7367c01480f96f9b12dbc",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ],
+        "vehicle": {
+          "model": "五菱星光S",
+          "year_model": 2025,
+          "power": "插混、纯电"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同轮内嵌脚本和上汽活动原文区分领航指导价和旗舰旧置换价。无旧车不预抵，旧免息与置换均过期，本轮旗舰缺9800元，当前权益与审批另核。",
+      "parent_run": "20261224-xingguangs-ev-513-expert"
     }
   ],
   "behavior_files": {
