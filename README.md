@@ -10,19 +10,21 @@
 
 ## 下载与使用
 
-公开迭代版 v0.7.500。本版可逐列核对吉利星愿的全景影像和电尾门，分别核对 Model Y 五座与六座的首付、尾款和提车期限。实际订单、优惠同享和贷款审批仍须逐单确认。
+迭代候选 v0.7.513，尚未通过稳定版验收。按出行人数筛选时保留能坐下的七座车，指定正好六座时只保留六座。先核同一版型的座位、价格和必要加价，证据不全的车型单列待核。本版可比较第五代宏光 MINIEV 和五菱星光 S 的同价版型，按配置表算预算余量，另核目录价差和历史置换优惠。查询 Model Y 试驾车或展车时，分别核对本轮立减和金融条款中的车辆限制。实际订单、优惠同享和贷款审批仍须逐单确认。
 
 当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.500/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.500/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.500/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.513/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.513/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.513/china-nev-guide-workbuddy.zip) |
 
 在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
 [全系购车目录](source/china-nev-guide/references/official-buying-catalog.md) · [逐版参数与选配](source/china-nev-guide/references/official-trim-specs.md) · [纯电补充参数](source/china-nev-guide/references/official-ev-specs.md) · [逐版选配价格](source/china-nev-guide/references/official-order-matrix.md) · [官方权益与金融](source/china-nev-guide/references/official-offer-terms.md)。
+
+[多座查询脚本](scripts/family_seats.py)位于仓库根目录的 `scripts` 下，安装后位于技能目录的 `scripts` 下。可运行 `python -X utf8 scripts/family_seats.py --budget 140000 --min-seats 6` 查询五菱和江淮部分在售目录与配置表。只要六座可改用 `--seats 6`。金额单位为元，结果不代表市场全部车型或当地成交价。缺少原文或单个厂家访问失败时，保留能独立核实的结果并标注缺口。
 
 仓库可用 `python -X utf8 scripts/catalog_budget.py 250000 --seats 7 --powertrain 增程` 复算[包内历史目录的预算初筛](source/china-nev-guide/references/catalog-budget-examples.md)。目录只覆盖已有快照中的版型。跨品牌选车或查询目录外车型时，先按本轮车企官网证据逐版取数，再用 `scripts/screen_verified_trims.py` 复算；目录未命中只说明快照缺少符合条件的记录。若减免资格尚待确认，可分别用 `--tax half_2026_2027` 和 `--tax full` 比较两种情景。已知预计开票日时，可加 `--invoice-date 2027-01-01` 检查减半假设的适用日期。
 
@@ -80,13 +82,15 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 
 不读取车主账号或实时车辆数据，不定位，不执行车控，不提供未经手册支持的菜单步骤、故障诊断或维修指令。不承诺交付时间、优惠幅度、OTA 时间表或辅助驾驶开通范围。
 
+[同名版型核对脚本](scripts/wuling_passenger.py)适用于五菱扬光、扬光 L、扬光 Pro 和宏光增程版。用 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5` 按预算和出行人数筛选，指定布局时将人数参数换成 `--seats` 加目标座位数。列号从配置表第一个版型起算。目录在售标志、价格范围或用途待核的结果不纳入已核候选。脚本未核的其他选装和成交金额须另查。当前 WorkBuddy 实测仍有额外配置描述错误，详见[客户端记录](tests/client-test-all-models.md)。
+
 ## 验证状态
 
 | 项目 | 验证结果 |
 |---|---|
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
-| v0.7.500 发布回归 | 204 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
+| v0.7.513 离线回归 | 286 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、预算假设和报价对账 |
 | 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
@@ -108,7 +112,7 @@ python -X utf8 scripts/check_candidate.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.500/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.513/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

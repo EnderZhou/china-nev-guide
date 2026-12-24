@@ -1,5 +1,6 @@
 """Regressions for scoped retrieval and per-entry planning. No external requests."""
 import json
+from copy import deepcopy
 from datetime import date
 from pathlib import Path
 import subprocess
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from find_sources import locate
 from plan_checks import digest
-from review_batch import LEDGER, inspect_batch
+from review_batch import LEDGER, family_summary, inspect_batch, refresh_sources, source_summary
 from test_release_packages import RELEASE, SKILL
 
 
@@ -35,7 +36,8 @@ class ReviewTests(unittest.TestCase):
         cell = next(row for row in inspect_batch(self.ledger, today=self.day)["plan"]["queue"]
                     if row["case"] == "seagull" and row["entry"] == "skill")
         run = {k: cell[k] for k in ("case", "entry", "fingerprint")}
-        self.ledger["runs"] = [dict(run, id="fixture", evidence="fixture", outcome="passed", build="test")]
+        self.ledger["runs"] = [dict(run, id="fixture", evidence="fixture", outcome="passed", build="test",
+                                    tested_scope=cell["scope"])]
         before = inspect_batch(self.ledger, today=self.day)["plan"]
         self.assertEqual(len(before["passed"]), 1)
         self.ledger["inputs"]["10060.price"] = "changed"
@@ -135,6 +137,184 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn("每次调用和追问", entry)
 
 
+class FamilyReviewTests(unittest.TestCase):
+    def setUp(self):
+        from test_family_seats import jac_pages, read, sgmw_pages
+        self.report = read({**jac_pages(), **sgmw_pages()})
+        self.jac, self.sgmw = "江淮X8 E家", "星光730"
+        for row in self.report["models"][self.jac]["trims"]:
+            row["equipment"] = {"选装包": "感应电动尾门", "全景天窗": "●",
+                                "副驾电动座椅": "—", "感应电动尾门": "○"}
+        keys = ["family.jac", "family.sgmw", "family.seats"]
+        self.data = dict(entries={"skill": "a", "expert": "b"}, live_inputs=keys,
+                         inputs=dict.fromkeys(keys), runs=[],
+                         cases=[dict(id=k, question=k, checks=["核对"], depends=[k]) for k in keys])
+
+    def test_family_keys_share_one_fetch_preserve_time_and_legacy_digest(self):
+        original = digest(self.report)
+        with patch("review_batch.check_family_seats", return_value=self.report) as check:
+            first = refresh_sources(self.data)
+            check.assert_called_once_with()
+            self.assertEqual(digest(self.report), original)
+            self.assertEqual(first["family.seats"], source_summary(self.report))
+            self.assertTrue(all(r["status"] == "ok" for r in first.values()))
+            self.assertEqual({r["checked_at"] for r in first.values()}, {self.report["checked_at"]})
+            self.report["checked_at"] = "2025-03-14T15:01:02+08:00"
+            second = refresh_sources(self.data)
+            self.assertEqual(check.call_count, 2)
+            for key in self.data["live_inputs"]:
+                self.assertEqual(second[key], dict(first[key], checked_at=self.report["checked_at"]))
+            self.report["models"][self.sgmw]["trims"][0]["base"] += 1
+            third = refresh_sources(self.data)
+            self.assertEqual(third["family.jac"], second["family.jac"])
+            for key in ("family.sgmw", "family.seats"):
+                self.assertNotEqual(third[key]["sha256"], second[key]["sha256"])
+
+    def test_only_affected_family_cases_block_when_other_brand_fails(self):
+        for name, live in [(self.sgmw, "family.jac"), (self.jac, "family.sgmw")]:
+            with self.subTest(unavailable=name):
+                report = deepcopy(self.report)
+                report["status"] = "unverified"
+                report["models"][name]["status"] = "unverified"
+                with patch("review_batch.check_family_seats", return_value=report):
+                    result = inspect_batch(self.data, refresh=True)
+                self.assertEqual(result["plan"]["counts"], {"blocked": 4, "untested": 2})
+                self.assertEqual(result["sources"][live], family_summary(self.report, live))
+                self.assertEqual({r["case"] for r in result["plan"]["queue"] if not r["missing"]}, {live})
+
+    def test_family_partial_model_links_clock_and_row_fields_remain_pending(self):
+        for key, name in [("family.jac", self.jac), ("family.sgmw", self.sgmw)]:
+            for mutate in (lambda r: r.pop("checked_at"), lambda r: r["models"].pop(name),
+                           lambda r: r["models"][name].pop("directory"),
+                           lambda r: r["models"][name].update(source="https://example.org"),
+                           lambda r: r["models"][name]["trims"].clear(),
+                           lambda r: r["models"][name]["trims"][0].pop("seats"),
+                           lambda r: r["models"][name]["trims"][0].update(base=0)):
+                report = deepcopy(self.report)
+                mutate(report)
+                for item in (key, "family.seats"):
+                    result = family_summary(report, item)
+                    self.assertEqual(result["status"], "unverified")
+                    self.assertNotIn("sha256", result)
+        self.report["models"][self.jac]["trims"].pop()
+        self.assertEqual(family_summary(self.report, "family.jac")["status"], "unverified")
+        trims = self.report["models"][self.sgmw]["trims"]
+        vehicles = {"car": dict(model=self.sgmw, brand="五菱", trims=[r["trim"] for r in trims])}
+        self.assertEqual(family_summary(self.report, "family.sgmw", vehicles)["status"], "ok")
+        trims.pop()
+        self.assertEqual(family_summary(self.report, "family.sgmw", vehicles)["status"], "unverified")
+
+    def test_jac_seat_read_does_not_certify_missing_or_inconsistent_equipment(self):
+        for edit in (dict(equipment=None), dict(fee=0), dict(fee=1199), dict(base=9999),
+                     dict(equipment={"选装包": "感应电动尾门", "感应电动尾门": "●",
+                                     "全景天窗": "●", "副驾电动座椅": "—"})):
+            report = deepcopy(self.report)
+            report["models"][self.jac]["trims"][0].update(edit)
+            self.assertEqual(family_summary(report, "family.jac")["status"], "unverified")
+            self.assertEqual(family_summary(report, "family.sgmw")["status"], "ok")
+        for row in self.report["models"][self.jac]["trims"]:
+            row["equipment"] = None
+        self.assertEqual(family_summary(self.report, "family.seats"), source_summary(self.report))
+        self.assertEqual(family_summary(self.report, "family.jac")["status"], "unverified")
+
+
+class PassengerReviewTests(unittest.TestCase):
+    def setUp(self):
+        from test_wuling_passenger import check, sample
+        from review_batch import PASSENGER_BUDGET
+
+        def change(key, rows, meta):
+            if key == 334:
+                meta["isOnSale"] = 0
+            if key == 278:
+                meta["minPrice"] -= 1
+            if key == 331:
+                rows[0][2] += "营运版"
+
+        self.report = check(sample(change), PASSENGER_BUDGET, min_seats=1)
+        self.key = "family.passenger"
+        self.data = dict(entries={"skill": "a", "expert": "b"}, live_inputs=[self.key],
+                         inputs={self.key: "previous"}, runs=[],
+                         cases=[dict(id="columns", question="同名版型能坐几人？", checks=["核对"], depends=[self.key])])
+
+    def test_independent_refresh_and_canonical_columns_preserve_observed_holds(self):
+        original = digest(self.report)
+        with patch("review_batch.check_family_seats") as shared, patch(
+                "wuling_passenger.check", return_value=self.report) as read:
+            result = inspect_batch(self.data, refresh=True)
+            shared.assert_not_called()
+            read.assert_called_once_with(999999, min_seats=1)
+        self.assertEqual(digest(self.report), original)
+        summary = result["sources"][self.key]
+        self.assertEqual(summary["status"], "ok")
+        self.assertEqual(summary["pending_models"], ["五菱扬光L", "五菱宏光增程版"])
+        self.assertEqual(summary["pending_columns"], 5)
+        self.assertEqual(result["changes"][self.key]["observed"], digest([summary["source"], summary["sha256"]]))
+        self.report["checked_at"] = "2026-01-02T00:00:00+08:00"
+        self.report["scope"] = "different reader guidance"
+        self.report["models"]["五菱扬光"]["eligible"].reverse()
+        self.assertEqual(family_summary(self.report, self.key), dict(summary, checked_at=self.report["checked_at"]))
+        for model, bucket, field, value in [("五菱扬光", "eligible", "seats", 8),
+                                            ("五菱扬光L", "pending", "yuan", 100003),
+                                            ("五菱宏光增程版", "pending", "trim", "增程式混动 123KM 新版")]:
+            report = deepcopy(self.report)
+            report["models"][model][bucket][0][field] = value
+            self.assertNotEqual(family_summary(report, self.key)["sha256"], summary["sha256"])
+        a, b = self.report["models"]["五菱扬光"]["eligible"]
+        a["column"], b["column"] = b["column"], a["column"]
+        self.assertNotEqual(family_summary(self.report, self.key)["sha256"], summary["sha256"])
+
+    def test_bad_columns_counts_directory_or_unavailable_model_block_reuse(self):
+        for change in (lambda r, m, row: r.update(directory="https://example.org/"),
+                       lambda r, m, row: r.pop("checked_at"),
+                       lambda r, m, row: r.update(unverified_models=1),
+                       lambda r, m, row: r["filters"].update(min_seats=6),
+                       lambda r, m, row: r["models"].pop("五菱扬光Pro"),
+                       lambda r, m, row: r["counts"].update(pending=0),
+                       lambda r, m, row: m.update(source="https://example.org/"),
+                       lambda r, m, row: m.update(status="unverified"),
+                       lambda r, m, row: m.update(power="增程"),
+                       lambda r, m, row: m["reasons"].clear(),
+                       lambda r, m, row: m["pending"].pop(),
+                       lambda r, m, row: row.update(column=2),
+                       lambda r, m, row: row.update(column=3),
+                       lambda r, m, row: row.update(column=True),
+                       lambda r, m, row: row.update(trim=""),
+                       lambda r, m, row: row.update(seats=True),
+                       lambda r, m, row: row.update(yuan=0)):
+            report = deepcopy(self.report)
+            model = report["models"]["五菱扬光L"]
+            change(report, model, model["pending"][0])
+            with self.subTest(change=change):
+                failed = family_summary(report, self.key)
+                self.assertEqual(failed["status"], "unverified")
+                self.assertNotIn("sha256", failed)
+
+    def test_network_failure_blocks_only_passenger_cases_without_erasing_pass(self):
+        from test_family_seats import jac_pages, read, sgmw_pages
+        shared = read({**jac_pages(), **sgmw_pages()})
+        self.data["live_inputs"].append("family.sgmw")
+        self.data["inputs"]["family.sgmw"] = "previous"
+        self.data["cases"].append(dict(id="other", question="车身结构？", checks=["核对"], depends=["family.sgmw"]))
+        with patch("review_batch.check_family_seats", return_value=shared), patch(
+                "review_batch.check_wuling_passenger", return_value=self.report) as reader:
+            first = inspect_batch(self.data, refresh=True)
+            for k, change in first["changes"].items():
+                self.data["inputs"][k] = change["observed"]
+            cell = next(row for row in first["plan"]["queue"] if row["case"] == "columns")
+            self.data["runs"].append(dict(id="pass", case=cell["case"], entry=cell["entry"],
+                                          fingerprint=cell["fingerprint"], evidence="fixture", outcome="passed",
+                                          build="test"))
+            reader.side_effect = OSError("offline")
+            failed = inspect_batch(self.data, refresh=True)
+            self.assertIsNone(failed["changes"][self.key]["observed"])
+            self.assertEqual(failed["plan"]["counts"], {"blocked": 2, "untested": 2})
+            self.assertEqual({row["case"] for row in failed["plan"]["queue"] if row["missing"]}, {"columns"})
+            reader.side_effect = None
+            restored = inspect_batch(self.data, refresh=True)
+            self.assertEqual(len(restored["plan"]["passed"]), 1)
+
+
 class LiveSourceTests(unittest.TestCase):
     def setUp(self):
         self.share = dict(status="ok", source="https://example.org/share", checked_at="first",
@@ -171,6 +351,27 @@ class LiveSourceTests(unittest.TestCase):
             self.data["live_inputs"].append(key)
             self.data["inputs"][key] = None
             self.data["cases"].append(dict(id=key, question=key, checks=["check"], depends=[key]))
+
+    def test_wuling_same_brand_distinct_trims_and_failure_scope(self):
+        pages = {}
+        for model in ("miniev", "xingguangs"):
+            key = model + ".config"
+            self.data["live_inputs"].append(key)
+            self.data["inputs"][key] = None
+            self.data["cases"].append(dict(id=model, question=model, checks=["check"], depends=[key]))
+            pages[model] = dict(status="ok", source="https://example.org/" + model, trims={"a": 49000},
+                                catalog=dict(source="https://example.org/catalog", status="ok", high=50000))
+        with patch("review_batch.check_wuling_config", side_effect=pages.__getitem__) as reader:
+            self.baseline()
+            self.assertCountEqual([c.args[0] for c in reader.call_args_list], pages)
+            pages["miniev"]["catalog"]["high"] += 1000
+            updated = inspect_batch(self.data, refresh=True)
+            self.assertEqual(set(updated["changes"]), {"miniev.config"})
+            self.assertEqual(updated["sources"]["miniev.config"]["catalog"]["status"], "ok")
+            pages["xingguangs"]["status"] = "unverified"
+            report = inspect_batch(self.data, refresh=True)
+            self.assertEqual({(r["case"], r["status"]) for r in report["plan"]["queue"]},
+                             {("miniev", "retest"), ("xingguangs", "blocked")})
 
     def baseline(self):
         report = inspect_batch(self.data, refresh=True)

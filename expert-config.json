@@ -1,7 +1,7 @@
 {
   "name": "china-nev-guide-workbuddy",
-  "version": "0.7.500",
-  "description": "Compare new energy vehicles sold in mainland China, verify official model information on each call, and explain trims, options, benefits and finance quotes.",
+  "version": "0.7.513",
+  "description": "Compare new energy vehicles in mainland China by budget, family size and seat layout. Verify official trims, options, benefits, financing, dealership contacts and service availability on each call.",
   "author": {
     "name": "EnderZhou",
     "email": "8674537+EnderZhou@users.noreply.github.com"
@@ -15,8 +15,8 @@
     "en": "NEV Guide"
   },
   "displayDescription": {
-    "zh": "按预算、座位和充电条件跨品牌选新能源车，逐次核对车企官网，查配置、选装、购车权益及分期。",
-    "en": "Compare new energy vehicles sold in mainland China, verify official model information on each call, and explain trims, options, benefits and finance quotes."
+    "zh": "按家庭人数、座位和预算跨品牌选车，每次回访官网核对配置、选装、权益、分期及门店服务。",
+    "en": "Compare new energy vehicles in mainland China by budget, family size and seat layout. Verify official trims, options, benefits, financing, dealership contacts and service availability on each call."
   },
   "categoryId": "12-IndustryConsultant",
   "license": "MIT",

@@ -6,11 +6,13 @@ import re
 import unicodedata
 
 FILES = ("model-routes.md", "market-coverage.md", "leapmotor-examples.md",
-         "official-buying-catalog.md", "official-trim-specs.md", "official-order-matrix.md")
+         "official-buying-catalog.md", "official-trim-specs.md", "official-order-matrix.md",
+         "ownership-and-order.md")
 URL = re.compile(r"https?://[^\s)>\]）]+")
 PUNCT = re.compile(r"[\s·._\-]+")
 TOPICS = {"配置": "配置|参数|座位|标配|选装|可选", "订单": "订单|订购|下订|报价|在售",
-          "权益": "权益|活动|开票|交付|置换", "分期": "金融|贷款|分期|免息|月供"}
+          "权益": "权益|活动|开票|交付|置换", "分期": "金融|贷款|分期|免息|月供",
+          "选装": "选装|选配|可选|配置|标配", "售后": "门店|售后|服务中心|保养|受理|电话"}
 
 
 def normalize(value):
@@ -40,9 +42,19 @@ def locate(root, query, topic=None, limit=6):
             links = list(dict.fromkeys(URL.findall(raw)))
             relevant = bool(topic and re.search(TOPICS[topic], line))
             score = 4 * title + 3 * direct + 3 * relevant + 2 * bool(links)
+            if topic == "售后" and name == "ownership-and-order.md" and relevant:
+                score += 8
             hits.append((score, {"file": "references/" + name, "line": number,
                                  "heading": heading, "preview": line[:120],
                                  "links": links[:8], "link_count": len(links)}))
+    if topic == "售后":
+        # The service rules also apply when the store name is missing locally.
+        name = "ownership-and-order.md"
+        for n, raw in enumerate((root / name).read_text(encoding="utf-8").splitlines(), 1):
+            if raw.startswith("### 电话冲突或询问能否保养"):
+                hits.insert(0, (30, dict(file="references/" + name, line=n, heading=raw.lstrip("# "),
+                                        preview=raw.lstrip("# "), links=[], link_count=0)))
+                break
     hits.sort(key=lambda item: -item[0])
     return {"scope": "仅供定位。逐个核对同名、年款、动力和版型，本次仍须访问车企官网。",
             "query": query, "matches": len(hits), "hits": [row for _, row in hits[:limit]]}

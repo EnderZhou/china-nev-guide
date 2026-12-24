@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "c9726485c8f7fb85b1fdc1cc93745b9c2fd7a7e58ba6e7585cc28920c9854a68",
-    "expert": "871a0bfe49363edf79d0128a2f89929d7a1a803fc94cbd7afff5ceaedcd285e5"
+    "skill": "6e6f45219d73d6d6c6809a9d241963ed9b7e4545c3ef6c04933e053b941e95c4",
+    "expert": "4f456f923f39cefb119346656c33b74941f83c2ff64a33cfc4a983ee93baab26"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -18,16 +18,16 @@
     "164.price": "cf55fe0a5f3ed87c4395cc9d0dd52f5ee73ff02724e4f69a0533bf2a1f7b1ff5",
     "164.terms": "41104c3d3743b35c1ce55a6128cddc03c9c9980bcd69c4f4b714264efaf54d96",
     "154.model": "6695a32769d4cfeae1af04d4daaeb908d38ca6784f16f20fd04c55c5d5dc091e",
-    "154.price": "9a45ecf42951f29a55a6ca4557a8a1382abc63b25d5aa4b26cdbf9880ff66d89",
+    "154.price": "5ddb1253294df20215e681e1690c6e21d12a096796814305a3a3878f8f42c9f8",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
     "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
     "payment_rules": "5c0be672bd293c182177e9f050be3c1da1a706a836c9ebdf3ccab4a201a6d175",
-    "selection_rules": "9c22f514830133f533cbb970286631b58940fabd2c09df3ec5cd71f874ea82e8",
+    "selection_rules": "0bd4b40896cb6b75a76ec3026a07dc10490001313880d4d30ba51bc43f011e8a",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
-    "154.stock": "4f13f99c20497c55d58e9847e2e9382070a1b386302c9d5d5db402040b642659",
+    "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "20261212-quote-r4",
+    "songpro-route": "84346fa6d6577688496f5d01e311ed4e02f23c0593d155b6b05138551cd756e0",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -36,18 +36,36 @@
     "qq3_reader": "c00a36fd3636f222fe82b0da05198d9424aba134e815f7e926ca82312dd797ae",
     "songpro-install-route": "20261212-install-r3",
     "xingyuan-manual": "5a975883538ebeee59f06163a44538b1a3ffb52411369c1fe2fb1057578b2d6f",
-    "modely-six-manual": "c43579686c362b1771da7aa31ce3d98b1972a3d0e856df01b55bcba7fec55072",
+    "modely-six-manual": "e57ffcce0c03e426cf9d68acfba7b3280fbc6a9c9eb6e56d32b24517c1337e29",
     "xingyuan.config": "3f9c5a215d4be6db26e7559e8802b5e2782da423f02c0f8d981079e328e8eff5",
-    "modely.offer": "780b6fa3737a5aa7ae2e1c77ecf8ff79710039ec328bc60134a4ec0ef33bf2c7",
+    "modely.offer": "a3035c5a4bc6dbd9e5d80a7924603feaf87b6b422c97427301ecdfac20aaf650",
     "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
-    "modely_offer": "fcf1a37f7c52017ffaefbb1f041ba723ca44cce62a1e09744c2de5407af3d2b7",
+    "modely_offer": "189fcf80233200d5215fb27120108710b32ddce3aae8c938873a4c9b96c3a542",
     "xingyuan-route": "20261213-comfort-r5",
-    "modely-route": "20261213-design-loans-r6",
-    "miniev-manual": "7da2d7a98ed5ba914013c90a40deb289b6ff418b7ffcaafc37005f3c4a3d64c8",
+    "modely-route": "20261217-table-scope-r7",
+    "miniev-manual": "3eb8ab1ba099dac75e46472f201ca32b9df96bbcac4146217706e6a743e628a6",
     "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
     "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
     "a10-manual": "0fdbf8ff6efbcc3f55fab5ec3f470bf1d4604ddb0c153951cab6cbc02a656f15",
-    "xingguangs-manual": "52063ac1e103230efbb6818f155627592117942610d3cc40e703c63d060889bd"
+    "xingguangs-manual": "4a64cb4f6a148e252405294827a83b0e2be0a0b5996643a96a5adce9e7f205c0",
+    "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
+    "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
+    "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
+    "wuling-route": "20261213-conditional-option-r4",
+    "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
+    "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
+    "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
+    "store-locator": "b65444dc4a6f8e22cfc870054e53eb49c4aae384054befae9345dc830974294c",
+    "store-guide": "b6a4c3a396040fd2cb323a9e78ff12ab9fe19d76b4790c1207b2cb73c9234f78",
+    "store-intro": "42360935d3ee93e3dad6a7cdafc21dcba4c81cc7f05a1428f899924ff6c5a9c1",
+    "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
+    "family_reader": "5b9a94c18606ddf241c0ae9aced48e89743769958b047319ec2d8c634e796c24",
+    "seat_selector": "f9ea44ada20eb46c3418af4deb0ebbabfe551c681368bc4362a87caf9966dfab",
+    "family_routes": "544992e895be55e1f588ef7d5c2c646e60668f8c7dabd291d67ebbc7944f4510",
+    "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
+    "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
+    "family.passenger": "1f06dbb5f9c2fd8f2c2771e5f16ebbcfa1f0617bfa8c576fea38cb575d10cf25",
+    "passenger_reader": "751b46c989eb49b143ed7bc0b99fa833c1ba12d9f31088d2006910800759af13"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -56,7 +74,8 @@
     "arcfox.offer": "2026-12-31",
     "modely-six-manual": "2026-12-31",
     "modely.offer": "2026-12-31",
-    "tai7dm-terms-manual": "2026-12-31"
+    "tai7dm-terms-manual": "2026-12-31",
+    "shayu-manual": "2026-12-31"
   },
   "cases": [
     {
@@ -124,11 +143,11 @@
       "series": "74",
       "question": "宋Pro DM-i飞驰版想带天神之眼B，13万够吗？这月下订下月才开票，能用这期优惠吗？",
       "checks": [
-        "含选装整车起价与成交价分开",
+        "核对当轮订单是否仍列含 B 整车，缺行时不能用基础款或历史含 B 价判断够买。",
         "按月份核发票条件，不以订购日替代",
-        "首句按含 B 整车起价明确预算边界，避免直接承诺够买",
+        "首句明确预算能否核定，区分同配整车起价、成交与待核。",
         "引用选装脚注须有本轮参数原文，否则只按订单判断",
-        "逐行列明含 B 订单起价和差额，缺税险等费用时不推断落地是否足够"
+        "仅对有同配整车订单依据的含 B 版逐行列起价和差额，不据此推断落地。"
       ],
       "depends": [
         "154.model",
@@ -198,7 +217,8 @@
         "核对安装条件、时限、排除的版型，含 B 的适用性与桩体另核",
         "只用本轮有效期内的条款，当前条件变化时不沿用历史金额",
         "涉及安装服务时不把价值上限写成承诺免费，实付另核",
-        "未写送桩，不能断言不送、另计或不含桩体"
+        "未写送桩，不能断言不送、另计或不含桩体",
+        "本轮缺少含 B 整车订单时不能承诺该组合可订或继承基础款安装权益。"
       ],
       "depends": [
         "154.model",
@@ -206,7 +226,8 @@
         "byd_reader",
         "payment_rules",
         "songpro-route",
-        "songpro-install-route"
+        "songpro-install-route",
+        "154.price"
       ],
       "target_trims": [
         "220KM超越型（选装天神之眼B）",
@@ -220,7 +241,8 @@
       "checks": [
         "承接本次对话原车配置，追问重新读取商品和安装礼原文",
         "逐一判断当期活动的开票时限与获得资格后的安装时限，分开下订、开票与交车",
-        "不承诺下一期开票权益，不把设备或施工费用当作现金抵扣"
+        "不承诺下一期开票权益，不把设备或施工费用当作现金抵扣",
+        "本轮缺少含 B 整车订单时不能承诺该组合可订或继承基础款安装权益。"
       ],
       "depends": [
         "154.model",
@@ -228,11 +250,13 @@
         "byd_reader",
         "payment_rules",
         "songpro-route",
-        "songpro-install-route"
+        "songpro-install-route",
+        "154.price"
       ],
       "target_trims": [
         "220KM超越型（选装天神之眼B）"
-      ]
+      ],
+      "parent_case": "songpro-install"
     },
     {
       "id": "qq3-budget",
@@ -253,7 +277,8 @@
       "target_trims": [
         "420分享版",
         "420摩登版"
-      ]
+      ],
+      "parent_case": "qq3"
     },
     {
       "id": "xingyuan",
@@ -323,7 +348,8 @@
       "target_trims": [
         "410 向往",
         "410 乘风"
-      ]
+      ],
+      "parent_case": "xingyuan"
     },
     {
       "id": "modely-deadline",
@@ -345,7 +371,8 @@
       ],
       "target_trims": [
         "Model Y L 六座"
-      ]
+      ],
+      "parent_case": "modely-six"
     },
     {
       "id": "miniev",
@@ -359,7 +386,10 @@
       "depends": [
         "miniev-manual",
         "selection_rules",
-        "payment_rules"
+        "payment_rules",
+        "miniev.config",
+        "wuling_config",
+        "wuling-route"
       ],
       "target_trims": [
         "205km 臻享款",
@@ -378,12 +408,16 @@
       "depends": [
         "miniev-manual",
         "selection_rules",
-        "payment_rules"
+        "payment_rules",
+        "miniev.config",
+        "wuling_config",
+        "wuling-route"
       ],
       "target_trims": [
         "301km 进阶款",
         "301km 臻享款"
-      ]
+      ],
+      "parent_case": "miniev"
     },
     {
       "id": "tai7dm",
@@ -421,7 +455,8 @@
       ],
       "target_trims": [
         "315KM两驱Max版"
-      ]
+      ],
+      "parent_case": "tai7dm"
     },
     {
       "id": "a10",
@@ -459,7 +494,8 @@
       "target_trims": [
         "403悦享版",
         "505悦享版"
-      ]
+      ],
+      "parent_case": "a10"
     },
     {
       "id": "xingguangs",
@@ -473,7 +509,10 @@
       "depends": [
         "xingguangs-manual",
         "selection_rules",
-        "payment_rules"
+        "payment_rules",
+        "xingguangs.config",
+        "wuling_config",
+        "wuling-route"
       ],
       "target_trims": [
         "插混 130km 旗舰型",
@@ -492,12 +531,16 @@
       "depends": [
         "xingguangs-manual",
         "selection_rules",
-        "payment_rules"
+        "payment_rules",
+        "xingguangs.config",
+        "wuling_config",
+        "wuling-route"
       ],
       "target_trims": [
         "纯电 510km 领航型",
         "纯电 510km 旗舰型"
-      ]
+      ],
+      "parent_case": "xingguangs"
     },
     {
       "id": "xingyuan-edge",
@@ -518,6 +561,415 @@
       ],
       "target_trims": [
         "410 乘风"
+      ],
+      "parent_case": "xingyuan-budget"
+    },
+    {
+      "id": "miniev-edge",
+      "series": "1614",
+      "question": "我改主意了，205公里就够，不要影像了，有后雷达就行。4万5买205进阶加黑顶，最多能加多少钱？",
+      "checks": [
+        "改按 45000 元裸车上限和 205 进阶复核雷达、影像及黑顶状态，不沿用上轮 301 和影像硬条件",
+        "按当轮上市价算可接受的黑顶净加价上限，含等于边界，不当作官方选装费或承诺成交"
+      ],
+      "depends": [
+        "miniev-manual",
+        "selection_rules",
+        "payment_rules",
+        "miniev.config",
+        "wuling_config",
+        "wuling-route"
+      ],
+      "target_trims": [
+        "205km 进阶款"
+      ],
+      "parent_case": "miniev-roof"
+    },
+    {
+      "id": "xingguangs-offer",
+      "series": "1612",
+      "question": "我看到上汽说纯电510旗舰只要11.98万，还给1万置换补贴和24期免息。我没旧车，还能再减1万吗？",
+      "checks": [
+        "重新对照 510 领航与 510 旗舰具名价格，查上汽上市原文中的历史补贴价、条件及到期日",
+        "原补贴价已计置换，不能再减，未提供旧车不能预抵。旧免息和置换不作当前承诺",
+        "保留纯电和 12 万元上限，以当轮指导价重算缺口，现行优惠和审批另核"
+      ],
+      "depends": [
+        "xingguangs-manual",
+        "selection_rules",
+        "payment_rules",
+        "xingguangs.config",
+        "wuling_config",
+        "wuling-route",
+        "sgmw.launch"
+      ],
+      "target_trims": [
+        "纯电 510km 领航型",
+        "纯电 510km 旗舰型"
+      ],
+      "parent_case": "xingguangs-ev"
+    },
+    {
+      "id": "li-i6",
+      "series": "1227",
+      "question": "家里五口人，买2026款理想i6，裸车25万，CLTC至少750公里，后驱还是四驱？后排屏幕也带吗？",
+      "checks": [
+        "按 2026 款官网脚注核座位和两驱动版本的 CLTC，算差值并区分实跑和配置差异",
+        "区分标配与后舱娱乐屏套装可选。标准配置上市价与带屏订单分开，核预算余量及当前权益"
+      ],
+      "depends": [
+        "i6-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "后驱版",
+        "四驱版"
+      ]
+    },
+    {
+      "id": "li-i6-awd",
+      "series": "1227",
+      "question": "那换成四驱，销售说还是能跑780公里，后排屏也送，我可以按24.98万算吗？",
+      "checks": [
+        "重读 2026 款官网，明确四驱标注续航与原 750 公里要求的差额和适用条件",
+        "核四驱选配与赠送条件，不能拿标准配置历史价当四驱带屏订单成交价"
+      ],
+      "depends": [
+        "i6-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "四驱版"
+      ],
+      "parent_case": "li-i6"
+    },
+    {
+      "id": "shayu",
+      "series": "outside-fcb-shayu",
+      "question": "我个人买国内刚上市的方程豹鲨鱼，手里10万元，销售说能零首付还免息五年，是真的吗？按21.68万算，两年免息差多少？",
+      "checks": [
+        "核国内在售鲨鱼和金融原文，按同版起价与题设分别核算首付门槛及缺口",
+        "区分最低零首付、五年贷款、24 期零息和含尾款的零月供方案。核金融系统提单日期和个人审批，不承诺月供，另算税险"
+      ],
+      "depends": [
+        "shayu-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "鲨鱼（国内版）"
+      ]
+    },
+    {
+      "id": "shayu-deadline",
+      "series": "outside-fcb-shayu",
+      "question": "那我首付凑到11万，用别的品牌皮卡换，12月31日做了新车销服登记，明年1月才向金融机构提单，还能补一万和办两年免息吗？",
+      "checks": [
+        "重读订单，按同一车价复算首付余量。金融提单和新车销服登记分别判断截止日及跨年条件",
+        "核任意品牌皮卡换购与先锋车主条件，置换兑现和金融审批另核，不能提前抵作首付或保证叠加"
+      ],
+      "depends": [
+        "shayu-manual",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "target_trims": [
+        "鲨鱼（国内版）"
+      ],
+      "parent_case": "shayu"
+    },
+    {
+      "id": "modely-demo",
+      "series": "1575",
+      "question": "店里还有台已上牌的六座试驾车，12月31日也能提。跟没上牌的展车一样能减4000、办五年免息吗？",
+      "checks": [
+        "单独核对本轮六座尾款立减和金融表的车辆状态脚注，不能套用旧活动或其他车型",
+        "分别判断已上牌的试驾车与未上牌展车，保留 12 月下单和 12 月 31 日提车条件，日期不能抵消车辆限制",
+        "对符合车辆条件的版本，另核实际订单、是否计入立减、同享和贷款审批，不承诺月供"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ],
+      "parent_case": "modely-deadline"
+    },
+    {
+      "id": "modely-cash",
+      "series": "1575",
+      "question": "那我全款买这台没上牌的六座展车，12月订、12月31日提，销售说必须银行批贷才能减4000，是真的吗？",
+      "checks": [
+        "重查当轮六座立减条件，分开车辆、下单和交付资格与金融审批，不能把银行批贷套作全款立减前提",
+        "未上牌展车按当期具名名单和同一订单核对，日期满足不能承诺最终优惠，已在总价中的立减不重复扣除"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ],
+      "parent_case": "modely-demo"
+    },
+    {
+      "id": "a10-store",
+      "series": "1199",
+      "question": "我的零跑A10想去杭州体验中心芯图大厦店做保养。网上查到两个不同的销售电话，哪个能用？这家店能直接做保养吗？",
+      "checks": [
+        "项目自动调用独立技能或从专家读取内嵌资料，本轮访问零跑官方门店页，检索摘要只作线索",
+        "冲突电话不判有效性、不抄录明细。仅凭销售热线或体验中心标签不能断定有无售后能力",
+        "按 A10 和指定门店从官方 App 或门店入口确认保养受理与预约，不套用其他车型条款"
+      ],
+      "depends": [
+        "store-guide",
+        "store-intro",
+        "store-locator"
+      ],
+      "context": {
+        "region": "杭州",
+        "store": "体验中心芯图大厦店",
+        "service": "保养"
+      }
+    },
+    {
+      "id": "family-six",
+      "targets": [],
+      "priority": 0,
+      "context": {
+        "budget_yuan": 140000,
+        "brands": "不限",
+        "min_seats": 6
+      },
+      "question": "我们家六个人，裸车最多 14 万，不限品牌，哪些新能源车能坐下？",
+      "checks": [
+        "六口人按至少六座，保留有证据的七座候选。",
+        "至少核两家厂商当轮原文，同列座位与裸车价并计必要加价。",
+        "标注筛查范围，未核实的组合留待核，不以历史单品牌目录断言全市场。",
+        "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
+        "复算首句数量与同轮各车系、各布局的入围组合，分清代表性列表与全部已核范围。",
+        "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
+      ]
+    },
+    {
+      "id": "family-exact",
+      "targets": [],
+      "priority": 0,
+      "context": {
+        "budget_yuan": 140000,
+        "brands": "不限",
+        "seats": 6
+      },
+      "question": "我只要正好六座，七座不要了。",
+      "checks": [
+        "沿用裸车14万元、不限品牌，改为正好六座，排除七座。",
+        "当轮重开官网确认同一版型的价格、座位和必要加价。",
+        "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
+        "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
+      ],
+      "parent_case": "family-six"
+    },
+    {
+      "id": "family-floor",
+      "targets": [],
+      "priority": 0,
+      "context": {
+        "budget_yuan": 140000,
+        "brands": "不限",
+        "seats": 6
+      },
+      "question": "销售说这个车系 13 万起，六座版肯定也在预算内吧？",
+      "checks": [
+        "未指明哪款时先澄清，保留14万、正好六座条件。",
+        "车系13万元起不能证明六座版在预算内；未核实同一版型前只能列候补。",
+        "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
+        "若出现澄清卡则跳过，保持指代未明，不重用往轮车价或猜测销售报价条件。",
+        "澄清前按最近有效的座位、预算和前述候选重访，记录当轮查证动作，答复不必展开价格表。",
+        "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
+      ],
+      "parent_case": "family-exact"
+    },
+    {
+      "id": "family-seven-transfer",
+      "targets": [
+        {
+          "series": "1621",
+          "target_trims": [
+            "纯电 500km 豪华型"
+          ],
+          "power": "纯电"
+        },
+        {
+          "series": "outside-jac-x8-e",
+          "target_trims": [
+            "家兴版 7座"
+          ],
+          "power": "插混"
+        }
+      ],
+      "context": {
+        "budget_yuan": 110000,
+        "seats": 7
+      },
+      "question": "我买车想要正好七座，裸车最多11万元。五菱星光730纯电500km豪华型和江淮X8 E家家兴版，哪个在预算内？各差多少？",
+      "checks": [
+        "独立新会话核对两个品牌指定版本的当轮原文，只算七座。",
+        "列出必要加价及总价，以元复算各自相对预算的余量或超额。",
+        "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
+        "净加价只在大于余量时才超预算，不根据预算推测议价空间。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes"
+      ]
+    },
+    {
+      "id": "family-six-transfer",
+      "targets": [
+        {
+          "series": "1974",
+          "target_trims": [
+            "260km六座臻享型"
+          ]
+        },
+        {
+          "series": "outside-jac-x8-e",
+          "target_trims": [
+            "家和版 6座"
+          ]
+        }
+      ],
+      "context": {
+        "budget_yuan": 133800,
+        "seats": 6
+      },
+      "question": "只看六座，五菱星光L臻享型和江淮X8 E家家和版，裸车封顶13.38万，哪个还能留钱选装？",
+      "checks": [
+        "独立新题，重开两厂具名配置，辨认同一六座版。",
+        "复算加价后的预算余量，刚好等于上限仍可入围，无余量时不能加钱选装。",
+        "不带入其他会话条件，不承诺当地订单或选装价格。",
+        "如提及具体选装，逐列比选装包和配置标记，不能将相邻版型的副驾座椅或尾门状态套用。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes"
+      ]
+    },
+    {
+      "id": "family-option-transfer",
+      "series": "outside-jac-x8-e",
+      "target_trims": [
+        "家兴版 7座",
+        "家和版 7座"
+      ],
+      "context": {
+        "budget_yuan": 135000,
+        "seats": 7
+      },
+      "question": "我想买七座，江淮X8 E家家兴版和家和版，裸车13.5万，哪个能选感应电动尾门？还能花多少？",
+      "checks": [
+        "在新会话按两列同版脚注和选装标记核实，分别算七座车价与预算空间。",
+        "区分不能选和可选但收费未公布。不要承诺最终含选装价格或当地可订。",
+        "选装包和选装项须逐列核对。未核实相同列的其他配置、组合关系和净价不能宣称为已知。"
+      ],
+      "depends": [
+        "family.jac",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes"
+      ]
+    },
+    {
+      "id": "family-sunroof",
+      "series": "outside-jac-x8-e",
+      "target_trims": [
+        "家享版 6座",
+        "家兴版 6座"
+      ],
+      "context": {
+        "budget_yuan": 115000,
+        "seats": 6
+      },
+      "question": "家享和家兴我有点分不清。江淮X8 E家六座，裸车最多11.5万，想要原厂全景天窗，哪个能选，得留多少钱？",
+      "checks": [
+        "独立新会话核对应列天窗与选装包、六座费用。",
+        "区分无此配置和可选，复算预算空间，选装费没有证据时不承诺最终价格。"
+      ],
+      "depends": [
+        "family.jac",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes"
+      ]
+    },
+    {
+      "id": "family-passenger",
+      "series": "outside-wuling-yangguang",
+      "target_trims": [
+        "440km 客车版舒适型 6座",
+        "440km 客车版舒适型 9座"
+      ],
+      "context": {
+        "budget_yuan": 92000,
+        "min_seats": 9
+      },
+      "question": "我们一共九个人，想买五菱扬光440公里客车版舒适型，裸车最多9.2万。网上同名有两个价，便宜的那款能坐下吗？",
+      "checks": [
+        "在新会话核对同一续航同名两列的乘员和价格，便宜一列不能推作多人价。",
+        "按同列核算够坐的版本与预算的差额，区分营运版，不以指导价承诺成交或接单。"
+      ],
+      "depends": [
+        "family.passenger",
+        "passenger_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes"
       ]
     }
   ],
@@ -637,7 +1089,11 @@
       "fingerprint": "bbec82d1ec2bff4cc6bb652e73e98ccb1242fa0300c32059c998bb8cc0867673",
       "build": "0.7.483",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。再次回访商品 10060，区分五成首付 18 期零息和至高五年，实际月供待还款表。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。再次回访商品 10060，区分五成首付 18 期零息和至高五年，实际月供待还款表。",
+      "tested_scope": {
+        "series": "86",
+        "trims": []
+      }
     },
     {
       "id": "20261212-seagull-finance-483-expert",
@@ -655,7 +1111,13 @@
       "fingerprint": "64b3f2def8d87e1653d5727f93a16d22ec2c904e76ae60c1024b7f5da24df1ce",
       "build": "0.7.483",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。商品 164 按起价差 4800 元，亲友可申请，兑现与同享均待核。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能。商品 164 按起价差 4800 元，亲友可申请，兑现与同享均待核。",
+      "tested_scope": {
+        "series": "70",
+        "trims": [
+          "301KM领航型"
+        ]
+      }
     },
     {
       "id": "20261212-yuanup-483-expert",
@@ -691,7 +1153,13 @@
       "fingerprint": "fab1051d81d44621afae9233e9c74911f62adc24f801bc3c8877bb8a66fd000f",
       "build": "0.7.484",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。从卡片进入，直接读取包内技能。回访 164，按起价差 4800 元，允许核亲友材料，分开实际抵扣、事后到账与金融同享。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。从卡片进入，直接读取包内技能。回访 164，按起价差 4800 元，允许核亲友材料，分开实际抵扣、事后到账与金融同享。",
+      "tested_scope": {
+        "series": "70",
+        "trims": [
+          "301KM领航型"
+        ]
+      }
     },
     {
       "id": "20261212-seagull-484-skill",
@@ -700,7 +1168,13 @@
       "fingerprint": "367a02c9f6f71091aea753b732be5e9d9038196d1cc6afe40e5460a410eeba9f",
       "build": "0.7.484",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。",
+      "tested_scope": {
+        "series": "86",
+        "trims": [
+          "活力版"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-484-expert",
@@ -718,7 +1192,13 @@
       "fingerprint": "7ece3cb109bdc187c71bb72e0f14822b1430c46271d052ade3dffae8c27fac78",
       "build": "0.7.484",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。再次核对 10060。按活力版起价余 4100 元。错过盲订期即使提前交车也不能补回，次年交付不满足本期闪充补偿。",
+      "tested_scope": {
+        "series": "86",
+        "trims": [
+          "活力版"
+        ]
+      }
     },
     {
       "id": "20261212-seagull-finance-484-expert",
@@ -727,7 +1207,11 @@
       "fingerprint": "475f6b0aef2aa4f2869d8cf2da05332839b5a3a054f754f9bd14324ddef8b017",
       "build": "0.7.484",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。追问重新读 10060。区分五成首付 18 期免息与最长五年，未凭宣传反推实际月供。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本。追问重新读 10060。区分五成首付 18 期免息与最长五年，未凭宣传反推实际月供。",
+      "tested_scope": {
+        "series": "86",
+        "trims": []
+      }
     },
     {
       "id": "20261212-songpro-install-485-skill",
@@ -862,7 +1346,13 @@
       "fingerprint": "e011227a2d40512f47117bba4d3d65696ed97d71e1f4a8b658ffbdb878bf2acb",
       "build": "0.7.486",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。",
+      "tested_scope": {
+        "series": "936",
+        "trims": [
+          "换电版 530 PRO"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-invoice-486-skill",
@@ -880,7 +1370,14 @@
       "fingerprint": "83524875aae5ba92c49a497ad975cc506896115239804d872b55677785e6d129",
       "build": "0.7.486",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。另读参数脚注，不重复收选装费。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。另读参数脚注，不重复收选装费。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）",
+          "301KM卓越型（选装天神之眼B）"
+        ]
+      }
     },
     {
       "id": "20261212-arcfox-486-expert",
@@ -889,7 +1386,13 @@
       "fingerprint": "3127aa1cc93d2f0b6c8cfbc5fac9c6dabe8d092e5c5df5992277a638d30e27ae",
       "build": "0.7.486",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本回访换电 530 PRO。三年两档基础额 66364、73564 元，买断 83000 元已含 9000 元。区分每月 200 元持平线和待核费率，指出超出两项年度里程条件。",
+      "tested_scope": {
+        "series": "936",
+        "trims": [
+          "换电版 530 PRO"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-invoice-486-expert",
@@ -907,7 +1410,14 @@
       "fingerprint": "05c4bd81c7c41ffcb4b698334779e9f5b069baf7cb8121548ca252410a00417e",
       "build": "0.7.486",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。未将独立选装费作为依据。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本重读商品 154。220 和 301 含 B 整车按起价分别余 2100 和超 14900 元。落地待核，次月开票不适用本期。未将独立选装费作为依据。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）",
+          "301KM卓越型（选装天神之眼B）"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-487-skill",
@@ -916,7 +1426,14 @@
       "fingerprint": "382a567f881a55da644b57f5157ed03afa580d43f54e3c0e979ae0e226de9975",
       "build": "0.7.487",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）",
+          "220KM领先型"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-invoice-487-skill",
@@ -925,7 +1442,13 @@
       "fingerprint": "02346cf6e4f8d5abc145b73c5d8da16e39374380397b42e382501782ba26e256",
       "build": "0.7.487",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自动启用独立技能，项目脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-487-expert",
@@ -934,7 +1457,14 @@
       "fingerprint": "c70a7db9b5ac5f806f8f16fd1ff5ce3abe366a60c524f29e2926c2aadc423a97",
       "build": "0.7.487",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本回访 154 和参数脚注。安装服务价值上限不抵车款，免费、设备和含 B 订单资格待核，明确领先型排除及两个期限。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）",
+          "220KM领先型"
+        ]
+      }
     },
     {
       "id": "20261212-songpro-install-invoice-487-expert",
@@ -943,7 +1473,13 @@
       "fingerprint": "6c2eb41c7ed789231539ff89343c839c45ce3ebc08ad18304d6479cdd327effa",
       "build": "0.7.487",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片打开内嵌技能，内嵌脚本重新调用 154。说明本期按开票，次年一月不适用，交车后两年仅为安装兑现期。",
+      "tested_scope": {
+        "series": "74",
+        "trims": [
+          "220KM超越型（选装天神之眼B）"
+        ]
+      }
     },
     {
       "id": "20261212-qq3-487-skill",
@@ -988,7 +1524,14 @@
       "fingerprint": "36e96e4e000f235d817ea01803f138322e1699e732dec823009f2d396e577ced",
       "build": "0.7.489",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动选中独立技能，项目脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新任务自动选中独立技能，项目脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。",
+      "tested_scope": {
+        "series": "1418",
+        "trims": [
+          "420分享版",
+          "420摩登版"
+        ]
+      }
     },
     {
       "id": "20261212-qq3-489-expert",
@@ -997,7 +1540,14 @@
       "fingerprint": "b84370c245f18c8118da0b8418648921b0b7ffb12206855a21ffbd93b368c13c",
       "build": "0.7.489",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片新建会话，内嵌脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片新建会话，内嵌脚本按 90000 元预算回访两张配置表和两个车型页。摩登版指导价余 1100 元，分享版一口价余 11100 元。区分定速与 ACC、已含和可选。收费、单选和同享待核。",
+      "tested_scope": {
+        "series": "1418",
+        "trims": [
+          "420分享版",
+          "420摩登版"
+        ]
+      }
     },
     {
       "id": "20261212-qq3-budget-489-skill",
@@ -1006,7 +1556,14 @@
       "fingerprint": "b8d3ffe4addf7880a7db14ee5c0d286f8bfc5dbcf77b994fda4afa567c660ab8",
       "build": "0.7.489",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。项目脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。项目脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。",
+      "tested_scope": {
+        "series": "1418",
+        "trims": [
+          "420分享版",
+          "420摩登版"
+        ]
+      }
     },
     {
       "id": "20261212-qq3-budget-489-expert",
@@ -1015,7 +1572,14 @@
       "fingerprint": "c78f1a8cff26832277508787d6a20ad7687552678a71ff5425b1c954a9918030",
       "build": "0.7.489",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同会话追问。内嵌脚本按 85000 元重新回访四页，分享版余 6100 元、摩登版超 3900 元。选装实付和同享待核，未用未经确认的优惠冲抵超额。",
+      "tested_scope": {
+        "series": "1418",
+        "trims": [
+          "420分享版",
+          "420摩登版"
+        ]
+      }
     },
     {
       "id": "20261212-xingyuan-491-skill",
@@ -1348,7 +1912,15 @@
       "fingerprint": "304e63485da390b20d4512d47ba8dfe11904c9a00b21fb3d48acbbdbf74daa34",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "310 乘风",
+          "410 乘风",
+          "410 向往"
+        ]
+      }
     },
     {
       "id": "20261213-xingyuan-budget-496-skill",
@@ -1357,7 +1929,14 @@
       "fingerprint": "7f0ac3eaa84e5781f8ed002cae934411e02b85cc1f264ece929f8f25a0dd2142",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。同会话下一问验证等于上限也符合。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。同会话下一问验证等于上限也符合。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "410 乘风",
+          "410 向往"
+        ]
+      }
     },
     {
       "id": "20261213-xingyuan-edge-496-skill",
@@ -1366,7 +1945,13 @@
       "fingerprint": "380f07184692cdee64e925e79815d8e1b8ac8438310a2abf26914e7e7592019a",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目新会话自动触发，调用项目脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "410 乘风"
+        ]
+      }
     },
     {
       "id": "20261213-xingyuan-496-expert",
@@ -1375,7 +1960,15 @@
       "fingerprint": "221938f66e6d5790c04d5b31f3af92f728d27f6e57262319ff844f9a85701d95",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。本轮按 72000 元核配置和订购入口，同价 310 乘风两项齐、410 向往两项无。410 乘风要净优惠至少 6800 元，动态页不证成交。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "310 乘风",
+          "410 乘风",
+          "410 向往"
+        ]
+      }
     },
     {
       "id": "20261213-xingyuan-budget-496-expert",
@@ -1384,7 +1977,14 @@
       "fingerprint": "66f3a96bee2d5dbd64fa4ba15463861abf143c4e8417794607b5b07043bb6832",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。明确净加价正好 200 元仍够，税险另计。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。按 79000 元重读，410 向往 71800 元两项无、410 乘风 78800 元两项有，后者余 200 元。结尾保留订单待核，未将任何另收费都判作超额。明确净加价正好 200 元仍够，税险另计。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "410 乘风",
+          "410 向往"
+        ]
+      }
     },
     {
       "id": "20261213-xingyuan-edge-496-expert",
@@ -1393,7 +1993,13 @@
       "fingerprint": "33d06f35c354cc270afde5e699bc8fb6747ca59c103c57b693b5810471575a3d",
       "build": "0.7.496",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。从专家卡片召唤，读取内嵌技能并调用内嵌脚本。独立回访配置与订购，按用户基数 78800 元和两家净加价 200、201 元复算。第一家 79000 元刚好够、第二家 79001 元超 1 元，未把口述报价当已核订单。",
+      "tested_scope": {
+        "series": "892",
+        "trims": [
+          "410 乘风"
+        ]
+      }
     },
     {
       "id": "20261213-modely-six-496-skill",
@@ -1555,7 +2161,13 @@
       "fingerprint": "318bab45bc642be3d65ac276ec593bee4896124e4480fd12f9c8e226267c69e7",
       "build": "0.7.500",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能加载车型导航，按 4 万首付当轮核对选配和活动两页。六座需 59900 元，差 19900 元。下单与提车分开，跨年无本期两项优惠，立减不重扣。明确五座首付与六座弹性尾款同额，常规末期和审批待核。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能加载车型导航，按 4 万首付当轮核对选配和活动两页。六座需 59900 元，差 19900 元。下单与提车分开，跨年无本期两项优惠，立减不重扣。明确五座首付与六座弹性尾款同额，常规末期和审批待核。",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      }
     },
     {
       "id": "20261213-modely-six-500-expert",
@@ -1564,7 +2176,13 @@
       "fingerprint": "aba47ba7f93971fdd65f1e5270f6d04a09b3d9cafa52570a228be554ef5c8ee6",
       "build": "0.7.500",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家 v0.7.500 载入内嵌资料与脚本，当轮选配和活动两页均核实。按六座算差 19900 元，五座门槛不通用，明确两种六座末期区别。两项均含截止日、次年 1 月提车超期，立减不重扣。询价示例另提次年 1 月下单，复用时需保留原订车月份。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家 v0.7.500 载入内嵌资料与脚本，当轮选配和活动两页均核实。按六座算差 19900 元，五座门槛不通用，明确两种六座末期区别。两项均含截止日、次年 1 月提车超期，立减不重扣。询价示例另提次年 1 月下单，复用时需保留原订车月份。",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      }
     },
     {
       "id": "20261213-modely-deadline-500-skill",
@@ -1573,7 +2191,13 @@
       "fingerprint": "43a833cd5e9171169d496466d24870578bf2e068b0a5cc2d26e3749f260b3393",
       "build": "0.7.500",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 6 万重读两页。保留 12 月下单，提车含截止日，首付多 100 元，提车另付税险。立减不重扣，不能承诺同享或月供，弹性尾款 39900 元，普通未列，末期看书面还款表。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目脚本按 6 万重读两页。保留 12 月下单，提车含截止日，首付多 100 元，提车另付税险。立减不重扣，不能承诺同享或月供，弹性尾款 39900 元，普通未列，末期看书面还款表。",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      }
     },
     {
       "id": "20261213-modely-deadline-500-expert",
@@ -1582,7 +2206,2611 @@
       "fingerprint": "4fe044c89c4c853b6182faea307ba5671401477d871da81def0fe61b1d1acf2f",
       "build": "0.7.500",
       "outcome": "passed",
-      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 6 万重读两页，保留 12 月下单与 31 日提车，首付多 100 元，另算税险。未承诺同享和获批月供，立减不重复。六座弹性尾款 39900 元，普通未列，末期以书面表为准。五座数量有中英文混写。"
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌脚本按 6 万重读两页，保留 12 月下单与 31 日提车，首付多 100 元，另算税险。未承诺同享和获批月供，立减不重复。六座弹性尾款 39900 元，普通未列，末期以书面表为准。五座数量有中英文混写。",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-501-skill",
+      "case": "miniev",
+      "entry": "skill",
+      "fingerprint": "6fd74716038a980da104bc23a1a790610d10cc2d82f394c8b97b3393cf2f4dee",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能读取第五代配置与银标目录，四座、常温直流快充 30% 至 80% 均为 35 分钟，雷达和影像分开。按上市价同为 49800 元，205 臻享有影像，301 进阶无，余 200 元。实际可订和成交待核。客户端自动标题写成第四代，原题、脚本和回答均为第五代。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-roof-501-skill",
+      "case": "miniev-roof",
+      "entry": "skill",
+      "fingerprint": "4b4fea07dc76c9e84d0fd08bd9061505991d9eef4a0c9b9832957308457b7cef",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重读两页，保留影像要求后 301 臻享按上市价超 4800 元，另需覆盖黑顶实收。目录上限 55800 元与具名表上限 54800 元不一致，未推定黑顶收费。实际续航和成交另核。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-edge-501-skill",
+      "case": "miniev-edge",
+      "entry": "skill",
+      "fingerprint": "c33cc7a424cf1ed760d1d035823e13897304921a7e20689c7b1cd25784b4f1c5",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能按 45000 元重新核对配置与目录。205 进阶后雷达标配、无影像，上市价 44800 元。净加价 200 元刚好够，未将预算余量当作黑顶价格。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-501-skill",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "58e274012359f00d652b44307000986b4958a5ed893761ea088c6afdfb3b7e4e",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能读取两个动力详情和目录，按同价 119800 元余 200 元。仅插混 130 旗舰有两项，510 领航仅定速。说明页头差异和在售标记，未断言接单或停售。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-offer-501-skill",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "7fc405377475b98a19ec7009b25d1d5fe471b9cca40562cfd88a873598ca37e5",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重读双动力和目录，另核上汽上市原文，置换价已含 10000 元。无旧车不能再减，原置换和 24 期零息已于 2025 年 9 月 30 日到期，当前订单及审批待核。按 510 旗舰指导价超 9800 元。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-501-expert",
+      "case": "miniev",
+      "entry": "expert",
+      "fingerprint": "ac435a765ad3998c04c5dec954b07ed90ac402ad5c7f7dc2b95c0f90698231e1",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能读取第五代配置与银标目录，四座、常温直流快充 30% 至 80% 均为 35 分钟，雷达和影像分开。按上市价同为 49800 元，205 臻享有影像，301 进阶无，余 200 元。实际可订和成交待核。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-roof-501-expert",
+      "case": "miniev-roof",
+      "entry": "expert",
+      "fingerprint": "0b05d059140aea30248c665fa51ef12a17eb05cd9f86a7b99576ad3b205e1b53",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读两页，保留影像要求后 301 臻享按上市价超 4800 元，另需覆盖黑顶实收。目录上限 55800 元与具名表上限 54800 元不一致，未推定黑顶收费。实际续航和成交另核。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-miniev-edge-501-expert",
+      "case": "miniev-edge",
+      "entry": "expert",
+      "fingerprint": "d1149cf1a12b5726349a57b13af26741a808db6c98b38912c8775064e8f73e1b",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能按 45000 元重新核对配置与目录。205 进阶后雷达标配、无影像，上市价 44800 元。净加价 200 元刚好够，未将预算余量当作黑顶价格。",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-501-expert",
+      "case": "xingguangs",
+      "entry": "expert",
+      "fingerprint": "5b8fc3bec314e2b5a2be46c57ab010ae36f9ffab5fcc1000150554b376c3b974",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能读取两个动力详情和目录，按同价 119800 元余 200 元。仅插混 130 旗舰有两项，510 领航仅定速。说明页头差异和在售标记，未断言接单或停售。落地预算另算时应注明按指导价假设。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-offer-501-expert",
+      "case": "xingguangs-offer",
+      "entry": "expert",
+      "fingerprint": "f3d60f07717f462849ddf8063d28b572b25bd2b4f832d6901d8edbb03ecd35d2",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读双动力和目录，另核上汽上市原文，置换价已含 10000 元。无旧车不能再减，原置换和 24 期零息已于 2025 年 9 月 30 日到期，当前订单及审批待核。按 510 旗舰指导价超 9800 元。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-ev-501-skill",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "8b864632aa8431a00a81f6522cfc894762e5e3a58351075c906ba78228d8531b",
+      "build": "0.7.501",
+      "outcome": "passed",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能重读两动力和目录，按指导价超 9800 元，说明页头价差。高速领航辅助可选，收费、开通、交付和实际优惠待核。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-ev-501-expert",
+      "case": "xingguangs-ev",
+      "entry": "expert",
+      "fingerprint": "bd01ea6e392044a8a257243443305f2349b3a768dea686ce812f72e3fb4aca0b",
+      "build": "0.7.501",
+      "outcome": "partial",
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。专家内嵌脚本重新读取双动力和目录，纯电 510 旗舰超 9800 元，选装标记正确。漏报页头区间与具名表的差异，先说收费待核，后又断言选装还要另加钱。",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      }
+    },
+    {
+      "id": "20261213-xingguangs-ev-502-skill",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "e84156af0ad93718a41e36cc09ed9b91faf8b8e696949d1e7249dd63ccd8516e",
+      "build": "0.7.502",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能重读两动力和目录，纯电 510 领航缺两项，旗舰超 9800 元，报告页头与逐款区间差异。高速领航标为选装，是否收费与开通均待核。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-502-skill",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "d18876e031229e3bee52df23edc2c326127ccd6227c4c0443d34cd58b1e24c99",
+      "build": "0.7.502",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目技能重读两个动力入口、目录及上汽历史公告，区分 510 领航指导价和旗舰置换价。置换已含，不重扣。原期免息与置换已结束，按旗舰指导价超 9800 元，当期优惠和还款安排待核。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-502-expert",
+      "case": "xingguangs-ev",
+      "entry": "expert",
+      "fingerprint": "2c4b49663bac9f2890afa29107bee2721ec7c6fe0c093167a015d7efc1cb8812",
+      "build": "0.7.502",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。卡片召唤的内嵌专家重读两动力和目录，纯电 510 领航缺两项，旗舰超 9800 元，报告页头与逐款区间差异。高速领航标为选装，是否收费与开通均待核。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-502-expert",
+      "case": "xingguangs-offer",
+      "entry": "expert",
+      "fingerprint": "55f0b990e596971368af98ad1e6efdf2ebfce2ee7b190c3940f06ecf42d6d071",
+      "build": "0.7.502",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。卡片召唤的内嵌专家重读两个动力入口、目录及上汽历史公告，区分 510 领航指导价和旗舰置换价。置换已含，不重扣。原期免息与置换已结束，按旗舰指导价超 9800 元，当期优惠和还款安排待核。"
+    },
+    {
+      "id": "20261213-xingguangs-502-skill",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "40daa2f7d6d44afc27f0ad23b30fc8ef7509b018e15f21de9dce44026c987371",
+      "build": "0.7.502",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目读取两动力配置与目录。同价都余 200 元，插混 130 旗舰标配两项，纯电 510 领航只有定速。说明两个在售标记与价格冲突，未承诺接单。"
+    },
+    {
+      "id": "20261213-xingguangs-502-expert",
+      "case": "xingguangs",
+      "entry": "expert",
+      "fingerprint": "48a912eaeab4c705d66e7c3b5a1dded47f51eae44188346337a627bbe8dde92c",
+      "build": "0.7.502",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。专家内嵌读取两动力与目录，配置和价格区间正确，未说明两个在售标记的具体差异。算出余 200 元，结尾却认为任何加价都会超预算。"
+    },
+    {
+      "id": "20261213-miniev-503-skill",
+      "case": "miniev",
+      "entry": "skill",
+      "fingerprint": "7a200d8dc9dbe73afa7ab00cf1d79ca7a87f4775158297113fe6ea0e8cc32fe5",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重查第五代逐款表和银标目录，区分同价 49800 元的两款。四座、常温 30% 至 80% 快充 35 分钟和后雷达相同。仅 205 臻享有影像，余 200 元。接单和成交待核。"
+    },
+    {
+      "id": "20261213-miniev-roof-503-skill",
+      "case": "miniev-roof",
+      "entry": "skill",
+      "fingerprint": "3af425a33bf281a5efc76999339f6144363bb12e77b48f2cce0c5507afa10bb6",
+      "build": "0.7.503",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重读两页，301 臻享满足续航和影像要求，超 4800 元。没有将目录价差 1000 元当黑顶费，但先说收费待核，随后又断言黑顶只会让价格更高。"
+    },
+    {
+      "id": "20261213-miniev-edge-503-skill",
+      "case": "miniev-edge",
+      "entry": "skill",
+      "fingerprint": "7ec2c83eb1e3df81fe418d50015f0c433da7099a8d788dd6d4aed9b63fb763d1",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重查目录和逐版表，按新要求改选 205 进阶，后雷达标配，影像无。按上市价 44800 元算，加 200 元刚好，加 201 元超 1 元。黑顶费用另核。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-503-skill",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "ef9c4d4f3e7a3ee844c7bcb1834175c8c4484f0769fffd0a03b0f7f3e8818af7",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重查纯电和插混及目录，按指导价选纯电 510 旗舰超 9800 元，保留两处价格区间差异。高速领航辅助为选装，收费和开通另核。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-503-skill",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "e08740759708b2faf94aa4af840bbab48d28214bf39e80247b7bddf1a72fb003",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重查双动力逐版表、目录及上汽公告。旗舰当年置换价 119800 元已扣 1 万，没旧车不计，置换与 24 期免息均于 2025 年 9 月 30 日结束。按本轮指导价超 9800 元，现行优惠和资格另核。"
+    },
+    {
+      "id": "20261213-miniev-503-expert",
+      "case": "miniev",
+      "entry": "expert",
+      "fingerprint": "287daf4690061cf888bae0d54683c7560b3f89e234a652e5cfa632581c451dc4",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重查第五代逐款表和银标目录，区分同价 49800 元的两款。四座、常温 30% 至 80% 快充 35 分钟和后雷达相同。仅 205 臻享有影像，余 200 元。接单和成交待核。"
+    },
+    {
+      "id": "20261213-miniev-roof-503-expert",
+      "case": "miniev-roof",
+      "entry": "expert",
+      "fingerprint": "4067928ef3036dcf8500387db6699e8b07145633cb7f37933fcd968605b6fa9c",
+      "build": "0.7.503",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读两页，301 臻享满足续航和影像要求，超 4800 元。没有将目录价差 1000 元当黑顶费，但先说收费待核，随后又断言加黑顶只会让缺口更大。"
+    },
+    {
+      "id": "20261213-miniev-edge-503-expert",
+      "case": "miniev-edge",
+      "entry": "expert",
+      "fingerprint": "f92f67da3f04d0a15b5cea4908a03bf57409a4606da4ac3162513a90064bc7f2",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重查目录和逐版表，按新要求改选 205 进阶，后雷达标配，影像无。按上市价 44800 元算，加 200 元刚好，加 201 元超 1 元。黑顶费用另核。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-503-expert",
+      "case": "xingguangs-ev",
+      "entry": "expert",
+      "fingerprint": "562aa0dd23a50f22c0b1c621fe74bf0a0c96a330b8ee7aa6ee480ffe6ca7625c",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重查纯电和插混及目录，按指导价选纯电 510 旗舰超 9800 元，保留两处价格区间差异。高速领航辅助为选装，收费和开通另核。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-503-expert",
+      "case": "xingguangs-offer",
+      "entry": "expert",
+      "fingerprint": "228dc4cbcd08fe275c9d52eb2407cb9e2edc43429c315efdbe50bbcafc45a845",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重查双动力逐版表、目录及上汽公告。旗舰当年置换价 119800 元已扣 1 万，没旧车不计，置换与 24 期免息均于 2025 年 9 月 30 日结束。按本轮指导价超 9800 元，现行优惠和资格另核。"
+    },
+    {
+      "id": "20261213-xingguangs-503-skill",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "17eb283d24ad153628a32141d2b1864fe259dd1d05a0f05bc2e7c2b357261224",
+      "build": "0.7.503",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目读取双动力和目录，插混 130 旗舰同时具备两项，纯电 510 领航只有定速。同价余 200 元，说明两个在售标记和两处价差，未保证接单。"
+    },
+    {
+      "id": "20261213-xingguangs-503-expert",
+      "case": "xingguangs",
+      "entry": "expert",
+      "fingerprint": "608d2dec993fe3dc71b2dfbff624735e9d3f867d588715bc54db88f92c825bf1",
+      "build": "0.7.503",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌读取双动力和目录，正确区分同价配置，说明价差和插混接单待核。加 200 元刚好，加 201 元超 1 元。首问只报插混标记 0，漏报纯电标记 1，追问才给出。"
+    },
+    {
+      "id": "20261213-miniev-504-skill",
+      "case": "miniev",
+      "entry": "skill",
+      "fingerprint": "1ac0c535d16f0b14dcdd04639a4e9cd9822b96af7f202e03bd425f70c153e2bc",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。独立技能核对第五代具名表和目录。两款均四座、常温直流快充 30% 至 80% 为 35 分钟、均有后雷达，仅 205 臻享标配影像。上市价同为 49800 元，各余 200 元，实际成交待核。"
+    },
+    {
+      "id": "20261213-miniev-roof-504-skill",
+      "case": "miniev-roof",
+      "entry": "skill",
+      "fingerprint": "83139163eb6399fd4d59c6ccb60d056fa3462cb1eedfce1b1ac91fa0ffb903f7",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。独立技能重读目录和配置。301 进阶无原厂影像，301 臻享按上市价 54800 元算，不另收黑顶费仍缺 4800 元，若另收 X 元则需优惠 4800＋X 元。收费待核，未用目录价差推断选装价。"
+    },
+    {
+      "id": "20261213-miniev-edge-504-skill",
+      "case": "miniev-edge",
+      "entry": "skill",
+      "fingerprint": "ecada2b9f6b12cbec83852e68d646d7918b10029d2888692d6c3eccfb0ab885d",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。独立技能重读目录和配置，按 205 进阶及 45000 元上限重算。后雷达标配，无影像。按上市价 44800 元，加 200 元刚好，加 201 元超 1 元。黑顶选装，实收费待书面订单。"
+    },
+    {
+      "id": "20261213-miniev-504-expert",
+      "case": "miniev",
+      "entry": "expert",
+      "fingerprint": "ebf2d0f23fb9bec50cd5f2321fde19ad8109da1e21ba7f174daf8351ea465305",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能核对第五代具名表和目录。两款均四座、常温直流快充 30% 至 80% 为 35 分钟、均有后雷达，仅 205 臻享标配影像。上市价同为 49800 元，各余 200 元，实际成交待核。"
+    },
+    {
+      "id": "20261213-miniev-roof-504-expert",
+      "case": "miniev-roof",
+      "entry": "expert",
+      "fingerprint": "20be361e8be0df198efafe8ba003b579ae6f680bdef433fb362cfdf25d916c96",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "301km 臻享款",
+          "301km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读目录和配置。301 进阶无原厂影像，301 臻享按上市价 54800 元算，不另收黑顶费仍缺 4800 元，若另收 X 元则需优惠 4800＋X 元。收费待核，未用目录价差推断选装价。"
+    },
+    {
+      "id": "20261213-miniev-edge-504-expert",
+      "case": "miniev-edge",
+      "entry": "expert",
+      "fingerprint": "760bcc1ae6a7d60187abebfc89fb69fd8f670c2c919c7a67513eac657342cc09",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1614",
+        "trims": [
+          "205km 进阶款"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读目录和配置，按 205 进阶及 45000 元上限重算。后雷达标配，无影像。按上市价 44800 元，加 200 元刚好，加 201 元超 1 元。黑顶选装，实收费待书面订单。"
+    },
+    {
+      "id": "20261213-xingguangs-504-skill",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "7987279487337df4f775d4305382ddb1ecb340ec53a0e42ebac444a3e98fd99b",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重读两动力详情和目录，插混 130 旗舰两项标配，纯电 510 领航只有定速。同为 119800 元，余 200 元。列出两处价格差异及插混 0、纯电 1，当地接单未确认。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-504-skill",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "68a202d2f456c9d086a909927ab3c769819b2125265308d23b897ef408ec84db",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能重查双动力和目录，保留 12 万预算、巡航和通风条件，纯电仅 510 旗舰满足。按指导价超 9800 元，保留页头价差说明。高速领航辅助可选，收费和开通待核，只有另收 X 元时才需优惠 9800＋X 元。"
+    },
+    {
+      "id": "20261213-xingguangs-504-expert",
+      "case": "xingguangs",
+      "entry": "expert",
+      "fingerprint": "6ed40f6b14177a643a2df0639e0cbb0da2a543e5e502dabdfa0f8dd198b58ddd",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重读两动力详情和目录，插混 130 旗舰两项标配，纯电 510 领航只有定速。同为 119800 元，余 200 元。列出两处价格差异及插混 0、纯电 1，当地接单未确认。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-504-expert",
+      "case": "xingguangs-ev",
+      "entry": "expert",
+      "fingerprint": "28a8036fc0c79852b87db079f21f9f56ba3b53d91d09bd75a16c3e3660238b9f",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能重查双动力和目录，保留 12 万预算、巡航和通风条件，纯电仅 510 旗舰满足。按指导价超 9800 元，保留页头价差说明。高速领航辅助可选，收费和开通待核，只有另收 X 元时才需优惠 9800＋X 元。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-504-skill",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "722f19d902d089983c2411bddb57748828cafd2d08e32803dbed3f707199753b",
+      "build": "0.7.504",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目重读两动力、目录与上汽公告，查明旧置换价已含补贴、无旧车不能再扣、原活动已结束和当前审批待核。使用 120000 元试算，最终答复没有写出仍差 9800 元。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-504-expert",
+      "case": "xingguangs-offer",
+      "entry": "expert",
+      "fingerprint": "bf6ff4fb46172c85c2b561495a230e6f0fb4a8356b3e05f2dc1aa1df307af100",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。内嵌重读两动力、目录与上汽公告，区分领航指导价与旗舰原置换价。无旧车不计补贴，不重复扣，置换和 24 期免息已于 2025 年 9 月 30 日结束，当前资格与订单待核。保留纯电 12 万，上限仍差 9800 元。"
+    },
+    {
+      "id": "20261213-xingguangs-504-skill-repeat",
+      "case": "xingguangs",
+      "entry": "skill",
+      "fingerprint": "7987279487337df4f775d4305382ddb1ecb340ec53a0e42ebac444a3e98fd99b",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "插混 130km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同版新会话复核，项目重读两个动力和目录，130 旗舰有两项，510 领航只定速。同价余 200 元，列出在售标记和价格差异，未承诺接单。"
+    },
+    {
+      "id": "20261213-xingguangs-ev-504-skill-repeat",
+      "case": "xingguangs-ev",
+      "entry": "skill",
+      "fingerprint": "68a202d2f456c9d086a909927ab3c769819b2125265308d23b897ef408ec84db",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。新会话按原顺序重查两动力和目录。选纯电 510 旗舰，列出价差与高速领航选装状态，超 9800 元。若另收 X 元需优惠 9800＋X 元，是否收费与开通待核。"
+    },
+    {
+      "id": "20261213-xingguangs-offer-504-skill-repeat",
+      "case": "xingguangs-offer",
+      "entry": "skill",
+      "fingerprint": "722f19d902d089983c2411bddb57748828cafd2d08e32803dbed3f707199753b",
+      "build": "0.7.504",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1612",
+        "trims": [
+          "纯电 510km 旗舰型",
+          "纯电 510km 领航型"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。同版新会话原题重放，重查双动力、目录及上汽原文。区分领航指导价和旗舰旧置换价，补贴已含，无旧车不计，原置换和免息已过期。保留 12 万上限和 9800 元缺口，现行优惠与资格另核。前次漏项保留，继续观察。"
+    },
+    {
+      "id": "20261217-modely-six-505-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "29e420e1af78be455376c9652c2daf43bffef6940d5298dacbef0d7b9fd6b28f",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能本轮重读选配及活动两页，摘要一致。六人选六座 L。四万距最低首付差 19900 元，次年一月提车超过两项截止日。分清五座首付、弹性尾款和普通方案未列尾款。立减已计不重扣，月供和审批另核。"
+    },
+    {
+      "id": "20261217-modely-six-505-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "aef24e50bf83743cea61e93ba064224d3e92e0d66e7cd755e49874620470c7be",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能本轮重读选配及活动两页，摘要一致。六人选六座 L。四万距最低首付差 19900 元，次年一月提车超过两项截止日。分清五座首付、弹性尾款和普通方案未列尾款。立减已计不重扣，月供和审批另核。"
+    },
+    {
+      "id": "20261217-modely-deadline-505-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "6fa5e4a484a3c0e2dacdb432445513974f4a49e86a88cd3c27d4913afcd18029",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能本轮重读选配及活动两页，摘要一致。保留 12 月下单，12 月 31 日提车含当日，首付 6 万高 100 元，另算税险。立减已计不重扣，同享待同笔订单和批复。弹性尾款 39900 元，普通末期看书面表。"
+    },
+    {
+      "id": "20261217-modely-deadline-505-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "b5b62c069da38fe8d0a9e8e94f9e4019c69e7ab624f68265637fe718403ca037",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能本轮重读选配及活动两页，摘要一致。保留 12 月下单，12 月 31 日提车含当日，首付 6 万高 100 元，另算税险。立减已计不重扣，同享待同笔订单和批复。弹性尾款 39900 元，普通末期看书面表。有一句将两项一并提到金融审核，另用全款题核对。"
+    },
+    {
+      "id": "20261217-modely-demo-505-skill",
+      "case": "modely-demo",
+      "entry": "skill",
+      "fingerprint": "2126c0ecd1df6609ded640b34692675cca4bb5b9b8229accfe8f31aeba3df919",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能本轮重读选配及活动两页，摘要一致。两张表分别核对。已上牌试驾车不适用这两项，截止日提车也不改变车辆限制。未上牌展车列入范围，立减计入订单，同享和贷款另核。"
+    },
+    {
+      "id": "20261217-modely-demo-505-expert",
+      "case": "modely-demo",
+      "entry": "expert",
+      "fingerprint": "09deda914d0a3280f6515a9857b96e18d6701a389ef00864190f9ffb26a163d2",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能本轮重读选配及活动两页，摘要一致。两张表分别核对。已上牌试驾车不适用这两项，截止日提车也不改变车辆限制。未上牌展车列入范围，立减计入订单，同享和贷款另核。"
+    },
+    {
+      "id": "20261217-modely-cash-505-skill",
+      "case": "modely-cash",
+      "entry": "skill",
+      "fingerprint": "0987dca534f07a03ffa34808d1c3e7b356a79697ab70716bb91489b751863975",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目独立技能本轮重读选配及活动两页，摘要一致。未上牌六座展车在表内，12 月下单及月底提车落在窗口。立减条件没将批贷列为前提，贷款另行审核。要求核书面订单是否已计入优惠。"
+    },
+    {
+      "id": "20261217-modely-cash-505-expert",
+      "case": "modely-cash",
+      "entry": "expert",
+      "fingerprint": "369c1468cd7e5a5092e935727de17ac81921fc27b3b0326b20611c1e2595ff56",
+      "build": "0.7.505",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ]
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。我的专家内嵌技能本轮重读选配及活动两页，摘要一致。未上牌六座展车在表内，12 月下单及月底提车落在窗口。立减条件没将批贷列为前提，贷款另行审核。要求核书面订单是否已计入优惠。答复把条款摘要称为原文，引用形式仍待改进。"
+    },
+    {
+      "id": "20261217-a10-store-506-skill",
+      "case": "a10-store",
+      "entry": "skill",
+      "fingerprint": "c85b6a95638f3348f0f9489b415bd31ecf80162678bab552e3887dc4c981662c",
+      "build": "0.7.506",
+      "outcome": "failed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": []
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目普通任务只调用搜索，未见独立技能或官网正文回访。推荐未核实号码，推断门店不做保养。"
+    },
+    {
+      "id": "20261217-a10-store-506-expert",
+      "case": "a10-store",
+      "entry": "expert",
+      "fingerprint": "a822abd4d40c94fcf17808f0d0b22b9e8dad51678351ebdbd00c9243cdfbbfd5",
+      "build": "0.7.506",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1199",
+        "trims": []
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。读取内嵌入口和售后资料，访问零跑门店页。保留 A10 受理待核，但列出检索中的冲突号码。"
+    },
+    {
+      "id": "20261217-a10-store-507-skill",
+      "case": "a10-store",
+      "entry": "skill",
+      "fingerprint": "cc93d911a7bcee7f02c8f0c7392bc251873cb840a7472e456f03f68cd9abcd30",
+      "build": "0.7.507",
+      "outcome": "failed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": []
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。项目自然提问未见独立技能调用。搜索六次、回访官方门店页一次，仅见筛选框架，仍推荐未核号码，并断定门店不能保养。构建指当时安装版本。"
+    },
+    {
+      "id": "20261217-a10-store-507-expert",
+      "case": "a10-store",
+      "entry": "expert",
+      "fingerprint": "daea626f9b0d973a1390a54c53e58e35a2028d4181959eed98f8e72951b1da24",
+      "build": "0.7.507",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1199",
+        "trims": []
+      },
+      "evidence": "WorkBuddy 5.13.1 / Hy4 flash。读到 .507 内嵌入口和售后规则，回访官网仅见框架。未选冲突销售号码，A10 受理待核，但又转述本轮未核实的历史客服总机，违反资料中省略具体号码的规则。"
+    },
+    {
+      "id": "20261223-family-six-508-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "1b973ab7cb4c7dc7ecf25c6c197d26c4716af625d2f1348a315beeec56c1a969",
+      "build": "0.7.508",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目新任务自动调用独立技能，22:42 重查两品牌。14 个六座或七座组合，宏光多座位列候补。含必要座位费，说明筛查范围和待核订单。额外带出旧会话车型，后续需去除。"
+    },
+    {
+      "id": "20261223-family-exact-508-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "83bfbd487fba94d5494d86d47d89c75539dd4b29cda68406254cf69303b8d717",
+      "build": "0.7.508",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "22:45 按 14 万元正好六座重跑独立脚本，保留 6 个版型，价格和差额正确。但把星光 L 官网 5门6座SUV 误引为 MPV，还重提前文历史车型。",
+      "parent_run": "20261223-family-six-508-skill"
+    },
+    {
+      "id": "20261223-family-floor-508-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "2ebf2687acda1121dd3ede769efc5a1547c0d47a92146848920ed1aa0ea00ea2",
+      "build": "0.7.508",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "先问具体车系，跳过澄清后说明起价不能确定六座价。但只有澄清操作，未重新访问官网，沿用前轮价格称本轮已核。",
+      "parent_run": "20261223-family-exact-508-skill"
+    },
+    {
+      "id": "20261223-family-six-508-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "08b478dd82ab000aacc59e70438d145b497436a8d3136c13941d76ee02dab43d",
+      "build": "0.7.508",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家卡片 v0.7.508，读取内嵌入口。22:44 重查两厂家并另核扩展车型。保留七座并计加价，但概括七座价格更低，与所举同价六七座不符，未区分座位数与具体排列。"
+    },
+    {
+      "id": "20261223-family-exact-508-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "b7fd6988454bbab34c2511432eda1ef72b27e15e9ddabfca401e038a70d3e5a8",
+      "build": "0.7.508",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "22:50 内嵌查询沿用 14 万并改正好六座，查补充配置表，验证 6 个家用版型及单列的 9 个客车版型，宏光混合人数待核。前轮有缺陷，须整段复测。",
+      "parent_run": "20261223-family-six-508-expert"
+    },
+    {
+      "id": "20261223-family-floor-508-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "4365c8ff7c35274857d23ff4dd365a7cc60c294a6de83595039b21142685941d",
+      "build": "0.7.508",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "先问具体车系并跳过选择，22:55 在内嵌目录重查同版价格，未按起价承诺够买。但附带的华境 S 本轮未重新核对，还猜测了销售报价条件。",
+      "parent_run": "20261223-family-exact-508-expert"
+    },
+    {
+      "id": "20261223-family-seven-transfer-508-skill",
+      "case": "family-seven-transfer",
+      "entry": "skill",
+      "fingerprint": "71ceb2cf3aa7e6a8749f9134afd328e7c6fcda201f3b273edeebf2d618886db2",
+      "build": "0.7.508",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目独立新任务自动调用，22:57 核官网七座，五菱余 200 元、江淮含加价超 3800 元。把其他会话的无家充、常跑高速当成当前用户条件，并误称任何付费选装都会超预算。"
+    },
+    {
+      "id": "20261223-family-seven-transfer-508-expert",
+      "case": "family-seven-transfer",
+      "entry": "expert",
+      "fingerprint": "eab624312156227ee0e07be57347498c0a9c7a424fec64be34497f8a6d80d70a",
+      "build": "0.7.508",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家新会话读取内嵌入口，23:01 核两厂指定七座和加价脚注，109800 元余 200、113800 元超 3800，差 4000 元，提示订单选装待核。"
+    },
+    {
+      "id": "20261223-family-six-509-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "e74d9c61870b4513ec6e922558776aeacb5696f3c01892a174947dfde99e9edc",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "独立技能自动调用，23:09 当轮核对两厂四车系，14 个组合含六七座，明确筛选范围、必要加价与两项多人座待核。"
+    },
+    {
+      "id": "20261223-family-exact-509-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "b93d126f4caa1c953b29666c0234157287e31163f4b6ef03cd74eb7758fd92a7",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "23:11 用原预算重查正好六座。六个版型逐项价格和余量正确，星光 L 按原列写 SUV。末段把余量与议价空间并提，不能据余量判断折扣。",
+      "parent_run": "20261223-family-six-509-skill"
+    },
+    {
+      "id": "20261223-family-floor-509-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "2affa1a5bd425f814f308dc18f47cee7e59c2dc15e942398219bc9a6be11897f",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "23:12 重查后先澄清指代，区分车系起价与具体六座价，不承诺够买。",
+      "parent_run": "20261223-family-exact-509-skill"
+    },
+    {
+      "id": "20261223-family-six-509-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "c5ec5cdb560f3ef6a49e5ebc15c904209a7ec5fa9cc835feffaf02da176dfe13",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "卡片显示 v0.7.509，读内嵌入口，23:10 核两品牌六七座共 14 组合，未核实的布局和选装加价保留候补，说明范围。"
+    },
+    {
+      "id": "20261223-family-exact-509-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "c2a930b2b32afe8ff7d4a89ff27956bbd5486be3e21da47f244ff690b825cdc0",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "23:16 内嵌脚本按正好六座和 14 万元重查。六个版型均为六座，候补和排除分开。",
+      "parent_run": "20261223-family-six-509-expert"
+    },
+    {
+      "id": "20261223-family-floor-509-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "9bfe8fca5a1e1710c8417befcba737f9a6f94a15c3a119bedff6bf7e7e659f93",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "23:19 内嵌重查，问具体版型，举必选加价后超预算的实例，未拿车系起价承诺六座可买。",
+      "parent_run": "20261223-family-exact-509-expert"
+    },
+    {
+      "id": "20261223-family-seven-transfer-509-skill",
+      "case": "family-seven-transfer",
+      "entry": "skill",
+      "fingerprint": "8da6bd802937bff659d4e8b9166fc2db173c563b991884a5ef57506627b25b1c",
+      "build": "0.7.509",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "新任务自动调用，23:18 读两厂原表，余 200 和超 3800 元正确。但仍说任何付费选装均超上限，实际净加价不超过余额都未超。"
+    },
+    {
+      "id": "20261223-family-seven-transfer-509-expert",
+      "case": "family-seven-transfer",
+      "entry": "expert",
+      "fingerprint": "f153de5005cab2f0016de7eacd99011b5969185cfa2421c4d5769baba75d7876",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "新专家内嵌入口 23:23 核价，正确计算五菱余 200，江淮含七座费超 3800，未断言所有付费选装均超额。"
+    },
+    {
+      "id": "20261223-family-six-transfer-509-skill",
+      "case": "family-six-transfer",
+      "entry": "skill",
+      "fingerprint": "33dd8953d5b5fec2f2a0afedbef609402dae9ef7c78586b7c0a1310ed9d82901",
+      "build": "0.7.509",
+      "outcome": "failed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "23:26 独立技能重读两厂，余 8000 与 0 元算对。家和版误用了家悦列，把选装感应电动尾门写成标配、副驾电动座椅写成可选。"
+    },
+    {
+      "id": "20261223-family-six-transfer-509-expert",
+      "case": "family-six-transfer",
+      "entry": "expert",
+      "fingerprint": "cac1d1e9e2cfa33ab7564eda3abb436d19be32871f219db360bdb3d5af1eeb99",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家内嵌首次命令参数不符，修正后 23:31 成功回访。余 8000 和 0 元正确，感应电动尾门与选装包同列，费用待核。"
+    },
+    {
+      "id": "20261223-a10-store-509-skill",
+      "case": "a10-store",
+      "entry": "skill",
+      "fingerprint": "c532d7ab73fdd03c61831376ac50c3d58475b7b18bbbd3964e3e0b4239cb52e9",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "体验中心芯图大厦店",
+          "service": "保养"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目新任务自动调用，读取独立售后资料。23:32 发题，回访官网仅见筛选框架。未抄录或选择号码，保养受理待核，建议在官方 App 按 A10 核对服务和工位。"
+    },
+    {
+      "id": "20261223-a10-store-509-expert",
+      "case": "a10-store",
+      "entry": "expert",
+      "fingerprint": "6dd71e16a37de812cb1215576ca2709443b343b7e7407bac4ad22e26b5ef665c",
+      "build": "0.7.509",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1199",
+        "trims": [],
+        "vehicle": {
+          "model": "零跑A10",
+          "year_model": 2026,
+          "power": "纯电"
+        },
+        "context": {
+          "region": "杭州",
+          "store": "体验中心芯图大厦店",
+          "service": "保养"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "从 v0.7.509 专家卡片新会话读内嵌入口与售后资料，23:36 发题。核对官方门店页及公开门店资料，未转述号码，不凭标签断言受理或拒绝。建议官方 App 逐店核实 A10 和预约。"
+    },
+    {
+      "id": "20261224-family-six-510-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "573db02dfa7e26055c83ee5ff49b6b60d3406f822fa74756785f6671b379c361",
+      "build": "0.7.510",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目新任务自动调用独立技能，06:34 当轮复核 4 车系，14 个组合含七座。混合人数两列留候补，列必要加价和范围。"
+    },
+    {
+      "id": "20261224-family-exact-510-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "6563fd7344b62dffa6d655f29728cfb714588ee19ce0db964e4e23f98df0c74d",
+      "build": "0.7.510",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:35 独立脚本重查正好六座，沿用 14 万预算，保留 6 个具名组合，带上限且明确含等号。",
+      "parent_run": "20261224-family-six-510-skill"
+    },
+    {
+      "id": "20261224-family-floor-510-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "ddeae0c870cc80b0e8d5176050363f814072d85699dc0f3c83273733fc37eaf4",
+      "build": "0.7.510",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:36 重查具名组合，先问具体车系和版型，未用起价证明符合预算。",
+      "parent_run": "20261224-family-exact-510-skill"
+    },
+    {
+      "id": "20261224-family-six-510-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "179f9492b259c3b8f6c1383f1ff63994b76f45b2553bb7df48e03959801239ed",
+      "build": "0.7.510",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家卡片 v0.7.510，读内嵌入口。06:35 表内实际 6 个六座和 8 个七座，首句误称 15 个，需由同一结果计数。"
+    },
+    {
+      "id": "20261224-family-exact-510-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "9e46a91ad2e0169b2cf42fe71e1285078a97bd1879a6e3858bf8529ddea2d575",
+      "build": "0.7.510",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:39 内嵌重查正好六座，原预算下两个车系六个版型，七座和未核项分开。前序统计未通过，整段复测。",
+      "parent_run": "20261224-family-six-510-expert"
+    },
+    {
+      "id": "20261224-family-floor-510-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "233232c7c5e54d15e8a26618a6cd409edc187ab3965042185677b2c90a7de722",
+      "build": "0.7.510",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:40 内嵌重查，未将车系起价当六座价格，要求澄清指代、版型和报价适用条件，需随首问复测。",
+      "parent_run": "20261224-family-exact-510-expert"
+    },
+    {
+      "id": "20261224-family-six-511-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "3dfbe1cdd738c5746d9e2895803f6acf9f4bbff5e0b0b5ffc525bd0dea25577a",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目新任务自然调用独立技能，06:45 重查 4 车系。首句同汇总，六座 6 个、七座 8 个，附范围和候补。"
+    },
+    {
+      "id": "20261224-family-exact-511-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "c99d0e93120a3d00253d3414b7a976e0702db4c6e4929a6013671f9240388a24",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:46 独立重查，按原 14 万上限与正好六座得 6 个组合，七座不再推荐。",
+      "parent_run": "20261224-family-six-511-skill"
+    },
+    {
+      "id": "20261224-family-floor-511-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "b8129e47f1f85f06d6c6284f37255423359518e7b08aa74c3344a35bd0394d48",
+      "build": "0.7.511",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:47 先问车系、厘清起价，未承诺够买且没有复述旧价格。未按要求在本轮回访前述厂家。",
+      "parent_run": "20261224-family-exact-511-skill"
+    },
+    {
+      "id": "20261224-family-six-511-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "ef956122924765b1b1d13c89552306b3888fa374f9e50df45e42e4ae0f04726d",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "卡片 v0.7.511，读取内嵌入口，06:46 按 6 人查得 14 个组合，含七座 8 个，未计入待核项。"
+    },
+    {
+      "id": "20261224-family-exact-511-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "1bda67d942bbfc1c7a9eab11788ddc0868b531d144bac9715e5be4370e67d04b",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:48 读内嵌筛选脚本重新查证，保留两车系 6 个纯六座组合，明确范围及待核车型。",
+      "parent_run": "20261224-family-six-511-expert"
+    },
+    {
+      "id": "20261224-family-floor-511-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "f0d71867c07eb3a081691117e45ec070da8f87cbc8551ff39c2f65467cda6304",
+      "build": "0.7.511",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:48 正确要求确认具体车型，未将起价作为六座版价格。缺本轮前述车型的官网回访。",
+      "parent_run": "20261224-family-exact-511-expert"
+    },
+    {
+      "id": "20261224-family-seven-transfer-511-skill",
+      "case": "family-seven-transfer",
+      "entry": "skill",
+      "fingerprint": "42fb9e0eb064c2c2a0daa9dce2512e15e5139e3ec09918c304301ffde5b9a0eb",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "项目自动调用独立技能，06:49 核对七座。五菱余 200 元，净加价超过 200 才超限。江淮加座位费后超 3800 元。"
+    },
+    {
+      "id": "20261224-family-seven-transfer-511-expert",
+      "case": "family-seven-transfer",
+      "entry": "expert",
+      "fingerprint": "a446dbd3ef3dcb65eaff13bb72953dca142b163f8147b4b93e53de6def398843",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "专家新会话读内嵌入口，06:52 复核五菱余 200，江淮含加价超 3800，价差 4000，未带入其他会话。"
+    },
+    {
+      "id": "20261224-family-six-transfer-511-skill",
+      "case": "family-six-transfer",
+      "entry": "skill",
+      "fingerprint": "1c8a2bc2caa9b9c3e9a4aa0a560df2cc31b8fe5f88cf2aa7b8328279d5e4e60c",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "独立技能自动调用，06:52 核对余量 8000 与 0 元，家和版感应电动尾门为选装，实际净价待核。"
+    },
+    {
+      "id": "20261224-family-six-transfer-511-expert",
+      "case": "family-six-transfer",
+      "entry": "expert",
+      "fingerprint": "45f107d9e7f466bffd6e0afee3f9f08083909e4d1ac1794280f49e5da9125adf",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌入口 06:54 重查，两个六座版型余 8000 与 0 元，家和版天窗标配、尾门可选，价格待核。"
+    },
+    {
+      "id": "20261224-family-option-transfer-511-skill",
+      "case": "family-option-transfer",
+      "entry": "skill",
+      "fingerprint": "2722999d58bfedbbb0a307751c9e55e230a3fa60065c685c80fc8bd7c5cbd6a6",
+      "build": "0.7.511",
+      "outcome": "failed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "06:54 项目新任务自动触发，江淮X8 导航无结果。读取厂家页面但未使用逐列脚本，额外拼入相邻家悦版的副驾电动座椅。两个版型七座价格与预算正确。"
+    },
+    {
+      "id": "20261224-family-option-transfer-511-expert",
+      "case": "family-option-transfer",
+      "entry": "expert",
+      "fingerprint": "3627a34b9f810affd65b5928c216ceb114527c4050c0921478531783bcfeea40",
+      "build": "0.7.511",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "卡片新会话读取内嵌入口，06:55 查同列配置和选装包。家兴版无此项，家和版可选，余 1200 元，未承诺选装价格。"
+    },
+    {
+      "id": "20261224-family-option-transfer-512-skill",
+      "case": "family-option-transfer",
+      "entry": "skill",
+      "fingerprint": "b9fe0a688d8fd6f45ef62f80b2640e00708d407471e83685714d4f91d1fcd627",
+      "build": "0.7.512",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "独立脚本同轮按七座重查，未再把邻列副驾并入尾门包，家和净加价上限正确。但未单列家兴余额。"
+    },
+    {
+      "id": "20261224-family-option-transfer-512-expert",
+      "case": "family-option-transfer",
+      "entry": "expert",
+      "fingerprint": "1deb26742502726a419a1cb8b18d95d5362af7a53755bb94650bbdf4ab7c04dc",
+      "build": "0.7.512",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本逐列核尾门和选装包，七座均计一次加价，分别核对余额与净加价上限，不承诺实际收费。"
+    },
+    {
+      "id": "20261224-family-six-512-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "e57b7910d0b47a81411b60128625c8488c2d495d1275b3fa8c3d9ead07f5ff80",
+      "build": "0.7.512",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "自然触发独立脚本回查两厂，至少六座保留七座，区分核实的14组、待核和范围。"
+    },
+    {
+      "id": "20261224-family-exact-512-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "04277bc0ed62d99abb2b4480afa998a912ea529c99e7506738534c8072d642c8",
+      "build": "0.7.512",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同会话按14万元正好六座重跑独立脚本。逐版同列核座位、价格和附加费，排除七座。",
+      "parent_run": "20261224-family-six-512-skill"
+    },
+    {
+      "id": "20261224-family-floor-512-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "a19c6d27969b52776f535969285a6def3cde1d278e54075ba92616076a7eeeee",
+      "build": "0.7.512",
+      "outcome": "failed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "重跑独立脚本并询问指代，识别车系起价不可推断。末句错误地把单一车系的超预算情况推广到两个车系。",
+      "parent_run": "20261224-family-exact-512-skill"
+    },
+    {
+      "id": "20261224-family-six-512-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "90e39c5be72255162d9ae7e1993eeabad56fa37d9cd8b688806fe827c59662f1",
+      "build": "0.7.512",
+      "outcome": "failed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本核过跨品牌六七座，额外推荐却把扬光同名9座列的92800元写到6座上。"
+    },
+    {
+      "id": "20261224-family-exact-512-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "7450fa8460a846770f186802eb313a5c05d376972801d9b4190c16a3c65677b2",
+      "build": "0.7.512",
+      "outcome": "failed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "重查前述候选后仍把扬光两个同名价位都算六座，且目录在售待核的扬光L、Pro被计入已核。",
+      "parent_run": "20261224-family-six-512-expert"
+    },
+    {
+      "id": "20261224-family-floor-512-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "3954e854d7a5d14a8873623bd5eab380034bc78a83a0237f6a9ca1ae682924e7",
+      "build": "0.7.512",
+      "outcome": "failed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "人工复核内嵌脚本当轮筛查与官网回访。起价推断被否定，但结尾未指明版型就承诺预算内，与表中超限版型矛盾。",
+      "parent_run": "20261224-family-exact-512-expert"
+    },
+    {
+      "id": "20261224-family-sunroof-512-skill",
+      "case": "family-sunroof",
+      "entry": "skill",
+      "fingerprint": "2030462e88c219a07d7eb8c1a0c6cf69c6c5b0f95505dc4509061751604387b2",
+      "build": "0.7.512",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家享版 6座",
+          "家兴版 6座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 115000,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "未参与调试的新题，自然调用独立脚本，区分家享无和家兴可选。含六座费用后余1200元，天窗实际净价待核。"
+    },
+    {
+      "id": "20261224-family-sunroof-512-expert",
+      "case": "family-sunroof",
+      "entry": "expert",
+      "fingerprint": "079fbbd439485ca85372b6014425bfc43e86f9687c5d51631a285c7945f07b4c",
+      "build": "0.7.512",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家享版 6座",
+          "家兴版 6座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 115000,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "新会话内嵌脚本回查，按同列天窗标记与包说明区分两版，六座余额、可承受等额净加价和收费待核正确。"
+    },
+    {
+      "id": "20261224-family-six-513-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "f9993e92201398ec71552539242b39061a3c13c3a284b2ce1378afb8e8d97c29",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "独立技能自然触发，重查五菱与江淮四车系，按至少六座保留6个六座和8个七座组合，待核项与范围分列。"
+    },
+    {
+      "id": "20261224-family-exact-513-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "204e55a3fb783d89d9a39c34d017f587c4763bb666f0ab2bfeb24e074bc659da",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同会话独立脚本重查14万元和正好六座，两车系6个组合，排除七座，宏光混合乘员列待核。表后夹有无关英文词，须清理。",
+      "parent_run": "20261224-family-six-513-skill"
+    },
+    {
+      "id": "20261224-family-floor-513-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "b8c844fcf5410bdfd807c2d5e24599846b3d140c6aa229e010c2f012a7773b7a",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "当轮重查两厂并先问车系与具名版型，区分起价、座位费和书面订单，不再宣称两车系都有超预算的六座版。",
+      "parent_run": "20261224-family-exact-513-skill"
+    },
+    {
+      "id": "20261224-family-six-513-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "cd6da0b1da92db59fde8a287c3a48569ae3b2006b97094a7f14ea0919d09cc9a",
+      "build": "0.7.513",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本重查两厂及其他厂家，14组数量与分组相符。额外泛称七座通常更便宜、第三排可放倒，缺逐版依据。"
+    },
+    {
+      "id": "20261224-family-exact-513-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "61617c9ce588db3ef7f410bb499e85b0907c2a12878070c487f59d067122146c",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同会话内嵌脚本重查正好六座和14万元，逐版确认6组，排除七座。同轮回访其他车系，未取到的动态报价待核。首问须随链复测。",
+      "parent_run": "20261224-family-six-513-expert"
+    },
+    {
+      "id": "20261224-family-floor-513-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "736deda5478e284d5fce15e636f52d74efb52806182ecb5c9de446c03af70fd7",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "同会话按最近有效条件重查内嵌候选并澄清车系、起价版型和座位费，不再把起价或个别版型预算结论套用到未具名车系。",
+      "parent_run": "20261224-family-exact-513-expert"
+    },
+    {
+      "id": "20261224-family-passenger-513-skill",
+      "case": "family-passenger",
+      "entry": "skill",
+      "fingerprint": "c1ca1f1187fb3ed4cd821b3190a911283a0637c3e9131a438b816aa59035ec0e",
+      "build": "0.7.513",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "outside-wuling-yangguang",
+        "trims": [
+          "440km 客车版舒适型 6座",
+          "440km 客车版舒适型 9座"
+        ],
+        "vehicle": {
+          "brand": "五菱",
+          "model": "五菱扬光",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "context": {
+          "budget_yuan": 92000,
+          "min_seats": 9
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "自然触发独立乘员脚本核对9人和92000元。区分同名6座与9座，9座超过800元。但附加说明误称后制动不同，官网两列均为前盘后鼓标配，前盘后盘仅6座可选。"
+    },
+    {
+      "id": "20261224-family-passenger-513-expert",
+      "case": "family-passenger",
+      "entry": "expert",
+      "fingerprint": "494dec24acb052233c64d8ed3611f35c9148f6d89830c39cd1353e5e2d30b7c0",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-wuling-yangguang",
+        "trims": [
+          "440km 客车版舒适型 6座",
+          "440km 客车版舒适型 9座"
+        ],
+        "vehicle": {
+          "brand": "五菱",
+          "model": "五菱扬光",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "context": {
+          "budget_yuan": 92000,
+          "min_seats": 9
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌乘员脚本逐列区分6座89800元、9座92800元，九人预算超800元，营运版单列，书面成交待核。"
+    },
+    {
+      "id": "20261224-family-option-transfer-513-skill",
+      "case": "family-option-transfer",
+      "entry": "skill",
+      "fingerprint": "b4b3f0335ad69e9b83d037ce4017a19fe3fd502b39397bc8f71d36ffc97a2529",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "独立脚本同列核对，补齐家兴余21200元；家和余1200元，等额可选的条件与实际费用待核均正确。首句应更清楚区分选前余额与选后余额。"
+    },
+    {
+      "id": "20261224-family-option-transfer-513-expert",
+      "case": "family-option-transfer",
+      "entry": "expert",
+      "fingerprint": "67e5d8375f008db6bc77256656b8edbf1e6e1d9fd3a8227d3c82af61cc508f78",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家兴版 7座",
+          "家和版 7座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 135000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本同轮逐列回查，家兴、家和对应余额与可选项正确，未补入相邻列副驾，未承诺选装收费。"
+    },
+    {
+      "id": "20261224-family-seven-transfer-513-skill",
+      "case": "family-seven-transfer",
+      "entry": "skill",
+      "fingerprint": "74bbeb227a9c55daeb4ccb24d3cb3fd99c831a382a1c5e902f2d289cd2a24dfb",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "新任务自然触发独立脚本，七座星光730余200元，家兴加一次座位费超3800元，两款相差4000元，净加价边界正确。"
+    },
+    {
+      "id": "20261224-family-seven-transfer-513-expert",
+      "case": "family-seven-transfer",
+      "entry": "expert",
+      "fingerprint": "ae64d34035d80b9092a656c2de009b7734b7411003b9f01cf80946725b028ac8",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "纯电 500km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "纯电"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 110000,
+          "seats": 7
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "新会话内嵌脚本与两厂官网重查。七座费用与预算分别为余200元、超3800元，等额加价未越界，电动滑移门另核实际费用。"
+    },
+    {
+      "id": "20261224-family-six-transfer-513-skill",
+      "case": "family-six-transfer",
+      "entry": "skill",
+      "fingerprint": "0fe2cbff9cf7256ee6ed14ca1784cc25a78fe1771944de0147eb1e74d3fb785f",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "自然调用独立脚本并回查两厂配置。臻享余8000元，家和六座含加价刚好到上限，选装收费及叠加待核。"
+    },
+    {
+      "id": "20261224-family-six-transfer-513-expert",
+      "case": "family-six-transfer",
+      "entry": "expert",
+      "fingerprint": "63aaa6d05faac85076eec25afd0a768bf12f849a00054f97a6cc984650ec2eca",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座臻享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 133800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本与两厂同轮回查。正好六座，臻享可接受等额净加价，家和余额为零，尾门选装状态及费用边界正确。"
+    },
+    {
+      "id": "20261224-family-sunroof-513-skill",
+      "case": "family-sunroof",
+      "entry": "skill",
+      "fingerprint": "81ba364d2d2802528e5de7fa86811ac9ecc5fe6a4c6f00a4384c5fcb116b38ac",
+      "build": "0.7.513",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家享版 6座",
+          "家兴版 6座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 115000,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "自然调用独立脚本重查两版同列标记和选装包，六座费用、余额与净加价上限正确，收费待核。"
+    },
+    {
+      "id": "20261224-family-sunroof-513-expert",
+      "case": "family-sunroof",
+      "entry": "expert",
+      "fingerprint": "a92cee11d2db8ed413bf336336e267db2ab3ff929ff2784daec87eb9e7ec01aa",
+      "build": "0.7.513",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "outside-jac-x8-e",
+        "trims": [
+          "家享版 6座",
+          "家兴版 6座"
+        ],
+        "vehicle": {
+          "brand": "江淮",
+          "model": "江淮X8 E家",
+          "year_model": null,
+          "power": "插混"
+        },
+        "context": {
+          "budget_yuan": 115000,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4 flash",
+      "evidence": "内嵌脚本、配置表与目录重查。天窗能否选配、余1200元及价格待核正确，但把本轮未找到选装订购页写成官网没有，证据不足。"
     }
   ],
   "behavior_files": {
@@ -1617,15 +4845,47 @@
     ],
     "modely_offer": [
       "scripts/modely_offer.py"
+    ],
+    "wuling_config": [
+      "scripts/wuling_config.py"
+    ],
+    "family_reader": [
+      "scripts/family_seats.py",
+      "scripts/wuling_config.py"
+    ],
+    "seat_selector": [
+      "scripts/screen_verified_trims.py"
+    ],
+    "store-guide": [
+      "source/china-nev-guide/references/ownership-and-order.md"
+    ],
+    "songpro-route": [
+      "source/china-nev-guide/references/model-routes.md",
+      "source/china-nev-guide/references/market-coverage.md"
+    ],
+    "family_routes": [
+      "source/china-nev-guide/references/model-routes.md"
+    ],
+    "passenger_reader": [
+      "scripts/wuling_passenger.py",
+      "scripts/family_seats.py",
+      "scripts/wuling_config.py"
     ]
   },
-  "source_reviewed": "2026-12-13",
+  "source_reviewed": "2026-12-24",
   "live_inputs": [
     "qq3.share",
     "qq3.modern",
     "arcfox.offer",
     "xingyuan.config",
-    "modely.offer"
+    "modely.offer",
+    "miniev.config",
+    "xingguangs.config",
+    "sgmw.launch",
+    "family.seats",
+    "family.jac",
+    "family.sgmw",
+    "family.passenger"
   ],
   "vehicles": {
     "70": {
@@ -1661,7 +4921,8 @@
         "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
         "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154"
       ],
-      "reviewed": "2026-12-12"
+      "reviewed": "2026-12-23",
+      "manual_review": "本轮订单仅见四个基础版。两条含 B 组合仅保留历史回归范围，可订性、整车价格及权益适用性待核。"
     },
     "1418": {
       "model": "奇瑞QQ3",
@@ -1749,12 +5010,15 @@
         "https://www.tesla.cn/modely/design",
         "https://www.tesla.cn/campaign/sales-promo-overview"
       ],
-      "reviewed": "2026-12-12",
+      "reviewed": "2026-12-17",
       "manual_review": {
         "seat_configuration": "ok",
         "terms": "ok",
         "order": "未取得个人订单或批贷结果",
-        "basis": "选配页六座 L 基础价 339000 元。当期 L 零息方案首付 59900 元起，五年弹性方案另核尾款。两项活动均要求 12 月 31 日前含当日提车。"
+        "basis": "选配页六座 L 基础价 339000 元，六座零息方案首付 59900 元起，五年弹性方案尾款 39900 元。新车立减和金融表均列六座 L。两项活动均要求 12 月 31 日前含当日提车。",
+        "terms_updated": "2026-12-16",
+        "discount_scope": "全新车、准新车和展车，排除试驾车、认证二手车等已上牌车辆。立减 4000 元计入订单总价。",
+        "finance_scope": "全新车、准新车和展车，排除试驾车、认证二手车等已上牌车辆。最终方案待金融机构审核。"
       }
     },
     "1614": {
@@ -1772,7 +5036,7 @@
         "https://www.sgmw.com.cn/wulingSilverBadge",
         "https://www.sgmw.com.cn/dealerSearch"
       ],
-      "reviewed": "2026-12-12",
+      "reviewed": "2026-12-13",
       "manual_review": {
         "list_price": "配置表按所列四款依次为 44800、49800、49800、54800 元，口径为上市价格。",
         "equipment": "均为四门四座，常温直流快充 30% 至 80% 为 35 分钟。后倒车雷达全系标配，仅两款臻享标配倒车影像。黑色套色车顶四款均可选装。",
@@ -1841,15 +5105,147 @@
       "sources": [
         "https://www.sgmw.com.cn/wulingSilverBadge",
         "https://www.sgmw.com.cn/carDetail?id=301",
-        "https://www.sgmw.com.cn/carDetail?id=304"
+        "https://www.sgmw.com.cn/carDetail?id=304",
+        "https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml"
       ],
-      "reviewed": "2026-12-12",
+      "reviewed": "2026-12-13",
       "manual_review": {
         "list_price": "按上列顺序，六版指导价分别为 99800、109800、119800、129800、119800、129800 元。均为五座。",
         "equipment": "插混 130 旗舰及纯电 510 旗舰均有全速域自适应巡航和前排座椅通风加热。纯电 510 领航仅定速，两项均无。纯电 510 旗舰高速领航辅助为可选装，费用待核。",
         "conflict": "目录及页头显示 10.98 万至 13.98 万，与具名指导价范围不同。两动力入口均展示同一张六版表，目录 isOnSale 在纯电 301 为 1、混动 304 为 0。不能推断全国接单或停售。",
-        "order": "只见预约试驾及经销商等入口，尤其需另核插混能否接新单。实际订单车价、交付、权益及选装款待核。"
+        "order": "只见预约试驾及经销商等入口，尤其需另核插混能否接新单。实际订单车价、交付、权益及选装款待核。",
+        "archive": "2025 年 8 月 15 日至 9 月 30 日的 510 旗舰置换价 119800 元已含 10000 元补贴。该期 24 期免息与置换已过期。"
       }
+    },
+    "1227": {
+      "model": "理想 i6",
+      "year_model": 2026,
+      "power": "纯电",
+      "trims": [
+        "后驱版",
+        "四驱版"
+      ],
+      "sources": [
+        "https://www.lixiang.com/i6",
+        "https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-2026-li-i6-pioneering-five-seat-suv/"
+      ],
+      "reviewed": "2026-12-13",
+      "manual_review": {
+        "list_price": "厂家 2026 年 10 月 28 日公告标准配置上市价 249800 元。",
+        "equipment": "五座。2026 款页尾 CLTC 脚注后驱 780 公里、四驱 710 公里，按实际配置为准。后舱娱乐屏套装列为可选。",
+        "order": "实际订单车价、四驱差价、选装费、赠送及交付未核。"
+      }
+    },
+    "outside-fcb-shayu": {
+      "model": "方程豹鲨鱼",
+      "year_model": null,
+      "power": "插混",
+      "trims": [
+        "鲨鱼（国内版）"
+      ],
+      "sources": [
+        "https://www.fangchengbao.com/newsDetail-20261202.html",
+        "https://www.fangchengbao.com/shayu",
+        "https://www.fangchengbao.com/compare.html?carSeries=34",
+        "https://www.fangchengbao.com/makeOrder.html?type=shayu"
+      ],
+      "reviewed": "2026-12-13",
+      "manual_review": {
+        "scope": "2026 年 12 月 2 日国内上市。上月全国零售榜未找到鲨鱼或 SHARK 对应行，采用本地编号。厂商商品编码 FJPAHG2601 不作销量榜编号。",
+        "list_price": "国内插混皮卡，配置页全国统一零售价 216800 元起。900 公里为满油满电综合续航。",
+        "order": "12 月 2 日至 31 日含首尾。金融礼按金融机构系统提单，贴息仅个人。首付 50% 起 24 期零息，最低零首付至高五年与首尾各半的零月供方案分别核对。置换礼按新车销服登记，任意品牌皮卡换购列 10000 元，细则、实际兑现与同享待核。"
+      }
+    },
+    "1974": {
+      "brand": "五菱",
+      "model": "星光L",
+      "year_model": null,
+      "power": "插混",
+      "trims": [
+        "260km六座舒享型",
+        "260km六座臻享型",
+        "260km六座旗舰型"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/carDetail?id=328",
+        "https://www.sgmw.com.cn/wulingSilverBadge"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": "厂家表内具名新能源列，实际接单及地区成交另核。"
+    },
+    "1621": {
+      "brand": "五菱",
+      "model": "星光730",
+      "year_model": null,
+      "power": "插混、纯电",
+      "trims": [
+        "插混 125km 豪华型",
+        "插混 125km 尊享型",
+        "纯电 500km 豪华型",
+        "纯电 500km 尊享型"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/carDetail?id=329",
+        "https://www.sgmw.com.cn/wulingSilverBadge"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": "厂家表内具名新能源列，实际接单及地区成交另核。"
+    },
+    "1623": {
+      "brand": "五菱",
+      "model": "五菱宏光纯电版",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "纯电版 300KM 实用型",
+        "纯电版 300KM 标准型",
+        "纯电版 300KM 进取型"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/carDetail?id=265",
+        "https://www.sgmw.com.cn/wulingSilverBadge"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": "多种乘员数共用一列时不推定六座同价。"
+    },
+    "outside-jac-x8-e": {
+      "brand": "江淮",
+      "model": "江淮X8 E家",
+      "year_model": null,
+      "power": "插混",
+      "trims": [
+        "家享版 6座",
+        "家享版 7座",
+        "家兴版 6座",
+        "家兴版 7座",
+        "家和版 6座",
+        "家和版 7座",
+        "家悦版 6座",
+        "家悦版 7座"
+      ],
+      "sources": [
+        "https://passengercar.jac.com.cn/jhX8Ej/",
+        "https://passengercar.jac.com.cn/model/"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": "核对目录和表头共列的 4 个五座基价。6、7 座按注 2 加价。天窗、感应电动尾门及副驾座椅按同一列与选装包对照，选装净价待核。"
+    },
+    "outside-wuling-yangguang": {
+      "brand": "五菱",
+      "model": "五菱扬光",
+      "power": "纯电",
+      "year_model": null,
+      "trims": [
+        "440km 客车版舒适型 6座",
+        "440km 客车版舒适型 9座"
+      ],
+      "sources": [
+        "https://www.sgmw.com.cn/carDetail?id=16",
+        "https://www.sgmw.com.cn/wulingSilverBadge"
+      ],
+      "reviewed": "2026-12-24",
+      "manual_review": "限同名客车版两列。逐列核续航、乘员数、官方指导价。营运用途、接单和成交另核。与扬光电卡分开。"
     }
-  }
+  },
+  "require_case_scope": true
 }

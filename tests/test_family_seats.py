@@ -1,0 +1,222 @@
+"""Exercise the cross-brand reader with synthetic HTML only."""
+
+from collections import Counter
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import family_seats as family
+import review_batch
+
+
+def table(rows, attrs=""):
+    cells = "".join("<tr>" + "".join(f"<td>{v}</td>" for v in row) + "</tr>" for row in rows)
+    return f"<table{attrs}>{cells}</table>"
+
+
+def jac_pages():
+    names = ["5/6/7座" + x + "版" for x in ("家享", "家兴", "家和", "家悦")]
+    prices = ["10.05", "11.05", "12.05", "13.05"]
+    header = table([["车型(5/6/7座）", "1.5T+DHT"], names + ["6/7座其他版"],
+                    ["价格（万元）", *prices, "9.99"]])
+    note = ("注：1、配置图例；2、对应配置可选6座/7座，表上价格为5座价格，"
+            "6座/7座价格在5座基础上增加4000元；3、其他说明。")
+    detail = "<title>江淮X8 E家 - 江淮汽车官网</title>江淮X8 E家产品参数配置表" + header + table([[note]])
+    # Deliberately invert the directory to check matching by name instead of index.
+    listed = [[n, p + "万元起"] for n, p in zip(names, prices)]
+    directory = ('<title>全部车型 - 江淮汽车官网</title><div class="item"><h6>江淮X8 E家</h6>'
+                 '<a href="/jhX8Ej/">详情</a>' + table([["配置", "售价"], *reversed(listed)]) + '</div>')
+    return {family.JAC: detail, family.JAC_MODELS: directory}
+
+
+def sgmw_pages():
+    rows = {
+        328: [["车型配置", "六座试验版"], ["上市指导价", "12.34万元"], ["车身结构", "5门6座SUV"],
+              ["座位数（个）", "6"], ["能源类型", "插电式混合动力"]],
+        329: [["车型配置", "1.5T 试验版", "纯电 试验版", "插混 试验版"],
+              ["上市指导价", "8.88万元", "11.22万元", "10.11万元"], ["车身结构"] + ["5门7座MPV"] * 3],
+        265: [["车型", "纯电版 甲", "纯电版 乙"], ["官方指导价（元）", "77777", "88888"],
+              ["乘员数（人）", "5，6", "7"], ["动力形式", "纯电动", "纯电动"]],
+    }
+    pages = {}
+    state = [None, {"path": 2}, family.CATALOG[len(family.BASE):]]
+
+    def add(value):
+        state.append(value)
+        return len(state) - 1
+
+    def page(name, data, body=""):
+        return (f"<title>{name} - 上汽通用五菱SGMW官网</title>{body}"
+                f'<script id="__NUXT_DATA__">{json.dumps(data)}</script>')
+
+    for car, grid in rows.items():
+        name = family.SGMW[car]
+        url = family.URLS[car]
+        details = json.dumps([dict(value=[dict(name=row[0], value=row[1:]) for row in grid])])
+        ref = add(car)
+        add(dict(id=ref, marketNaming=add(name), isOnSale=add(1), enableStatus=add(1), isDelete=add(0),
+                 vehicleConfigDetails=add(dict(vehicleId=ref, configDetails=add(details)))))
+        pages[url] = page(name, [None, {"path": 2}, url[len(family.BASE):]], table(grid, ' class="config-table"'))
+    pages[family.CATALOG] = page("五菱银标", state)
+    return pages
+
+
+def read(pages):
+    with patch.object(family, "fetch", side_effect=lambda url: (pages[url], None)):
+        return family.check_family()
+
+
+class FamilySeatsTests(unittest.TestCase):
+    def test_jac_fee_once_per_layout_and_one_yuan_boundary(self):
+        report = read({**jac_pages(), **sgmw_pages()})
+        self.assertEqual(report["status"], "ok")
+        trims = report["models"]["江淮X8 E家"]["trims"]
+        self.assertEqual(len(trims), 8)
+        result = family.shortlist(report, 104500, min_seats=6)
+        jac = [r for r in result["eligible"] if r["model"] == "江淮X8 E家"]
+        self.assertEqual({r["trim"] for r in jac}, {"家享版 6座", "家享版 7座"})
+        for r in jac:
+            self.assertEqual((r["base"], r["seat_fee"], r["total"], r["balance"]), (100500, 4000, 104500, 0))
+        exact = family.shortlist(report, 104500, seats=6)
+        self.assertEqual([r["trim"] for r in exact["eligible"]], ["家享版 6座"])
+        below = family.shortlist(report, 104499, seats=6)
+        self.assertFalse(below["eligible"])
+        self.assertEqual([r["balance"] for r in below["excluded"] if r["trim"] == "家享版 6座"], [-1])
+
+    def test_jac_missing_or_conflicting_evidence_keeps_other_brand(self):
+        for key, old, new in [(family.JAC, "6座/7座价格", "仅7座价格"),
+                              (family.JAC, "2、对应", "2、仅家享版对应"),
+                              (family.JAC, "4000元；", "4000元；需另购选装包；"),
+                              (family.JAC, "4000元", "另议"),
+                              (family.JAC, "4000元", "0元"),
+                              (family.JAC, "10.05", ""),
+                              (family.JAC_MODELS, "10.05万元起", "10.06万元起")]:
+            with self.subTest(change=new):
+                pages = {**jac_pages(), **sgmw_pages()}
+                pages[key] = pages[key].replace(old, new)
+                report = read(pages)
+                self.assertEqual(report["status"], "unverified")
+                self.assertEqual(report["models"]["江淮X8 E家"]["status"], "unverified")
+                result = family.shortlist(report, 150000, seats=6)
+                self.assertEqual([r["model"] for r in result["eligible"]], ["星光L"])
+
+    def test_sgmw_skip_petrol_and_hold_mixed_capacity(self):
+        report = read({**jac_pages(), **sgmw_pages()})
+        broad = family.shortlist(report, 150000, min_seats=6)
+        mpv = [(r["power"], r["base"]) for r in broad["eligible"] if r["model"] == "星光730"]
+        self.assertEqual(mpv, [("纯电", 112200), ("插混", 101100)])
+        exact = family.shortlist(report, 150000, seats=6)
+        self.assertTrue(all(r["seats"] == 6 for r in exact["eligible"]))
+        for result in (broad, exact):
+            pending, = result["pending"]
+            self.assertEqual((pending["trim"], pending["seat_options"]), ("纯电版 甲", "乘员数（人）5，6"))
+            self.assertNotIn("balance", pending)
+
+    def test_show_body_cell_from_the_same_column_without_guessing_layout(self):
+        report = read({**jac_pages(), **sgmw_pages()})
+        result = family.shortlist(report, 150000, min_seats=6)
+        for row in result["eligible"]:
+            if row["model"] == "星光L":
+                self.assertEqual(row["body"], "5门6座SUV")
+            elif row["model"] == "星光730":
+                self.assertEqual(row["body"], "5门7座MPV")
+            else:
+                self.assertNotIn("body", row)
+
+    def test_options_join_by_name_and_positive_margin_includes_equality(self):
+        pages = {**jac_pages(), **sgmw_pages()}
+        # The order in the separate manufacturer directory is reversed.
+        fields = [
+            ["选装包", "无", "全景天窗", "感应电动尾门", "副驾电动座椅", "无"],
+            ["全景天窗（电动开启+防夹功能）", "—", "○", "●", "●", "●"],
+            ["副驾座椅电动4向调节", "—", "—", "—", "○", "—"],
+            ["电动尾门（带记忆+感应）", "—", "—", "○", "●", "●"]]
+        def sample(rows, budget):
+            html = pages[family.JAC].replace("配置图例", "“●”表示标准配置，“○”表示选装配置，“—”表示无此配置")
+            html = html.replace("<tr><td>注：", table(rows)[7:-8] + "<tr><td>注：")
+            data = read({**pages, family.JAC: html})
+            result = family.shortlist(data, budget, seats=6)
+            return next(r for r in result["eligible"] if r["trim"] == "家和版 6座")
+
+        row = sample(fields, 124501)
+        self.assertEqual(row["equipment"], {"选装包": "感应电动尾门", "全景天窗": "●",
+                                            "副驾电动座椅": "—", "感应电动尾门": "○"})
+        self.assertEqual(row["balance"], 1)
+        self.assertIn("≤1元", row["option_limit"])
+        self.assertIn("从2元起", row["option_limit"])
+        self.assertIn("刚好到上限", sample(fields, 124500)["option_limit"])
+        self.assertIsNone(sample(fields + fields[-1:], 124500)["equipment"])
+        fields[-1][3] = "●"
+        self.assertIsNone(sample(fields, 124500)["equipment"])
+        fields[-1].pop()
+        self.assertIsNone(sample(fields, 124500)["equipment"])
+
+    def test_over_budget_does_not_transfer_between_layouts_or_brands(self):
+        report = read({**jac_pages(), **sgmw_pages()})
+        grouped = family.by_model(family.shortlist(report, 123400, seats=6))
+        self.assertEqual(grouped[family.SGMW[328]]["over_budget"], [])
+        self.assertEqual(grouped[family.SGMW[328]]["eligible"][0]["balance"], 0)
+        self.assertEqual(grouped[family.SGMW[265]]["unconfirmed"], 1)
+        jac = grouped["江淮X8 E家"]
+        self.assertEqual(jac["layout_mismatch"], 4)
+        self.assertCountEqual([(x["seats"], x["balance"]) for x in jac["over_budget"]],
+                         [(6, -1100), (6, -11100)])
+        low = family.by_model(family.shortlist(report, 1, seats=6))
+        self.assertFalse(low[family.SGMW[265]]["over_budget"])
+        self.assertEqual(low[family.SGMW[265]]["unconfirmed"], 1)
+
+    def test_summary_counts_seat_variants_but_not_ambiguous_or_too_expensive(self):
+        data = read({**jac_pages(), **sgmw_pages()})
+        results = family.shortlist(data, 150000, min_seats=6)
+        counts = family.summary_counts(results)
+        self.assertEqual(counts["eligible"], sum(counts["by_seats"].values()))
+        self.assertEqual(counts["models"], 4)
+        self.assertEqual(counts["pending"], 1)
+        self.assertEqual(counts["by_seats"]["6"], 5)
+        exact = family.shortlist(data, 150000, seats=6)
+        self.assertEqual(family.summary_counts(exact)["by_seats"], {"6": 5})
+        none = family.shortlist(data, 1, seats=6)
+        self.assertEqual(family.summary_counts(none)["models"], 0)
+        self.assertEqual(family.summary_counts(none)["eligible"], 0)
+
+    def test_sgmw_catalog_and_detail_must_agree(self):
+        for key, old, new in [(329, "11.22万元", "11.23万元"), (328, "5门6座SUV", "5门7座SUV"),
+                              (265, "77777", "")]:
+            with self.subTest(car=key):
+                pages = {**jac_pages(), **sgmw_pages()}
+                url = family.URLS[key]
+                pages[url] = pages[url].replace(old, new)
+                report = read(pages)
+                self.assertEqual(report["models"][family.SGMW[key]]["status"], "unverified")
+                self.assertEqual(report["models"]["江淮X8 E家"]["status"], "ok")
+
+    def test_sgmw_zero_placeholder_even_when_both_pages_agree(self):
+        pages = {url: page.replace("77777", "00000") for url, page in sgmw_pages().items()}
+        report = read({**jac_pages(), **pages})
+        self.assertEqual(report["models"][family.SGMW[265]]["status"], "unverified")
+        result = family.shortlist(report, 150000, min_seats=6)
+        self.assertTrue(result["eligible"])
+        self.assertFalse(any(r["model"] == family.SGMW[265] for group in result.values() for r in group))
+
+    def test_review_reads_each_url_once_per_batch_and_rechecks_next_batch(self):
+        data = {"inputs": {"family.seats": "previous"}, "live_inputs": ["family.seats"]}
+        pages = {**jac_pages(), **sgmw_pages()}
+        with patch.object(family, "fetch", side_effect=lambda url: (pages[url], None)) as fetch:
+            first = review_batch.refresh_sources(data)["family.seats"]
+            self.assertEqual(first["status"], "ok")
+            self.assertEqual(Counter(call.args[0] for call in fetch.call_args_list), Counter(pages.keys()))
+            pages[family.JAC] = pages[family.JAC].replace("4000元", "3600元")
+            second = review_batch.refresh_sources(data)["family.seats"]
+            self.assertNotEqual(first["sha256"], second["sha256"])
+            self.assertEqual(fetch.call_count, 2 * len(pages))
+            pages[family.JAC] = ""
+            incomplete = review_batch.refresh_sources(data)["family.seats"]
+            self.assertEqual(incomplete["status"], "unverified")
+            self.assertNotIn("sha256", incomplete)
+
+
+if __name__ == "__main__":
+    unittest.main()

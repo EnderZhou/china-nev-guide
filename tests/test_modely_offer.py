@@ -64,6 +64,37 @@ FINANCE = f"""
 """
 
 
+def components():
+    """Model Y portions of the two activities, with synthetic IDs, terms and amounts."""
+    def block(tag, data):
+        return (f'<script type="application/json" data-info="react-data-tesla{tag}">'
+                + json.dumps({"data": data}, ensure_ascii=False) + '</script>')
+
+    def rich(i, text):
+        return block(f"-rich-text-{i}", {"text": text})
+
+    def table(i, headers, rows):
+        return block(f"_simple_table_{i}_{i}", dict(
+            element_id=f"tesla-simple-table-{i}", number_of_columns=len(headers),
+            headers=[dict(header=x) for x in headers],
+            rows=[dict(cells=[dict(text=f"<span>{x}</span>") for x in row]) for row in rows],
+            footnote={"footer": "* 包括全新车、准新车和展车。不包括试驾车、认证二手车等已上牌车辆或任何其他未明确纳入本活动的车辆。"}))
+
+    return "".join([
+        rich(1001, "<h2>Model 3, Model Y<br />限时尾款立减</h2><p>" + WINDOW + "计入订单总价</p>"),
+        rich(1002, "<h4>Model Y 限时尾款立减：¥4,500</h4>"),
+        table(1003, ["适用车型*"], [[FIVE + "<br /> Model Y L"], ["Model Y L 2025-09"]]),
+        rich(1004, "<h2>Model 3, Model Y<br />限时金融特惠方案</h2><p>" + WINDOW + "符合申请资质的客户</p>"),
+        rich(1005, "<h4>Model Y 金融特惠方案</h4>"),
+        table(1006, ["Model Y 适用车型<sup>*</sup>", "金融特惠方案"],
+              [[FIVE, "①" + "<br />②".join(terms("39,100"))],
+               ["Model Y 后轮驱动版 2025-02", "同上"],
+               ["Model Y L<br />Model Y L 2025-09", "③" + "<br />④".join(terms("60,100"))]]),
+        rich(1007, "<p>实际审核结果为准。</p>"),
+        rich(1008, "<h2>其他活动</h2><h4>Model Y 限时尾款立减：¥7,000</h4>"),
+    ])
+
+
 class ModelYTests(unittest.TestCase):
     def setUp(self):
         self.data = design()
@@ -140,6 +171,71 @@ class ModelYTests(unittest.TestCase):
         self.assertIn("另有" + my.PERFORMANCE, unknown["interpretation"])
         self.assertNotIn("立减表未列", unknown["interpretation"])
         self.assertNotIn("estimate", unknown)
+
+    def test_component_tables_use_their_own_current_footnotes_and_loan(self):
+        before = self.run_cli(40000)
+        self.assertIn("展车和试驾车", before["promo"]["discount"]["scope"])
+        self.promo = components()
+        now = self.run_cli(40000)
+        self.assertEqual(now["estimate"]["shortfall_yuan"], 20100)
+        self.assertEqual(now["promo"]["discount"]["amount_yuan"], 4500)
+        self.assertEqual(now["promo"]["finance"], before["promo"]["finance"])
+        self.assertRegex(now["promo"]["discount"]["scope"], "不(?:包括|含)试驾车")
+        self.assertNotIn("展车和试驾车", now["promo"]["discount"]["scope"])
+
+    def test_component_tables_reject_mismatches_and_incomplete_or_ambiguous_sources(self):
+        source = components()
+        for bad in (source * 2, source + DISCOUNT + FINANCE,
+                    source.replace('data-info="react-data-tesla_simple_table_1003_', 'data-info="unknown_1003_'),
+                    source.replace("Model Y 适用车型<sup>*</sup>", "Model 3 适用车型"),
+                    source.replace('"number_of_columns": 2', '"number_of_columns": 1'),
+                    source.replace("不包括试驾车", "包括试驾车", 1),
+                    source.replace("60,100", "49,900"), source.replace("¥4,500", "¥7,500"),
+                    source.replace("（含）前提车", "前提车"), source.replace("实际审核结果为准", "")):
+            with self.subTest(start=bad[:50]):
+                self.promo = bad
+                result = self.run_cli(40000, 1)
+                self.assertNotIn("estimate", result)
+                self.assertNotIn("design_only", result)
+
+    def test_components_do_not_consume_hidden_prior_or_unrelated_scripts(self):
+        self.promo = ('<!--' + components().replace("¥4,500", "¥2,500") + '-->'
+                      + '<script type="application/json">{"data":{"text":"<h2>other</h2>"}}</script>'
+                      + components())
+        self.assertEqual(self.run_cli()["promo"]["discount"]["amount_yuan"], 4500)
+        self.time = datetime.fromisoformat("2030-12-25T00:00:00+08:00")
+        self.assertNotIn("estimate", self.run_cli(40000, 1))
+
+    def test_inventory_switch_requires_current_amount_and_excludes_registered_vehicles(self):
+        self.promo = components()
+        self.time = datetime.fromisoformat("2030-12-19T10:00:00+08:00")
+        rules = self.lex["rewards"]["b2c"]
+        def add(rule, key, comparator, value):
+            rule["condition_sets"].append([dict(key=key, comparator=comparator, value=value)])
+
+        add(rules[-1], "order_sale_type", "EQUAL_TO", "order")
+        pivot = "16-dec-2030 04:00:00"
+        old = reward("GREATER_THAN_OR_EQUAL_TO", "4500")
+        current = reward("GREATER_THAN_OR_EQUAL_TO", "4500")
+        current["condition_sets"][0][0]["value"] = pivot
+        for r in old, current:
+            r["condition_sets"][2][0].update(comparator="DOES_NOT_CONTAIN_ANY", value="variant0,legacy")
+            add(r, "order_sale_type", "EQUAL_TO", "inventory")
+        add(old, "order_placed_date", "LESS_THAN", pivot)
+        add(current, "license_status", "NOT_EQUAL_TO", "true")
+        rules.extend([old, current])
+        self.assertEqual(self.run_cli()["promo"]["discount"]["amount_yuan"], 4500)
+        for key, target, changed in [
+                ("outcome", current["outcome_sets"][0], "7500"),
+                ("value", current["condition_sets"][0][0], "16-dec-2030 04:00:01"),
+                ("value", old["condition_sets"][-1][0], "16-dec-2030 04:00:01"),
+                ("value", current["condition_sets"][2][0], "variant0,variant1"),
+                ("value", current["condition_sets"][2][0], "legacy"),
+                ("value", current["condition_sets"][-1][0], "false")]:
+            with self.subTest(value=changed), patch.dict(target, {key: changed}):
+                result = self.run_cli(40000, 1)
+                self.assertEqual(result["promo"]["discount"]["status"], "unverified")
+                self.assertNotIn("estimate", result)
 
     def test_answer_checks_survive_missing_page_without_reusing_dates(self):
         notes = self.run_cli(40000)["answer_checks"]

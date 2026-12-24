@@ -1,0 +1,292 @@
+"""Recheck seating and bare-car prices for a bounded, cross-brand shortlist."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+import json
+import re
+from urllib.parse import urlsplit
+
+from screen_verified_trims import screen
+from wuling_config import BASE, CATALOG, fetch, lookup, state_and_page, unique, visible
+
+JAC = "https://passengercar.jac.com.cn/jhX8Ej/"
+JAC_MODELS = "https://passengercar.jac.com.cn/model/"
+SGMW = {328: "星光L", 329: "星光730", 265: "五菱宏光纯电版"}
+URLS = {i: f"{BASE}/carDetail?id={i}" for i in SGMW}
+ERRORS = (ValueError, TypeError, IndexError, KeyError, AttributeError, RecursionError)
+
+
+def require(condition):
+    if not condition:
+        raise ValueError("车型、价格、列头或座位依据不符")
+
+
+def tables(page):
+    for table in re.findall(r"<table\b[^>]*>(.*?)</table>", page, re.S):
+        rows = []
+        for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S):
+            cells = [visible(c) for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S)]
+            if cells:
+                rows.append(cells)
+        yield rows
+
+
+def wan(text):
+    require(re.fullmatch(r"[1-9]\d?(?:\.\d{1,4})?", text))
+    return int(Decimal(text) * 10000)
+
+
+def jac_options(names, equipment, note):
+    """Join the option package and its equipment marks to named header columns."""
+    fields = {"全景天窗": "全景天窗（电动开启+防夹功能）",
+              "感应电动尾门": "电动尾门（带记忆+感应）", "副驾电动座椅": "副驾座椅电动4向调节"}
+    if not all(f"“{symbol}”表示{meaning}配置" in note
+               for symbol, meaning in (("●", "标准"), ("○", "选装"), ("—", "无此"))):
+        return None
+    columns = {}
+    for field in ["选装包", *fields.values()]:
+        matches = [row[1:] for row in equipment if row and row[0] == field]
+        if len(matches) != 1 or len(matches[0]) != len(names):
+            return None
+        columns[field] = dict(zip(names, matches[0], strict=True))
+    result = {}
+    for name in names:
+        package = columns["选装包"][name]
+        marks = {key: columns[row][name] for key, row in fields.items()}
+        if package not in ("无", *fields) or set(marks.values()) - {"●", "○", "—"}:
+            continue
+        # Never infer that a feature is standard from another trim's optional package.
+        if name.startswith("5/6/7座") and set(k for k, v in marks.items() if v == "○") != (
+                set() if package == "无" else {package}):
+            continue
+        result[name] = {"选装包": package, **marks}
+    return result
+
+
+def jac_trims(page, directory):
+    def clean(html):
+        html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        return re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", html, flags=re.S | re.I)
+    page, directory = clean(page), clean(directory)
+    require("<title>江淮X8 E家 - 江淮汽车官网</title>" in page
+            and "<title>全部车型 - 江淮汽车官网</title>" in directory)
+    _, spec = page.split("江淮X8 E家产品参数配置表")
+    header, equipment = tables(spec)
+    title, names, prices = header
+    require(title == ["车型(5/6/7座）", "1.5T+DHT"] and prices[0] == "价格（万元）")
+    by_trim = unique(list(zip(names, prices[1:], strict=True)))
+    # The note supplies a charge for a specific seat choice, not a discount
+    # on all variants. Never extend a five-seat baseline to 6/7-only columns.
+    notes = [c for row in equipment for c in row if "5座价格" in c or "基础上增加" in c]
+    note, = notes
+    fee_text, = re.findall(r"(?:^|；)2、对应配置可选6座/7座，表上价格为5座价格，6座/7座价格在5座基础上增加([1-9]\d*)元；(?=3、|$)", note)
+    require(note.count("基础上增加") == 1)
+    cards = [b for b in directory.split('<div class="item">')
+             if "<h6>江淮X8 E家</h6>" in b and 'href="/jhX8Ej/"' in b]
+    card, = cards
+    matrix = next(tables(card), [])
+    require(matrix and matrix[0] == ["配置", "售价"])
+    listed = unique(matrix[1:])
+    require(set(listed) == {"5/6/7座" + n + "版" for n in ("家享", "家兴", "家和", "家悦")})
+    options = jac_options(names, equipment, note) or {}
+    rows = []
+    for label, floor in listed.items():
+        base = wan(by_trim[label])
+        price, = re.findall(r"^([\d.]+)万元\s*起$", floor)
+        require(wan(price) == base)
+        for seats in (6, 7):
+            rows.append(dict(trim=f"{label[6:]} {seats}座", power="插混", seats=seats,
+                             column=label, base=base, fee=int(fee_text), equipment=options.get(label),
+                             label="参数表价格", seat_field="座位数", seat_cell=str(seats)))
+    return rows
+
+
+def sgmw_trims(car_id, page, state):
+    name = SGMW[car_id]
+    _, body = state_and_page(page, URLS[car_id], name)
+    car, = [c for c in state if isinstance(c, dict) and "marketNaming" in c
+            and lookup(state, c["id"]) == car_id]
+    require(lookup(state, car["marketNaming"]) == name and lookup(state, car["isOnSale"]) == 1
+            and lookup(state, car["enableStatus"]) == 1 and lookup(state, car["isDelete"]) == 0)
+    detail = lookup(state, car["vehicleConfigDetails"])
+    require(lookup(state, detail["vehicleId"]) == car_id)
+    groups = json.loads(lookup(state, detail["configDetails"]), object_pairs_hook=unique)
+    fields = [(r["name"], r["value"]) for group in groups for r in group["value"]]
+    html, = re.findall(r'<table class="config-table"[^>]*>(.*?)</table>', body, re.S)
+    grid, = tables("<table>" + html + "</table>")
+
+    def row(key):
+        actual, = [r[1:] for r in grid if r[0] == key]
+        expected, = [v for k, v in fields if k == key]
+        require(actual and actual == expected)
+        return actual
+
+    names = row("车型" if car_id == 265 else "车型配置")
+    require(len(names) == len(set(names)) and all(names))
+    seat_key = "乘员数（人）" if car_id == 265 else "车身结构"
+    price_key = "官方指导价（元）" if car_id == 265 else "上市指导价"
+    columns = [names, row(price_key), row(seat_key)]
+    if car_id == 328:
+        columns.extend([row("座位数（个）"), row("能源类型")])
+    if car_id == 265:
+        columns.append(row("动力形式"))
+    result = []
+    for trim, amount, chair, *extras in zip(*columns, strict=True):
+        if car_id == 329 and trim.startswith("1.5T "):
+            continue  # shared table also includes petrol variants
+        if car_id == 265:
+            require(extras == ["纯电动"] and trim.startswith("纯电版 ") and re.fullmatch(r"[1-9]\d{4,5}", amount))
+            require(re.fullmatch(r"[1-9](?:，[1-9])*", chair))
+            seats = int(chair) if chair.isdecimal() else None
+            power, price = "纯电", int(amount)
+        else:
+            require(amount.endswith("万元"))
+            price = wan(amount[:-2])
+            n, = re.findall(r"^5门([1-9])座(?:SUV|MPV)$", chair)
+            seats = int(n)
+            if car_id == 328:
+                require(extras == [n, "插电式混合动力"] and "六座" in trim and seats == 6)
+                power = "插混"
+            else:
+                power = trim.split()[0]
+                require(power in ("插混", "纯电"))
+        result.append(dict(trim=trim, power=power, seats=seats, column=trim, base=price,
+                           label=price_key, seat_field=seat_key, seat_cell=chair))
+    require(result)
+    return result
+
+
+def check_family():
+    urls = (CATALOG, *URLS.values(), JAC, JAC_MODELS)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pages = dict(zip(urls, pool.map(fetch, urls)))
+    checked = datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+    models = {}
+    for key, name in [*SGMW.items(), (None, "江淮X8 E家")]:
+        source, catalog = (URLS[key], CATALOG) if key else (JAC, JAC_MODELS)
+        item = models[name] = dict(source=source, directory=catalog, status="unverified")
+        error = pages[source][1] or pages[catalog][1]
+        if error:
+            item["reason"] = error
+            continue
+        try:
+            detail, listing = pages[source][0], pages[catalog][0]
+            if key:
+                state, _ = state_and_page(listing, catalog, "五菱银标")
+                item["trims"] = sgmw_trims(key, detail, state)
+                item["brand"] = "五菱"
+            else:
+                item["trims"] = jac_trims(detail, listing)
+                item["brand"] = "江淮"
+            item["status"] = "ok"
+        except ERRORS:
+            item["reason"] = "目录、车型、版型、座位、价格或脚注待核"
+    status = "ok" if all(x["status"] == "ok" for x in models.values()) else "unverified"
+    return dict(status=status, source=CATALOG, checked_at=checked, models=models)
+
+
+def shortlist(report, budget, **seats):
+    candidates = []
+    for model, item in report["models"].items():
+        if item["status"] != "ok":
+            continue
+        for t in item["trims"]:
+            identity = dict(model=model, trim=t["trim"], power=t["power"], lookup_id=report["checked_at"])
+            meta = dict(identity, url=item["source"], kind="current_official_body")
+            proof = dict(identity, official_hosts=[urlsplit(item["source"]).hostname],
+                         price=dict(meta, value=t["base"], excerpt=t["label"] + str(t["base"]) + "元"),
+                         seats=dict(meta, value=t["seats"], excerpt=t["seat_field"] + t["seat_cell"]))
+            if "fee" in t:
+                proof["required_options"] = [dict(meta, option=str(t["seats"]) + "座",
+                    value=t["fee"], excerpt=f"选装价{t['fee']}元")]
+            if "equipment" in t:
+                proof["equipment"] = t["equipment"]
+            candidates.append(proof)
+    result = screen(candidates, budget, **seats)
+    for group, rows in result.items():
+        compact = []
+        for r in rows:
+            row = dict(model=r["model"], trim=r["trim"], power=r["power"], seats=r["seats"]["value"],
+                       base=r["price"]["value"], basis=r["price_label"])
+            if "configured_price" in r:
+                row.update(total=r["configured_price"], seat_fee=r["configured_price"] - row["base"])
+            if "budget_remaining" in r:
+                row["balance"] = r["budget_remaining"]
+            if group == "eligible":
+                margin = row["balance"]
+                row["option_limit"] = (f"净加价≤{margin}元仍在预算内，从{margin + 1}元起超预算（按整元）"
+                                       if margin else "刚好到上限，净加价必须为0元或更低")
+            if "equipment" in r:
+                row["equipment"] = r["equipment"]
+            if "reasons" in r:
+                row["reasons"] = r["reasons"]
+            if r["seats"]["excerpt"].startswith("车身结构"):
+                row["body"] = r["seats"]["excerpt"].removeprefix("车身结构")
+            if row["seats"] is None:
+                row["seat_options"] = r["seats"]["excerpt"]
+            compact.append(row)
+        result[group] = compact
+    return result
+
+
+def summary_counts(result):
+    """Count only verified configurations. One trim offered with two layouts counts twice."""
+    included = result["eligible"]
+    by_seats = {}
+    for row in included:
+        seats = str(row["seats"])
+        by_seats[seats] = by_seats.get(seats, 0) + 1
+    return dict(eligible=len(included), models=len({r["model"] for r in included}),
+                by_seats=by_seats, pending=len(result["pending"]), excluded=len(result["excluded"]))
+
+
+def by_model(result):
+    """Only count over-budget rows with a confirmed matching seat layout."""
+    groups = {}
+    for bucket, rows in result.items():
+        for row in rows:
+            group = groups.setdefault(row["model"], dict(eligible=[], over_budget=[],
+                                                          layout_mismatch=0, unconfirmed=0))
+            if bucket == "eligible":
+                dest = "eligible"
+            elif "核定座位数不符合要求" in row["reasons"]:
+                group["layout_mismatch"] += 1
+                continue
+            elif (bucket == "excluded" and row.get("balance", 0) < 0
+                  and row["seats"] is not None
+                  and all(reason.endswith("超预算") for reason in row["reasons"])):
+                dest = "over_budget"
+            else:
+                group["unconfirmed"] += 1
+                continue
+            group[dest].append(dict(trim=row["trim"], power=row["power"], seats=row["seats"],
+                                    yuan=row.get("total", row["base"]), balance=row["balance"]))
+    return groups
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--budget", type=int, required=True)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--min-seats", type=int)
+    choice.add_argument("--seats", type=int)
+    choice.add_argument("--allowed-seats", nargs="+", type=int)
+    args = vars(parser.parse_args())
+    report = check_family()
+    try:
+        result = shortlist(report, **args)
+    except ValueError as exc:
+        parser.error(str(exc))
+    sources = {name: {k:v for k,v in data.items() if k != "trims"} for name,data in report["models"].items()}
+    print(json.dumps(dict(status=report["status"], checked_at=report["checked_at"], filters=args,
+        counts=summary_counts(result), by_model=by_model(result),
+        scope="仅核所列厂家页面的部分新能源版型，人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
+              "按 by_model 逐车系核对，over_budget 只含所需座位的超预算版型。比较各版分别列余额。车型指代不清时先问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
+              "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。座位数无法证明座椅排列。车身结构只引 body 原文。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。未证实同价的多座位列留待核。",
+        sources=sources, **result), ensure_ascii=False, separators=(",", ":")))
+    return 0 if report["status"] == "ok" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

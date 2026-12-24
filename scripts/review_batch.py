@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
+from functools import partial
 from http.client import HTTPException
 import json
 from pathlib import Path
@@ -10,14 +11,39 @@ import re
 
 from arcfox_lease import check_offer
 from byd_order import check_order
-from plan_checks import digest, plan
+from plan_checks import case_targets, digest, plan
 from qq3_config import check_configs
 from sales_rank import rankings
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "tests/iteration.json"
 QQ3_TRIMS = {"qq3.share": "420分享版", "qq3.modern": "420摩登版"}
-LIVE_KEYS = set(QQ3_TRIMS) | {"arcfox.offer", "xingyuan.config", "modely.offer"}
+WULING = ("miniev", "xingguangs")
+PASSENGER_KEY = "family.passenger"
+PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
+FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch"} | {
+    f"{series}.config" for series in WULING}
+
+
+def check_wuling_config(series):
+    from wuling_config import check_config
+    return check_config(series)
+
+
+def check_family_seats():
+    from family_seats import check_family
+    return check_family()
+
+
+def check_wuling_passenger():
+    from wuling_passenger import check
+    return check(PASSENGER_BUDGET, min_seats=1)
+
+
+def check_sgmw_launch():
+    from wuling_config import check_launch
+    return check_launch()
 
 
 def check_xingyuan_config():
@@ -44,6 +70,12 @@ def revision(paths):
     return digest(parts)
 
 
+def sales_digest(board):
+    """Include the full source ranking, independent of page or row order."""
+    rows = sorted(board["rows"], key=lambda row: (row["rank"], str(row["series_id"])))
+    return digest(dict(board, rows=rows))
+
+
 def source_summary(item):
     """Use the same source + payload hash contract as the BYD field reader."""
     if not isinstance(item, dict):
@@ -54,12 +86,160 @@ def source_summary(item):
     payload = {k: v for k, v in item.items() if k not in meta and k not in ("reason", "sha256", "interpretation")}
     # A verified trim table is not a verified order. Keep the secondary source's
     # status visible without copying prices or offer text into the report.
-    for part in ("order", "promo"):
+    for part in ("order", "promo", "catalog"):
         if isinstance(item.get(part), dict):
             meta[part] = {k: item[part][k] for k in ("source", "status") if k in item[part]}
     if item.get("status") != "ok" or not item.get("source") or not payload:
         return dict(meta, status="unverified", reason=item.get("reason", "本轮字段待核"))
     return dict(meta, sha256=digest(payload))
+
+
+def _jac_rows(rows, require_options):
+    # The manufacturer reader admits four catalogue columns, with one price
+    # and a shared mandatory seat fee for the two supported layouts.
+    columns = {f"5/6/7座{name}版" for name in ("家享", "家兴", "家和", "家悦")}
+    pairs = {(col, seat) for col in columns for seat in (6, 7)}
+    grouped, fees = {}, set()
+    for row in rows:
+        col, seat, fee = row["column"], row["seats"], row["fee"]
+        if (type(seat) is not int or (col, seat) not in pairs or row["trim"] != f"{col[6:]} {seat}座"
+                or row["power"] != "插混" or row["label"] != "参数表价格"
+                or row["seat_field"] != "座位数" or row["seat_cell"] != str(seat)
+                or type(fee) is not int or fee <= 0):
+            return False
+        pairs.remove((col, seat))
+        fees.add(fee)
+        if require_options:
+            marks = row["equipment"]
+            options = ("全景天窗", "感应电动尾门", "副驾电动座椅")
+            package = marks["选装包"]
+            if (package not in ("无", *options)
+                    or any(marks[k] not in ("●", "○", "—") for k in options)
+                    or {k for k in options if marks[k] == "○"} != (set() if package == "无" else {package})):
+                return False
+        identity = (row["base"], row.get("equipment"))
+        if grouped.setdefault(col, identity) != identity:
+            return False
+    return not pairs and len(fees) == 1
+
+
+def _sgmw_row(car_id, row):
+    trim, seat, cell = row["trim"], row["seats"], row["seat_cell"]
+    if row["column"] != trim or (seat is not None and type(seat) is not int):
+        return False
+    if car_id == 265:
+        # A mixed capacity is meaningful evidence of an unresolved seat price.
+        return (row["label"] == "官方指导价（元）" and row["seat_field"] == "乘员数（人）"
+                and row["power"] == "纯电" and trim.startswith("纯电版 ")
+                and re.fullmatch(r"[1-9](?:，[1-9])*", cell)
+                and seat == (int(cell) if cell.isdecimal() else None))
+    return (row["label"] == "上市指导价" and row["seat_field"] == "车身结构"
+            and type(seat) is int and 1 <= seat <= 9 and cell in (f"5门{seat}座SUV", f"5门{seat}座MPV")
+            and (seat == 6 and row["power"] == "插混" if car_id == 328
+                 else row["power"] in ("纯电", "插混") and trim.startswith(row["power"] + " ")))
+
+
+def _passenger_model(car_id, item):
+    """Use the original column, never the potentially duplicated trim name, as the join key."""
+    from wuling_passenger import BUCKETS, URLS
+    reasons = item["reasons"]
+    if (item["source"] != URLS[car_id] or item["power"] != ("增程" if car_id == 278 else "纯电")
+            or item["seat_field"] != ("乘员数（人）" if car_id == 278 else "乘员数(人)")
+            or not isinstance(reasons, list) or any(not isinstance(s, str) or not s.strip() for s in reasons)
+            or item["status"] != ("pending" if reasons else "ok")
+            or any(not isinstance(item[b], list) or type(item["counts"][b]) is not int
+                   or len(item[b]) != item["counts"][b] for b in BUCKETS) or item["excluded"]):
+        raise ValueError
+    columns = {}
+    for bucket in ("eligible", "pending"):
+        for row in item[bucket]:
+            index, name, seats, yuan = (row[k] for k in ("column", "trim", "seats", "yuan"))
+            if (type(index) is not int or index in columns or not isinstance(name, str) or not name.strip()
+                    or type(seats) is not int or not 1 <= seats <= 9
+                    or type(yuan) is not int or not 10_000 <= yuan <= PASSENGER_BUDGET
+                    or len(re.findall(r"[0-9]+km", name.lower())) != 1
+                    or any(n != str(seats) for n in re.findall(r"([0-9]+)座", name))
+                    or (car_id == 278 and not name.startswith("增程式混动 "))
+                    or (bucket == "pending") != bool(reasons or "营运" in name)):
+                raise ValueError
+            columns[index] = dict(column=index, trim=name, seats=seats, yuan=yuan, status=bucket)
+    if not columns or set(columns) != set(range(1, len(columns) + 1)):
+        raise ValueError
+    return dict(source=item["source"], power=item["power"], seat_field=item["seat_field"],
+                reasons=sorted(reasons), columns=[columns[i] for i in sorted(columns)])
+
+
+def passenger_summary(report):
+    """An observed sales flag or price conflict is evidence. A failed read is not."""
+    from wuling_passenger import BUCKETS, CATALOG, MODELS, PRICE
+    checked = report.get("checked_at") if isinstance(report, dict) else None
+    failed = dict(status="unverified", source=CATALOG, reason="五菱乘员表、目录或同列依据不完整")
+    if isinstance(checked, str):
+        failed["checked_at"] = checked
+    try:
+        if (not datetime.fromisoformat(checked).tzinfo or report["directory"] != CATALOG
+                or report["status"] != "ok" or type(report["unverified_models"]) is not int
+                or report["unverified_models"] != 0 or set(report["models"]) != set(MODELS.values())
+                or report["filters"] != dict(budget=PASSENGER_BUDGET, seats=None, min_seats=1, allowed_seats=None)):
+            return failed
+        models = {name: _passenger_model(key, report["models"][name]) for key, name in MODELS.items()}
+        if any(type(report["counts"][b]) is not int
+               or report["counts"][b] != sum(len(m[b]) for m in report["models"].values()) for b in BUCKETS):
+            return failed
+        result = source_summary(dict(status="ok", source=CATALOG, checked_at=checked, price_field=PRICE,
+                                     models=models))
+        result["pending_models"] = [name for name, item in models.items() if item["reasons"]]
+        result["pending_columns"] = report["counts"]["pending"]
+        return result
+    except (AttributeError, TypeError, KeyError, ValueError):
+        return failed
+
+
+def family_summary(report, key, vehicles=None):
+    """Summarize one manufacturer from the shared fetch, or preserve the legacy seat digest."""
+    from family_seats import CATALOG, JAC, JAC_MODELS, SGMW, URLS
+    if key not in FAMILY_KEYS:
+        raise ValueError("未知多座车型核对项")
+    if key == PASSENGER_KEY:
+        return passenger_summary(report)
+    source = JAC if key == "family.jac" else CATALOG
+    checked = report.get("checked_at") if isinstance(report, dict) else None
+    pending = dict(status="unverified", source=source, reason="车型、版型、来源或对应配置字段不完整")
+    if isinstance(checked, str):
+        pending["checked_at"] = checked
+    try:
+        if not datetime.fromisoformat(checked).tzinfo:
+            return pending
+        models = {}
+        expected = {} if key == "family.jac" else dict(SGMW)
+        if key != "family.sgmw":
+            expected[None] = "江淮X8 E家"
+        for car_id, name in expected.items():
+            item = report["models"][name]
+            brand, url, directory = ("五菱", URLS[car_id], CATALOG) if car_id else ("江淮", JAC, JAC_MODELS)
+            if (item["status"] != "ok" or item["brand"] != brand or item["source"] != url
+                    or item["directory"] != directory):
+                return pending
+            rows = item["trims"]
+            if not isinstance(rows, list) or not rows or any(
+                    type(r["base"]) is not int or r["base"] <= 0 or not isinstance(r["trim"], str)
+                    or not r["trim"].strip() for r in rows):
+                return pending
+            names = {r["trim"] for r in rows}
+            if len(names) != len(rows) or any(not names.issuperset(v.get("trims", []))
+                    for v in (vehicles or {}).values() if v.get("brand") == brand and v.get("model") == name):
+                return pending
+            if car_id:
+                if not all(_sgmw_row(car_id, row) for row in rows):
+                    return pending
+            elif not _jac_rows(rows, require_options=key == "family.jac"):
+                return pending
+            models[name] = item
+        if key == "family.seats":
+            return source_summary(report) if report["source"] == CATALOG else pending
+        return source_summary(dict(status="ok", checked_at=checked, source=source, models=models))
+    except (AttributeError, TypeError, KeyError, ValueError):
+        return pending
 
 
 def refresh_sources(data):
@@ -80,20 +260,23 @@ def refresh_sources(data):
 
     result = {}
     readers = {"qq3": check_configs, "arcfox": check_offer,
-               "xingyuan": check_xingyuan_config, "modely": check_modely_offer}
-    requested = {key.partition(".")[0] for key in live}
+               "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
+               "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
+    readers.update({key: partial(check_wuling_config, key) for key in WULING})
+    requested = {key: key if key == PASSENGER_KEY else key.partition(".")[0] for key in live}
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
         # One fetch per reader, even when two QQ3 trims or both entries need it.
-        jobs = {name: pool.submit(read) for name, read in readers.items() if name in requested}
+        jobs = {name: pool.submit(readers[name]) for name in set(requested.values())}
         for product, model in products.items():
             for field, evidence in check_order(product, model).items():
                 result[f"{product}.{field}"] = {k: v for k, v in evidence.items() if k != "value"}
         for key in live:
             try:
-                item = jobs[key.partition(".")[0]].result()
+                item = jobs[requested[key]].result()
                 if key in QQ3_TRIMS:
                     item = item.get(QQ3_TRIMS[key]) if isinstance(item, dict) else None
-                result[key] = source_summary(item)
+                result[key] = (family_summary(item, key, data.get("vehicles"))
+                               if key in FAMILY_KEYS else source_summary(item))
             except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
                 result[key] = {"status": "unverified", "reason": f"读取失败（{type(exc).__name__}）"}
     return result
@@ -101,6 +284,7 @@ def refresh_sources(data):
 
 def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
     ledger = deepcopy(data)
+    ledger_sha256 = digest(ledger)
     before = data["inputs"]
     current = ledger["inputs"]
     today = today or datetime.now(timezone(timedelta(hours=8))).date()
@@ -113,6 +297,7 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
             raise ValueError(f"未登记的脚本依赖 {key}")
         current[key] = revision(paths)
     report = {"mode": "live" if refresh else "offline", "date": today.isoformat(),
+              "ledger_sha256": ledger_sha256,
               "sources": {}, "changes": {}, "scope": "仅统计已登记题目。离线计划不证明官网现状。"}
     report["entries"] = ledger["entries"]
     report["changed_entries"] = [k for k, v in ledger["entries"].items() if v != data["entries"][k]]
@@ -123,10 +308,15 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
         rows.sort(key=lambda row: row["rank"])
         index = {str(row["series_id"]): row["rank"] for row in rows}
         unranked = max(row["rank"] for row in sales["rows"]) + 1
-        tracked = {case["series"] for case in ledger["cases"]}
+        tracked = set()
         for case in ledger["cases"]:
-            case["priority"] = index.get(case["series"], unranked)
+            ids = [str(t["series"]) for t in case_targets(case)]
+            tracked.update(ids)
+            # Open questions have no rank. Preserve their explicit queue priority.
+            if ids:
+                case["priority"] = min(index.get(key, unranked) for key in ids)
         report["sales"] = {k: sales[k] for k in ("source", "year", "month", "sale_type")}
+        report["sales"]["sha256"] = sales_digest(sales)
         report["sales"]["not_in_ledger"] = [row for row in rows[:top] if str(row["series_id"]) not in tracked]
     if refresh:
         report["sources"] = refresh_sources(data)
@@ -147,18 +337,33 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
     return report
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="回访已登记的车企配置、订单与权益")
     parser.add_argument("--sales", nargs=2, type=int, metavar=("YEAR", "MONTH"))
     parser.add_argument("--top", type=int, default=20)
+    parser.add_argument("--audit-output", type=Path, help="用本次月榜、官网回访和计划同时写出市场清单")
     args = parser.parse_args()
     if args.top < 1 or (args.sales and not 1 <= args.sales[1] <= 12):
         parser.error("核实月份和查询范围")
+    if args.audit_output and not args.sales:
+        parser.error("--audit-output 须同时指定 --sales 年 月")
+    if args.audit_output and args.audit_output.resolve() == LEDGER.resolve():
+        parser.error("市场清单不能覆盖回归登记表")
     try:
         board = rankings(*args.sales) if args.sales else None
-        result = inspect_batch(json.loads(LEDGER.read_text(encoding="utf-8")), args.refresh, board, args.top)
+        if args.sales and (board["year"], board["month"]) != tuple(args.sales):
+            raise ValueError("榜单年月与请求不一致")
+        data = json.loads(LEDGER.read_text(encoding="utf-8"))
+        result = inspect_batch(data, args.refresh, board, args.top)
+        if args.audit_output:
+            from market_audit import from_review, write_audit
+            write_audit(args.audit_output, from_review(data, board, result))
     except (ValueError, TypeError, KeyError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    raise SystemExit(1 if result["changes"] or result["changed_entries"] else 0)
+    return 1 if result["changes"] or result["changed_entries"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

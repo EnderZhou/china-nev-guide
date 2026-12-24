@@ -3,6 +3,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -23,16 +24,50 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_packages import check_reference_links
 
 
+def bind_columns(row):
+    """The fixture's table header, including the selected option combination."""
+    keys = dict(model="测试车系", trim=row["trim"], lookup_id="fixture-turn")
+    bound = dict(row, **keys, official_hosts=["example.com"])
+    for field in ("price", "seats"):
+        bound[field] = dict(row[field], **keys)
+    if "required_options" in row:
+        options = row["required_options"]
+        combo = [f"选装{i}" for i in range(len(options))]
+        bound["combination"] = combo
+        bound["required_options"] = [
+            dict(value, **keys, option=name, combination=combo) for name, value in zip(combo, options)
+        ]
+    return bound
+
+
 class PackageTests(unittest.TestCase):
+    def test_store_hotline_conflicts_do_not_distribute_obsolete_contact_numbers(self):
+        for suffix, prefix in (("", ""), ("-workbuddy-skill", ""), ("-workbuddy", f"skills/{SKILL}/")):
+            with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package:
+                for filename in ("sources.json", "ownership-and-order.md"):
+                    text = package.read(prefix + "references/" + filename).decode("utf-8")
+                    notes = [line for line in text.splitlines() if "销售热线" in line and "不一致" in line]
+                    self.assertTrue(notes, filename)
+                    self.assertFalse(any(re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", line) for line in notes),
+                                     f"{filename} 的冲突示例仍含手机号")
+
     def test_live_reader_paths_and_retrieval_in_three_packages(self):
         from find_sources import locate
         for suffix, prefix in (("", ""), ("-workbuddy-skill", ""), ("-workbuddy", f"skills/{SKILL}/")):
             with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package, TemporaryDirectory() as tmp:
                 package.extractall(tmp)
                 root = Path(tmp) / prefix
-                for query, topic, script in (("奇瑞QQ3", "配置", "qq3_config.py"),
+                for query, topic, script in (("江淮X8", "配置", "family_seats.py"),
+                                             ("家兴版", "选装", "family_seats.py"),
+                                             ("江淮X8 E家", "选装", "family_seats.py"),
+                                             ("五菱星光730", "配置", "family_seats.py"),
+                                             ("五菱扬光", "配置", "wuling_passenger.py"),
+                                             ("宏光增程版", "订单", "wuling_passenger.py"),
+                                             ("奇瑞QQ3", "配置", "qq3_config.py"),
                                              ("吉利星愿", "配置", "xingyuan_config.py"),
                                              ("Model Y L", "分期", "modely_offer.py"),
+                                             ("宏光 MINI EV", "配置", "wuling_config.py"),
+                                             ("五菱星光S", "订单", "wuling_config.py"),
                                              ("极狐贝塔T1", "权益", "arcfox_lease.py"),
                                              ("宋Pro", "权益", "byd_order.py")):
                     hit = locate(root / "references", query, topic, 1)["hits"][0]
@@ -184,6 +219,7 @@ class PackageTests(unittest.TestCase):
                 )
             ],
         }
+        payload["trims"] = [bind_columns(row) for row in payload["trims"]]
         for suffix, prefix in (
             ("-workbuddy-skill.zip", ""),
             ("-workbuddy.zip", f"skills/{SKILL}/"),
@@ -234,7 +270,7 @@ class PackageTests(unittest.TestCase):
                     script = archive.extract(prefix + "scripts/screen_verified_trims.py", directory)
                 input_path = Path(directory) / "input.json"
                 input_path.write_text(
-                    json.dumps({"budget": 70_000, "seats": 5, "trims": trims}), encoding="utf-8"
+                    json.dumps({"budget": 70_000, "seats": 5, "trims": list(map(bind_columns, trims))}), encoding="utf-8"
                 )
                 output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
                 self.assertEqual(
@@ -261,11 +297,13 @@ class PackageTests(unittest.TestCase):
                     with self.subTest(heater_evidence=kind):
                         b10["required_options"][1]["kind"] = kind
                         input_path.write_text(
-                            json.dumps({"budget": 127_000, "seats": 5, "trims": [b10]}), encoding="utf-8"
+                            json.dumps({"budget": 127_000, "seats": 5, "trims": [bind_columns(b10)]}), encoding="utf-8"
                         )
                         output = json.loads(subprocess.check_output([sys.executable, script, str(input_path)]))
                         if kind == "history":
-                            self.assertEqual(output["pending"], [dict(b10, price_label="官方指导价")])
+                            self.assertEqual([t["trim"] for t in output["pending"]], ["B10 610"])
+                            self.assertEqual(output["pending"][0]["price_label"], "官方指导价")
+                            self.assertNotIn("configured_price", output["pending"][0])
                         else:
                             self.assertEqual(output["excluded"][0]["configured_price"], 127_100)
                             self.assertEqual(output["excluded"][0]["budget_remaining"], -100)

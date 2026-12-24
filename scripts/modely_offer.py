@@ -56,16 +56,78 @@ def one(pattern, text):
     return match
 
 
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError
+    return result
+
+
 def field(html, key):
     # Decode only published data. Never execute the page's JavaScript.
-    def unique(pairs):
-        result = dict(pairs)
-        if len(result) != len(pairs):
-            raise ValueError
-        return result
-
     start = one(f'"{key}"' + r"\s*:\s*", html).end()
     return json.JSONDecoder(object_pairs_hook=unique).raw_decode(html, start)[0]
+
+
+def component_table(data, columns):
+    """Recover only the cell boundaries and footnote of a matching Model Y table."""
+    expected = ["适用车型*"] if columns == 1 else ["ModelY适用车型*", "金融特惠方案"]
+    if (data["number_of_columns"] != columns or type(data["number_of_columns"]) is not int
+            or [plain(c["header"]) for c in data["headers"]] != expected or not data["rows"]):
+        raise ValueError
+    rows = []
+    for row in data["rows"]:
+        cells = row["cells"]
+        if len(cells) != columns:
+            raise ValueError
+        if any(re.search(r"<!--|</?(?:table|tr|td|h\d|script|style)\b", c["text"], re.I) for c in cells):
+            raise ValueError
+        rows.append("<tr>" + "".join("<td>" + c["text"] + "</td>" for c in cells) + "</tr>")
+    footer = data["footnote"]["footer"]
+    if not plain(footer) or re.search(r"<!--|</?(?:table|tr|td|h\d|script|style)\b", footer, re.I):
+        raise ValueError
+    return "<table>" + "".join(rows) + "</table>" + footer
+
+
+def campaign_html(html):
+    """Read public Tesla JSON components in page order, never combine two copies."""
+    fragments, seen = [], set()
+    heading = ""
+
+    def extract(match):
+        nonlocal heading
+        if (match[1] or "").lower() != "script" or "react-data-tesla" not in match[2]:
+            return ""
+        attrs = unique([(k.lower(), v) for k, _, v in
+                        re.findall(r"""(?:^|\s)([\w-]+)\s*=\s*(["'])(.*?)\2""", match[2], re.S)])
+        name = attrs.get("data-info", "")
+        rich = re.fullmatch(r"react-data-tesla-rich-text-\d+", name)
+        table_id = re.fullmatch(r"react-data-tesla_simple_table_(\d+)_\d+", name)
+        if not (rich or table_id) or attrs.get("type") != "application/json" or "src" in attrs:
+            return ""
+        if name in seen:
+            raise ValueError
+        seen.add(name)
+        data = json.loads(match[3], object_pairs_hook=unique)["data"]
+        if rich:
+            fragment = data["text"]
+            if re.search(r"<!--|</?(?:table|script|style)\b", fragment, re.I):
+                raise ValueError
+            for title in re.findall(r"<h[234]\b[^>]*>(.*?)</h[234]>", fragment, re.I | re.S):
+                heading = plain(title)
+            fragments.append(fragment)
+        elif heading == "ModelY金融特惠方案" or re.fullmatch("ModelY限时尾款立减：" + MONEY, heading):
+            if "element_id" in data and data["element_id"] != "tesla-simple-table-" + table_id[1]:
+                raise ValueError
+            fragments.append(component_table(data, 2 if heading == "ModelY金融特惠方案" else 1))
+        return ""
+
+    body = re.sub(r"<!--.*?-->|<(script|style)\b([^>]*)>(.*?)</\1\s*>", extract, html, flags=re.S | re.I)
+    if not fragments:
+        return body
+    if re.search(r"Model3,ModelY限时(?:金融特惠方案|尾款立减)", plain(body)):
+        raise ValueError
+    return "\n".join(fragments)
 
 
 def read_trims(lex):
@@ -128,6 +190,8 @@ def table(block, title):
         lines = [plain(line) for line in re.split(r"<br\s*/?>", cols[0], flags=re.I)]
         # Do not infer a current trim from a dated variant, a prefix, or a neighbouring row.
         names = [name for name in NAMES if plain(name) in lines]
+        if any(lines.count(plain(name)) > 1 for name in names):
+            raise ValueError
         if names:
             rows.append((names, [plain(c) for c in cols[1:]]))
     return header, rows, plain(chunk)
@@ -153,9 +217,22 @@ def design_loans(design):
     return offers
 
 
+def vehicle_scope(note):
+    # Reject two different or repeated eligibility notes in the same table.
+    if note.count("包括全新车") != 1 or note.count("试驾车") != 1:
+        raise ValueError
+    suffix = r"(?:或任何其他未明确纳入本活动的车辆)?。"
+    if re.search(r"(?<!不)包括全新车、准新车和展车。不包括试驾车、认证二手车等已上牌车辆" + suffix, note):
+        return "全新车、准新车和展车，不含试驾车及认证二手车等已上牌车辆。"
+    if re.search(r"(?<!不)包括全新车、准新车、展车和试驾车。不包括认证二手车" + suffix, note):
+        return "全新车、准新车、展车和试驾车，不含认证二手车。"
+    raise ValueError
+
+
 def finance(block, design, today):
     _, rows, note = table(block, "金融特惠方案")
-    if (not re.search(r"(?<!不)包括全新车、准新车和展车。不包括试驾车、认证二手车等已上牌车辆", note)
+    scope = vehicle_scope(note)
+    if ("不含试驾车" not in scope
             or "符合申请资质的客户" not in plain(block) or "实际审核结果为准" not in plain(block)):
         raise ValueError
     offers = {}
@@ -168,39 +245,76 @@ def finance(block, design, today):
         if any(offers[key][k] != value for k, value in parsed.items()):
             raise ValueError
     return dict(status="ok", **window(block, today), **offers, not_listed=[PERFORMANCE],
-                scope="全新车、准新车和展车，不含试驾车及认证二手车等已上牌车辆。符合资质可申请，按金融机构实际审核结果执行。")
+                scope=scope + "符合资质可申请，按金融机构实际审核结果执行。")
+
+
+def reward_time(value):
+    # The month names in the configurator are English, regardless of system locale.
+    day, month, rest = value.split("-", 2)
+    number = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(month) + 1
+    return datetime.strptime(f"{day}-{number}-{rest}", "%d-%m-%Y %H:%M:%S")
+
+
+def check_rewards(lex, names, start, today, amount, exclude_registered):
+    excluded, = [code.lower() for code, data in lex["options"].items()
+                 if data.get("group") == "TRIM" and data["name"] == PERFORMANCE]
+    included = {code.lower() for code, data in lex["options"].items()
+                if data.get("group") == "TRIM" and data["name"] in names}
+    intervals = {}
+    for rule in lex["rewards"]["b2c"]:
+        conditions = [(c["key"], c["comparator"], c["value"]) for group in rule["condition_sets"] for c in group]
+        rewards = [r["outcome"] for r in rule["outcome_sets"]
+                   if r.get("outcome_description") == "限时尾款立减" and r.get("outcome_unit") == "cny"]
+        # Historical grants for earlier orders do not establish new-order eligibility.
+        bounds = unique([(op, v) for k, op, v in conditions if k == "order_placed_date"])
+        if not rewards or "GREATER_THAN_OR_EQUAL_TO" not in bounds:
+            continue
+        first = reward_time(bounds.pop("GREATER_THAN_OR_EQUAL_TO"))
+        stop = reward_time(bounds.pop("LESS_THAN")) if "LESS_THAN" in bounds else None
+        if bounds or (stop is not None and stop <= first):
+            raise ValueError
+        if first.date() > today or (stop is not None and stop <= start):
+            continue
+        (cmp, channel), = [(op, v) for k, op, v in conditions if k == "order_sale_type"] or [("EQUAL_TO", "order")]
+        if (cmp != "EQUAL_TO" or channel not in ("order", "inventory")
+                or ("model", "CONTAINS_ANY", "my") not in conditions):
+            raise ValueError
+        if channel == "inventory" and stop is None:
+            license_checks = [(op, v) for k, op, v in conditions if k == "license_status"]
+            if license_checks != ([("NOT_EQUAL_TO", "true")] if exclude_registered else []):
+                raise ValueError
+        (op, codes), = [(op, v) for k, op, v in conditions if k == "order_option_codes"]
+        removed = set(codes.lower().split(","))
+        if not ((op == "DOES_NOT_CONTAIN_ALL" and removed == {excluded})
+                or (op == "DOES_NOT_CONTAIN_ANY" and excluded in removed and not removed & included)):
+            raise ValueError
+        segment = intervals.setdefault(channel, {})
+        if first in segment or len(rewards) != 1 or str(rewards[0]) != str(amount):
+            raise ValueError
+        segment[first] = stop
+    # Tesla can split inventory eligibility mid-campaign. Require a continuous
+    # chain from the advertised start with no gap, overlap or different amount.
+    if "order" not in intervals:
+        raise ValueError
+    for segment in intervals.values():
+        cursor = start
+        while cursor is not None:
+            cursor = segment.pop(cursor)
+        if segment:
+            raise ValueError
 
 
 def discount(block, lex, today):
     dates = window(block, today)
     header, rows, note = table(block, "限时尾款立减：" + MONEY)
     amount = int(header[1].replace(",", ""))
-    if (rows != [(list(FIVE) + [L], [])]
-            or not re.search(r"(?<!不)包括全新车、准新车、展车和试驾车。不包括认证二手车", note)
-            or "计入订单总价" not in plain(block)):
+    scope = vehicle_scope(note)
+    if rows != [(list(FIVE) + [L], [])] or "计入订单总价" not in plain(block):
         raise ValueError
-    # The design page also embeds rewards for older orders. Only compare new orders
-    # whose lower bound matches this public campaign, never pick the largest amount.
-    start = date.fromisoformat(dates["order_start"])
-    month = "jan feb mar apr may jun jul aug sep oct nov dec".split()[start.month - 1]
-    stamp = f"{start.day:02}-{month}-{start.year} 00:00:00"
-    excluded, = [code.lower() for code, data in lex["options"].items()
-                 if data.get("group") == "TRIM" and data["name"] == PERFORMANCE]
-    amounts = set()
-    for rule in lex["rewards"]["b2c"]:
-        conditions = [(c["key"], c["comparator"], c["value"]) for group in rule["condition_sets"] for c in group]
-        if ("order_placed_date", "GREATER_THAN_OR_EQUAL_TO", stamp) not in conditions:
-            continue
-        for reward in rule["outcome_sets"]:
-            if reward.get("outcome_description") == "限时尾款立减" and reward.get("outcome_unit") == "cny":
-                if (("model", "CONTAINS_ANY", "my") not in conditions
-                        or ("order_option_codes", "DOES_NOT_CONTAIN_ALL", excluded) not in conditions):
-                    raise ValueError
-                amounts.add(int(reward["outcome"]))
-    if amounts != {amount}:
-        raise ValueError
+    check_rewards(lex, rows[0][0], datetime.fromisoformat(dates["order_start"]),
+                  today, amount, "不含试驾车" in scope)
     return dict(status="ok", **dates, amount_yuan=amount, trims=rows[0][0], not_listed=[PERFORMANCE],
-                scope="全新车、准新车、展车和试驾车，不含认证二手车。立减计入订单总价，不重复扣减，交付前仍须符合条件。")
+                scope=scope + "立减计入订单总价，不重复扣减，交付前仍须符合条件。")
 
 
 def check_offer():
@@ -236,7 +350,10 @@ def check_offer():
                     f"五座三款的 {loans['five_seat']['min_down_yuan']:,} 元是首付。"))
         except FORMAT_ERRORS:
             pass
-    html = re.sub(r"<!--.*?-->|<(script|style)\b[^>]*>.*?</\1>", "", html, flags=re.S | re.I)
+    try:
+        html = campaign_html(html)
+    except FORMAT_ERRORS:
+        html = ""
     for key, title, parser, data in (("finance", "限时金融特惠方案", finance, design),
                                      ("discount", "限时尾款立减", discount, lex)):
         try:

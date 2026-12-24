@@ -6,12 +6,20 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from plan_checks import digest
-from review_batch import LEDGER, inspect_batch
+from plan_checks import case_targets, digest
+from review_batch import LEDGER, inspect_batch, sales_digest
 from sales_rank import rankings
 
 
 def audit(data, board, refresh=False, today=None):
+    return from_review(data, board, inspect_batch(data, refresh=refresh, sales=board, today=today))
+
+
+def from_review(data, board, review):
+    """Render the plan and source statuses already computed in this process."""
+    ledger_sha256 = digest(data)
+    if review.get("ledger_sha256") != ledger_sha256:
+        raise ValueError("登记表与本轮计划不一致，请重新生成计划")
     rows = board["rows"]
     if board["sale_type"] != "retail" or len(rows) != board["total"]:
         raise ValueError("须使用完整全国车系零售榜")
@@ -22,10 +30,12 @@ def audit(data, board, refresh=False, today=None):
             raise ValueError("车系编号重复或名次、编号无效")
         index[key] = row
     rows = sorted(rows, key=lambda row: (row["rank"], str(row["series_id"])))
+    board_sha256 = sales_digest(board)
+    if review.get("sales", {}).get("sha256") != board_sha256:
+        raise ValueError("月榜与本轮计划不一致，请重新生成计划")
     if not {"skill", "expert"} <= data["entries"].keys():
         raise ValueError("登记表缺少独立技能或专家入口")
-    review = inspect_batch(data, refresh=refresh, sales=board, today=today)
-    if refresh:
+    if review["mode"] == "live":
         expected = {key for key in data["inputs"] if key.partition(".")[0].isdecimal()}
         expected.update(data.get("live_inputs", []))
         if not expected <= review["sources"].keys():
@@ -39,21 +49,28 @@ def audit(data, board, refresh=False, today=None):
         entries[cell["case"]][cell["entry"]] = {
             "status": cell["status"], "last_build": last.get("build"), "last_run": last.get("id"),
             "missing": cell["missing"], "fingerprint": cell["fingerprint"],
+            **{k: cell[k] for k in ("prior_outcome", "attempts", "first_outcome", "same_build_conflict") if k in cell},
         }
     cases = defaultdict(list)
+    cross_series = []
     vehicles = data.get("vehicles", {})
     for case in data["cases"]:
-        series_id = str(case["series"])
         details = {"id": case["id"], "question": case["question"], "entries": entries[case["id"]]}
-        if "target_trims" in case:
-            targets = case["target_trims"]
-            known = vehicles.get(series_id, {}).get("trims", [])
-            if (not isinstance(targets, list) or not targets or
-                    not all(isinstance(t, str) and t in known for t in targets)
-                    or len(set(targets)) != len(targets)):
-                raise ValueError(f"问题 {case['id']} 的目标版型缺失、重复或与车系不符")
-            details["target_trims"] = targets
-        cases[series_id].append(details)
+        details.update({k: case[k] for k in ("parent_case", "context") if k in case})
+        if "targets" in case:
+            # Open queries stay here. A named comparison also appears under each
+            # relevant series with only that series' explicitly tested trims.
+            cross_series.append(dict(details, targets=case["targets"]))
+        for target in case_targets(case):
+            series_id = str(target["series"])
+            local = dict(details)
+            if "target_trims" in target:
+                trims = target["target_trims"]
+                known = vehicles.get(series_id, {}).get("trims", [])
+                if not all(t in known for t in trims):
+                    raise ValueError(f"问题 {case['id']} 的目标版型与车系不符")
+                local["target_trims"] = trims
+            cases[series_id].append(local)
 
     def detail(key):
         questions = cases.get(key, [])
@@ -64,9 +81,22 @@ def audit(data, board, refresh=False, today=None):
         item = {"coverage": status, "cases": questions}
         if key in vehicles:
             item["vehicle"] = vehicles[key]
-            targets = {t for q in questions for t in q.get("target_trims", [])}
-            item["trims_without_targeted_case"] = [
-                t for t in vehicles[key].get("trims", []) if t not in targets]
+            trims = vehicles[key].get("trims", [])
+            if (not isinstance(trims, list) or any(not isinstance(t, str) or not t.strip() for t in trims)
+                    or len(trims) != len(set(trims))):
+                raise ValueError(f"车系 {key} 的版型列表无效或重复")
+            # A trim may have multiple questions or share one comparison with another trim.
+            # Count it once and retain which question and entry still need evidence.
+            targeted = {}
+            for trim in trims:
+                related = [q for q in questions if trim in q.get("target_trims", [])]
+                if related:
+                    pending = {q["id"]: [name for name, cell in q["entries"].items()
+                                         if cell["status"] != "passed"] for q in related}
+                    targeted[trim] = {"cases": list(pending),
+                                      "pending_entries": {q: names for q, names in pending.items() if names}}
+            item["targeted_trims"] = targeted
+            item["trims_without_targeted_case"] = [t for t in trims if t not in targeted]
         return item
 
     series = [dict(row, **detail(str(row["series_id"]))) for row in rows if row["energy_type"] == 1]
@@ -76,16 +106,32 @@ def audit(data, board, refresh=False, today=None):
         outside.append({"series_id": key, "reason": reason, **detail(key)})
 
     sales = {k: board[k] for k in ("source", "year", "month", "sale_type", "total")}
-    sales.update(sha256=digest(dict(board, rows=rows)), energy_type=1, nev_total=len(series))
+    sales.update(sha256=board_sha256, energy_type=1, nev_total=len(series))
     counts = {s: sum(r["coverage"] == s for r in series)
               for s in ("unregistered", "pending", "registered_cases_passed")}
+    known = [r for r in series + outside if "vehicle" in r]
+    targets = [row for r in known for row in r["targeted_trims"].values()]
+    missing = sum(len(r["trims_without_targeted_case"]) for r in known)
+    pending = sum(bool(row["pending_entries"]) for row in targets)
+    trims = {"listed": len(targets) + missing, "without_targeted_case": missing,
+             "pending": pending, "targeted_cases_passed": len(targets) - pending}
     return {
         "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
-        "date": review["date"], "sales": sales, "ledger_sha256": digest(data),
-        "summary": {"ranked_series": counts, "outside": len(outside), "all_ledger_cells": plan["counts"]},
+        "date": review["date"], "sales": sales, "ledger_sha256": ledger_sha256,
+        "summary": {"ranked_series": counts, "outside": len(outside), "ledger_trims": trims,
+                    "cross_series_cases": len(cross_series),
+                    "prior_outcomes": plan["prior_outcomes"], "same_build_conflicts": plan["same_build_conflicts"],
+                    "all_ledger_cells": plan["counts"]},
         "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources")},
-        "series": series, "outside": outside,
+        "series": series, "outside": outside, "cross_series": cross_series,
     }
+
+
+def write_audit(output, result):
+    with TemporaryDirectory(dir=output.parent) as temp:
+        path = Path(temp) / "audit.json"
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        path.replace(output)
 
 
 def main():
@@ -97,21 +143,19 @@ def main():
     year, month = args.sales
     if year < 1 or not 1 <= month <= 12:
         parser.error("请核实年月")
+    if args.output and args.output.resolve() == LEDGER.resolve():
+        parser.error("市场清单不能覆盖回归登记表")
     try:
         data = json.loads(LEDGER.read_text(encoding="utf-8"))
         board = rankings(year, month)
         if (board["year"], board["month"]) != (year, month):
             raise ValueError("榜单年月与请求不一致")
         result = audit(data, board, args.refresh)
-        content = json.dumps(result, ensure_ascii=False, indent=2)
         if args.output:
-            with TemporaryDirectory(dir=args.output.parent) as temp:
-                path = Path(temp) / "audit.json"
-                path.write_text(content + "\n", encoding="utf-8", newline="\n")
-                path.replace(args.output)
+            write_audit(args.output, result)
             print(json.dumps(result["summary"], ensure_ascii=False))
         else:
-            print(content)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     return 1 if result["review"]["changes"] or result["review"]["changed_entries"] else 0

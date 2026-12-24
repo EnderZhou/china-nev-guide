@@ -1,20 +1,186 @@
-"""Read one explicitly selected WorkBuddy 5.13.1 JSONL locally. Never assign a score."""
+"""Read one explicitly selected WorkBuddy 5.13.1/5.13.2 JSONL locally. Never assign a score."""
 import argparse
 from datetime import datetime
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
+import shlex
+from unicodedata import normalize
 
 from arcfox_lease import URL as T1_URL
 from modely_offer import DESIGN, L, NAMES, PROMO
 from qq3_config import HOMES, PAGES
-from review_batch import LEDGER
+from review_batch import LEDGER, PASSENGER_BUDGET, PASSENGER_KEY, WULING, passenger_summary, source_summary
+from plan_checks import digest, labels, text as nonempty
 from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
-READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py", "modely_offer.py")
+READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
+           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py")
+
+
+def family_filters(command, filters, context, script="family_seats.py"):
+    """Recognize a single Python invocation, optionally following a directory change."""
+    from screen_verified_trims import seat_predicate
+    words = shlex.split(command.replace("\\", "/"))
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        words = words[3:]
+    if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if not words or words.pop(0).split("/")[-1] != script:
+        return None
+    if set(filters) != {"budget", "seats", "min_seats", "allowed_seats"}:
+        return None
+    budget = filters["budget"]
+    if type(budget) is not int or budget <= 0 or budget != context.get("budget_yuan", budget):
+        return None
+    seats = {k: v for k, v in filters.items() if k != "budget"}
+    accepts = seat_predicate(**seats)
+    if any(v != context.get(k, v) for k, v in seats.items()):
+        return None
+    key, value = next((k, v) for k, v in seats.items() if v is not None)
+    layout = ["--" + key.replace("_", "-"), *map(str, value if isinstance(value, list) else [value])]
+    price = ["--budget", str(budget)]
+    args = [arg for word in words for arg in word.split("=", 1)]
+    return accepts if args in (price + layout, layout + price) else None
+
+
+def family_observation(command, report, context, vehicles):
+    """Check the compact listing. It cannot reproduce the raw manufacturer's input digest."""
+    from family_seats import CATALOG, JAC, JAC_MODELS, SGMW, URLS, summary_counts
+    accepts = family_filters(command, report["filters"], context)
+    jac = "江淮X8 E家"
+    expected = {m: dict(source=URLS[i], directory=CATALOG, brand="五菱", status="ok") for i, m in SGMW.items()}
+    expected[jac] = dict(source=JAC, directory=JAC_MODELS, brand="江淮", status="ok")
+    if not accepts or report["sources"] != expected or not nonempty(report["scope"]):
+        return None
+    # Look up reviewed column names only. Never infer whether any prices are still current.
+    remaining = set()
+    for model in expected:
+        trims, = [v["trims"] for v in vehicles.values() if v["model"] == model]
+        if not labels(trims):
+            return None
+        remaining.update((model, t) for t in trims)
+    budget = report["filters"]["budget"]
+    fees, bases = set(), {}
+    for group in ("eligible", "pending", "excluded"):
+        if not isinstance(report[group], list):
+            return None
+        for row in report[group]:
+            model, trim = row["model"], row["trim"]
+            remaining.remove((model, trim))  # Missing, duplicate and unregistered columns fail closed.
+            base, seats = row["base"], row["seats"]
+            if type(base) is not int or base <= 0 or (seats is not None and (type(seats) is not int or seats <= 0)):
+                return None
+            total = base
+            if model == jac:
+                name, layout = trim.rsplit(" ", 1)
+                fee = row["seat_fee"]
+                if (row["basis"] != "参数表价格" or row["power"] != "插混" or seats not in (6, 7)
+                        or layout != f"{seats}座" or type(fee) is not int or fee <= 0
+                        or bases.setdefault(name, base) != base):
+                    return None
+                fees.add(fee)
+                total += fee
+                if type(row["total"]) is not int or row["total"] != total:
+                    return None
+            else:
+                power = {SGMW[328]: "插混", SGMW[329]: trim.split()[0], SGMW[265]: "纯电"}[model]
+                basis = "官方指导价" if model == SGMW[265] else "上市指导价"
+                if (row["basis"] != basis or power not in ("插混", "纯电") or row["power"] != power
+                        or "total" in row or "seat_fee" in row or (model == SGMW[328] and seats != 6)):
+                    return None
+            if seats is None:
+                if model != SGMW[265] or not re.fullmatch(r"乘员数（人）[1-9](?:，[1-9])+", row["seat_options"]):
+                    return None
+            elif "seat_options" in row:
+                return None
+            excluded = total > budget or (seats is not None and not accepts(seats))
+            if group != ("excluded" if excluded else "pending" if seats is None else "eligible"):
+                return None
+            if group == "eligible" and "reasons" in row:
+                return None
+            if group != "eligible" and not labels(row.get("reasons")):
+                return None
+            if group == "pending":
+                if "balance" in row:
+                    return None
+            elif type(row["balance"]) is not int or row["balance"] != budget - total:
+                return None
+    if not remaining and len(fees) == 1:
+        counts = summary_counts(report)
+        # Check JSON types too. A boolean is not a valid count even when equal to 1.
+        if "counts" in report and digest(report["counts"]) != digest(counts):
+            return None
+        return "family", [dict(report, counts=counts)]
+
+
+def passenger_observation(command, report, context):
+    """Validate the actual screening, then recover the unfiltered audit by column."""
+    from wuling_passenger import BUCKETS
+    accepts = family_filters(command, report["filters"], context, "wuling_passenger.py")
+    if not accepts or not nonempty(report["scope"]):
+        return None
+    budget = report["filters"]["budget"]
+    counts = dict.fromkeys(BUCKETS, 0)
+    audit_counts = counts.copy()
+    models = {}
+    for model, item in report["models"].items():
+        audit = {b: [] for b in BUCKETS}
+        actual = {b: len(item[b]) for b in BUCKETS}
+        if digest(actual) != digest(item["counts"]):
+            return None
+        for group in BUCKETS:
+            if not isinstance(item[group], list):
+                return None
+            counts[group] += actual[group]
+            for row in item[group]:
+                seats, amount = row["seats"], row["yuan"]
+                if type(seats) is not int or type(amount) is not int:
+                    return None
+                reasons = []
+                if not accepts(seats):
+                    reasons.append("座位不符")
+                if amount > budget:
+                    reasons.append("超预算")
+                operating = "营运" in row["trim"]
+                unrestricted = "pending" if item["reasons"] or operating else "eligible"
+                if group != ("excluded" if reasons else unrestricted):
+                    return None
+                # A vehicle-level hold has no per-column reason unless it is for commercial use.
+                values = {k: row[k] for k in ("column", "trim", "seats", "yuan")}
+                expected = values.copy()
+                if group == "eligible":
+                    expected["balance"] = budget - amount
+                elif group == "excluded":
+                    expected["reasons"] = reasons
+                elif operating:
+                    expected["reasons"] = ["营运版用途及购买条件待核"]
+                if digest(row) != digest(expected):
+                    return None
+                audit[unrestricted].append(values)
+                audit_counts[unrestricted] += 1
+        models[model] = dict(item, **audit, counts={b: len(audit[b]) for b in BUCKETS})
+    if digest(report["counts"]) != digest(counts):
+        return None
+    filters = dict(budget=PASSENGER_BUDGET, seats=None, min_seats=1, allowed_seats=None)
+    summary = passenger_summary(dict(report, filters=filters, models=models, counts=audit_counts))
+    if summary["status"] == "ok":
+        return PASSENGER_KEY, [dict(summary, counts=counts)]
 
 
 def live_fields(command, payload):
+    if "wuling_config.py" in command:
+        from wuling_config import valid_report
+        # Do not assign one model's evidence to another, even in a combined command.
+        names = re.findall(r"""(?:^|\s)--series(?:\s+|=)["']?([\w-]+)["']?(?=\s|$)""", command)
+        if (not re.search(r"""(?:^|[/\\\s"'])wuling_config\.py(?=$|[\s"'])""", command)
+                or len(names) != 1 or names[0] not in WULING or names[0] != payload.get("series")
+                or not valid_report(payload)):
+            return None
+        return names[0], [payload]
     if "xingyuan_config.py" in command:
         if payload["source"] != XINGYUAN or set(payload["trims"]) != set(TARGETS):
             return None
@@ -117,16 +283,20 @@ def unique_fields(pairs):
     return fields
 
 
+def reader_stdout(output):
+    return re.split(r"(?m)^(?:Stderr:|Exit Code:)", output.removeprefix("Stdout:"), maxsplit=1)[0]
+
+
 def read_observation(command, output):
     """A client may print navigation or a failed first attempt before the reader."""
-    stdout = re.split(r"(?m)^(?:Stderr:|Exit Code:)", output.removeprefix("Stdout:"), maxsplit=1)[0]
+    stdout = reader_stdout(output)
     # Accept one complete top-level JSON object from the expected reader only.
     found = []
     for line in stdout.lstrip().split("\n"):
         if not line.startswith("{"):
             continue
         try:
-            observation = live_fields(command, json.loads(line))
+            observation = live_fields(command, json.loads(line, object_pairs_hook=unique_fields))
         except (ValueError, KeyError, TypeError, AttributeError):
             continue
         if observation:
@@ -134,8 +304,63 @@ def read_observation(command, output):
     return found[0] if len(found) == 1 else None
 
 
-def inspect_turns(events, cases):
+def over_budget_amounts(report, targets):
+    """Recompute shortfalls for just the named comparisons, never historical prices."""
+    estimate = report.get("estimate")
+    budget = estimate.get("budget_yuan") if isinstance(estimate, dict) else None
+    if type(budget) is not int or budget <= 0:
+        return set()
+    prices = (report["trims"][t]["price"]["yuan"] for t in targets if t in report["trims"])
+    return {p - budget for p in prices if p > budget}
+
+
+def mentioned_amounts(answer):
+    # This is a hint for a reviewer. A matching number says nothing about its meaning.
+    clean = answer.replace("**", "")
+    pattern = r"(?<![0-9.,])([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:\.[0-9]{1,4})?)\s*(万元?|元)"
+    return {Decimal(value.replace(",", "")) * (10000 if unit.startswith("万") else 1)
+            for value, unit in re.findall(pattern, clean) if len(value) < 20}
+
+
+def margin_conflict(answer):
+    """Hint only: one sentence gives positive headroom, then rules out every surcharge."""
+    clean = re.sub(r"[ \t*_\x60]", "", normalize("NFKC", answer))
+    # Keep the gap narrow. Do not join different sentences, table rows, cars or budgets.
+    margin = (r"(?:余量|余额|剩余|还剩|剩下|余|低于预算)(?:仅有|只有|仅|为|有|约)?[:+]?"
+              r"(?P<amount>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,4})?)(?:万元?|元)")
+    bridge = (r"(?:的?(?:预算)?(?:余量|空间))?[,|:]"
+              r"(?:[\u3400-\u9fff]{1,16}等(?:为|是|属于)选[装配](?:\(○\))?[,|:])?"
+              r"(?:因此|所以|意味着|也就是说|但)?")
+    all_extras = (r"(?:任何|任意)(?:一项|一笔)?(?:额外|付费|收费|正)?(?:选装|选配|加价)"
+                  r"(?:(?:或|和|、|/)(?:付费|收费)?(?:选装|选配|加价))?"
+                  r"(?:都|均|就)(?:会|将)?超(?:出|过)?(?:裸车)?(?:预算|上限)")
+    for sentence in re.findall(r"[^。!?\r\n;]+[!?]?", clean):
+        if re.search(r"\?|吗|是否|并非|不是|不代表|不成立|不对|错误|不准确|不严谨|[“”「」]|~~"
+                     r"|(?:超过|高于|大于|多于|>)\d|元(?:以上|起)", sentence):
+            continue
+        for match in re.finditer(margin + bridge + all_extras, sentence):
+            if re.search("[1-9]", match["amount"]):
+                return True
+    return False
+
+
+def stated_eligible_count(answer):
+    """Recognize a single explicit shortlist size, not a seat, model or example count."""
+    clean = re.sub(r"[ \t*_]", "", normalize("NFKC", answer))
+    claim = (r"(?:入围(?:共|合计)?:?|(?<![\d.,])(?=[0-9]{1,4}个(?:已核)?入围))"
+             r"([0-9]{1,4})个(?:已核)?(?:入围)?(?:具体|具名)?(?:版型(?:与座位|和座位)?组合|版型|组合)")
+    values = []
+    for sentence in re.findall(r"[^。!?\r\n;]+[!?]?", clean):
+        if re.search(r"\?|吗|是否|其中|例如|并非|不是|错误|有误|[“”「」]|~~|未入围|不入围", sentence):
+            continue
+        values.extend(int(n) for n in re.findall(claim, sentence))
+    return values[0] if len(values) == 1 else None
+
+
+def inspect_turns(events, cases, vehicles=None, inputs=None):
     questions = {c["question"]: c["id"] for c in cases}
+    targets = {c["id"]: c.get("target_trims", []) for c in cases}
+    contexts = {c["id"]: c.get("context", {}) for c in cases}
     turns = []
     turn = None
     for event in events:
@@ -150,6 +375,8 @@ def inspect_turns(events, cases):
                         "final_chars": 0, "ended": False}
                 turns.append(turn)
                 calls = {}
+                gaps, answer = set(), ""
+                family_counts = []
                 start = event["timestamp"]
             continue
         if turn is None:
@@ -157,13 +384,25 @@ def inspect_turns(events, cases):
         if kind == "acp-terminal-state":
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
+            if turn["ended"] and gaps and answer:
+                turn["shortfall_hint"] = {"distinct": len(gaps), "mentioned": len(gaps & mentioned_amounts(answer))}
+            if turn["ended"] and answer and margin_conflict(answer):
+                turn["budget_hint"] = "positive_margin_any_surcharge"
+            if turn["ended"] and answer and len(family_counts) == 1:
+                counts, = family_counts
+                turn["family_counts"] = counts
+                stated = stated_eligible_count(answer)
+                if stated is not None and stated != counts["eligible"]:
+                    # The answer may include other manufacturers checked independently.
+                    turn["family_count_hint"] = {"stated": stated, "review": "manual"}
             turn = None
         elif kind == "function_call":
             turn["final_chars"] = 0
+            answer = ""
             calls[event["callId"]] = event
         elif kind == "message" and event.get("role") == "assistant":
-            turn["final_chars"] = sum(len(part["text"]) for part in event["content"]
-                                      if part.get("type") == "output_text")
+            answer = "".join(part["text"] for part in event["content"] if part.get("type") == "output_text")
+            turn["final_chars"] = len(answer)
         elif kind == "function_call_result":
             call = calls.pop(event["callId"], None)
             if not call or call["name"] != event["name"] or event.get("status") != "completed":
@@ -188,10 +427,22 @@ def inspect_turns(events, cases):
                 partial = codes == ["1"] and re.search(
                     r"""(?:^|[/\\\s"'])modely_offer\.py(?=$|[\s"'])""", args["command"])
                 try:
-                    if partial:
+                    earliest = start
+                    if any(script in args["command"] for script in ("family_seats.py", "wuling_passenger.py")):
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        context = contexts[turn["case"]]
+                        if "wuling_passenger.py" in args["command"]:
+                            observation = passenger_observation(args["command"], report, context)
+                        else:
+                            if vehicles is None:
+                                vehicles = json.loads(LEDGER.read_text(encoding="utf-8"))["vehicles"]
+                            observation = family_observation(args["command"], report, context, vehicles)
+                    elif partial:
                         # Only accept a single intact report, not fields from an unrelated command.
-                        stdout = re.split(r"(?m)^(?:Stderr:|Exit Code:)", result.removeprefix("Stdout:"), maxsplit=1)[0]
-                        observation = modely_partial(json.loads(stdout, object_pairs_hook=unique_fields))
+                        observation = modely_partial(json.loads(reader_stdout(result), object_pairs_hook=unique_fields))
                     elif "0" in codes:
                         observation = read_observation(args["command"], result)
                     else:
@@ -205,14 +456,46 @@ def inspect_turns(events, cases):
                 except (ValueError, KeyError, TypeError, AttributeError):
                     # A successful pipeline can still return truncated or filtered JSON.
                     continue
-                if all(t.tzinfo and start - 999 <= t.timestamp() * 1000 <= event["timestamp"] for t in times):
+                if all(t.tzinfo and earliest - 999 <= t.timestamp() * 1000 <= event["timestamp"] for t in times):
                     group = "orders" if product.isdecimal() else "readers"
                     record = {"product": product, "at": max(times).isoformat(),
                               "directory": source_kind(args["command"])}
+                    if product == "family":
+                        family_counts.append(fields[0]["counts"])
+                    if product == PASSENGER_KEY:
+                        page = fields[0]
+                        token = digest([page["source"], page["sha256"]])
+                        record.update(input_digest=token, counts=page["counts"])
+                        if inputs is not None:
+                            record["matches_input"] = token == inputs.get(PASSENGER_KEY)
                     if partial:
                         record.update(verified=["seats", "price_yuan"], promo_status="unverified")
                         turn.setdefault("partial_readers", []).append(record)
                         continue
+                    if product == "modely":
+                        # Recompute the same source digest as the batch review. Down payments
+                        # and prose checks vary by turn and are not part of Tesla's terms.
+                        page = {k: v for k, v in fields[0].items() if k not in ("estimate", "answer_checks")}
+                        summary = source_summary(page)
+                        record["input_digest"] = digest([summary["source"], summary["sha256"]])
+                    if product in WULING:
+                        gaps = over_budget_amounts(fields[0], targets[turn["case"]])
+                        page = {k: v for k, v in fields[0].items() if k not in ("estimate", "archive")}
+                        summary = source_summary(page)
+                        record.update(order_status=page["order"]["status"],
+                                      input_digest=digest([summary["source"], summary["sha256"]]))
+                        if product == "xingguangs" and "--launch" in args["command"].split():
+                            archive = fields[0].get("archive")
+                            if isinstance(archive, dict) and archive.get("expired") is True:
+                                from wuling_config import LAUNCH
+                                meta = source_summary(archive)
+                                try:
+                                    instant = datetime.fromisoformat(meta["checked_at"])
+                                    if (meta["status"] == "ok" and meta["source"] == LAUNCH and instant.tzinfo
+                                            and start - 999 <= instant.timestamp() * 1000 <= event["timestamp"]):
+                                        record["archive_digest"] = digest([LAUNCH, meta["sha256"]])
+                                except (ValueError, KeyError, TypeError):
+                                    pass
                     if product == "xingyuan":
                         record["order_status"] = fields[0]["order"]["status"]
                     turn[group].append(record)
@@ -224,9 +507,10 @@ if __name__ == "__main__":
     parser.add_argument("session", type=Path)
     args = parser.parse_args()
     try:
-        cases = json.loads(LEDGER.read_text(encoding="utf-8"))["cases"]
+        ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         with args.session.open(encoding="utf-8-sig") as f:
-            turns = inspect_turns((json.loads(line) for line in f if line.strip()), cases)
+            turns = inspect_turns((json.loads(line) for line in f if line.strip()), ledger["cases"],
+                                  ledger.get("vehicles"), ledger.get("inputs"))
         if not turns:
             parser.error("未匹配登记原题，请核对会话与日志结构")
     except (OSError, KeyError, IndexError, TypeError, ValueError, AttributeError) as exc:

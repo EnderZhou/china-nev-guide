@@ -10,8 +10,9 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from market_audit import audit, main
+from market_audit import audit, from_review, main
 from plan_checks import digest, plan
+from review_batch import inspect_batch
 
 
 class MarketAuditTests(unittest.TestCase):
@@ -68,6 +69,22 @@ class MarketAuditTests(unittest.TestCase):
         expired = audit(self.data, self.board, today=date(2027, 1, 1))
         self.assertEqual(expired["summary"]["ranked_series"]["registered_cases_passed"], 0)
 
+    def test_review_binds_complete_ranking_and_ledger_before_rendering(self):
+        report = inspect_batch(self.data, sales=self.board)
+        self.board["rows"].reverse()
+        saved = from_review(self.data, self.board, report)
+        self.assertEqual(saved["ledger_sha256"], digest(self.data))
+        self.assertEqual(saved["sales"]["sha256"], report["sales"]["sha256"])
+        self.board["rows"][-1]["retail_sales"] += 1
+        with self.assertRaisesRegex(ValueError, "月榜"):
+            from_review(self.data, self.board, report)
+        self.board["rows"][-1]["retail_sales"] -= 1
+        self.data["cases"][0]["question"] = "new question"
+        with self.assertRaisesRegex(ValueError, "登记表"):
+            from_review(self.data, self.board, report)
+        updated = audit(self.data, self.board)
+        self.assertEqual(updated["summary"]["all_ledger_cells"]["retest"], 2)
+
     def test_vehicle_listing_is_distinct_from_specific_case_targets(self):
         self.data["vehicles"]["2"]["trims"].append("旗舰版")
         self.data["cases"][0]["target_trims"] = ["标准版"]
@@ -80,6 +97,26 @@ class MarketAuditTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit(self.data, self.board)
 
+    def test_old_answer_cannot_follow_a_reassigned_trim_or_series(self):
+        self.data["require_case_scope"] = True
+        case = self.data["cases"][0]
+        case["target_trims"] = ["标准版", "旗舰版"]
+        self.data["vehicles"]["2"]["trims"].append("旗舰版")
+        self.data["vehicles"]["3"] = {"trims": ["标准版", "旗舰版"]}
+        # Previously unscoped runs have no model identity. Append fresh observations.
+        self.assertFalse(plan(self.data)["passed"])
+        for cell in plan(self.data)["queue"]:
+            if cell["case"] == "a":
+                self.data["runs"].append(dict(id="new-" + cell["entry"], case="a", entry=cell["entry"],
+                    tested_scope=cell["scope"], fingerprint=cell["fingerprint"], outcome="passed",
+                    build="new", evidence="private"))
+        case["target_trims"].reverse()
+        self.assertEqual(len(plan(self.data)["passed"]), 2)
+        case["target_trims"] = ["旗舰版"]
+        self.assertEqual(audit(self.data, self.board)["summary"]["ledger_trims"]["targeted_cases_passed"], 0)
+        case.update(series="3", target_trims=["标准版", "旗舰版"])
+        self.assertFalse(plan(self.data)["passed"])
+
     def test_empty_or_duplicate_series_and_wrong_sales_scope_rejected(self):
         for board in [dict(self.board, rows=[], total=0), dict(self.board, sale_type="wholesale"),
                       dict(self.board, total=30)]:
@@ -88,6 +125,48 @@ class MarketAuditTests(unittest.TestCase):
         self.board["rows"][-1]["series_id"] = "2"
         with self.assertRaises(ValueError):
             audit(self.data, self.board)
+
+    def test_targeted_trim_requires_every_named_case_and_entry_including_outside(self):
+        self.data["vehicles"]["2"]["trims"] += ["旗舰版", "未出题"]
+        self.data["vehicles"]["50"] = {"model": "榜外", "trims": ["标准版"]}
+        self.data["cases"][0]["target_trims"] = ["标准版", "旗舰版"]
+        self.data["cases"][1]["target_trims"] = ["旗舰版"]
+        self.data["cases"][-1]["target_trims"] = ["标准版"]
+        cell = next(c for c in plan(self.data)["queue"] if c["case"] == "b" and c["entry"] == "skill")
+        self.data["runs"].append(dict(id="bskill", case="b", entry="skill", outcome="passed",
+                                      build="test", evidence="private", fingerprint=cell["fingerprint"]))
+        report = audit(self.data, self.board)
+        self.assertEqual(report["summary"]["ledger_trims"], dict(
+            listed=4, without_targeted_case=1, pending=2, targeted_cases_passed=1))
+        self.assertEqual(report["series"][0]["targeted_trims"]["旗舰版"],
+                         {"cases": ["a", "b"], "pending_entries": {"b": ["expert"]}})
+        self.data["vehicles"]["2"]["trims"].append("旗舰版")
+        with self.assertRaises(ValueError):
+            audit(self.data, self.board)
+
+    def test_review_with_audit_uses_one_live_result_even_on_missing_source(self):
+        import review_batch
+        with TemporaryDirectory() as temp, redirect_stderr(StringIO()):
+            ledger, output = Path(temp) / "ledger.json", Path(temp) / "audit.json"
+            ledger.write_text(json.dumps(self.data), encoding="utf-8")
+            args = ["review_batch.py", "--sales", "2026", "11", "--refresh", "--audit-output", str(output)]
+            with patch.object(sys, "argv", args), patch.object(review_batch, "LEDGER", ledger), \
+                    patch.object(review_batch, "rankings", return_value=self.board) as sales, \
+                    patch.object(review_batch, "check_order", return_value={"price": {"status": "unverified"}}) as fetch, \
+                    redirect_stdout(StringIO()) as out:
+                self.assertEqual(review_batch.main(), 1)
+                sales.assert_called_once_with(2026, 11)
+                fetch.assert_called_once_with("42", "样例")
+                report = json.loads(out.getvalue())
+                saved = json.loads(output.read_text(encoding="utf-8"))
+                self.assertEqual(saved["review"]["sources"], report["sources"])
+                self.assertEqual(saved["summary"]["all_ledger_cells"], {"blocked": 10})
+                self.assertEqual(saved["summary"]["all_ledger_cells"], report["plan"]["counts"])
+                self.assertNotIn("private", json.dumps(saved))
+                args[-1] = str(ledger)
+                with self.assertRaises(SystemExit):
+                    review_batch.main()
+                self.assertEqual(json.loads(ledger.read_text(encoding="utf-8")), self.data)
 
     def test_cli_single_fetch_and_no_replacement_on_failed_ranking(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()), redirect_stderr(StringIO()):
