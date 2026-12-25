@@ -11,6 +11,7 @@ import re
 
 from arcfox_lease import check_offer
 from byd_order import check_order
+from n90_review import check_config as check_n90_config
 from plan_checks import case_targets, digest, plan
 from qq3_config import check_configs
 from sales_rank import rankings
@@ -22,7 +23,7 @@ WULING = ("miniev", "xingguangs")
 PASSENGER_KEY = "family.passenger"
 PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
 FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
-LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config"} | {
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config", "n90.config"} | {
     f"{series}.config" for series in WULING}
 
 
@@ -296,7 +297,7 @@ def family_summary(report, key, vehicles=None):
         return pending
 
 
-def refresh_sources(data):
+def refresh_sources(data, *, current_orders=None):
     products = data.get("products", {})
     inputs = data["inputs"]
     live = data.get("live_inputs", [])
@@ -319,7 +320,7 @@ def refresh_sources(data):
             raise ValueError(f"未登记商品或字段 {key}")
 
     result = {}
-    readers = {"q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
+    readers = {"n90": check_n90_config, "q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
                "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
                "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
@@ -336,6 +337,8 @@ def refresh_sources(data):
                     fields = task.result()
                 except (OSError, HTTPException, ValueError, KeyError, TypeError):
                     fields = {}
+                if current_orders is not None:
+                    current_orders[product] = fields
                 for field in ("model", "price", "terms", "stock"):
                     evidence = fields.get(field, {"status": "unverified", "reason": "该商品字段未返回"})
                     result[f"{product}.{field}"] = {k: v for k, v in evidence.items() if k != "value"}
@@ -351,7 +354,9 @@ def refresh_sources(data):
     return result
 
 
-def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
+def inspect_batch(data, refresh=False, sales=None, top=20, today=None, *, catalog=False):
+    if data.get("catalogs", []) not in ([], ["byd.cn"]):
+        raise ValueError("未知的车企目录，不能静默跳过")
     ledger = deepcopy(data)
     ledger_sha256 = digest(ledger)
     before = data["inputs"]
@@ -388,7 +393,16 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
         report["sales"]["sha256"] = sales_digest(sales)
         report["sales"]["not_in_ledger"] = [row for row in rows[:top] if str(row["series_id"]) not in tracked]
     if refresh:
-        report["sources"] = refresh_sources(data)
+        current_orders = {}
+        report["sources"] = (refresh_sources(data, current_orders=current_orders) if catalog
+                             else refresh_sources(data))
+        # A partial refresh may deliberately exclude a page. Its old hash cannot
+        # certify a dependent answer in the current run, including follow-ups.
+        required = {k for case in ledger["cases"] for k in case["depends"] if k in LIVE_KEYS}
+        for key in required - report["sources"].keys():
+            if key not in before:
+                raise ValueError(f"未登记的官网依赖 {key}")
+            current[key] = None
         for key, evidence in report["sources"].items():
             if key in before:
                 current[key] = (digest([evidence["source"], evidence["sha256"]])
@@ -403,6 +417,13 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None):
             report["changes"][key] = {"previous": before[key], "observed": value,
                                       "review": "待核" if not value else "内容或来源变化，复核原文"}
     report["plan"] = plan(ledger)
+    if refresh and catalog and "byd.cn" in data.get("catalogs", []):
+        from byd_catalog import audit_catalog
+        passed = {(cell["case"], cell["entry"]) for cell in report["plan"]["passed"]}
+        report["byd_catalog"] = audit_catalog(data.get("products", {}), current_orders, data["cases"], passed)
+        report["byd_catalog"]["ledger_sha256"] = ledger_sha256
+        report["byd_catalog"]["sources_sha256"] = digest(report["sources"])
+        report["byd_catalog"]["plan_sha256"] = digest(report["plan"])
     return report
 
 
@@ -424,7 +445,7 @@ def main():
         if args.sales and (board["year"], board["month"]) != tuple(args.sales):
             raise ValueError("榜单年月与请求不一致")
         data = json.loads(LEDGER.read_text(encoding="utf-8"))
-        result = inspect_batch(data, args.refresh, board, args.top)
+        result = inspect_batch(data, args.refresh, board, args.top, catalog=bool(args.audit_output))
         if args.audit_output:
             from market_audit import from_review, write_audit
             write_audit(args.audit_output, from_review(data, board, result))

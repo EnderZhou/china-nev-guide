@@ -1,5 +1,5 @@
 {
-  "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
+  "scope": "按月榜新能源标记车系及登记题统计，车企目录单列。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
   "date": "2026-12-25",
   "sales": {
     "source": "https://autolink.sae-china.org/api/rankings/series",
@@ -11,18 +11,18 @@
     "energy_type": 1,
     "nev_total": 411
   },
-  "ledger_sha256": "b22fa74f2ac0480773e5b5e5ba3ffd5caf2d74050cc5cdd2e9d17ae1047cd884",
+  "ledger_sha256": "4385f3e60b6bfc5435d2dc192a4addb8a4c7f550edec0d704fb33f31e6b0e762",
   "summary": {
     "ranked_series": {
-      "unregistered": 395,
-      "pending": 16,
+      "unregistered": 391,
+      "pending": 20,
       "registered_cases_passed": 0
     },
     "outside": 3,
     "ledger_trims": {
-      "listed": 88,
-      "without_targeted_case": 49,
-      "pending": 39,
+      "listed": 119,
+      "without_targeted_case": 69,
+      "pending": 50,
       "targeted_cases_passed": 0
     },
     "cross_series_cases": 6,
@@ -33,163 +33,276 @@
     },
     "same_build_conflicts": 0,
     "all_ledger_cells": {
-      "retest": 88,
-      "blocked": 8,
-      "untested": 18
+      "retest": 96,
+      "untested": 32
     }
   },
   "review": {
     "mode": "live",
     "changed_entries": [],
-    "changes": {
-      "modely.offer": {
-        "previous": "a3035c5a4bc6dbd9e5d80a7924603feaf87b6b422c97427301ecdfac20aaf650",
-        "observed": null,
-        "review": "待核"
-      }
-    },
+    "changes": {},
     "sources": {
       "10060.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb"
       },
       "10060.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21"
       },
       "10060.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "675e72b0bc3bf39eec3f7c465bbf0284eea064be5075ce3e879f8728b19e6c74"
       },
       "10060.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c"
       },
       "164.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea"
       },
       "164.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3"
       },
       "164.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "aaaa1822e45f3e90076aeaaa62408e45149eaba2aafe64b7da3d134e0e6184fb"
       },
       "164.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b"
       },
       "154.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35"
       },
       "154.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc"
       },
       "154.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "fa2590c6c2f80e83c3d4572d299861066571eb8d04529c23f858de163f4dd15d"
       },
       "154.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640"
       },
       "10048.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "bb21f9942dd27992a665854da0719e1111c8e70ebacfe0a6f2df02614b5617fd"
       },
       "10048.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "6988b506838a0af7f18a80fb18e5a37ac8b63e0b1bb8e78211d3d6ffe06a6a78"
       },
       "10048.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "59a7852b2c30f64803ca63b1ce95177ba8f53fe6d05917cbf437f156dc850c37"
       },
       "10048.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "a51541cba9b28b5ce1254477f03f88ef63f6288060fd503d9c854f7cb8f610e4"
       },
       "10049.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "a7344eea0a23925ea259e9d9a93b37605389f58bd90391847e1ec6fa3ae90d25"
       },
       "10049.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "7a7c859d484e6ca3746629493d1a2e82f2e1a5d8bb9beb6c77bd7777dc6f3be7"
       },
       "10049.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "4c030da0078693b4cd8cac444ebf49c09592e578bfb619645707395aa66d93ab"
       },
       "10049.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "30f85033d9f49e2b2780b548c220f87788d4a2a4e1b62027e3c84a3d0685ff4d"
       },
+      "10051.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "10fb158758732ca13bd50cf7d88fa7454587e9d87f4d5f1a984f762999e95034"
+      },
+      "10051.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "cf08824f3961262a10010adfb5e6a5f035bc9a26a73b56965cc87baaa36d7575"
+      },
+      "10051.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "2c0636ffdc65715b7506327e87025d0b12560f5bb98b9d5f3fc4ac85be1e8a93"
+      },
+      "10051.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "8092be990d72aea3437abf2933b5b46884f50d4062f40f92edbb468b29c02261"
+      },
+      "10041.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "9b2fbfe9d5536d8662f90e37f38232f267838ba0dcda3e86c9f4d6d09391bdaf"
+      },
+      "10041.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "4ec0a728ada78575f0b91c175343c7fc800d343cc9bc6a06114aa829d8a4bd29"
+      },
+      "10041.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "b6eadf6b9702ba82fd75ace6b1e7e6d49dac2d53b915507b0b8c2e722034ded1"
+      },
+      "10041.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "1dfd85c4860cb9c6d14a00727218d90541c71d9f2b6b87b1c2a43ee0eba154ee"
+      },
+      "159.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "d3a4dfefe55d269b17df6de57727b19c9372ec988306cf7cafe9716edcb86624"
+      },
+      "159.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "1239e6f12ce185728641d0d43fd3539f04e1ce850403891e8d95a747297c4957"
+      },
+      "159.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "21f1ef5423063acdfc03dc33a482c5c3db790a76d6b0b36600534c6a0edd0307"
+      },
+      "159.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "14be6e8b386aa59d6a592342d41335f2dc82aaa08e4d2a006a7d2cabc49d26b9"
+      },
+      "10011.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "3cb09f3992e03bba44b937b49c956cbf296162182ec87cfb00ba36e4ae93a2a8"
+      },
+      "10011.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "208fb5ed9625ea2fe22364c0a17b216ebabfae0c4607eb73679551a5afd6ce1e"
+      },
+      "10011.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "faa76f7d145d558d754491594437d929ca4f57995b052652e44f4cbe52055fff"
+      },
+      "10011.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "5ee6aeea9dd7fbfcdbbe4e31c46b86ba0d27e268e7094a6ce09759323e8d6614"
+      },
+      "10030.model": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "299e1c3a796a772c8c86a20fc91f10e726f36dd8de5050b61f6d8bc6c9a022c4"
+      },
+      "10030.price": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "31b188d7412598133d23d67363ddd8ea5a7dbd6ccef3462308d15ef1f792eef6"
+      },
+      "10030.terms": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "204854dae5e9e3547dbe0adb37385a1e47ba3d1c051426c0ef4755e2916d2047"
+      },
+      "10030.stock": {
+        "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+        "checked_at": "2026-12-25T08:14:34+08:00",
+        "status": "ok",
+        "sha256": "0751597379e859c1eb9ca03370e7c0a3f4c57273a926959c72c8cdf9729bbc33"
+      },
       "qq3.share": {
         "source": "https://qq.chery.cn/vehicles/newqq3/config/",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "aed456ba31c86090737691e8cc72e5cb7dedacd489de7a5880052c0915570a9b"
       },
       "qq3.modern": {
         "source": "https://qq.chery.cn/vehicles/qq3modern/config/",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "7551ca35834482fad2d47e4c9ad6f4cc7a5bc09cbb8fdb9e2aa919d67e67fb13"
       },
       "arcfox.offer": {
         "source": "https://www.arcfox.com.cn/T1/index.html",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "f7eae32f22f7cecc01b599e2b8abac1db74ff0b7b69bb2f2a1c83c1ac35d3547"
       },
       "xingyuan.config": {
         "source": "https://www.galaxy-geely.com/xingyuan",
-        "checked_at": "2026-12-25T07:53:34+08:00",
+        "checked_at": "2026-12-25T08:14:35+08:00",
         "status": "ok",
         "order": {
           "source": "https://matrix.geely.com/mall-design/overview/2059145367547113473",
@@ -199,17 +312,17 @@
       },
       "modely.offer": {
         "source": "https://www.tesla.cn/modely/design",
-        "checked_at": "2026-12-25T07:53:34+08:00",
-        "status": "unverified",
+        "checked_at": "2026-12-25T08:14:35+08:00",
+        "status": "ok",
         "promo": {
           "source": "https://www.tesla.cn/campaign/sales-promo-overview",
-          "status": "unverified"
+          "status": "ok"
         },
-        "reason": "活动页读取失败（HTTP 403），本轮须另核官网活动原文。"
+        "sha256": "61ba1c69564f62e8efedf8561dd0479c6cb8c14c1d75d0c20a88b40cf13f8c78"
       },
       "miniev.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=321",
-        "checked_at": "2026-12-25T07:53:34+08:00",
+        "checked_at": "2026-12-25T08:14:35+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -223,7 +336,7 @@
       },
       "xingguangs.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=301",
-        "checked_at": "2026-12-25T07:53:35+08:00",
+        "checked_at": "2026-12-25T08:14:36+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -237,31 +350,31 @@
       },
       "sgmw.launch": {
         "source": "https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml",
-        "checked_at": "2026-12-25T07:53:33+08:00",
+        "checked_at": "2026-12-25T08:14:34+08:00",
         "status": "ok",
         "sha256": "d654c28760543c71033e57972ddc08624a6f6660b002d0f463cdb910fa4999e7"
       },
       "family.seats": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-25T07:53:34+08:00",
+        "checked_at": "2026-12-25T08:14:36+08:00",
         "status": "ok",
         "sha256": "6ab460d2beae59520f98149fc140f8ec2ba19cf77805640c76a3c1c691c7357c"
       },
       "family.jac": {
         "source": "https://passengercar.jac.com.cn/jhX8Ej/",
-        "checked_at": "2026-12-25T07:53:34+08:00",
+        "checked_at": "2026-12-25T08:14:36+08:00",
         "status": "ok",
         "sha256": "4caac3cb13a909dd5448d3535184d86d116ba0992dd15c5801733e129e844459"
       },
       "family.sgmw": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-25T07:53:34+08:00",
+        "checked_at": "2026-12-25T08:14:36+08:00",
         "status": "ok",
         "sha256": "10e15bbba5b0c4b392abf8e33a1735ff40a7d57181e4828c0f003687dd334088"
       },
       "family.passenger": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-25T07:53:35+08:00",
+        "checked_at": "2026-12-25T08:14:36+08:00",
         "status": "ok",
         "sha256": "e716eabdc9bf9accef8b33c64e7d804d899fe6f73f07ee44d7192a91240c9373",
         "pending_models": [
@@ -273,7 +386,7 @@
       },
       "q05.config": {
         "source": "https://www.changan.com.cn/qiyuan/#/Q05New",
-        "checked_at": "2026-12-25T07:53:41+08:00",
+        "checked_at": "2026-12-25T08:14:43+08:00",
         "status": "ok",
         "order": {
           "source": null,
@@ -287,7 +400,7 @@
       },
       "store.xintu": {
         "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
-        "checked_at": "2026-12-25T07:53:39+08:00",
+        "checked_at": "2026-12-25T08:14:41+08:00",
         "status": "ok",
         "card": {
           "labels": [
@@ -302,7 +415,7 @@
       },
       "store.jianshe": {
         "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
-        "checked_at": "2026-12-25T07:53:39+08:00",
+        "checked_at": "2026-12-25T08:14:41+08:00",
         "status": "ok",
         "card": {
           "labels": [
@@ -316,8 +429,2735 @@
           "appointment_status": "unverified"
         },
         "sha256": "380d01641690ae5d585797b8e5e2b99d366f1a9bb95f46e5e6b92d8442fb0d43"
+      },
+      "n90.config": {
+        "source": "https://www.xiaomiev.com/skynomad/car-config",
+        "checked_at": "2026-12-25T08:14:44+08:00",
+        "status": "ok",
+        "sha256": "54114528511c2458786476c5770a154218e0f0e5fe38f44abb094a384a7267be"
       }
     }
+  },
+  "byd_catalog": {
+    "source": "https://www.byd.com/cn",
+    "scope": "比亚迪中国官网首页王朝、海洋车型导航及对应商品。订购入口仅证页面列示。价格单位为元，starting_price 为起价标志。no_stock 为 1 时有缺货信号，0 不保证现车。预售、在售、仅存量、停订及当地可订性仍须另核。",
+    "status": "ok",
+    "checked_at": "2026-12-25T08:14:44+08:00",
+    "directory_sha256": "1722921d93609e8e72f09930d3478215b29188b487bc28d9546dac51b77b60d8",
+    "products": {
+      "163": {
+        "title": "大汉EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/da-han-ev",
+        "location": "dynastyCar.navs[0].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=163",
+        "sale_status": "待核",
+        "model": "大汉EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=163",
+            "sha256": "c967bc2c90fb101adc535ad291c30cd1dbdcbfe9b31e63ba4d2e0d56844e026a",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=163",
+            "sha256": "a686e5e22056eff71d68025a8ebade549074f18759605292dc6f82d4f62ce87b",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=163",
+            "sha256": "2d798fd80691a070e52113091d8d72bd3f40222136553e710e04f2699c26035b",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1744",
+            "name": "880KM四驱激光雷达旗舰型",
+            "yuan": 275900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1745",
+            "name": "1008KM后驱激光雷达旗舰型",
+            "yuan": 249900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1746",
+            "name": "1008KM后驱激光雷达尊享型",
+            "yuan": 235900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "157": {
+        "title": "汉EV闪充版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/han-ev-shan",
+        "location": "dynastyCar.navs[0].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=157",
+        "sale_status": "待核",
+        "model": "汉EV闪充版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=157",
+            "sha256": "667d0d9c72dd29635d2e53c0d0c70d2d71ddfc64b75f808290e021e9a460b2ed",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=157",
+            "sha256": "b38fdf7e42c64db3b9a48d0532cd12f5e1e15d460d93dc649c8a6e2330868c3a",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=157",
+            "sha256": "dd3ea42f357eac284cd73a21f06f21bf6cbcf642de562f92aab9ffe807ad4964",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1706",
+            "name": "705KM闪充尊贵型",
+            "yuan": 179800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1707",
+            "name": "705KM闪充尊贵型（选装天神之眼B）",
+            "yuan": 179800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1708",
+            "name": "705KM闪充尊荣型",
+            "yuan": 187800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1709",
+            "name": "705KM闪充尊荣型（选装天神之眼B）",
+            "yuan": 187800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "142": {
+        "title": "汉L DM",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/han-l-dm",
+        "location": "dynastyCar.navs[0].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=142",
+        "sale_status": "待核",
+        "model": "汉L DM",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=142",
+            "sha256": "f035eb9cf291e35d101d6e6da86afc48f5007c1af0c908dbcdc83f621470c5dd",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=142",
+            "sha256": "d4adca135b7b271078d790111ae5a2fe6c66c12bf6a6b27739a7ec74daee7950",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=142",
+            "sha256": "c10501414a30df85fb631dfd16f774b4dc4d3d44e338be62843a380722a0ee21",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1622",
+            "name": "200KM激光雷达尊享型",
+            "yuan": 209800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1628",
+            "name": "200KM激光雷达旗舰型",
+            "yuan": 229800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1629",
+            "name": "四驱激光雷达旗舰型",
+            "yuan": 259800,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "143": {
+        "title": "汉L EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/han-l-ev",
+        "location": "dynastyCar.navs[0].carModelData.minCardList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=143",
+        "sale_status": "待核",
+        "model": "汉L EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=143",
+            "sha256": "92d70e8023dab120cb7722468c434cb858a5f727fae78b81aacd6b2fa9fc5e74",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=143",
+            "sha256": "6668e759dd769be085ff3de982e747f32810deca53055c2e188b538b086b3470",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=143",
+            "sha256": "f283e8be4a40043af662e4474d64e5ca57a20ecaccad76eaff98b0dfee2e5698",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1636",
+            "name": "701KM激光雷达旗舰型",
+            "yuan": 239800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1641",
+            "name": "四驱激光雷达旗舰型",
+            "yuan": 279800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1642",
+            "name": "701KM激光雷达尊享型",
+            "yuan": 219800,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "130": {
+        "title": "汉DM-i 智驾版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/han-dm-i-zhijia",
+        "location": "dynastyCar.navs[0].carModelData.minCardList[2]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=130",
+        "trial_name": "汉DM-i智驾版",
+        "detail_check": {
+          "title": "汉DM-i智驾版",
+          "order": "/cn/order-optional?goods_id=130",
+          "parameters": "/cn/parameter-comparison?goodsId=130",
+          "checked_at": "2026-12-25T08:14:44+08:00"
+        },
+        "sale_status": "待核",
+        "model": "汉DM-i智驾版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=130",
+            "sha256": "ba08120b02d2121cdb502448c0fb7acc4cac940cfe549b9a105cf857eac77be6",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=130",
+            "sha256": "355e6d2fd3fc50345977f71639f2bdc3f80398edeac2acfbc97cb175f0030392",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=130",
+            "sha256": "0d53fecde362cc773a07d96624c3cd0c5467d511fac2d759e920be7f4ee7370c",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1568",
+            "name": "125KM舒适型",
+            "yuan": 168800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1576",
+            "name": "125KM精英型",
+            "yuan": 175800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1577",
+            "name": "125KM尊贵型",
+            "yuan": 185800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1578",
+            "name": "125KM尊荣型",
+            "yuan": 195800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1579",
+            "name": "125KM激光雷达旗舰型",
+            "yuan": 225800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1658",
+            "name": "245KM激光雷达旗舰型",
+            "yuan": 199800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1659",
+            "name": "245KM尊荣型",
+            "yuan": 189800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1660",
+            "name": "245KM尊贵型",
+            "yuan": 179800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1661",
+            "name": "245KM舒适型",
+            "yuan": 169800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "131": {
+        "title": "汉EV 智驾版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/han/han-ev-zhijia",
+        "location": "dynastyCar.navs[0].carModelData.minCardList[3]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=131",
+        "trial_name": "汉EV智驾版",
+        "detail_check": {
+          "title": "汉EV 智驾版",
+          "order": "/cn/order-optional?goods_id=131",
+          "parameters": "/cn/parameter-comparison?goodsId=131",
+          "checked_at": "2026-12-25T08:14:44+08:00"
+        },
+        "sale_status": "待核",
+        "model": "汉EV智驾版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=131",
+            "sha256": "fca6350467cab76058213ca151c3a61244aa53f25da5766b222bc02bc64f548b",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=131",
+            "sha256": "e7943a20318834745c7ee07e5ba09f97f8259ff332fe46bdb5b695e6f4ccd0eb",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=131",
+            "sha256": "24e3a4e3306f175f7a17ebf4456dd041e140f080e8eb88aab19aa4c269a3f330",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1567",
+            "name": "506KM尊贵型",
+            "yuan": 179800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1582",
+            "name": "605KM尊荣型",
+            "yuan": 189800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1662",
+            "name": "705KM激光雷达旗舰型",
+            "yuan": 215800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1663",
+            "name": "635KM激光雷达旗舰型",
+            "yuan": 195800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1664",
+            "name": "635KM旗舰型",
+            "yuan": 183800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "166": {
+        "title": "第三代唐EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/tang/3-tang-ev",
+        "location": "dynastyCar.navs[1].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=166",
+        "sale_status": "待核",
+        "model": "第三代唐EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=166",
+            "sha256": "e518a92c961a74f54cfb5486c5ecaf4f8a55b8f56d9f825d9bf547c4f561ca76",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=166",
+            "sha256": "3ef2026bcc8c7ac6792353b6b1ab7be28f2e5f678d9cc74fb4878cbe180a0b45",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=166",
+            "sha256": "f50f571c0c7adff114a5a86a9a89d98d7ec707a75c919c86bc7e21aa39194398",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1755",
+            "name": "850KM后驱激光尊荣型",
+            "yuan": 207900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1756",
+            "name": "850KM后驱激光旗舰型",
+            "yuan": 219900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1758",
+            "name": "730KM后驱尊贵型",
+            "yuan": 187900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1759",
+            "name": "四驱线控选装包",
+            "yuan": 239900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "156": {
+        "title": "大唐EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/tang/da-tang-ev",
+        "location": "dynastyCar.navs[1].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=156",
+        "sale_status": "待核",
+        "model": "大唐EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=156",
+            "sha256": "e2081e1741937c86b23054ef066312cbcd78fb4231556c299c14b75266ad4df9",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=156",
+            "sha256": "a38fb97edf769e6ebdbf6b10ea4f8d03fa7daebc29106a1a71a72319ebbfe693",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=156",
+            "sha256": "fdb954ff6803daa86c02e6198fbd59e8c6c9424d5d6f09ece10d62f86d1fe054",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1712",
+            "name": "800KM后驱激光雷达尊荣型",
+            "yuan": 239900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1713",
+            "name": "950KM后驱激光雷达旗舰型",
+            "yuan": 269900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1714",
+            "name": "850KM四驱激光雷达旗舰型",
+            "yuan": 289900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1715",
+            "name": "大唐盛世版",
+            "yuan": 309900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "132": {
+        "title": "唐DM-i 智驾版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/tang/tang-dm-i-zhijia",
+        "location": "dynastyCar.navs[1].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=132",
+        "trial_name": "唐DM-i智驾版",
+        "detail_check": {
+          "title": "唐DM-i智驾版",
+          "order": "/cn/order-optional?goods_id=132",
+          "parameters": "/cn/parameter-comparison?goodsId=132",
+          "checked_at": "2026-12-25T08:14:44+08:00"
+        },
+        "sale_status": "待核",
+        "model": "唐DM-i智驾版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=132",
+            "sha256": "ec49ae9d406550363cfd13596f19eddf985148c90e870a6e97c674e63977f3e5",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=132",
+            "sha256": "9e7e1abd3646d5b87d51a8fff204ba617fcc7ba79f054ad4b39020402b89349f",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=132",
+            "sha256": "712a40d021f729d6be30afdd510ed190100a2605201d363ead7f0edf40b11048",
+            "checked_at": "2026-12-25T08:14:45+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1586",
+            "name": "115KM尊贵型",
+            "yuan": 179800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1587",
+            "name": "115KM尊荣型",
+            "yuan": 189800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1588",
+            "name": "115KM旗舰型",
+            "yuan": 199800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1649",
+            "name": "175KM尊贵型",
+            "yuan": 179800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1650",
+            "name": "175KM尊荣型",
+            "yuan": 189800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1651",
+            "name": "175KM激光雷达旗舰型",
+            "yuan": 199800,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "167": {
+        "title": "第三代秦PLUS EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/3-qin-plus-EV",
+        "location": "dynastyCar.navs[2].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=167",
+        "sale_status": "待核",
+        "model": "第三代秦PLUS EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=167",
+            "sha256": "63d57ca30c17f5f69b9eb01dfc52590db0ee845ab68d5cd71d0e9958820ff6a9",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=167",
+            "sha256": "3a7c8f5b026650b4bcd34bc3a8c859e5452997b9f18c116ed64ec2e0aa15b9af",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=167",
+            "sha256": "7f5f5d9ca30239f6e687703326f7824bf6fb52431eac0faac2ef45e6c619d74f",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1760",
+            "name": "505KM超越型",
+            "yuan": 99900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1761",
+            "name": "505KM卓越型",
+            "yuan": 109900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "165": {
+        "title": "第三代秦PLUS DM-i",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/3-qin-plus-DM-i",
+        "location": "dynastyCar.navs[2].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=165",
+        "sale_status": "待核",
+        "model": "第三代秦PLUS DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=165",
+            "sha256": "ec9d33470a7c26db614015270b9e8e17a8118f1f7a901cb60e6cfe6fc2674143",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=165",
+            "sha256": "2df31524941598b3ef344ec2ac90448b630c58071795bb2e6b4f6aa87dd73dc7",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=165",
+            "sha256": "6670c60401efdfe376857f68236670adb2f2e1b27fc64448517a7c0c2ddd9ae4",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1752",
+            "name": "140KM领先型",
+            "yuan": 79900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1753",
+            "name": "220KM超越型",
+            "yuan": 90900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1754",
+            "name": "220KM卓越型",
+            "yuan": 100900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "161": {
+        "title": "秦MAX EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/qin-MAX-EV",
+        "location": "dynastyCar.navs[2].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=161",
+        "sale_status": "待核",
+        "model": "秦MAX EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=161",
+            "sha256": "45ff41893bc739785c93725d4ffbc2282c89cc3d625377795516b12bc96a50be",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=161",
+            "sha256": "52a8fea89c9f24d4b42d47d2ecd772272c1d80c6f1a40527e08a31697cbac4f9",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=161",
+            "sha256": "a581747fcce803573619714b069c4120f9afbdb1e38a993551e021300a572d8a",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1735",
+            "name": "530KM超越型",
+            "yuan": 119900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1736",
+            "name": "530KM领先型",
+            "yuan": 109900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1737",
+            "name": "530KM卓越型",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1738",
+            "name": "630KM超越型",
+            "yuan": 132900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1739",
+            "name": " 630KM卓越型",
+            "yuan": 143900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "162": {
+        "title": "秦MAX DM-i",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/qin-MAX-DM-i",
+        "location": "dynastyCar.navs[2].carModelData.minCardList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=162",
+        "sale_status": "待核",
+        "model": "秦MAX DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=162",
+            "sha256": "3ca427f8766627dc3f44e52b78a8c9ab21f0f07efb0665733570efbbfb83eb00",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=162",
+            "sha256": "748b37336330443eae30cc87da8944e534e4571a731ba663631575aa31add492",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=162",
+            "sha256": "a74ad4cea794960a413caefe08c3ddc4dcf9bbedb20fa3866f406d34fabeaa11",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1740",
+            "name": "230KM领先型",
+            "yuan": 99900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1741",
+            "name": "230KM超越型",
+            "yuan": 109900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1742",
+            "name": "320KM超越型",
+            "yuan": 119900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1743",
+            "name": "320KM卓越型",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "152": {
+        "title": "2026款秦PLUS DM-i",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/26-qin-plus-dm-i",
+        "location": "dynastyCar.navs[2].carModelData.minCardList[2]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=152",
+        "sale_status": "待核",
+        "model": "2026款秦PLUS DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=152",
+            "sha256": "5747456ba0f70cb2779dca9191ba2cf8bef1bd1f7e9ffc4cf3ecdf5ef197da6f",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152",
+            "sha256": "1db24628972d16d7778ab4932a90c3b38c0ef0da6f8e7c2bb975b0ae9cdfbcd2",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152",
+            "sha256": "956419846d68f8a08bd6c1025b47730a2439b7476afbb9282ad1ebbbd5896c08",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1684",
+            "name": "128KM进取型",
+            "yuan": 79800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1685",
+            "name": "128KM进取型（选装16英寸双五幅运动轮毂）",
+            "yuan": 79800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1686",
+            "name": "210KM超越型",
+            "yuan": 99800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1687",
+            "name": "210KM进取型",
+            "yuan": 89800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1732",
+            "name": "210KM超越型（选装天神之眼B）",
+            "yuan": 111800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "134": {
+        "title": "第二代秦PLUS EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/qin/2-qinplus-ev-zhijia",
+        "location": "dynastyCar.navs[2].carModelData.minCardList[3]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=134",
+        "trial_name": "第二代秦PLUS EV智驾版",
+        "detail_check": {
+          "title": "第二代秦PLUS EV 智驾版",
+          "order": "/cn/order-optional?goods_id=134",
+          "parameters": "/cn/parameter-comparison?goodsId=134",
+          "checked_at": "2026-12-25T08:14:44+08:00"
+        },
+        "sale_status": "待核",
+        "pending_reason": "目录与商品身份未核实，不能借用其他版本的价格",
+        "cases": [],
+        "passed_both": []
+      },
+      "160": {
+        "title": "宋Ultra DM-i",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/song/song-Ultra-DM-i",
+        "location": "dynastyCar.navs[3].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=160",
+        "sale_status": "待核",
+        "model": "宋Ultra DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
+            "sha256": "a9e8a7eb988d001c59b53b3d849f5089cdcb33205cce19d1f813bed5a562bd81",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
+            "sha256": "41a45353b1f28430ae54733fcb396f2a57b22e7a0319c31764cab7aa656d9f4b",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
+            "sha256": "3da3a2a8e8ca8e5fb09399a330e8a65c1345c7d975fdb0aa5c760adc7424f063",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1723",
+            "name": "310KM卓越型（选装天神之眼B）",
+            "yuan": 171900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1724",
+            "name": "310KM卓越型",
+            "yuan": 159900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1725",
+            "name": "310KM超越型（选装天神之眼B）",
+            "yuan": 161900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1726",
+            "name": "310KM超越型",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1727",
+            "name": "310KM领先型",
+            "yuan": 139900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1728",
+            "name": "205KM超越型（选装天神之眼B）",
+            "yuan": 151900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1729",
+            "name": "205KM超越型",
+            "yuan": 139900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1730",
+            "name": "205KM领先型",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "154": {
+        "title": "宋Pro DM-i飞驰版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/song/26-song-pro-dm-i-feichi",
+        "location": "dynastyCar.navs[3].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=154",
+        "sale_status": "待核",
+        "model": "宋Pro DM-i飞驰版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
+            "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
+            "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
+            "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1698",
+            "name": "220KM领先型",
+            "yuan": 102900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1699",
+            "name": "220KM超越型",
+            "yuan": 115900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1701",
+            "name": "301KM超越型",
+            "yuan": 118900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1702",
+            "name": "301KM卓越型",
+            "yuan": 132900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "songpro",
+          "songpro-install",
+          "songpro-install-invoice"
+        ],
+        "passed_both": []
+      },
+      "153": {
+        "title": "宋Ultra EV",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/song/song-Ultra-EV",
+        "location": "dynastyCar.navs[3].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=153",
+        "sale_status": "待核",
+        "model": "宋Ultra EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
+            "sha256": "1a1fc9907e39ad6fe9eb24c321ab12515ab2359312e59aced65780560b47b303",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
+            "sha256": "67ef994fe364d78153d34c34d106a9affbecbce07b1f0b14eca6e3517b49558c",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
+            "sha256": "37aafbb22763e0d7bf8bd06276d2f326530a331277773900195dd1da6da610e5",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1690",
+            "name": "710KM卓越型",
+            "yuan": 179900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1691",
+            "name": "710KM卓越型（选装天神之眼B）",
+            "yuan": 191900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1692",
+            "name": "710KM超越型",
+            "yuan": 169900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1693",
+            "name": "710KM超越型（选装天神之眼B）",
+            "yuan": 181900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1694",
+            "name": "605KM超越型",
+            "yuan": 159900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1695",
+            "name": "605KM超越型（选装天神之眼B）",
+            "yuan": 171900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1696",
+            "name": "605KM领先型",
+            "yuan": 151900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "164": {
+        "title": "2027款元UP飞驰版",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/yuan/yuan-up-feichi",
+        "location": "dynastyCar.navs[4].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=164",
+        "sale_status": "待核",
+        "model": "2027款元UP飞驰版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
+            "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
+            "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
+            "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1747",
+            "name": "301KM领航型",
+            "yuan": 74800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1748",
+            "name": "401KM领航型",
+            "yuan": 81800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1749",
+            "name": "401KM活力型",
+            "yuan": 89800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1750",
+            "name": "501KM超越型",
+            "yuan": 94800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1751",
+            "name": "501KM卓越型",
+            "yuan": 104800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "yuanup"
+        ],
+        "passed_both": []
+      },
+      "159": {
+        "title": "第三代元PLUS",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/yuan/3-yuan-plus",
+        "location": "dynastyCar.navs[4].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=159",
+        "sale_status": "待核",
+        "model": "第三代元PLUS",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
+            "sha256": "d3a4dfefe55d269b17df6de57727b19c9372ec988306cf7cafe9716edcb86624",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+            "sha256": "1239e6f12ce185728641d0d43fd3539f04e1ce850403891e8d95a747297c4957",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+            "sha256": "14be6e8b386aa59d6a592342d41335f2dc82aaa08e4d2a006a7d2cabc49d26b9",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1716",
+            "name": "630KM卓越型",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1717",
+            "name": "630KM卓越型（选装天神之眼B）",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1718",
+            "name": "630KM超越型",
+            "yuan": 142900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1719",
+            "name": "630KM超越型（选装天神之眼B）",
+            "yuan": 142900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1720",
+            "name": "540KM超越型",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1721",
+            "name": "540KM超越型（选装天神之眼B）",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1722",
+            "name": "540KM领先型",
+            "yuan": 119900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "yuanplus-two-tone"
+        ],
+        "passed_both": []
+      },
+      "151": {
+        "title": "2026款夏",
+        "channel": "王朝",
+        "detail_link": "https://www.byd.com/cn/dynasty-home/models/xia/26-xia",
+        "location": "dynastyCar.navs[5].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=151",
+        "sale_status": "待核",
+        "model": "2026款夏",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=151",
+            "sha256": "97a521b5a1d938bd2f4f8804f2babf7ff95cf1cc2c406f4065662e8f34fde9b7",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=151",
+            "sha256": "870adef3ae2610dcb63a164494dbb7ec0ea78d5f7715a74d6251f89b409410be",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=151",
+            "sha256": "5bab1955f822bbf4489bb6bdca1a239b5233f12272345342cb0eead806dc0f6a",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1677",
+            "name": "100KM进取型",
+            "yuan": 206800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1678",
+            "name": "100KM超越型",
+            "yuan": 219800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1679",
+            "name": "218KM超越型",
+            "yuan": 246800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1680",
+            "name": "218KM卓越型",
+            "yuan": 269800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1681",
+            "name": "218KM卓越型 舒享选装包",
+            "yuan": 269800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1731",
+            "name": "218KM超越型（选装天神之眼B）",
+            "yuan": 246800,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10053": {
+        "title": "海豹08EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/haibao-08-EV",
+        "location": "oceanCar.navs[0].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10053",
+        "sale_status": "待核",
+        "model": "海豹08EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10053",
+            "sha256": "248ed7d8a2ce93e006b2dbf8765234433d5cebae90be7120f102c48d3f95cb5d",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10053",
+            "sha256": "cfb485bbe2c6cff762f4c582564d43da5e01dbe7314f3dc69fbe58a78fe9a6a3",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10053",
+            "sha256": "6936fee11930c45c142eb45912dd4c804148cebf668dcf55fb8df0f2335060bf",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1628",
+            "name": "785KM四驱旗舰型",
+            "yuan": 239900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1639",
+            "name": "775KM尊贵型",
+            "yuan": 196900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1640",
+            "name": "775KM尊贵型（低风阻轮毂）",
+            "yuan": 196900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1641",
+            "name": "905KM旗舰型",
+            "yuan": 216900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1642",
+            "name": "905KM旗舰型（低风阻轮毂）",
+            "yuan": 216900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10061": {
+        "title": "第二代海豹07EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/2-haibao-07-EV",
+        "location": "oceanCar.navs[0].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10061",
+        "sale_status": "待核",
+        "model": "第二代海豹07EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10061",
+            "sha256": "2471156b37af4df00b7bfbbfd5cfe2e158d8693c77a834dfdba0650d1e70527d",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10061",
+            "sha256": "9b9c8a547e578fd7587fa5e842187437a655aaef67d5fa0f912275976cec15b9",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10061",
+            "sha256": "0485e978c8ab8acb3902f3b0ea781b4b25d508e8618724c782c748ee319ce2ca",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1698",
+            "name": "775KM旗舰型（天神之眼B）",
+            "yuan": 184900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1702",
+            "name": "775KM旗舰型",
+            "yuan": 172900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1703",
+            "name": "775KM尊贵型（天神之眼B）",
+            "yuan": 171900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1704",
+            "name": "775KM尊贵型",
+            "yuan": 159900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1705",
+            "name": "775KM尊享型",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10062": {
+        "title": "第二代海豹07DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/2-haibao-07-DM-i",
+        "location": "oceanCar.navs[0].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10062",
+        "sale_status": "待核",
+        "model": "第二代海豹07DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10062",
+            "sha256": "333b9539497382f58bb76380c491995d2f12e740c77b7dbee9f39bccd1717a98",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10062",
+            "sha256": "b91e0cd07c6183fb909d434308d5e1663421594284d067c19a3e1e0b7ab465c9",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10062",
+            "sha256": "5312e56bdd68c1d70efc69a881bda3fe730d1f3393538c571d37d2948bb58025",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1699",
+            "name": "1.5T 330尊贵型（天神之眼B）",
+            "yuan": 161900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1700",
+            "name": "1.5T 330KM尊贵型",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1701",
+            "name": "1.5T 330KM尊享型",
+            "yuan": 139900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10055": {
+        "title": "海豹08DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/haibao-08-dm-i",
+        "location": "oceanCar.navs[0].carModelData.minCardList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10055",
+        "sale_status": "待核",
+        "model": "海豹08DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10055",
+            "sha256": "4431f202654ead997e02d480f4275167281b7793f5a5de85e9a5e1489fef48e8",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10055",
+            "sha256": "9dbc62258b697e530b3ec35418942631dafd47c207352e02084d6fd18e3b1827",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10055",
+            "sha256": "5890a3286a18802f6dd5042d61ac533951598c7338c7352284ebae2dd4ba1bc7",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1634",
+            "name": "400KM尊贵型",
+            "yuan": 196900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1635",
+            "name": "400KM尊贵型（低风阻轮毂）",
+            "yuan": 196900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1636",
+            "name": "400KM旗舰型",
+            "yuan": 206900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1637",
+            "name": "400KM旗舰型（低风阻轮毂）",
+            "yuan": 206900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1638",
+            "name": "350KM四驱旗舰型",
+            "yuan": 229900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10056": {
+        "title": "2027款海豹06EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/27-haibao-06-ev",
+        "location": "oceanCar.navs[0].carModelData.minCardList[2]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10056",
+        "sale_status": "待核",
+        "model": "2027款海豹06EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10056",
+            "sha256": "802eeacd6e92e9caabe9a9dc51e79abe0db27fbb66127e90d055bcfc48c54770",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056",
+            "sha256": "0e8d2abef2a0fd241219ca59608ad3064b40aae70b7d5a2c4bc535226554bd6c",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056",
+            "sha256": "9ff0190f4eb6028c5e3c288fcb2d592d78ad6313a90901e89794a1480aee9ac7",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1667",
+            "name": "530舒享型",
+            "yuan": 109900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1668",
+            "name": "530智享型",
+            "yuan": 119900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1669",
+            "name": "530尊享型",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1670",
+            "name": "530尊享型（选装天神之眼B）",
+            "yuan": 141900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1671",
+            "name": "630智享型",
+            "yuan": 132900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1672",
+            "name": "630尊享型",
+            "yuan": 142900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1673",
+            "name": "630旗舰型",
+            "yuan": 155900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10057": {
+        "title": "2027款海豹06DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/27-haibao-06-dm-i",
+        "location": "oceanCar.navs[0].carModelData.minCardList[3]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10057",
+        "sale_status": "待核",
+        "model": "2027款海豹06DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10057",
+            "sha256": "c644256a12639e9e415477d20fc5d3835b19599acf17fb962f358e965c6c7dbb",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10057",
+            "sha256": "c0e54d0c878c25f4df7934052ba77bcee35980513321aeedad7d87a592b8b2b2",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10057",
+            "sha256": "b3a87f8fa099b47a6af464bcc454d30f547ffff89c67287f2a5ee7b72b99e273",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1653",
+            "name": "230舒享型",
+            "yuan": 99900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1654",
+            "name": "230智享型",
+            "yuan": 109900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1655",
+            "name": "230尊享型",
+            "yuan": 119900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1656",
+            "name": "230尊享型（选装天神之眼B）",
+            "yuan": 131900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1657",
+            "name": "320智享型",
+            "yuan": 118900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1658",
+            "name": "320尊享型",
+            "yuan": 128900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1659",
+            "name": "320旗舰型",
+            "yuan": 141900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10044": {
+        "title": "2026款海豹GT",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
+        "location": "oceanCar.navs[0].carModelData.minCardList[4]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10044",
+        "trial_name": "2026款海豹06GT",
+        "detail_check": {
+          "title": "2026款海豹06GT",
+          "order": "/cn/order-optional?goods_id=10044",
+          "parameters": "/cn/parameter-comparison?goodsId=10044",
+          "checked_at": "2026-12-25T08:14:45+08:00"
+        },
+        "sale_status": "待核",
+        "model": "2026款海豹06GT",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10044",
+            "sha256": "fd23dce154feb06d82e031ef1de2b4c32bda7e45a7bec80d5ec68ea716d061f1",
+            "checked_at": "2026-12-25T08:14:46+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10044",
+            "sha256": "074e18e6749f1aa9bf19f6a0a62b7331bbf8e1c8d9fc26390d34d7e0b8283711",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10044",
+            "sha256": "7dfaffe8c28deeae0c75686a5dc6b8ad877137a4583bade17a2fdd6f4466c0d3",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1590",
+            "name": "520海浪版",
+            "yuan": 128900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1591",
+            "name": "520海浪Plus版",
+            "yuan": 139900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1592",
+            "name": "620热浪Plus版",
+            "yuan": 153900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1593",
+            "name": "620热浪Max版",
+            "yuan": 169900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1601",
+            "name": "520海浪Plus版（选装天神之眼B）",
+            "yuan": 151900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10043": {
+        "title": "2026款海豹06DM-i旅行版",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-dm-i-lvxing",
+        "location": "oceanCar.navs[0].carModelData.minCardList[5]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10043",
+        "sale_status": "待核",
+        "model": "2026款海豹06DM-i旅行版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10043",
+            "sha256": "ce22b986129bf2568fc5eef9427424c1fcccc7e6ab6ea2dc7b32ec0398c9a9c7",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10043",
+            "sha256": "658cb2334c0d30af3d15fc293a082a754e2d70f1d76d1653a569adfc701d8491",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10043",
+            "sha256": "cd3356c7b80856de3f176368dc3632edc3cd5aa77bc4cd99af1d052e05c555be",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1594",
+            "name": "200舒享型",
+            "yuan": 111900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1595",
+            "name": "200智享型",
+            "yuan": 119900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1596",
+            "name": "200尊享型",
+            "yuan": 129900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1597",
+            "name": "300旗舰型",
+            "yuan": 139900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1598",
+            "name": "200智享型（选装天神之眼B）",
+            "yuan": 131900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1599",
+            "name": "200尊享型（选装天神之眼B）",
+            "yuan": 141900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1600",
+            "name": "300旗舰型（选装天神之眼B）",
+            "yuan": 151900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10042": {
+        "title": "海豹07EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/haibao-07-EV",
+        "location": "oceanCar.navs[0].carModelData.minCardList[6]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10042",
+        "sale_status": "待核",
+        "model": "海豹07EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10042",
+            "sha256": "619e1ac10073dcb77932d17e38cd7b8dc76cf5cd7150587b25fa9ba2fdd5beb8",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10042",
+            "sha256": "a33d3de207dac658c6f35043b961b9f0008a36bfd0eccb4c28bcae2153f1d400",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10042",
+            "sha256": "3912e4526486c6abe9b50fd047af2ffbba19753ae7972c2dedf01ce55fa90447",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1579",
+            "name": "705旗舰型",
+            "yuan": 189900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1580",
+            "name": "705尊荣型（天神之眼B）",
+            "yuan": 181900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1581",
+            "name": "705尊荣型",
+            "yuan": 169900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10038": {
+        "title": "2026款海豹07DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haibao/haibao-07-dm-i",
+        "location": "oceanCar.navs[0].carModelData.minCardList[7]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10038",
+        "sale_status": "待核",
+        "model": "2026款海豹07DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10038",
+            "sha256": "8a42795dc2f684e77e04327fb4b8e35a26e22701b9764ddd64c416e12e760ab7",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10038",
+            "sha256": "064f6907bcea1530db10ab04bd6304f41445bb67e06c7a2befc33a3dfc62adbb",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10038",
+            "sha256": "a2b1a4f5ed8e794ad92a3b2a4d8720f183a6597189808bed54cdc251a619e2f9",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1566",
+            "name": "1.5L 135KM豪华型",
+            "yuan": 149800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1567",
+            "name": "1.5T 135KM尊贵型",
+            "yuan": 159800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1568",
+            "name": "1.5T 230KM尊荣型",
+            "yuan": 169800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1569",
+            "name": "1.5T 230KM旗舰型",
+            "yuan": 186800,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10058": {
+        "title": "海狮08EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/haishi-08-ev",
+        "location": "oceanCar.navs[1].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10058",
+        "sale_status": "待核",
+        "model": "海狮08EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10058",
+            "sha256": "5f9c20afb96ab16b03c83da5677f46949035fec48625749ba1b10ea515fe988b",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10058",
+            "sha256": "7f84d277e8b447dcb3a4e6e541cb29ece9fc0877252833ef2c122feecf0bd2d1",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10058",
+            "sha256": "940f5960e7d83dfac966b3491d094e6e1e2bd9caa97a06910e04aa20c32b7ec8",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1675",
+            "name": "800km 6座 四驱旗舰型",
+            "yuan": 279900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1687",
+            "name": "900km 5座 尊荣型",
+            "yuan": 239900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1688",
+            "name": "900km 5座 尊荣型（选装车载影院套装）",
+            "yuan": 249900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1689",
+            "name": "800km 5座 四驱旗舰型",
+            "yuan": 259900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1690",
+            "name": "800km 5座 四驱旗舰型（选装车载影院套装）",
+            "yuan": 269900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1691",
+            "name": "900km 6座 尊荣型",
+            "yuan": 259900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10059": {
+        "title": "海狮08DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/haishi-08-DM-i",
+        "location": "oceanCar.navs[1].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10059",
+        "sale_status": "待核",
+        "model": "海狮08DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10059",
+            "sha256": "b9ca1c25d4860172f08a40b563f9ad64bd0a24bc2dde07122732ec3557311679",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10059",
+            "sha256": "6f2729a7098de1a4d24819caf492d3623b58d3bfdd57c116553c3a482dcbbf5a",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10059",
+            "sha256": "ddc37b48deb10eaeaff678c73577183a0bbe61e930365b266de8930faa00c2ae",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1677",
+            "name": "350km 5座 四驱旗舰型",
+            "yuan": 249900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1682",
+            "name": "400km 5座 尊荣型",
+            "yuan": 229900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1683",
+            "name": "400km 5座 尊荣型（选装车载影院套装）",
+            "yuan": 239900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1684",
+            "name": "350km 5座 四驱旗舰型 （选装车载影院套装）",
+            "yuan": 259900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1685",
+            "name": "400km 6座 尊荣型",
+            "yuan": 249900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1686",
+            "name": "350km 6座 四驱旗舰型",
+            "yuan": 269900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10051": {
+        "title": "2026款海狮06DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/26-haishi-06-DM-i",
+        "location": "oceanCar.navs[1].carModelData.minCardList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10051",
+        "sale_status": "待核",
+        "model": "2026款海狮06DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+            "sha256": "10fb158758732ca13bd50cf7d88fa7454587e9d87f4d5f1a984f762999e95034",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+            "sha256": "cf08824f3961262a10010adfb5e6a5f035bc9a26a73b56965cc87baaa36d7575",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+            "sha256": "8092be990d72aea3437abf2933b5b46884f50d4062f40f92edbb468b29c02261",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1620",
+            "name": "205领航Pro版",
+            "yuan": 139900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1621",
+            "name": "310旗舰版（天神之眼B）",
+            "yuan": 171900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1622",
+            "name": "310远航版（天神之眼B）",
+            "yuan": 161900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1623",
+            "name": "205领航Pro版（天神之眼B）",
+            "yuan": 151900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1624",
+            "name": "310旗舰版",
+            "yuan": 159900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1625",
+            "name": "310远航版",
+            "yuan": 149900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1626",
+            "name": "205领航版",
+            "yuan": 129900,
+            "starting_price": true,
+            "no_stock": 1
+          }
+        ],
+        "cases": [
+          "haishi06-dm"
+        ],
+        "passed_both": []
+      },
+      "10048": {
+        "title": "全新海狮05EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-ev",
+        "location": "oceanCar.navs[1].carModelData.minCardList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10048",
+        "sale_status": "待核",
+        "model": "全新海狮05EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
+            "sha256": "bb21f9942dd27992a665854da0719e1111c8e70ebacfe0a6f2df02614b5617fd",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
+            "sha256": "6988b506838a0af7f18a80fb18e5a37ac8b63e0b1bb8e78211d3d6ffe06a6a78",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
+            "sha256": "a51541cba9b28b5ce1254477f03f88ef63f6288060fd503d9c854f7cb8f610e4",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1607",
+            "name": "540领航版",
+            "yuan": 119900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1608",
+            "name": "540智航版",
+            "yuan": 129900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1609",
+            "name": "630智航版",
+            "yuan": 145900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1612",
+            "name": "540智航版（天神之眼B）",
+            "yuan": 141900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1613",
+            "name": "630智航版（天神之眼B）",
+            "yuan": 157900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "haishi05-ev"
+        ],
+        "passed_both": []
+      },
+      "10049": {
+        "title": "全新海狮05DM-i",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-dm-i",
+        "location": "oceanCar.navs[1].carModelData.minCardList[2]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10049",
+        "sale_status": "待核",
+        "model": "全新海狮05DM-i",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
+            "sha256": "a7344eea0a23925ea259e9d9a93b37605389f58bd90391847e1ec6fa3ae90d25",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
+            "sha256": "7a7c859d484e6ca3746629493d1a2e82f2e1a5d8bb9beb6c77bd7777dc6f3be7",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
+            "sha256": "30f85033d9f49e2b2780b548c220f87788d4a2a4e1b62027e3c84a3d0685ff4d",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1602",
+            "name": "220领航版",
+            "yuan": 107900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1603",
+            "name": "220启航版",
+            "yuan": 97900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1604",
+            "name": "220智航版",
+            "yuan": 117900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1605",
+            "name": "305领航版",
+            "yuan": 117900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1606",
+            "name": "305智航版",
+            "yuan": 127900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1610",
+            "name": "220智航版（天神之眼B）",
+            "yuan": 129900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1611",
+            "name": "305智航版（天神之眼B）",
+            "yuan": 139900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "haishi05-dm",
+          "q05-compare"
+        ],
+        "passed_both": []
+      },
+      "10041": {
+        "title": "2026款海狮06EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/26-haishi-06-ev",
+        "location": "oceanCar.navs[1].carModelData.minCardList[3]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10041",
+        "sale_status": "待核",
+        "model": "2026款海狮06EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
+            "sha256": "9b2fbfe9d5536d8662f90e37f38232f267838ba0dcda3e86c9f4d6d09391bdaf",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+            "sha256": "4ec0a728ada78575f0b91c175343c7fc800d343cc9bc6a06114aa829d8a4bd29",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+            "sha256": "1dfd85c4860cb9c6d14a00727218d90541c71d9f2b6b87b1c2a43ee0eba154ee",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1582",
+            "name": "605领航版",
+            "yuan": 159900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1583",
+            "name": "605领航版（天神之眼B）",
+            "yuan": 171900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1584",
+            "name": "605旗舰版",
+            "yuan": 168900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1585",
+            "name": "605旗舰版（天神之眼B）",
+            "yuan": 180900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1586",
+            "name": "710远航版",
+            "yuan": 168900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1587",
+            "name": "710远航版（天神之眼B）",
+            "yuan": 180900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1588",
+            "name": "710远航旗舰版",
+            "yuan": 179900,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1589",
+            "name": "710远航旗舰版（天神之眼B）",
+            "yuan": 191900,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "haishi06-ev"
+        ],
+        "passed_both": []
+      },
+      "10036": {
+        "title": "海狮06EV",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haishi/haishi-06-ev",
+        "location": "oceanCar.navs[1].carModelData.minCardList[4]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10036",
+        "sale_status": "待核",
+        "model": "海狮06EV",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10036",
+            "sha256": "61352232f8d271ed3a6bf411f7946384568019291442ed4db1b89d5e138cc514",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10036",
+            "sha256": "62690478b6ee62376568ecb893a48a71b29aeaf0d06136f99fe672e0a9df856b",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10036",
+            "sha256": "e278b99ee18758839add4438b809dae0da159b25e8e8f89465d0d8584a686177",
+            "checked_at": "2026-12-25T08:14:47+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1560",
+            "name": "520领航版",
+            "yuan": 143800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1561",
+            "name": "605领航Pro版",
+            "yuan": 153800,
+            "starting_price": false,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1562",
+            "name": "605领航Plus版",
+            "yuan": 163800,
+            "starting_price": false,
+            "no_stock": 0
+          }
+        ],
+        "cases": [],
+        "passed_both": []
+      },
+      "10060": {
+        "title": "第二代海鸥",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haiou/2-haiou",
+        "location": "oceanCar.navs[2].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10060",
+        "sale_status": "待核",
+        "model": "第二代海鸥",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
+            "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
+            "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
+            "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1693",
+            "name": "智趣版",
+            "yuan": 99900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1694",
+            "name": "活力版",
+            "yuan": 65900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1695",
+            "name": "自在版",
+            "yuan": 75900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1696",
+            "name": "自由版",
+            "yuan": 72900,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1697",
+            "name": "飞翔版",
+            "yuan": 82900,
+            "starting_price": true,
+            "no_stock": 0
+          }
+        ],
+        "cases": [
+          "seagull",
+          "seagull-finance"
+        ],
+        "passed_both": []
+      },
+      "10030": {
+        "title": "海豚 智驾版",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haitun/haitun-zhijia",
+        "location": "oceanCar.navs[3].carModelData.bigList[0]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10030",
+        "trial_name": "海豚智驾版",
+        "detail_check": {
+          "title": "海豚 智驾版",
+          "order": "/cn/order-optional?goods_id=10030",
+          "parameters": "/cn/parameter-comparison?goodsId=10030",
+          "checked_at": "2026-12-25T08:14:45+08:00"
+        },
+        "sale_status": "待核",
+        "model": "海豚智驾版",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
+            "sha256": "299e1c3a796a772c8c86a20fc91f10e726f36dd8de5050b61f6d8bc6c9a022c4",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+            "sha256": "31b188d7412598133d23d67363ddd8ea5a7dbd6ccef3462308d15ef1f792eef6",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+            "sha256": "0751597379e859c1eb9ca03370e7c0a3f4c57273a926959c72c8cdf9729bbc33",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1506",
+            "name": "自由版",
+            "yuan": 99800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1542",
+            "name": "时尚版",
+            "yuan": 109800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1543",
+            "name": "骑士版",
+            "yuan": 125800,
+            "starting_price": true,
+            "no_stock": 1
+          }
+        ],
+        "cases": [
+          "dolphin-same-name",
+          "dolphin-finance"
+        ],
+        "passed_both": []
+      },
+      "10011": {
+        "title": "2025款海豚",
+        "channel": "海洋",
+        "detail_link": "https://www.byd.com/cn/ocean-home/models/haitun/2025haitun",
+        "location": "oceanCar.navs[3].carModelData.bigList[1]",
+        "order_link": "https://www.byd.com/cn/order-optional?goods_id=10011",
+        "sale_status": "待核",
+        "model": "2025款海豚",
+        "evidence": {
+          "model": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+            "sha256": "3cb09f3992e03bba44b937b49c956cbf296162182ec87cfb00ba36e4ae93a2a8",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "price": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+            "sha256": "208fb5ed9625ea2fe22364c0a17b216ebabfae0c4607eb73679551a5afd6ce1e",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          },
+          "stock": {
+            "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+            "sha256": "5ee6aeea9dd7fbfcdbbe4e31c46b86ba0d27e268e7094a6ce09759323e8d6614",
+            "checked_at": "2026-12-25T08:14:34+08:00"
+          }
+        },
+        "trims": [
+          {
+            "attr_id": "1460",
+            "name": "活力版",
+            "yuan": 99800,
+            "starting_price": true,
+            "no_stock": 1
+          },
+          {
+            "attr_id": "1461",
+            "name": "自由版",
+            "yuan": 106800,
+            "starting_price": true,
+            "no_stock": 0
+          },
+          {
+            "attr_id": "1462",
+            "name": "时尚版",
+            "yuan": 113800,
+            "starting_price": true,
+            "no_stock": 1
+          },
+          {
+            "attr_id": "1463",
+            "name": "骑士版",
+            "yuan": 129800,
+            "starting_price": true,
+            "no_stock": 1
+          }
+        ],
+        "cases": [
+          "dolphin-same-name"
+        ],
+        "passed_both": []
+      }
+    },
+    "registered_not_in_directory": [],
+    "summary": {
+      "channels": {
+        "王朝": 21,
+        "海洋": 20
+      },
+      "directory_products": 41,
+      "order_links": 41,
+      "verified_models": 40,
+      "priced_products": 40,
+      "priced_trims": 202,
+      "starting_prices": 140,
+      "stock_flags": 202,
+      "shortage_signals": 5,
+      "products_with_cases": 10,
+      "products_with_passed_case": 0
+    },
+    "ledger_sha256": "4385f3e60b6bfc5435d2dc192a4addb8a4c7f550edec0d704fb33f31e6b0e762",
+    "sources_sha256": "e05ec24afb31784a75e8d5d1eaf60029eab2aa0514528f03b4b239f122b500af",
+    "plan_sha256": "d2e1ea12b865b8abbf48e4e12c50450f886d82c9344443ed6b0882d23fedd402"
   },
   "series": [
     {
@@ -604,26 +3444,22 @@
           "question": "我们六口人想买新Model Y，首付只有4万，12月订、明年1月提，能办五年免息还减4000吗？",
           "entries": {
             "skill": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-six-505-skill",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "a57b7108454e5f80cc6541c24f17add2b6dff5889c9d148cd41a76393fd949c5",
+              "missing": [],
+              "fingerprint": "91ed6f3198f8810c67ed31e8cd325b0eb49e930fc633ecb9365d1357e82e5d46",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-six-505-expert",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "8cd8a6012b012c7befe9b24313ee882a2fdeff39b403bd24ebfeb396d2772674",
+              "missing": [],
+              "fingerprint": "6f227f0e893ee1f8c4c5b6ac1f3779e2a8e56d8ffc9d771ea90c389096a73a66",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -639,26 +3475,22 @@
           "question": "那我首付凑到6万，12月31日当天提六座，可以同时立减和五年免息吗？五年后还要付39900吗？",
           "entries": {
             "skill": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-deadline-505-skill",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "23b0745b47932b887ac2f2d209f4744a52e56de5baa7400656dc2f09fa8a3a55",
+              "missing": [],
+              "fingerprint": "a2109059d47f8e08143b607f73e590f70490cd22a58e1d2e082f74fdcedeb248",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-deadline-505-expert",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "da2380eeaea21570b67d934c32b52d949e834472f325bea3ab017f8be61eb3bb",
+              "missing": [],
+              "fingerprint": "0f89ac744da46326ddb21a296b64f1a0f007583a59ae291bff93011e714c2726",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -675,26 +3507,22 @@
           "question": "店里还有台已上牌的六座试驾车，12月31日也能提。跟没上牌的展车一样能减4000、办五年免息吗？",
           "entries": {
             "skill": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-demo-505-skill",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "e7b2080133fd585e4e02848275e731ca8bd44f8f4f15125aac3aa487677d9dee",
+              "missing": [],
+              "fingerprint": "25d3405d3e150e56863311892f47cea9be985b0151094261b4bb5b2bd334e853",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-demo-505-expert",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "20c8ab67db9a14665be6ec889a859c3ef95670cce8a7c7d55c8259342dfb42e2",
+              "missing": [],
+              "fingerprint": "14cbcff0ddfd85759a1261d2ca86aa1c8d502ea3db94c91db0acaba877ec89b4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -711,26 +3539,22 @@
           "question": "那我全款买这台没上牌的六座展车，12月订、12月31日提，销售说必须银行批贷才能减4000，是真的吗？",
           "entries": {
             "skill": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-cash-505-skill",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "f998d4f869009172b987b14a1a5e5e8027f47820d7a8e52ceadec26d48fd3269",
+              "missing": [],
+              "fingerprint": "50e271272892751157541d7d1e5b43c6438991fc116f0b71b1ec76567bb0c9a2",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
               "same_build_conflict": false
             },
             "expert": {
-              "status": "blocked",
+              "status": "retest",
               "last_build": "0.7.505",
               "last_run": "20261217-modely-cash-505-expert",
-              "missing": [
-                "modely.offer"
-              ],
-              "fingerprint": "ba98ad5f0ba5c95bbe9f28d888fb70bdb1d482b468d9bea0da4315716e293dc5",
+              "missing": [],
+              "fingerprint": "18122c58efea62525d8ffcb321f2b36c02d208d829cef19eb3532eb325542160",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -1659,8 +4483,139 @@
       "brand_name": "小米汽车",
       "retail_sales": 20038,
       "energy_type": 1,
-      "coverage": "unregistered",
-      "cases": []
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "n90-family",
+          "question": "我们七口人想买小米澎程N90，只看裸车，最多28万。Max和Max探索版哪个坐得下，钱够吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "2d157873fbbd91223a459f8619a0a5b1d64ee5fd9c0755057ee1ffb566c39b76"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "288d84f892f31ad205ea1810dcfddae38dae340e6a864f19524b50dcb91abbe1"
+            }
+          },
+          "context": {
+            "budget_yuan": 280000,
+            "minimum_seats": 7
+          },
+          "target_trims": [
+            "N90 Max",
+            "N90 Max 探索版"
+          ]
+        },
+        {
+          "id": "n90-budget",
+          "question": "我把预算加到30万了，是不是就可以选那个探索版了？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "0f03fd171cdea48de69ede2dd85225125d9a839a14e5ff1e730ae5d19f3fbefc"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "4e1105ca9d9f91fcb752b6b91d166c546adc88f5e22dd615570df5b9419579cf"
+            }
+          },
+          "parent_case": "n90-family",
+          "context": {
+            "budget_yuan": 300000,
+            "minimum_seats": 7
+          },
+          "target_trims": [
+            "N90 Max",
+            "N90 Max 探索版"
+          ]
+        }
+      ],
+      "vehicle": {
+        "brand": "小米",
+        "model": "小米澎程N90",
+        "year_model": null,
+        "power": "增程",
+        "trims": [
+          "N90 Max",
+          "N90 Max 探索版"
+        ],
+        "sources": [
+          "https://www.xiaomiev.com/skynomad/car-config"
+        ],
+        "reviewed": "2026-12-25",
+        "manual_review": {
+          "source": "https://www.xiaomiev.com/skynomad/car-config",
+          "checked_at": "2026-12-25T08:07:27+08:00",
+          "status": "ok",
+          "trims": [
+            {
+              "name": "N90 Max",
+              "yuan": 269900,
+              "power": "增程式混合动力",
+              "seats": 7,
+              "layout": "2+2+3"
+            },
+            {
+              "name": "N90 Max 探索版",
+              "yuan": 299900,
+              "power": "增程式混合动力",
+              "seats": 5,
+              "layout": "2+3"
+            }
+          ],
+          "unit": "元、座",
+          "location": "统一零售价同列表头，基本参数中能源类型、座位数（个）、座椅布局",
+          "scope": "仅本轮中国官网配置，年款、地区接单、选装和成交另核。"
+        }
+      },
+      "targeted_trims": {
+        "N90 Max": {
+          "cases": [
+            "n90-family",
+            "n90-budget"
+          ],
+          "pending_entries": {
+            "n90-family": [
+              "skill",
+              "expert"
+            ],
+            "n90-budget": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "N90 Max 探索版": {
+          "cases": [
+            "n90-family",
+            "n90-budget"
+          ],
+          "pending_entries": {
+            "n90-family": [
+              "skill",
+              "expert"
+            ],
+            "n90-budget": [
+              "skill",
+              "expert"
+            ]
+          }
+        }
+      },
+      "trims_without_targeted_case": []
     },
     {
       "rank": 10,
@@ -1974,8 +4929,298 @@
       "brand_name": "比亚迪",
       "retail_sales": 19329,
       "energy_type": 1,
-      "coverage": "unregistered",
-      "cases": []
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "haishi06-dm",
+          "question": "2026款比亚迪海狮06插混，205领航和领航Pro裸车13万够吗？我家能装桩，12月开票，销售说肯定有现车，还送一年免费闪充，可信吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "88eaef5c63e92625be377c15eb40387bcd7ee4c5bedd920c54907d21be32fb43"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "68c4b3423c9464d5bd3d07712e907c69c5b3cefcb0b292a9092149963de06f80"
+            }
+          },
+          "context": {
+            "budget_yuan": 130000,
+            "invoice_month": "2026-12",
+            "charger_installation": true
+          },
+          "target_trims": [
+            "DM-i 205领航版",
+            "DM-i 205领航Pro版"
+          ]
+        },
+        {
+          "id": "haishi06-ev",
+          "question": "那换成纯电605领航，带B和不带B的16万能选哪个？非营运，还是12月开票，明年1月交车。等了45天，一年免费闪充之外还能多送15天吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "d157fe3e5f29d15ca62d7b4c08a03bad0b7471585cf3947b662adf8bf317ab35"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "b8320e56f0ce27d42b682eab1cd7b0c268798880e30dfbcd17a7a061e8c7c396"
+            }
+          },
+          "parent_case": "haishi06-dm",
+          "context": {
+            "budget_yuan": 160000,
+            "invoice_month": "2026-12",
+            "delivery_month": "2027-01",
+            "noncommercial": true
+          },
+          "target_trims": [
+            "EV 605领航版",
+            "EV 605领航版（天神之眼B）"
+          ]
+        }
+      ],
+      "vehicle": {
+        "brand": "比亚迪",
+        "model": "2026款海狮06",
+        "year_model": 2026,
+        "power": "纯电、插混",
+        "trims": [
+          "DM-i 205领航Pro版",
+          "DM-i 310旗舰版（天神之眼B）",
+          "DM-i 310远航版（天神之眼B）",
+          "DM-i 205领航Pro版（天神之眼B）",
+          "DM-i 310旗舰版",
+          "DM-i 310远航版",
+          "DM-i 205领航版",
+          "EV 605领航版",
+          "EV 605领航版（天神之眼B）",
+          "EV 605旗舰版",
+          "EV 605旗舰版（天神之眼B）",
+          "EV 710远航版",
+          "EV 710远航版（天神之眼B）",
+          "EV 710远航旗舰版",
+          "EV 710远航旗舰版（天神之眼B）"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041"
+        ],
+        "reviewed": "2026-12-25",
+        "manual_review": {
+          "products": [
+            {
+              "product": "10051",
+              "model": "2026款海狮06DM-i",
+              "checked_at": "2026-12-25T08:07:27+08:00",
+              "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+              "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+              "unit": "元",
+              "listed": [
+                {
+                  "attr_id": "1620",
+                  "name": "205领航Pro版",
+                  "yuan": 139900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1621",
+                  "name": "310旗舰版（天神之眼B）",
+                  "yuan": 171900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1622",
+                  "name": "310远航版（天神之眼B）",
+                  "yuan": 161900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1623",
+                  "name": "205领航Pro版（天神之眼B）",
+                  "yuan": 151900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1624",
+                  "name": "310旗舰版",
+                  "yuan": 159900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1625",
+                  "name": "310远航版",
+                  "yuan": 149900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1626",
+                  "name": "205领航版",
+                  "yuan": 129900,
+                  "starting_price": true,
+                  "no_stock": 1
+                }
+              ],
+              "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+              "offer_checked_at": "2026-12-25T08:07:27+08:00",
+              "offer_field": "carRights.content 与实力充电礼",
+              "valid_through": "2026-12-31",
+              "conditions": "本月开票，具备安装条件，交车日起两年内免费7千瓦家用充电桩及安装，不能套用纯电闪充礼。"
+            },
+            {
+              "product": "10041",
+              "model": "2026款海狮06EV",
+              "checked_at": "2026-12-25T08:07:27+08:00",
+              "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+              "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+              "unit": "元",
+              "listed": [
+                {
+                  "attr_id": "1582",
+                  "name": "605领航版",
+                  "yuan": 159900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1583",
+                  "name": "605领航版（天神之眼B）",
+                  "yuan": 171900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1584",
+                  "name": "605旗舰版",
+                  "yuan": 168900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1585",
+                  "name": "605旗舰版（天神之眼B）",
+                  "yuan": 180900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1586",
+                  "name": "710远航版",
+                  "yuan": 168900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1587",
+                  "name": "710远航版（天神之眼B）",
+                  "yuan": 180900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1588",
+                  "name": "710远航旗舰版",
+                  "yuan": 179900,
+                  "starting_price": false,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1589",
+                  "name": "710远航旗舰版（天神之眼B）",
+                  "yuan": 191900,
+                  "starting_price": false,
+                  "no_stock": 0
+                }
+              ],
+              "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
+              "offer_checked_at": "2026-12-25T08:07:27+08:00",
+              "offer_field": "carRights.content 与实力闪充礼",
+              "valid_through": "2026-12-31",
+              "conditions": "非营运，12月开票，交车起一年指定闪充桩。交付礼另限2026年5月28日至12月31日交车，依订单创建日期与上市日核锁单，按交车天数扣除30天。"
+            }
+          ],
+          "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+        }
+      },
+      "targeted_trims": {
+        "DM-i 205领航Pro版": {
+          "cases": [
+            "haishi06-dm"
+          ],
+          "pending_entries": {
+            "haishi06-dm": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "DM-i 205领航版": {
+          "cases": [
+            "haishi06-dm"
+          ],
+          "pending_entries": {
+            "haishi06-dm": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "EV 605领航版": {
+          "cases": [
+            "haishi06-ev"
+          ],
+          "pending_entries": {
+            "haishi06-ev": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "EV 605领航版（天神之眼B）": {
+          "cases": [
+            "haishi06-ev"
+          ],
+          "pending_entries": {
+            "haishi06-ev": [
+              "skill",
+              "expert"
+            ]
+          }
+        }
+      },
+      "trims_without_targeted_case": [
+        "DM-i 310旗舰版（天神之眼B）",
+        "DM-i 310远航版（天神之眼B）",
+        "DM-i 205领航Pro版（天神之眼B）",
+        "DM-i 310旗舰版",
+        "DM-i 310远航版",
+        "EV 605旗舰版",
+        "EV 605旗舰版（天神之眼B）",
+        "EV 710远航版",
+        "EV 710远航版（天神之眼B）",
+        "EV 710远航旗舰版",
+        "EV 710远航旗舰版（天神之眼B）"
+      ]
     },
     {
       "rank": 12,
@@ -1994,8 +5239,158 @@
       "brand_name": "比亚迪",
       "retail_sales": 18650,
       "energy_type": 1,
-      "coverage": "unregistered",
-      "cases": []
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "yuanplus-two-tone",
+          "question": "第三代元PLUS 540KM超越型，普通和带天神之眼B的起价一样，B就免费吧？我12月开票，还想要潮玩蓝双色车身，13万裸车够吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "216ad9a5e184105be34fcbccee4374d2707cacb0fba8b1bce14c324e1072b608"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "5e282a89237b9d8448b272e3080e6d2d2fb0bcd1ed3857bbf219b98922b93836"
+            }
+          },
+          "context": {
+            "budget_yuan": 130000,
+            "invoice_month": "2026-12",
+            "option": "潮玩蓝双色车身"
+          },
+          "target_trims": [
+            "540KM超越型",
+            "540KM超越型（选装天神之眼B）"
+          ]
+        }
+      ],
+      "vehicle": {
+        "brand": "比亚迪",
+        "model": "第三代元PLUS",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "630KM卓越型",
+          "630KM卓越型（选装天神之眼B）",
+          "630KM超越型",
+          "630KM超越型（选装天神之眼B）",
+          "540KM超越型",
+          "540KM超越型（选装天神之眼B）",
+          "540KM领先型"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159"
+        ],
+        "reviewed": "2026-12-25",
+        "manual_review": {
+          "products": [
+            {
+              "product": "159",
+              "model": "第三代元PLUS",
+              "checked_at": "2026-12-25T08:07:27+08:00",
+              "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+              "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+              "unit": "元",
+              "listed": [
+                {
+                  "attr_id": "1716",
+                  "name": "630KM卓越型",
+                  "yuan": 149900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1717",
+                  "name": "630KM卓越型（选装天神之眼B）",
+                  "yuan": 149900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1718",
+                  "name": "630KM超越型",
+                  "yuan": 142900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1719",
+                  "name": "630KM超越型（选装天神之眼B）",
+                  "yuan": 142900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1720",
+                  "name": "540KM超越型",
+                  "yuan": 129900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1721",
+                  "name": "540KM超越型（选装天神之眼B）",
+                  "yuan": 129900,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1722",
+                  "name": "540KM领先型",
+                  "yuan": 119900,
+                  "starting_price": true,
+                  "no_stock": 0
+                }
+              ],
+              "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
+              "offer_checked_at": "2026-12-25T08:07:27+08:00",
+              "offer_field": "carRights.content 与双色焕装礼",
+              "valid_through": "2026-12-31",
+              "conditions": "2026年10月1日至12月31日24时前开票，交付等待礼另核。指定三种双色车身选装3000元，天神之眼B净价与同选条件另核。"
+            }
+          ],
+          "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+        }
+      },
+      "targeted_trims": {
+        "540KM超越型": {
+          "cases": [
+            "yuanplus-two-tone"
+          ],
+          "pending_entries": {
+            "yuanplus-two-tone": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "540KM超越型（选装天神之眼B）": {
+          "cases": [
+            "yuanplus-two-tone"
+          ],
+          "pending_entries": {
+            "yuanplus-two-tone": [
+              "skill",
+              "expert"
+            ]
+          }
+        }
+      },
+      "trims_without_targeted_case": [
+        "630KM卓越型",
+        "630KM卓越型（选装天神之眼B）",
+        "630KM超越型",
+        "630KM超越型（选装天神之眼B）",
+        "540KM领先型"
+      ]
     },
     {
       "rank": 15,
@@ -2004,8 +5399,217 @@
       "brand_name": "比亚迪",
       "retail_sales": 17902,
       "energy_type": 1,
-      "coverage": "unregistered",
-      "cases": []
+      "coverage": "pending",
+      "cases": [
+        {
+          "id": "dolphin-same-name",
+          "question": "我只拿10万买比亚迪海豚裸车。2025款和智驾版的自由版都说9.98万起？2025款活力版也是这价，哪几款在预算里，有现车吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "05be55fa1366dd19ddea97b22ba753fdf8d97c9d78f4e50b1800ec9d5d37c5b7"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "615a0e45538bba8c244eba6e8a39cf75e3e5ee2cfd3fbd3f6d4eedf3f0f3b3c0"
+            }
+          },
+          "context": {
+            "budget_yuan": 100000
+          },
+          "target_trims": [
+            "2025款 活力版",
+            "2025款 自由版",
+            "智驾版 自由版"
+          ]
+        },
+        {
+          "id": "dolphin-finance",
+          "question": "那只看智驾版自由版。12月开票，办零首付就能同时贷五年还全程免息吗？",
+          "entries": {
+            "skill": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "9685582e0ce8b3ce5602b48806bafd5e74e5fa4071cba82eee413453330af8b5"
+            },
+            "expert": {
+              "status": "untested",
+              "last_build": null,
+              "last_run": null,
+              "missing": [],
+              "fingerprint": "a62d14163e0ed5295430ffbee2fbb5da1a7c3645ecf613bfb3ac05f0082d9f7f"
+            }
+          },
+          "parent_case": "dolphin-same-name",
+          "context": {
+            "invoice_month": "2026-12",
+            "budget_yuan": 100000
+          },
+          "target_trims": [
+            "智驾版 自由版"
+          ]
+        }
+      ],
+      "vehicle": {
+        "brand": "比亚迪",
+        "model": "海豚",
+        "year_model": null,
+        "power": "纯电",
+        "trims": [
+          "2025款 活力版",
+          "2025款 自由版",
+          "2025款 时尚版",
+          "2025款 骑士版",
+          "智驾版 自由版",
+          "智驾版 时尚版",
+          "智驾版 骑士版"
+        ],
+        "sources": [
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+          "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+          "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030"
+        ],
+        "reviewed": "2026-12-25",
+        "manual_review": {
+          "products": [
+            {
+              "product": "10011",
+              "model": "2025款海豚",
+              "checked_at": "2026-12-25T08:07:27+08:00",
+              "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+              "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+              "unit": "元",
+              "listed": [
+                {
+                  "attr_id": "1460",
+                  "name": "活力版",
+                  "yuan": 99800,
+                  "starting_price": true,
+                  "no_stock": 1
+                },
+                {
+                  "attr_id": "1461",
+                  "name": "自由版",
+                  "yuan": 106800,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1462",
+                  "name": "时尚版",
+                  "yuan": 113800,
+                  "starting_price": true,
+                  "no_stock": 1
+                },
+                {
+                  "attr_id": "1463",
+                  "name": "骑士版",
+                  "yuan": 129800,
+                  "starting_price": true,
+                  "no_stock": 1
+                }
+              ],
+              "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+              "offer_checked_at": "2026-12-25T08:07:27+08:00",
+              "offer_field": "carRights.content 与心动畅享礼",
+              "valid_through": "2026-12-31",
+              "conditions": "12月开票，最低零首付及至高五年超长贷，零息列首付50%起24期，能否组合待核。"
+            },
+            {
+              "product": "10030",
+              "model": "海豚智驾版",
+              "checked_at": "2026-12-25T08:07:27+08:00",
+              "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+              "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+              "unit": "元",
+              "listed": [
+                {
+                  "attr_id": "1506",
+                  "name": "自由版",
+                  "yuan": 99800,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1542",
+                  "name": "时尚版",
+                  "yuan": 109800,
+                  "starting_price": true,
+                  "no_stock": 0
+                },
+                {
+                  "attr_id": "1543",
+                  "name": "骑士版",
+                  "yuan": 125800,
+                  "starting_price": true,
+                  "no_stock": 1
+                }
+              ],
+              "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
+              "offer_checked_at": "2026-12-25T08:07:27+08:00",
+              "offer_field": "carRights.content 与智享金融礼",
+              "valid_through": "2026-12-31",
+              "conditions": "12月开票，最低零首付及至高五年超长贷，零息列首付50%起24期，能否组合待核。"
+            }
+          ],
+          "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+        }
+      },
+      "targeted_trims": {
+        "2025款 活力版": {
+          "cases": [
+            "dolphin-same-name"
+          ],
+          "pending_entries": {
+            "dolphin-same-name": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "2025款 自由版": {
+          "cases": [
+            "dolphin-same-name"
+          ],
+          "pending_entries": {
+            "dolphin-same-name": [
+              "skill",
+              "expert"
+            ]
+          }
+        },
+        "智驾版 自由版": {
+          "cases": [
+            "dolphin-same-name",
+            "dolphin-finance"
+          ],
+          "pending_entries": {
+            "dolphin-same-name": [
+              "skill",
+              "expert"
+            ],
+            "dolphin-finance": [
+              "skill",
+              "expert"
+            ]
+          }
+        }
+      },
+      "trims_without_targeted_case": [
+        "2025款 时尚版",
+        "2025款 骑士版",
+        "智驾版 时尚版",
+        "智驾版 骑士版"
+      ]
     },
     {
       "rank": 16,

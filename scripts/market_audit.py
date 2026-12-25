@@ -12,7 +12,8 @@ from sales_rank import rankings
 
 
 def audit(data, board, refresh=False, today=None):
-    return from_review(data, board, inspect_batch(data, refresh=refresh, sales=board, today=today))
+    review = inspect_batch(data, refresh=refresh, sales=board, today=today, catalog=True)
+    return from_review(data, board, review)
 
 
 def from_review(data, board, review):
@@ -40,6 +41,14 @@ def from_review(data, board, review):
         expected.update(data.get("live_inputs", []))
         if not expected <= review["sources"].keys():
             raise ValueError("商品回访缺少已登记字段，无法确认当前状态")
+        if "byd.cn" in data.get("catalogs", []):
+            catalog = review.get("byd_catalog", {})
+            if (catalog.get("ledger_sha256") != ledger_sha256
+                    or catalog.get("sources_sha256") != digest(review["sources"])
+                    or catalog.get("plan_sha256") != digest(review["plan"])):
+                raise ValueError("比亚迪目录与本轮登记表、回访或复测计划不一致")
+    elif "byd_catalog" in review:
+        raise ValueError("离线计划不能沿用旧的车企目录回访")
 
     # Follow the planner's latest decision, including expired and invalidated runs.
     plan = review["plan"]
@@ -120,13 +129,14 @@ def from_review(data, board, review):
     trims = {"listed": len(targets) + missing, "without_targeted_case": missing,
              "pending": pending, "targeted_cases_passed": len(targets) - pending}
     return {
-        "scope": "仅统计月榜新能源标记车系及登记题。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
+        "scope": "按月榜新能源标记车系及登记题统计，车企目录单列。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
         "date": review["date"], "sales": sales, "ledger_sha256": ledger_sha256,
         "summary": {"ranked_series": counts, "outside": len(outside), "ledger_trims": trims,
                     "cross_series_cases": len(cross_series), "quote_cases": len(quote_cases),
                     "prior_outcomes": plan["prior_outcomes"], "same_build_conflicts": plan["same_build_conflicts"],
                     "all_ledger_cells": plan["counts"]},
         "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources")},
+        **({"byd_catalog": review["byd_catalog"]} if "byd_catalog" in review else {}),
         "series": series, "outside": outside, "cross_series": cross_series, "quote_cases": quote_cases,
     }
 

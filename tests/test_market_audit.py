@@ -157,6 +157,26 @@ class MarketAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.data, self.board)
 
+    def test_catalog_reuses_live_products_and_tracks_the_same_review(self):
+        self.data["catalogs"] = ["byd.cn"]
+        fields = {"price": {"status": "ok", "source": "link", "sha256": "verified"}}
+        with patch("review_batch.check_order", return_value=fields) as read, \
+                patch("byd_catalog.audit_catalog", return_value={"status": "unverified"}) as lookup:
+            review = inspect_batch(self.data, sales=self.board, refresh=True, catalog=True)
+            read.assert_called_once_with("42", "样例")
+            self.assertEqual(lookup.call_args.args[1], {"42": fields})
+            self.assertEqual(from_review(self.data, self.board, review)["byd_catalog"]["status"], "unverified")
+            for key in ("ledger_sha256", "sources_sha256", "plan_sha256"):
+                item = dict(review, byd_catalog=dict(review["byd_catalog"], **{key: "stale"}))
+                with self.assertRaises(ValueError):
+                    from_review(self.data, self.board, item)
+            with self.assertRaises(ValueError):
+                from_review(self.data, self.board, dict(review, mode="offline"))
+            self.assertNotIn("byd_catalog", audit(self.data, self.board))
+            with self.assertRaises(ValueError):
+                inspect_batch(dict(self.data, catalogs=["unknown"]), refresh=True, catalog=True)
+            lookup.assert_called_once()
+
     def test_review_with_audit_uses_one_live_result_even_on_missing_source(self):
         import review_batch
         with TemporaryDirectory() as temp, redirect_stderr(StringIO()):

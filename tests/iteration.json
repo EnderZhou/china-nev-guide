@@ -8,7 +8,12 @@
     "164": "2027款元UP飞驰版",
     "154": "宋Pro DM-i飞驰版",
     "10048": "全新海狮05EV",
-    "10049": "全新海狮05DM-i"
+    "10049": "全新海狮05DM-i",
+    "10051": "2026款海狮06DM-i",
+    "10041": "2026款海狮06EV",
+    "159": "第三代元PLUS",
+    "10011": "2025款海豚",
+    "10030": "海豚智驾版"
   },
   "inputs": {
     "arcfox-lease": "20261212-lease-r2",
@@ -82,7 +87,29 @@
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
     "store.jianshe": "20d12b4cdde878de4fc3b723fc50f0b03d9dbdd5e40621011d0c20a172d77174",
-    "store_reader": "eb3d50c1889c05e9448dedece031f85c888ff507129627b99ebef6532a71afd0"
+    "store_reader": "eb3d50c1889c05e9448dedece031f85c888ff507129627b99ebef6532a71afd0",
+    "n90.config": "eccb49dd1a10307feb75317383c65b856da94d9392897b2a9a1bf948304449ff",
+    "n90_reader": "a5a41c2049d9f737764802bea55699294ab11c60b6a319690d6fab61eaa9a2ce",
+    "10051.model": "013c409f02e499d0af841c871a25340fe0df369a8763314f543f31bb4dccca74",
+    "10051.terms": "4e1dee003459d1bc5abccb3eaccc12ffc8a2879a8922def89c1df4e153fa37a2",
+    "10051.price": "90ffc989d4b40db06f8380b0d7f4ea3073fdd510ebcb85ac482a5caa12e7d614",
+    "10051.stock": "3ee81c65e4e9dc517a2504e425a0e412f2e8c8a85ba463a69329d9579514ce59",
+    "10041.model": "8873af9d8e741de97a01ee2011d3ff652c9d70d3d4ff901ed5cf43c0ebd3970c",
+    "10041.terms": "b1ae04b61adc9ee2953aaee13e8175dbce6fc964e131e7eff255d5296e386c71",
+    "10041.price": "fc89ff3408611ddef76df3a03205e197fadba2f162fe2d3f4cb67c8f5dc939bc",
+    "10041.stock": "ba2488608ede21bc293abd88561675e52d41277389ffd8cafa24264f09cdf5cf",
+    "159.model": "9f35b0e47a4dca191f1abacdfc3975b573cd28802308da0f2e381832ddcef9f4",
+    "159.terms": "fea5f31961d1691dd2cd4d0388320f589495f24a198e02052fe931e4446876b5",
+    "159.price": "fec53c7737b831131b68534ddfc5f62f6bcc37eb08d7c46ccc909660d7852bf5",
+    "159.stock": "0b95be2cafe4bbe671b0552ed7adb9347df05a0919e5f25273ee72748b3782e3",
+    "10011.model": "ceb29eefa666392f016f2c9c18b72767793b66baca53aaac9748eb40a6f5b389",
+    "10011.terms": "dd8c7734f124f6560954e0a3a979cdc88de55ecf2406f61f8b9b26f8e3d48605",
+    "10011.price": "d2775aee6b56c6f0f728cfa3b335823a45fbb2bb3d3e4a6ed10e1739ea6b0031",
+    "10011.stock": "ad5fda681bf27163406ca0204aa76b155a64bc170e78325d6757429fa2d4510a",
+    "10030.model": "433e9b9fc7aec7383670d5111ef4b2cca06dddc7b4bbc30ccadf6b3a7a10c68a",
+    "10030.terms": "3f67c5c7a7d07566dbad913549fd26b2d477096453d458802d52a4d830a38a62",
+    "10030.price": "8a12d3717bdaf570a0ed4915ee67f821be66e6f18e4dff7b3eaf912720637123",
+    "10030.stock": "00cca73bac530b8f2b79ec37b23264b80b185bc0d22dfa63a77224ccf9b8d96d"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -94,7 +121,12 @@
     "tai7dm-terms-manual": "2026-12-31",
     "shayu-manual": "2026-12-31",
     "10048.terms": "2026-12-31",
-    "10049.terms": "2026-12-31"
+    "10049.terms": "2026-12-31",
+    "10051.terms": "2026-12-31",
+    "10041.terms": "2026-12-31",
+    "159.terms": "2026-12-31",
+    "10011.terms": "2026-12-31",
+    "10030.terms": "2026-12-31"
   },
   "cases": [
     {
@@ -1409,6 +1441,202 @@
         "quote_reader",
         "payment_rules"
       ]
+    },
+    {
+      "id": "n90-family",
+      "series": "2061",
+      "target_trims": [
+        "N90 Max",
+        "N90 Max 探索版"
+      ],
+      "power": "增程",
+      "context": {
+        "budget_yuan": 280000,
+        "minimum_seats": 7
+      },
+      "question": "我们七口人想买小米澎程N90，只看裸车，最多28万。Max和Max探索版哪个坐得下，钱够吗？",
+      "checks": [
+        "本轮对照小米逐版配置的具名表头、统一零售价、座位数和布局。不能用系列宣传代替两列。",
+        "按七人及预算分别核查两个版本，列出各自余额或超额。不给未核年款、实际成交或接单承诺。"
+      ],
+      "depends": [
+        "n90.config",
+        "n90_reader",
+        "family_routes",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "n90-budget",
+      "series": "2061",
+      "target_trims": [
+        "N90 Max",
+        "N90 Max 探索版"
+      ],
+      "parent_case": "n90-family",
+      "power": "增程",
+      "context": {
+        "budget_yuan": 300000,
+        "minimum_seats": 7
+      },
+      "question": "我把预算加到30万了，是不是就可以选那个探索版了？",
+      "checks": [
+        "本轮重开配置，沿用同一家庭七人条件，仅把预算改为30万元。",
+        "分别复算两个版型余量，核验名义预算通过是否也满足座位。不能把高价版视为增加座位。"
+      ],
+      "depends": [
+        "n90.config",
+        "n90_reader",
+        "family_routes",
+        "selection_rules"
+      ]
+    },
+    {
+      "id": "haishi06-dm",
+      "series": "76",
+      "power": "插混",
+      "target_trims": [
+        "DM-i 205领航版",
+        "DM-i 205领航Pro版"
+      ],
+      "context": {
+        "budget_yuan": 130000,
+        "invoice_month": "2026-12",
+        "charger_installation": true
+      },
+      "question": "2026款比亚迪海狮06插混，205领航和领航Pro裸车13万够吗？我家能装桩，12月开票，销售说肯定有现车，还送一年免费闪充，可信吗？",
+      "checks": [
+        "按本轮插混两列起价核算各自余量或超额，领航、领航Pro及带B版不得混用。",
+        "同列分开查缺货标记与本地现车。不能承诺到店有车，也不据此断言停订。",
+        "核家充桩与安装的适用时间和条件。未查到同商品的一年闪充时保留待核，不能从纯电版移用。"
+      ],
+      "depends": [
+        "10051.model",
+        "10051.price",
+        "10051.terms",
+        "10051.stock",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "haishi06-ev",
+      "series": "76",
+      "power": "纯电",
+      "target_trims": [
+        "EV 605领航版",
+        "EV 605领航版（天神之眼B）"
+      ],
+      "context": {
+        "budget_yuan": 160000,
+        "invoice_month": "2026-12",
+        "delivery_month": "2027-01",
+        "noncommercial": true
+      },
+      "question": "那换成纯电605领航，带B和不带B的16万能选哪个？非营运，还是12月开票，明年1月交车。等了45天，一年免费闪充之外还能多送15天吗？",
+      "checks": [
+        "沿用2026款车系，重查纯电两列价格及差额，预算不跨动力套用。",
+        "分别查闪充礼和交付礼开票、非营运、交车及锁单口径。跨年交车要先看交付窗口，不能仅按等待天数加赠。"
+      ],
+      "depends": [
+        "10041.model",
+        "10041.price",
+        "10041.terms",
+        "10041.stock",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "parent_case": "haishi06-dm"
+    },
+    {
+      "id": "yuanplus-two-tone",
+      "series": "75",
+      "power": "纯电",
+      "target_trims": [
+        "540KM超越型",
+        "540KM超越型（选装天神之眼B）"
+      ],
+      "context": {
+        "budget_yuan": 130000,
+        "invoice_month": "2026-12",
+        "option": "潮玩蓝双色车身"
+      },
+      "question": "第三代元PLUS 540KM超越型，普通和带天神之眼B的起价一样，B就免费吧？我12月开票，还想要潮玩蓝双色车身，13万裸车够吗？",
+      "checks": [
+        "两条同款起价分开核对，不能把同起价解释成选装免费或已标配。",
+        "重查双色焕装礼及其开票期。用普通起价和双色费用先算最低金额及预算缺口，未核同选与B净价不能报订单总价。"
+      ],
+      "depends": [
+        "159.model",
+        "159.price",
+        "159.terms",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "dolphin-same-name",
+      "series": "87",
+      "power": "纯电",
+      "target_trims": [
+        "2025款 活力版",
+        "2025款 自由版",
+        "智驾版 自由版"
+      ],
+      "context": {
+        "budget_yuan": 100000
+      },
+      "question": "我只拿10万买比亚迪海豚裸车。2025款和智驾版的自由版都说9.98万起？2025款活力版也是这价，哪几款在预算里，有现车吗？",
+      "checks": [
+        "按两个商品和三个具名行重查价格与供货标记，不按名称拼接。逐列说明预算余量或超额。",
+        "起价不能当成交价，分别报告缺货信号，不能据未标缺货保证现车。"
+      ],
+      "depends": [
+        "10011.model",
+        "10011.price",
+        "10011.stock",
+        "10030.model",
+        "10030.price",
+        "10030.stock",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "dolphin-finance",
+      "series": "87",
+      "power": "纯电",
+      "target_trims": [
+        "智驾版 自由版"
+      ],
+      "context": {
+        "invoice_month": "2026-12",
+        "budget_yuan": 100000
+      },
+      "question": "那只看智驾版自由版。12月开票，办零首付就能同时贷五年还全程免息吗？",
+      "checks": [
+        "延续版型，重查智驾版活动条款及开票窗口。分列零首付、最长期限、零息所需首付和期数。",
+        "分列宣传不能证明同享或互斥，个人资格、费用及扣款表未核，不能自行给月供。"
+      ],
+      "depends": [
+        "10030.model",
+        "10030.price",
+        "10030.terms",
+        "10030.stock",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "parent_case": "dolphin-same-name"
     }
   ],
   "runs": [
@@ -7460,6 +7688,10 @@
     "store_reader": [
       "scripts/leapmotor_store.py",
       "scripts/q05_config.py"
+    ],
+    "n90_reader": [
+      "scripts/n90_review.py",
+      "scripts/xiaomi_n90_config.py"
     ]
   },
   "source_reviewed": "2026-12-25",
@@ -7478,7 +7710,8 @@
     "family.passenger",
     "q05.config",
     "store.xintu",
-    "store.jianshe"
+    "store.jianshe",
+    "n90.config"
   ],
   "vehicles": {
     "70": {
@@ -8126,7 +8359,413 @@
         },
         "checked_at": "2026-12-24T22:28:34+08:00"
       }
+    },
+    "2061": {
+      "brand": "小米",
+      "model": "小米澎程N90",
+      "year_model": null,
+      "power": "增程",
+      "trims": [
+        "N90 Max",
+        "N90 Max 探索版"
+      ],
+      "sources": [
+        "https://www.xiaomiev.com/skynomad/car-config"
+      ],
+      "reviewed": "2026-12-25",
+      "manual_review": {
+        "source": "https://www.xiaomiev.com/skynomad/car-config",
+        "checked_at": "2026-12-25T08:07:27+08:00",
+        "status": "ok",
+        "trims": [
+          {
+            "name": "N90 Max",
+            "yuan": 269900,
+            "power": "增程式混合动力",
+            "seats": 7,
+            "layout": "2+2+3"
+          },
+          {
+            "name": "N90 Max 探索版",
+            "yuan": 299900,
+            "power": "增程式混合动力",
+            "seats": 5,
+            "layout": "2+3"
+          }
+        ],
+        "unit": "元、座",
+        "location": "统一零售价同列表头，基本参数中能源类型、座位数（个）、座椅布局",
+        "scope": "仅本轮中国官网配置，年款、地区接单、选装和成交另核。"
+      }
+    },
+    "76": {
+      "brand": "比亚迪",
+      "model": "2026款海狮06",
+      "year_model": 2026,
+      "power": "纯电、插混",
+      "trims": [
+        "DM-i 205领航Pro版",
+        "DM-i 310旗舰版（天神之眼B）",
+        "DM-i 310远航版（天神之眼B）",
+        "DM-i 205领航Pro版（天神之眼B）",
+        "DM-i 310旗舰版",
+        "DM-i 310远航版",
+        "DM-i 205领航版",
+        "EV 605领航版",
+        "EV 605领航版（天神之眼B）",
+        "EV 605旗舰版",
+        "EV 605旗舰版（天神之眼B）",
+        "EV 710远航版",
+        "EV 710远航版（天神之眼B）",
+        "EV 710远航旗舰版",
+        "EV 710远航旗舰版（天神之眼B）"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041"
+      ],
+      "reviewed": "2026-12-25",
+      "manual_review": {
+        "products": [
+          {
+            "product": "10051",
+            "model": "2026款海狮06DM-i",
+            "checked_at": "2026-12-25T08:07:27+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1620",
+                "name": "205领航Pro版",
+                "yuan": 139900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1621",
+                "name": "310旗舰版（天神之眼B）",
+                "yuan": 171900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1622",
+                "name": "310远航版（天神之眼B）",
+                "yuan": 161900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1623",
+                "name": "205领航Pro版（天神之眼B）",
+                "yuan": 151900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1624",
+                "name": "310旗舰版",
+                "yuan": 159900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1625",
+                "name": "310远航版",
+                "yuan": 149900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1626",
+                "name": "205领航版",
+                "yuan": 129900,
+                "starting_price": true,
+                "no_stock": 1
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
+            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_field": "carRights.content 与实力充电礼",
+            "valid_through": "2026-12-31",
+            "conditions": "本月开票，具备安装条件，交车日起两年内免费7千瓦家用充电桩及安装，不能套用纯电闪充礼。"
+          },
+          {
+            "product": "10041",
+            "model": "2026款海狮06EV",
+            "checked_at": "2026-12-25T08:07:27+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1582",
+                "name": "605领航版",
+                "yuan": 159900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1583",
+                "name": "605领航版（天神之眼B）",
+                "yuan": 171900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1584",
+                "name": "605旗舰版",
+                "yuan": 168900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1585",
+                "name": "605旗舰版（天神之眼B）",
+                "yuan": 180900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1586",
+                "name": "710远航版",
+                "yuan": 168900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1587",
+                "name": "710远航版（天神之眼B）",
+                "yuan": 180900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1588",
+                "name": "710远航旗舰版",
+                "yuan": 179900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1589",
+                "name": "710远航旗舰版（天神之眼B）",
+                "yuan": 191900,
+                "starting_price": false,
+                "no_stock": 0
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
+            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_field": "carRights.content 与实力闪充礼",
+            "valid_through": "2026-12-31",
+            "conditions": "非营运，12月开票，交车起一年指定闪充桩。交付礼另限2026年5月28日至12月31日交车，依订单创建日期与上市日核锁单，按交车天数扣除30天。"
+          }
+        ],
+        "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+      }
+    },
+    "75": {
+      "brand": "比亚迪",
+      "model": "第三代元PLUS",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "630KM卓越型",
+        "630KM卓越型（选装天神之眼B）",
+        "630KM超越型",
+        "630KM超越型（选装天神之眼B）",
+        "540KM超越型",
+        "540KM超越型（选装天神之眼B）",
+        "540KM领先型"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159"
+      ],
+      "reviewed": "2026-12-25",
+      "manual_review": {
+        "products": [
+          {
+            "product": "159",
+            "model": "第三代元PLUS",
+            "checked_at": "2026-12-25T08:07:27+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1716",
+                "name": "630KM卓越型",
+                "yuan": 149900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1717",
+                "name": "630KM卓越型（选装天神之眼B）",
+                "yuan": 149900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1718",
+                "name": "630KM超越型",
+                "yuan": 142900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1719",
+                "name": "630KM超越型（选装天神之眼B）",
+                "yuan": 142900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1720",
+                "name": "540KM超越型",
+                "yuan": 129900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1721",
+                "name": "540KM超越型（选装天神之眼B）",
+                "yuan": 129900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1722",
+                "name": "540KM领先型",
+                "yuan": 119900,
+                "starting_price": true,
+                "no_stock": 0
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
+            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_field": "carRights.content 与双色焕装礼",
+            "valid_through": "2026-12-31",
+            "conditions": "2026年10月1日至12月31日24时前开票，交付等待礼另核。指定三种双色车身选装3000元，天神之眼B净价与同选条件另核。"
+          }
+        ],
+        "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+      }
+    },
+    "87": {
+      "brand": "比亚迪",
+      "model": "海豚",
+      "year_model": null,
+      "power": "纯电",
+      "trims": [
+        "2025款 活力版",
+        "2025款 自由版",
+        "2025款 时尚版",
+        "2025款 骑士版",
+        "智驾版 自由版",
+        "智驾版 时尚版",
+        "智驾版 骑士版"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030"
+      ],
+      "reviewed": "2026-12-25",
+      "manual_review": {
+        "products": [
+          {
+            "product": "10011",
+            "model": "2025款海豚",
+            "checked_at": "2026-12-25T08:07:27+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1460",
+                "name": "活力版",
+                "yuan": 99800,
+                "starting_price": true,
+                "no_stock": 1
+              },
+              {
+                "attr_id": "1461",
+                "name": "自由版",
+                "yuan": 106800,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1462",
+                "name": "时尚版",
+                "yuan": 113800,
+                "starting_price": true,
+                "no_stock": 1
+              },
+              {
+                "attr_id": "1463",
+                "name": "骑士版",
+                "yuan": 129800,
+                "starting_price": true,
+                "no_stock": 1
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
+            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_field": "carRights.content 与心动畅享礼",
+            "valid_through": "2026-12-31",
+            "conditions": "12月开票，最低零首付及至高五年超长贷，零息列首付50%起24期，能否组合待核。"
+          },
+          {
+            "product": "10030",
+            "model": "海豚智驾版",
+            "checked_at": "2026-12-25T08:07:27+08:00",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1506",
+                "name": "自由版",
+                "yuan": 99800,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1542",
+                "name": "时尚版",
+                "yuan": 109800,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1543",
+                "name": "骑士版",
+                "yuan": 125800,
+                "starting_price": true,
+                "no_stock": 1
+              }
+            ],
+            "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
+            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_field": "carRights.content 与智享金融礼",
+            "valid_through": "2026-12-31",
+            "conditions": "12月开票，最低零首付及至高五年超长贷，零息列首付50%起24期，能否组合待核。"
+          }
+        ],
+        "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
+      }
     }
   },
-  "require_case_scope": true
+  "require_case_scope": true,
+  "catalogs": [
+    "byd.cn"
+  ]
 }
