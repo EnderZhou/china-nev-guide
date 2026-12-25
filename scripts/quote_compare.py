@@ -405,8 +405,14 @@ def yuan(cents):
     return f"{cents // 100:,}.{cents % 100:02d}元"
 
 
-def listed_cost(delivery, payments, balloon, cash=None):
+LISTED_SCOPE = "本次报价范围。"
+
+
+def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=False):
     """Count each listed outflow once. The schedule excludes sums already paid at delivery."""
+    if type(same_configuration) is not bool or (same_configuration and cash is None):
+        raise ValueError("确认同配仅适用于有全款对照的两份报价")
+
     def cents(value):
         if not re.fullmatch(PLAIN_YUAN, value):
             raise ValueError("请用元填写非负金额，最多两位小数，不加千分位或单位")
@@ -449,7 +455,12 @@ def listed_cost(delivery, payments, balloon, cash=None):
     note = f"仅比较所列金额。{CONTEXT_RULE}{SUBTOTAL_ONLY}首句、表头和结尾均用已列小计。"
     if cash is not None:
         note += "首句保留两种口径的数值差，不判断付款优劣。"
-    lines.append(f"{note}下一步只问未说明项。请贷款方书面列明{pending}。")
+    scope = LISTED_SCOPE
+    if cash is not None:
+        scope += ("已确认同车同配，沿用该条件。" if same_configuration else
+                  "两份报价是否同车同配待核。先请两店逐项对齐年款、动力、版型和选装。")
+    scope += "向门店核实未说明的已含费用和另付项目，向贷款方核实未说明的净放款。明确为零或已含的项目不再追问。"
+    lines.append(f"{note}下一步只问未说明项。请贷款方书面列明{pending}。{scope}")
     return "\n".join(lines)
 
 
@@ -517,12 +528,17 @@ def main():
     source.add_argument("--listed-cost", nargs="+", action="append", metavar="参数",
                         help="分期提车日实付 正常还款表 独立尾款 [全款提车日实付]。金额填元，"
                              "还款表按 '笔数*单笔元数,...' 填，排除提车实付已含款项。独立尾款未知填 ?，明确无填 0。")
+    parser.add_argument("--same-configuration", action="count", default=0,
+                        help="仅在明确同车同配时与有全款对照的 --listed-cost 同用")
     args = parser.parse_args()
+    if args.same_configuration and (args.same_configuration != 1 or not args.listed_cost
+                                    or len(args.listed_cost[0]) != 4):
+        parser.error("仅在 --listed-cost 分期实付 还款表 尾款 全款实付 后附一次 --same-configuration")
     try:
         if args.listed_cost:
             if len(args.listed_cost) != 1 or len(args.listed_cost[0]) not in (3, 4):
                 parser.error("请填写一组分期提车日实付、正常还款表、独立尾款，可再填全款提车日实付")
-            print(listed_cost(*args.listed_cost[0]))
+            print(listed_cost(*args.listed_cost[0], same_configuration=bool(args.same_configuration)))
             return
         if args.check_installments:
             if len(args.check_installments) != 1:

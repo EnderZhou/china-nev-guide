@@ -216,6 +216,54 @@ class QuoteCompareTests(unittest.TestCase):
             self.assertIn("只问未说明项", lines[-1])
             self.assertNotIn("是否分列", lines[-1])
 
+    def test_two_unconfirmed_quotes_need_matching_vehicles_fees_and_net_proceeds(self):
+        for tail in ("?", "0", "570"):
+            lines = self.inline_cli("--listed-cost", "13570", "6*2800,1*3250", tail, "34900").splitlines()
+            self.assertEqual(len(lines), 10)
+            self.assertIn("是否同车同配待核", lines[-1])
+            self.assertIn("年款、动力、版型和选装", lines[-1])
+            self.assertIn("未说明的已含费用和另付项目", lines[-1])
+            self.assertIn("未说明的净放款", lines[-1])
+            self.assertIn("全期支出和实际节省待核", lines[-1])
+            self.assertNotRegex(lines[0], r"划算|便宜|省|打平|全期")
+
+    def test_confirmed_configuration_changes_only_the_scope_not_the_amounts(self):
+        from quote_compare import listed_cost
+        args = ("18500", "7*2600,1*3450", "350", "40500")
+        unknown = listed_cost(*args)
+        confirmed = self.inline_cli("--listed-cost", *args, "--same-configuration").strip()
+        self.assertEqual(confirmed, listed_cost(*args, same_configuration=True))
+        self.assertEqual(unknown.splitlines()[:-1], confirmed.splitlines()[:-1])
+        last = confirmed.splitlines()[-1]
+        self.assertIn("已确认同车同配", last)
+        self.assertNotIn("是否同车同配", last)
+        self.assertNotIn("是否另付尾款", last)
+        self.assertIn("明确为零或已含的项目不再追问", last)
+        self.assertIn("全期支出和实际节省待核", last)
+        self.assertIn("不判断付款优劣", last)
+
+    def test_no_cash_comparison_does_not_invent_a_second_quote(self):
+        lines = self.inline_cli("--listed-cost", "2400", "3*220", "0").splitlines()
+        self.assertEqual(len(lines), 7)
+        self.assertNotIn("同车同配", lines[-1])
+        self.assertNotIn("两份报价", lines[-1])
+        self.assertIn("未说明的净放款", lines[-1])
+
+    def test_same_configuration_requires_an_explicit_two_quote_comparison(self):
+        from quote_compare import listed_cost
+        args = ("9700", "5*2300", "0", "21200")
+        for invalid in (None, "true", 0, 1):
+            with self.assertRaises(ValueError):
+                listed_cost(*args, same_configuration=invalid)
+        with self.assertRaises(ValueError):
+            listed_cost(*args[:-1], same_configuration=True)
+        for invalid in (("--listed-cost", *args[:-1]), ("--listed-cost", *args, "--same-configuration"),
+                        ("--compare-payments", "3*200", "3*190"), ("--check-installments", "?", "3", "600", "600"),
+                        ("quotes.json",)):
+            with self.subTest(invalid=invalid), redirect_stderr(StringIO()), self.assertRaises(SystemExit) as ctx:
+                self.inline_cli(*invalid, "--same-configuration")
+            self.assertEqual(ctx.exception.code, 2)
+
     def test_listed_cost_first_line_separates_cash_flow_from_price_judgment(self):
         from quote_compare import listed_cost
         for cash, gap in (("28000", "多210.00元"), ("28300", "少90.00元"), ("28210", "相差0.00元")):

@@ -7,7 +7,7 @@ import json
 import re
 from unicodedata import normalize
 
-from family_seats import declared_seats, require, seat_scope, tables
+from family_seats import add_named_option, declared_seats, named_report, require, seat_scope, tables
 from screen_verified_trims import seat_predicate
 from wuling_config import BASE, CATALOG, ERRORS, fetch, lookup, state_and_page, unique, visible
 
@@ -256,8 +256,13 @@ def main():
     choice.add_argument("--min-seats", type=int)
     choice.add_argument("--seats", type=int)
     choice.add_argument("--allowed-seats", nargs="+", type=int)
+    add_named_option(parser)
+    args = vars(parser.parse_args())
+    only = args.pop("only")
     try:
-        report = check(**vars(parser.parse_args()))
+        report = check(**args)
+        if only:
+            report = named_report(report, only, passenger=True)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))

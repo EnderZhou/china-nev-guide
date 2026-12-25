@@ -85,6 +85,48 @@ class SessionReviewTests(unittest.TestCase):
         turn, = inspect_turns(events, [dict(self.cases[0], context=context or {})], vehicles, inputs)
         return turn["readers"]
 
+    def test_named_family_is_scoped_and_checks_rows_against_the_command(self):
+        from copy import deepcopy
+        from family_seats import named_report
+        cmd, report, vehicles = self.family_fixture("--seats", "6")
+        pick = [report["eligible"][0], next(r for r in report["excluded"] if "seat_fee" in r)]
+        only = [[r["model"], r["trim"]] for r in pick]
+        scoped = named_report(report, only)
+        command = cmd + "".join(f' --only "{m}" "{t}"' for m, t in only)
+        row, = self.family_readers(command, scoped, vehicles)
+        self.assertTrue(row["named_only"])
+        self.assertEqual(row["counts"], {"eligible": 1, "pending": 0, "excluded": 1})
+        self.assertNotIn(only[0][1], json.dumps(row, ensure_ascii=False))
+        for incorrect in (cmd, command + " --only foo bar", command.replace(only[0][1], "other")):
+            self.assertFalse(self.family_readers(incorrect, scoped, vehicles))
+        for change in (lambda v: v["rows"].pop(), lambda v: v["rows"].append(dict(report["eligible"][1])),
+                       lambda v: v["rows"][1].update(balance=1), lambda v: v["rows"][1].update(seat_fee=0),
+                       lambda v: v["rows"][0].update(source="wrong"), lambda v: v.update(eligible_by_power={}),
+                       lambda v: v.update(unresolved=[1]), lambda v: v["counts"].update(eligible=True)):
+            edited = deepcopy(scoped)
+            change(edited)
+            self.assertFalse(self.family_readers(command, edited, vehicles))
+
+    def test_named_passenger_missing_duplicate_column_fails_even_after_recount(self):
+        from copy import deepcopy
+        from family_seats import named_report
+        cmd, report, expected_digest = self.passenger_fixture(seats=6)
+        cmd += '--seats 6 --only 五菱扬光 "123km 测试版"'
+        scoped = named_report(report, [["五菱扬光", "123km 测试版"]], passenger=True)
+        row, = self.family_readers(cmd, scoped, {}, inputs={"family.passenger": expected_digest})
+        self.assertTrue(row["named_only"])
+        self.assertNotIn("input_digest", row)
+        self.assertNotIn("matches_input", row)
+        self.assertEqual(row["counts"]["eligible"], 4)
+        for change in (lambda v: v["rows"][0].update(balance=1), lambda v: v["rows"][0].update(column=2),
+                       lambda v: v["rows"][1].update(power="插混"), lambda v: v["rows"][1].update(bucket="pending")):
+            edited = deepcopy(scoped)
+            change(edited)
+            self.assertFalse(self.family_readers(cmd, edited, {}))
+        scoped["rows"].pop()
+        scoped["counts"]["excluded"] -= 1
+        self.assertFalse(self.family_readers(cmd, scoped, {}))
+
     def test_family_compact_result_matches_layout_and_directory_without_digest(self):
         for flags in [("--min-seats", "6"), ("--seats", "6"), ("--allowed-seats", "6", "7")]:
             cmd, report, vehicles = self.family_fixture(*flags)
@@ -506,6 +548,33 @@ class SessionReviewTests(unittest.TestCase):
         self.assertEqual(quote_hints("全期支出10万元，其他费用待核", "", checks),
                          ["full_total_with_unverified_term"])
 
+    def test_explicit_direction_summary_is_consistent_with_both_signed_differences(self):
+        from session_review import quote_hints
+        key = "amount_comparison_mismatch"
+        intro = "方向相反的两处差额应分开看。"
+        for text in ("两笔差额方向相反：当天分期少付38,000元，核完后分期只少400元。",
+                     "方向一致的两笔差：当天分期少付38000元，全部已列分期多400元。"):
+            self.assertIn(key, quote_hints(text, "", []))
+        for text in ("两笔差额方向相反：当天分期少付38000元，合计分期多400元。",
+                     "方向相同的两笔差：当天分期少付38000元，合计分期少400元。",
+                     intro + "分期少400元。另有费用待核。"):
+            self.assertNotIn(key, quote_hints(text, "", []))
+
+    def test_comparison_direction_in_optional_prose_and_different_units(self):
+        from session_review import quote_hints
+        key = "amount_comparison_mismatch"
+        for text in ("比全款少 53,500 元，比后续 52,800 元少 700 元。",
+                     "提车支出3.52万元比还款38,000元多2,800元。",
+                     "分期38,000.50元比全款38,000.20元多0.20元。"):
+            self.assertIn(key, quote_hints(text, "", []))
+        for text in ("比全款少 53,500 元，比后续 52,800 元多 700 元。",
+                     "提车支出3.52万元比还款38,000元少2,800元。",
+                     "分期38,000.50元比全款38,000.20元多0.30元。",
+                     "月供2200元，比另一家每月少300元。",
+                     "车价约3万元比全款31000元少900元。",
+                     "50000元，比全款少2000元，后续再付5800元。"):
+            self.assertNotIn(key, quote_hints(text, "", []))
+
     def test_listed_cost_must_not_acquire_full_term_label(self):
         from session_review import quote_hints
         for answer in ("全期支出和实际节省暂不下结论", "全期支出待核，仅报已列小计。"):
@@ -641,6 +710,18 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("17200", json.dumps(turn))
             self.assertNotIn("listed_checks", read(tail, body + " altered"))
             self.assertNotIn("listed_checks", read(tail, body, " && echo ok"))
+            from quote_compare import LISTED_SCOPE
+            old = body.rpartition(LISTED_SCOPE)[0]
+            self.assertIn("legacy_listed_checks", read(tail, old))
+            confirmed = listed_cost("17200", "11*2100,1*6450", tail, "47000", same_configuration=True)
+            flag = " --same-configuration"
+            marked = read(tail, confirmed, flag)
+            self.assertEqual(marked["listed_checks"], [dict(directory="standalone", tail=state, same_configuration=True)])
+            self.assertNotIn("17200", json.dumps(marked))
+            for invalid in (read(tail, old, flag), read(tail, body, flag), read(tail, confirmed),
+                            read(tail, confirmed, flag * 2)):
+                self.assertNotIn("listed_checks", invalid)
+                self.assertNotIn("legacy_listed_checks", invalid)
 
     def test_combined_schedule_and_contract_are_verified_together(self):
         from quote_compare import compare_payments, check_installments

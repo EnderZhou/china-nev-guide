@@ -290,5 +290,68 @@ class FamilySeatsTests(unittest.TestCase):
             self.assertNotIn("sha256", incomplete)
 
 
+class NamedRowsTests(unittest.TestCase):
+    def run_named(self, *pairs, budget=123400, seats=6):
+        from contextlib import redirect_stdout
+        data = read({**jac_pages(), **sgmw_pages()})
+        flags = [word for pair in pairs for word in ("--only", *pair)]
+        argv = ["family_seats.py", "--budget", str(budget), "--seats", str(seats), *flags]
+        with patch.object(family, "check_family", return_value=data), patch.object(sys, "argv", argv):
+            with redirect_stdout(StringIO()) as output:
+                code = family.main()
+        return code, json.loads(output.getvalue())
+
+    def test_named_multiple_models_keep_only_verified_requested_rows(self):
+        for budget in (123399, 123400, 123401):
+            code, data = self.run_named(("五菱星光 L", "试验版"), ("江淮 X8 E家", "家兴版"), budget=budget)
+            self.assertEqual(code, 0)
+            self.assertEqual(data["counts"]["eligible"], 2 if budget >= 123400 else 1)
+            self.assertEqual(len(data["rows"]), 2)
+            a, b = data["rows"]
+            self.assertEqual((a["power"], a["balance"], a["seats"]), ("插混", budget - 123400, 6))
+            self.assertEqual((b["trim"], b["seat_fee"], b["total"]), ("家兴版 6座", 4000, 114500))
+            self.assertNotIn("家享版", str(data))
+            self.assertNotIn("星光730", str(data))
+            self.assertEqual(data["eligible_by_power"], {"插混": data["counts"]["eligible"]})
+
+    def test_missing_ambiguous_or_cross_model_trims_never_expand(self):
+        for pair in (("星光L", "家和版"), ("星光730", "试验版"), ("其他", "舒适版"),
+                     ("星光L", "七座试验版"), ("星光", "六座试验版"), ("星光L", " "), ("五菱江淮X8 E家", "家和版")):
+            code, data = self.run_named(pair)
+            self.assertEqual(code, 1, pair)
+            self.assertEqual(data["status"], "unverified")
+            self.assertEqual(data["rows"], [])
+            self.assertEqual(data["unresolved"], [1])
+        code, data = self.run_named(("江淮X8 E家", "家享版"), ("星光L", "错版"))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(data["rows"]), 1)
+        self.assertEqual(data["unresolved"], [2])
+
+    def test_seat_specific_alias_and_duplicate_requests_do_not_double_count(self):
+        code, data = self.run_named(("星光L", "6座试验版"), ("五菱星光L", "六座试验版"))
+        self.assertEqual(code, 0)
+        self.assertEqual(len(data["rows"]), 1)
+        self.assertEqual(data["counts"]["eligible"], 1)
+        code, data = self.run_named(("星光730", "纯电试验版"), seats=7)
+        self.assertEqual(data["eligible_by_power"], {"纯电": 1})
+
+    def test_passenger_named_cli_keeps_duplicate_columns_outside_count(self):
+        from contextlib import redirect_stdout
+        import wuling_passenger as passenger
+        from test_wuling_passenger import sample
+        pages = sample()
+        argv = ["wuling_passenger.py", "--budget", "100001", "--seats", "6",
+                "--only", "扬光", "123公里测试版"]
+        with patch.object(passenger, "fetch", side_effect=lambda url: (pages[url], None)), patch.object(sys, "argv", argv):
+            with redirect_stdout(StringIO()) as output:
+                self.assertEqual(passenger.main(), 0)
+        data = json.loads(output.getvalue())
+        self.assertEqual([(r["column"], r["seats"], r["bucket"]) for r in data["rows"]],
+                         [(1, 6, "eligible"), (2, 9, "excluded")])
+        self.assertEqual(data["eligible_by_power"], {"纯电": 1})
+        self.assertNotIn("扬光L", str(data))
+        self.assertEqual([r["balance"] for r in data["rows"]], [1, 0])
+
+
 if __name__ == "__main__":
     unittest.main()

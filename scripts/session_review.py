@@ -20,7 +20,7 @@ READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.
            "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py", "q05_config.py", "leapmotor_store.py")
 
 
-def family_filters(command, filters, context, script="family_seats.py"):
+def family_filters(command, filters, context, script="family_seats.py", only=None):
     """Recognize a single Python invocation, optionally following a directory change."""
     from screen_verified_trims import seat_predicate
     words = shlex.split(command.replace("\\", "/"))
@@ -44,8 +44,75 @@ def family_filters(command, filters, context, script="family_seats.py"):
     key, value = next((k, v) for k, v in seats.items() if v is not None)
     layout = ["--" + key.replace("_", "-"), *map(str, value if isinstance(value, list) else [value])]
     price = ["--budget", str(budget)]
+    if only is not None:
+        if not isinstance(only, list) or not only or any(
+                not isinstance(pair, list) or len(pair) != 2 or not all(map(nonempty, pair)) for pair in only):
+            return None
+        suffix = [part for pair in only for part in ("--only", *pair)]
+        if words[-len(suffix):] != suffix:
+            return None
+        words = words[:-len(suffix)]
     args = [arg for word in words for arg in word.split("=", 1)]
     return accepts if args in (price + layout, layout + price) else None
+
+
+def named_observation(command, report, context, vehicles, passenger):
+    """A limited read can support manual review, never an unfiltered audit digest."""
+    from family_seats import JAC, SGMW, URLS, named_rows
+    from wuling_passenger import BUCKETS, MODELS, URLS as DETAIL, package_info, valid_brakes
+    only, rows, filters = report["only"], report["rows"], report["filters"]
+    script = "wuling_passenger.py" if passenger else "family_seats.py"
+    accepts = family_filters(command, filters, context, script, only)
+    if (not accepts or not only or not isinstance(rows, list) or not rows or report["unresolved"] != []
+            or not nonempty(report["scope"]) or named_rows(rows, only, filters["seats"]) != (rows, [])):
+        return None
+    budget = filters["budget"]
+    counts, powers, seen = dict.fromkeys(BUCKETS, 0), {}, set()
+    groups = {g: [] for g in BUCKETS}
+    sources = {model: URLS[i] for i, model in SGMW.items()}
+    sources["江淮X8 E家"] = JAC
+    for row in rows:
+        model, name, bucket = row["model"], row["trim"], row["bucket"]
+        power, seats = row["power"], row["seats"]
+        counts[bucket] += 1
+        if bucket == "eligible":
+            powers[power] = powers.get(power, 0) + 1
+        if not passenger:
+            if row["source"] != sources[model]:
+                return None
+            groups[bucket].append({k: v for k, v in row.items() if k not in ("bucket", "source")})
+            continue
+        key, = [k for k, m in MODELS.items() if m == model]
+        column, yuan, holds = row["column"], row["yuan"], row["model_reasons"]
+        columns = sorted(r["column"] for r in rows if (r["model"], r["trim"]) == (model, name))
+        if (type(column) is not int or column <= 0 or (model, column) in seen
+                or digest(columns) != digest(row["same_name_columns"])
+                or row["source"] != DETAIL[key] or power != ("增程" if key == 278 else "纯电")
+                or type(seats) is not int or not 1 <= seats <= 9
+                or type(yuan) is not int or not 10_000 <= yuan <= PASSENGER_BUDGET
+                or not isinstance(holds, list) or not all(map(nonempty, holds)) or not valid_brakes(key, row["brakes"])):
+            return None
+        seen.add((model, column))
+        reason = ([] if accepts(seats) else ["座位不符"]) + ([] if yuan <= budget else ["超预算"])
+        operating = "营运" in name
+        if bucket != ("excluded" if reason else "pending" if holds or operating else "eligible"):
+            return None
+        if row.get("reasons", []) != (reason or (["营运版用途及购买条件待核"] if operating else [])):
+            return None
+        if bucket == "pending":
+            if "balance" in row:
+                return None
+        elif type(row["balance"]) is not int or row["balance"] != budget - yuan:
+            return None
+        bundle = row["package"]
+        if bundle is not None and (key != 16 or digest(bundle) != digest(
+                package_info(row, bundle["label"], bundle["note"], budget))):
+            return None
+    if digest(counts) != digest(report["counts"]) or digest(powers) != digest(report["eligible_by_power"]):
+        return None
+    if not passenger and not validate_family_rows(groups, vehicles, sources, accepts, budget, True, named=True):
+        return None
+    return PASSENGER_KEY if passenger else "family", [dict(report, named_only=True)]
 
 
 def family_observation(command, report, context, vehicles):
@@ -61,6 +128,23 @@ def family_observation(command, report, context, vehicles):
     if grouped_fields and (type(report["by_model_version"]) is not int
                            or report["by_model_version"] not in (2, 3) or "by_model" not in report):
         return None
+    if validate_family_rows(report, vehicles, expected, accepts, report["filters"]["budget"], grouped_fields):
+        counts = summary_counts(report)
+        # Check JSON types too. A boolean is not a valid count even when equal to 1.
+        if "counts" in report and digest(report["counts"]) != digest(counts):
+            return None
+        if "by_model" in report:
+            rows = {key: report[key] for key in ("eligible", "pending", "excluded")}
+            groups = by_model(rows, include_body_fields=grouped_fields,
+                              include_fee=report.get("by_model_version") == 3)
+            if digest(report["by_model"]) != digest(groups):
+                return None
+        return "family", [dict(report, counts=counts)]
+
+
+def validate_family_rows(report, vehicles, expected, accepts, budget, grouped_fields, *, named=False):
+    from family_seats import SGMW
+    jac = "江淮X8 E家"
     # Look up reviewed column names only. Never infer whether any prices are still current.
     remaining = set()
     for model in expected:
@@ -68,7 +152,6 @@ def family_observation(command, report, context, vehicles):
         if not labels(trims):
             return None
         remaining.update((model, t) for t in trims)
-    budget = report["filters"]["budget"]
     fees, bases = set(), {}
     for group in ("eligible", "pending", "excluded"):
         if not isinstance(report[group], list):
@@ -122,18 +205,7 @@ def family_observation(command, report, context, vehicles):
                     return None
             elif type(row["balance"]) is not int or row["balance"] != budget - total:
                 return None
-    if not remaining and len(fees) == 1:
-        counts = summary_counts(report)
-        # Check JSON types too. A boolean is not a valid count even when equal to 1.
-        if "counts" in report and digest(report["counts"]) != digest(counts):
-            return None
-        if "by_model" in report:
-            rows = {key: report[key] for key in ("eligible", "pending", "excluded")}
-            groups = by_model(rows, include_body_fields=grouped_fields,
-                              include_fee=report.get("by_model_version") == 3)
-            if digest(report["by_model"]) != digest(groups):
-                return None
-        return "family", [dict(report, counts=counts)]
+    return len(fees) <= 1 if named else not remaining and len(fees) == 1
 
 
 def passenger_observation(command, report, context):
@@ -455,7 +527,7 @@ def _legacy_listed_outputs(current, with_cash):
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
-    from quote_compare import check_installments, compare_payments, listed_cost
+    from quote_compare import LISTED_SCOPE, check_installments, compare_payments, listed_cost
 
     if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
         return None
@@ -482,6 +554,13 @@ def installment_observation(command, output, question):
             return None
         if words[:2] == ["-X", "utf8"]:
             words = words[2:]
+        confirmed = "--same-configuration" in words
+        if confirmed:
+            if len(words) != 7 or words.index("--same-configuration") not in (1, 6):
+                return None
+            words.remove("--same-configuration")
+            if words[1] != "--listed-cost":
+                return None
         if len(words) < 2 or (words[1], len(words)) not in (
                 ("--check-installments", 6), ("--compare-payments", 4), ("--listed-cost", 5), ("--listed-cost", 6)):
             return None
@@ -497,11 +576,17 @@ def installment_observation(command, output, question):
             return None
         actual = reader_stdout(output).replace(chr(13), "").strip()
         if words[1] == "--listed-cost":
-            current = listed_cost(*words[2:])
+            current = listed_cost(*words[2:], same_configuration=confirmed)
             tail = "unknown" if words[4] == "?" else "none" if Decimal(words[4]) == 0 else "separate"
             if current == actual:
-                return dict(directory=directory, tail=tail)
-            if actual in _legacy_listed_outputs(current, len(words) == 6):
+                verified = dict(directory=directory, tail=tail)
+                if confirmed:
+                    verified["same_configuration"] = True
+                return verified
+            if confirmed:
+                return None
+            prior, marker, _ = current.rpartition(LISTED_SCOPE)
+            if (marker and prior == actual) or actual in _legacy_listed_outputs(current, len(words) == 6):
                 return dict(directory=directory, tail=tail, legacy=True)
             return None
         if words[1] == "--compare-payments":
@@ -596,6 +681,34 @@ def _amount_equation_mismatch(clause):
     return abs(total - expected) > tolerance
 
 
+_CURRENCY = r"(?:[0-9]{1,3}(?:,[0-9]{3}){1,3}|[0-9]{1,12})(?:\.[0-9]{1,6})?(?:万元?|元)"
+_COMPARISON = re.compile(
+    rf"(?<![0-9.,约近负+\-])({_CURRENCY}),?比(?:后续|还款|当天|提车|全款|分期|已列|小计|实付){{0,3}}"
+    rf"({_CURRENCY})(多|少)(?:付|交|出|花)?({_CURRENCY})")
+_DIRECTION = re.compile(r"方向(相反|相同|一致)的?两[笔处]差额?|两[笔处]差额?方向(相反|相同|一致)")
+
+
+def _comparison_mismatch(answer):
+    """Prompt human review of explicit numeric comparisons, including explanatory prose."""
+    def yuan(token):
+        amount = token.rstrip("万元").replace(",", "")
+        return Fraction(amount) * (10000 if "万" in token else 1)
+
+    for raw in re.split(r"[。;!?\r\n|]", answer):
+        if re.search(r"约|大概|估计|近似|四舍五入|\d\s+\d", raw):
+            continue
+        part = re.sub(r"[ \t*_]+", "", raw)
+        for left, right, sign, gap in _COMPARISON.findall(part):
+            if yuan(left) - yuan(right) != yuan(gap) * (1 if sign == "多" else -1):
+                return True
+        intro = _DIRECTION.search(part)
+        if intro:
+            signs = re.findall(rf"分期(?:只|反而|还)?(多|少)(?:付|交|出|花)?{_CURRENCY}", part[intro.end():])
+            if len(signs) == 2 and ((signs[0] != signs[1]) != ("相反" in intro[0])):
+                return True
+    return False
+
+
 def _claims_payment_advantage(answer):
     """Only surface affirmative claims, not a numerical difference or an open question."""
     claim = (r"(?:贷款|分期|全款|现金)(?:方案)?(?:比(?:贷款|分期|全款|现金))?"
@@ -685,6 +798,8 @@ def quote_hints(answer, question, checks, listed=()):
            any(_amount_equation_mismatch(part) for part in re.findall(r"\(([^()]{1,220})\)", c) if "=" in part)
            for c in clauses if "=" in c):
         hints.append("amount_equation_mismatch")
+    if _comparison_mismatch(original):
+        hints.append("amount_comparison_mismatch")
     return hints
 
 
@@ -838,7 +953,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                             continue
                         report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
                         context = contexts[turn["case"]]
-                        if "wuling_passenger.py" in args["command"]:
+                        if "only" in report:
+                            if vehicles is None:
+                                vehicles = json.loads(LEDGER.read_text(encoding="utf-8"))["vehicles"]
+                            observation = named_observation(args["command"], report, context, vehicles,
+                                                            "wuling_passenger.py" in args["command"])
+                        elif "wuling_passenger.py" in args["command"]:
                             observation = passenger_observation(args["command"], report, context)
                         else:
                             if vehicles is None:
@@ -893,9 +1013,11 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         record.update(order_status="unverified", input_digest=token)
                         if inputs is not None:
                             record["matches_input"] = token == inputs.get("q05.config")
-                    if product == "family":
+                    if product in ("family", PASSENGER_KEY) and fields[0].get("named_only"):
+                        record.update(named_only=True, counts=fields[0]["counts"])
+                    elif product == "family":
                         family_counts.append(fields[0]["counts"])
-                    if product == PASSENGER_KEY:
+                    elif product == PASSENGER_KEY:
                         page = fields[0]
                         token = digest([page["source"], page["sha256"]])
                         record.update(input_digest=token, counts=page["counts"])

@@ -277,7 +277,7 @@ def seat_scope(entries, unit, other_reader):
     details = "，".join(f"{power}入围{n['eligible']}{unit}、待核{n['pending']}{unit}"
                        for power, n in sorted(counts.items()))
     totals = details or "该范围内暂无可统计的入围或待核项"
-    return (f"{totals}。未核页面不能据此排除。首句和结尾均限定类别与范围，勿称全市场或跨类别唯一。"
+    return (f"{totals}。未核页面不能据此排除。只比较点名款时须用 --only 限定名单。首句和结尾均限定类别与范围，勿称全市场或跨类别唯一。按动力和座位分别推荐。核载人数不能证明可少用第三排。没有偏好时不代设偏好。"
             f"追问即使指代不明，也先按最新条件重查前轮涉及的各表。若前轮用过 {other_reader}，本轮也须重跑并保留完整结果。")
 
 
@@ -312,6 +312,78 @@ def by_model(result, *, include_body_fields=True, include_fee=True):
     return groups
 
 
+def model_key(name):
+    compact = re.sub(r"\s+", "", normalize("NFKC", name)).lower()
+    return re.sub(r"^五菱(?=星光|扬光|宏光)", "", compact)
+
+
+def trim_key(name):
+    value = re.sub(r"\s+", "", normalize("NFKC", name)).lower().replace("公里", "km")
+    return re.sub(r"([一二三四五六七八九])座", lambda m: str("一二三四五六七八九".index(m[1]) + 1) + "座", value)
+
+
+def named_rows(rows, only, seats):
+    """Resolve each name within its own model. Never broaden a missing or ambiguous name."""
+    selected, unresolved = [], []
+    for index, (model, trim) in enumerate(only, 1):
+        key = trim_key(trim)
+        candidates = [r for r in rows if model_key(r["model"]) == model_key(model)]
+        matches = [r for r in candidates if key and trim_key(r["trim"]) == key]
+        if not matches and seats and key and not declared_seats(key):
+            # A layout in the request may be expressed separately from the trim.
+            matches = [r for r in candidates if r["seats"] == seats
+                       and trim_key(r["trim"]).replace(str(seats) + "座", "") == key]
+        if not matches or len({(r["model"], r["trim"]) for r in matches}) != 1:
+            unresolved.append(index)
+            continue
+        for row in sorted(matches, key=lambda r: r.get("column", 0)):
+            if row not in selected:
+                selected.append(row)
+    return selected, unresolved
+
+
+def named_report(report, only, passenger=False):
+    """Project fresh rows before computing any counts, including conditional power choices."""
+    buckets = ("eligible", "pending", "excluded")
+    flat = []
+    if passenger:
+        for model, item in report["models"].items():
+            for bucket in buckets:
+                for row in item.get(bucket, []):
+                    detail = dict(row, model=model, power=item["power"], bucket=bucket, source=item["source"],
+                                  model_reasons=item["reasons"])
+                    if bucket == "excluded":
+                        detail["balance"] = report["filters"]["budget"] - row["yuan"]
+                    flat.append(detail)
+    else:
+        flat = [dict(row, bucket=bucket, source=report["sources"][row["model"]]["source"])
+                for bucket in buckets for row in report[bucket]]
+    rows, missing = named_rows(flat, only, report["filters"]["seats"])
+    if passenger:
+        for row in rows:
+            row["same_name_columns"] = sorted(r["column"] for r in flat
+                                               if (r["model"], r["trim"]) == (row["model"], row["trim"]))
+    counts = {b: sum(row["bucket"] == b for row in rows) for b in buckets}
+    by_power = {}
+    for row in rows:
+        if row["bucket"] == "eligible":
+            power = row["power"]
+            by_power[power] = by_power.get(power, 0) + 1
+    return dict(status="unverified" if missing else "ok", checked_at=report["checked_at"],
+                filters=report["filters"], only=only, rows=rows, unresolved=missing,
+                counts=counts, eligible_by_power=by_power,
+                scope="只回答本轮点名车系和版型。问特定动力时只从本名单 eligible 中按 power 再筛，不补其他车。"
+                      "同名列按座位分别说明，未匹配的请求序号见 unresolved，须澄清或重查。"
+                      "balance 为裸车预算减车价，元。零为刚好，负数为超出。total 已含 seat_fee，不能重复加。"
+                      "只按厂家列价初筛，订单、当地接单和选装条件另核。"
+                      "不能用核载人数推断哪排可以不用。同名客车按列号、用途、乘员数及价格分别核对。")
+
+
+def add_named_option(parser):
+    parser.add_argument("--only", nargs=2, action="append", metavar=("车系", "版型"),
+                        help="按具名列限定推荐范围，每款重复一次。车系和版型分别加引号，同名客车保留各列。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--budget", type=int, required=True)
@@ -319,13 +391,19 @@ def main():
     choice.add_argument("--min-seats", type=int)
     choice.add_argument("--seats", type=int)
     choice.add_argument("--allowed-seats", nargs="+", type=int)
+    add_named_option(parser)
     args = vars(parser.parse_args())
+    only = args.pop("only")
     report = check_family()
     try:
         result = shortlist(report, **args)
     except ValueError as exc:
         parser.error(str(exc))
     sources = {name: {k:v for k,v in data.items() if k != "trims"} for name,data in report["models"].items()}
+    if only:
+        selected = named_report(dict(filters=args, sources=sources, checked_at=report["checked_at"], **result), only)
+        print(json.dumps(selected, ensure_ascii=False, separators=(",", ":")))
+        return int(selected["status"] != "ok")
     entries = ((row["power"], bucket) for bucket in ("eligible", "pending") for row in result[bucket])
     scope = seat_scope(entries, "组", "wuling_passenger.py")
     print(json.dumps(dict(status=report["status"], checked_at=report["checked_at"], filters=args,
