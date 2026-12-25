@@ -199,6 +199,18 @@ class FamilySeatsTests(unittest.TestCase):
         fields[-1].pop()
         self.assertIsNone(sample(fields, 124500)["equipment"])
 
+    def test_grouped_seat_fee_belongs_only_to_its_model_and_layout(self):
+        report = read({**jac_pages(), **sgmw_pages()})
+        grouped = family.by_model(family.shortlist(report, 123400, seats=6))
+        for bucket in ("eligible", "over_budget"):
+            rows = grouped["江淮X8 E家"][bucket]
+            self.assertTrue(rows)
+            self.assertTrue(all(row["seat_fee_included_yuan"] == 4000 for row in rows))
+            self.assertTrue(all(row["yuan"] + row["balance"] == 123400 for row in rows))
+        other = grouped[family.SGMW[328]]["eligible"][0]
+        self.assertIsNone(other["seat_fee_included_yuan"])
+        self.assertEqual(other["yuan"], 123400)
+
     def test_over_budget_does_not_transfer_between_layouts_or_brands(self):
         report = read({**jac_pages(), **sgmw_pages()})
         grouped = family.by_model(family.shortlist(report, 123400, seats=6))

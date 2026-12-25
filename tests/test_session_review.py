@@ -133,12 +133,24 @@ class SessionReviewTests(unittest.TestCase):
             row["body"] = edited["by_model"][model]["eligible"][0]["body"] = body
             self.assertFalse(self.family_readers(cmd, edited, vehicles))
 
+    def test_grouped_seat_fee_rejects_transfer_and_preserves_version_two(self):
+        cmd, report, vehicles = self.family_fixture("--min-seats", "6")
+        self.assertEqual(report["by_model_version"], 3)
+        report["by_model"]["星光730"]["eligible"][0]["seat_fee_included_yuan"] = 4000
+        self.assertFalse(self.family_readers(cmd, report, vehicles))
+        for group in report["by_model"].values():
+            for row in group["eligible"] + group["over_budget"]:
+                row.pop("seat_fee_included_yuan")
+        self.assertFalse(self.family_readers(cmd, report, vehicles))
+        report["by_model_version"] = 2
+        self.assertTrue(self.family_readers(cmd, report, vehicles))
+
     def test_family_legacy_grouped_amounts_still_checked_without_optional_fields(self):
         cmd, report, vehicles = self.family_fixture("--min-seats", "6")
         report.pop("by_model_version", None)
         for group in report["by_model"].values():
             for row in group["eligible"] + group["over_budget"]:
-                for key in ("body", "seat_layout", "independent_second_row"):
+                for key in ("body", "seat_layout", "independent_second_row", "seat_fee_included_yuan"):
                     row.pop(key, None)
         self.assertTrue(self.family_readers(cmd, report, vehicles))
         report["by_model"]["星光730"]["eligible"][0]["yuan"] += 1
@@ -466,6 +478,52 @@ class SessionReviewTests(unittest.TestCase):
         self.assertEqual(quote_hints("全期支出10万元，其他费用待核", "", checks),
                          ["full_total_with_unverified_term"])
 
+    def test_listed_cost_must_not_acquire_full_term_label(self):
+        from session_review import quote_hints
+        for answer in ("全期支出和实际节省暂不下结论", "全期支出待核，仅报已列小计。"):
+            self.assertEqual(quote_hints(answer, "", [{"contract_unverified": True}]), [])
+        for answer in ("全期已列支出 7 万元", "| 全期已列支出 | 7 万元 |",
+                       "全期已列小计9万元，合同期数仍待核。"):
+            self.assertIn("mixed_full_subtotal", quote_hints(answer, "", []))
+        self.assertEqual(quote_hints("已列支出 7 万元，全期金额待核。", "", []), [])
+
+    def test_payment_advantage_on_subtotal_is_a_review_hint_only(self):
+        from session_review import quote_hints
+        flag = "payment_advantage_on_subtotal"
+        for claim in ("方向是分期更便宜", "贷款比全款更划算", "全款省了600元", "最终省600元",
+                      "销售的「一千元」有误，方向是贷款更便宜", "和“只差两百”不符，全款更省",
+                      "实际节省600元", "最终金额是2.8万元", "贷款更贵"):
+            self.assertEqual(quote_hints("已列支出小计2.8万元，" + claim, "", []), [flag], claim)
+            self.assertEqual(quote_hints(claim, "", [{"contract_unverified": True}]), [flag], claim)
+            self.assertFalse(quote_hints(claim, "", []))
+        for caveat in ("暂不能判断贷款更便宜", "分期更省钱吗？", "无法认定全款更划算",
+                       "暂不判断贷款更便宜", "贷款更便宜还需核实", "不能说全期支出更少",
+                       "金额与「只差几元」不符，并不代表全款更便宜", "「贷款更便宜」是销售的判断",
+                       "等资料补全再确认全期支出", "尚未核实全期合计", "现在不能确认全期金额",
+                       "已列付款少了600元", "分期比全款多付600元", "不代表贷款更省",
+                       "提车少付1.2万，但小计多300元", "最终金额待核", "实际节省待核",
+                       "“贷款更便宜”这句话并不成立", "是否贷款更划算还不能确定"):
+            self.assertFalse(quote_hints("已列小计3万元。" + caveat, "", [], [{"tail": "separate"}]), caveat)
+        self.assertIn(flag, quote_hints("已列小计，不能说贷款更省。但全款更划算。", "", []))
+
+    def test_known_extra_payment_is_not_an_open_question_about_inclusion(self):
+        from session_review import quote_hints
+        page = "报价另有一笔独立尾款。"
+        for prompt in (page, "到期还得另外交3,450元尾款。", "另付尾款在最后一笔之后。", "有一笔独立尾款。"):
+            for answer in ("再问下尾款是否需要另付？", "请确认是否还要另外支付这笔尾款。",
+                           "书面问下尾款是否与末期分列。", "结清尾款是否为两笔独立付款？",
+                           "这笔尾款和表内末笔是否属于两笔款项？",
+                           "请确认是否还有独立尾款。", "要不要另外付尾款？", "尾款是否还需额外支付？",
+                           "独立尾款是不是已含在末期？", "尾款要不要单独支付？"):
+                self.assertIn("separate_tail_lost", quote_hints(answer, prompt, []), (prompt, answer))
+            for answer in ("请贷款方明确尾款收款人及到账日。", "问尾款是否与末期同日扣款。",
+                           "不必再确认尾款是否与末期分列。", "无须问结清尾款是否为两笔独立付款。",
+                           "尾款是否单独支付给放款行？", "请确认独立尾款是否另付至同一账户。",
+                           "尾款是否已经到账？", "无需再问尾款是否另付。", "另付尾款只计一次。"):
+                self.assertFalse(quote_hints(answer, prompt, []), (prompt, answer))
+        for prompt in ("还要另付尾款吗？", "没有另付尾款。", "是否另有尾款？", "无需另付尾款。"):
+            self.assertNotIn("separate_tail_lost", quote_hints("问尾款是否另付。", prompt, []))
+
     def test_quote_equations_skip_correct_ambiguous_or_incomplete_expressions(self):
         from session_review import quote_hints
         for text in ("48,000 元＋24 期×2,500 元＝108,000 元", "48,000元－50,000元＝−2,000元",
@@ -547,6 +605,38 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("17200", json.dumps(turn))
             self.assertNotIn("listed_checks", read(tail, body + " altered"))
             self.assertNotIn("listed_checks", read(tail, body, " && echo ok"))
+
+    def test_legacy_receipts_are_separate_and_exactly_recomputed(self):
+        from quote_compare import listed_cost
+        user, call, result, answer, end = self.events
+        def review(args, receipt):
+            cmd = "python /.workbuddy/skills/china-nev-guide/scripts/quote_compare.py --listed-cost " + " ".join(args)
+            reply = dict(result, output={"text": "Stdout: " + receipt + "\nExit Code: 0"})
+            final = dict(answer, content=[dict(type="output_text", text="分期更划算。")])
+            return inspect_turns([user, dict(call, arguments=dict(command=cmd)), reply, final, end],
+                                 [dict(self.cases[0], context={"scenario": "quote"})])[0]
+
+        legacy = ("分期提车日实付12,800.00元。\n已列正常还款小计8,640.00元（6笔，含表内末笔）。\n"
+                  "独立尾款130.00元，另计一次，与表内末期分列。\n已列还款小计8,770.00元。\n"
+                  "分期已列支出小计21,570.00元。\n")
+        suffix = ("仅比较所列金额。定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，"
+                  "已含款不重复计，未说才待核。条件未齐时，全期支出和实际节省待核。")
+        cash = "全款提车日实付21,800.00元。\n分期已列小计比全款提车日实付少230.00元。\n"
+        for extra, old in (([], legacy + suffix), (["21800"], legacy + cash + suffix)):
+            args = ["12800", "6*1440", "130", *extra]
+            turn = review(args, old)
+            self.assertEqual(turn["legacy_listed_checks"], [dict(directory="standalone", tail="separate", legacy=True)])
+            self.assertNotIn("listed_checks", turn)
+            self.assertNotIn("quote_hints", turn)
+            self.assertNotIn("12,800", json.dumps(turn))
+            for edited in (old.replace("8,770", "8,771"), old[:-1], old + "x"):
+                damaged = review(args, edited)
+                self.assertNotIn("listed_checks", damaged)
+                self.assertNotIn("legacy_listed_checks", damaged)
+            active = review(args, listed_cost(*args))
+            self.assertNotIn("legacy_listed_checks", active)
+            self.assertEqual(active["listed_checks"], [dict(directory="standalone", tail="separate")])
+            self.assertEqual(active["quote_hints"], ["payment_advantage_on_subtotal"])
 
     def test_store_report_is_bound_to_current_request_entry_and_checked_card(self):
         from plan_checks import digest

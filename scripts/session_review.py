@@ -59,7 +59,7 @@ def family_observation(command, report, context, vehicles):
         return None
     grouped_fields = "by_model_version" in report
     if grouped_fields and (type(report["by_model_version"]) is not int
-                           or report["by_model_version"] != 2 or "by_model" not in report):
+                           or report["by_model_version"] not in (2, 3) or "by_model" not in report):
         return None
     # Look up reviewed column names only. Never infer whether any prices are still current.
     remaining = set()
@@ -129,7 +129,9 @@ def family_observation(command, report, context, vehicles):
             return None
         if "by_model" in report:
             rows = {key: report[key] for key in ("eligible", "pending", "excluded")}
-            if digest(report["by_model"]) != digest(by_model(rows, include_body_fields=grouped_fields)):
+            groups = by_model(rows, include_body_fields=grouped_fields,
+                              include_fee=report.get("by_model_version") == 3)
+            if digest(report["by_model"]) != digest(groups):
                 return None
         return "family", [dict(report, counts=counts)]
 
@@ -434,6 +436,20 @@ def stated_eligible_count(answer):
     return values[0] if len(values) == 1 else None
 
 
+def _legacy_listed_output(current, with_cash):
+    """Recompute the older receipt without the delivery gap. Never upgrade its evidence."""
+    lines = current.splitlines()
+    if len(lines) != (9 if with_cash else 6):
+        return None
+    if with_cash:
+        if not lines[6].startswith(("分期提车日实付比全款", "分期提车日实付与全款")):
+            return None
+        del lines[6]
+    lines[-1] = ("仅比较所列金额。定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，"
+                 "已含款不重复计，未说才待核。条件未齐时，全期支出和实际节省待核。")
+    return "\n".join(lines)
+
+
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
@@ -466,10 +482,13 @@ def installment_observation(command, output, question):
             return None
         actual = reader_stdout(output).replace(chr(13), "").strip()
         if words[1] == "--listed-cost":
-            if listed_cost(*words[2:]) != actual:
-                return None
+            current = listed_cost(*words[2:])
             tail = "unknown" if words[4] == "?" else "none" if Decimal(words[4]) == 0 else "separate"
-            return dict(directory=directory, tail=tail)
+            if current == actual:
+                return dict(directory=directory, tail=tail)
+            if actual == _legacy_listed_output(current, len(words) == 6):
+                return dict(directory=directory, tail=tail, legacy=True)
+            return None
         if words[1] == "--compare-payments":
             return dict(directory=directory) if compare_payments(*words[2:]) == actual else None
         if check_installments(*words[2:]) != actual:
@@ -556,7 +575,47 @@ def _amount_equation_mismatch(clause):
     return abs(total - expected) > tolerance
 
 
-def quote_hints(answer, question, checks):
+def _claims_payment_advantage(answer):
+    """Only surface affirmative claims, not a numerical difference or an open question."""
+    claim = (r"(?:贷款|分期|全款|现金)(?:方案)?(?:比(?:贷款|分期|全款|现金))?"
+             r"(?:实际|最终|还是|确实|反而|才是|明显|真的)?(?:更(?:划算|便宜|省钱|省|贵)|实省|省了?)"
+             r"|(?:最终|实际|净)(?:省下?|节省|省了?|少花|多花)\d"
+             r"|最终(?:合计|支出|总额|金额|费用|总价)(?:为|是|共计?|:)?\d")
+    clean = re.sub(r"[ \t*_]+", "", answer)
+    clean = re.sub(r'“[^”\r\n]*”|「[^」\r\n]*」|『[^』\r\n]*』|"[^"\r\n]*"|~~[^\r\n]*?~~',
+                   " ", clean)
+    for sentence in re.findall(r"[^。!?\r\n;|]+[!?]?", clean):
+        if re.search(r"\?|吗", sentence):
+            continue
+        for clause in re.split(r"(?<!\d),|,(?!\d)|但是|但(?=贷款|分期|全款)", sentence):
+            if not re.search(claim, clause):
+                continue
+            if not re.search(r"不能|无法|不代表|不足|并非|不等于|不是|不一定|未必|尚未|待核|"
+                             r"不(?:下结论|判断|认定|确定|宜)|需核实|是否|哪种|哪边|哪方|能否|"
+                             r"若|如果|假如|不对|不成立|错误|不准确", clause):
+                return True
+    return False
+
+
+def _reopens_separate_tail(prompt, answer):
+    """An explicit separate payment can still have an unconfirmed date or payee."""
+    explicit = (r"(?:另有|另外还有|另付|另交|另外(?:交|付|支付)|另行支付|单独支付|额外支付).{0,16}尾款"
+                r"|(?:一笔|元的?)独立尾款")
+    if not any(re.search(explicit, c) and not re.search(r"没有|不需|无需|不用|是否|[吗?]|无(?:另|独立)|未说|不确定|不清楚", c)
+               for c in re.split(r"[。;!]|(?<!\d),|,(?!\d)", prompt)):
+        return False
+    question = r"(?:是否|是不是|要不要|需不需要)(?:还要|还?需要?|已经|已)?"
+    extra = r"(?:另付|另计|另外付|单独支付|另外支付|额外支付)(?!给|至|到)"
+    split = r"(?:(?:与|和)(?:表内)?(?:末期|最后一期|末笔)(?:还款)?分列|(?:为|算|属于)?两笔(?:独立)?(?:付款|款项))"
+    doubt = (rf"尾款.{{0,16}}{question}(?:含在|在最后|包括在|包含|重复|{extra}|{split})"
+             rf"|{question}(?:{extra}|还有).{{0,12}}尾款")
+    for clause in re.split(r"[。;!?|]|(?<!\d),|,(?!\d)", answer):
+        if re.search(doubt, clause) and not re.search(r"不用|无需|不必|(?<!要)不要|不再|无须|没必要|不能再问|别再问", clause):
+            return True
+    return False
+
+
+def quote_hints(answer, question, checks, listed=()):
     """Flag only for human review. Conditional examples and quoted text can also match."""
     original = normalize("NFKC", answer)
     text = re.sub(r"[\s*_]+", "", original)
@@ -564,11 +623,19 @@ def quote_hints(answer, question, checks):
     if (not re.search("年化|利率|费率|APR|IRR", question, re.I)
             and re.search(r"年化[^\d。%]{0,12}\d+(?:\.\d+)?%", text)):
         hints.append("extra_annual_rate")
-    if ((any(item.get("contract_unverified") for item in checks)
-         or re.search("合同(?:约定)?期数.{0,6}(?:待核|未确认|未明确|未核)", text))
-            and re.search(r"全期(?:支出|合计|口径|费用|总额)"
-                          r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?待核)", text)):
+    limited = (any(item.get("contract_unverified") for item in checks)
+               or re.search("合同(?:约定)?期数.{0,6}(?:待核|未确认|未明确|未核)", text))
+    full = (r"全期(?:支出|合计|口径|费用|总额)"
+            r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?(?:待核|暂不下结论))")
+    if ((limited or listed) and any(re.search(full, c) and
+            not re.search(r"不能说|无法确定|不代表|不等于|暂不下结论|暂不判断|"
+                          r"(?:再|请|待|需要?|尚未|无法|不能|未能|不宜)(?:确认|核实|核对|判断|比较|计算)(?:实际)?全期", c)
+            for c in re.split(r"[。;!?]|(?<!\d),|,(?!\d)", text))):
         hints.append("full_total_with_unverified_term")
+    if (limited or listed or re.search(r"已列(?:支出|付款)?小计", text)) and _claims_payment_advantage(original):
+        hints.append("payment_advantage_on_subtotal")
+    if re.search(r"全期已列(?:支出|小计|合计|费用|总额)", text):
+        hints.append("mixed_full_subtotal")
     prompt = re.sub(r"\s+", "", normalize("NFKC", question))
     if (re.search(r"(?<!有)(?:无|没有|不需(?:要)?)(?:另付|独立|额外|另外的?|单独支付)?"
                   r"(?:[0-9]+(?:\.[0-9]+)?万?元?)?尾款(?![吗么?])", prompt)
@@ -589,8 +656,7 @@ def quote_hints(answer, question, checks):
     if any(re.search(name + r"(?:[、和及与]" + term + r")*(?:\||均|皆|都|仍|为|:){0,3}"
                             r"(?:未说明|待核|未知|未提供)", text) for name in denied):
         hints.append("zero_terms_lost")
-    if (re.search(r"(?:另有|另外还有|另付|还需另付|额外支付).{0,16}尾款", prompt)
-            and re.search(r"尾款[^。;|\n]{0,24}是否(?:已含|在最后|另付|重复|包含|另计)", text)):
+    if _reopens_separate_tail(prompt, text):
         hints.append("separate_tail_lost")
     # Parentheses must enclose the whole equation, never just a factor of an outer sum.
     clauses = re.split(r"[。;!?:|\r\n]|(?<![0-9]),|,(?![0-9])", original)
@@ -643,7 +709,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
             if turn["ended"] and answer and contexts[turn["case"]].get("scenario") == "quote":
-                hints = quote_hints(answer, prompts[turn["case"]], turn.get("installment_checks", []))
+                hints = quote_hints(answer, prompts[turn["case"]], turn.get("installment_checks", []),
+                                    turn.get("listed_checks", []))
                 if hints:
                     turn["quote_hints"] = hints
             if turn["ended"] and answer and contexts[turn["case"]].get("store_input"):
@@ -698,7 +765,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                   and start <= call.get("timestamp", start) <= event.get("timestamp", 0)):
                 check = installment_observation(args["command"], result, prompts[turn["case"]])
                 if check:
-                    key = ("listed_checks" if "tail" in check else
+                    key = ("legacy_listed_checks" if check.get("legacy") else
+                           "listed_checks" if "tail" in check else
                            "schedule_checks" if "--compare-payments" in args["command"] else "installment_checks")
                     turn.setdefault(key, []).append(check)
             elif name == "Bash" and any(reader in args.get("command", "") for reader in READERS):

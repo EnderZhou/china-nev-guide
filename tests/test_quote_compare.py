@@ -185,6 +185,17 @@ class QuoteCompareTests(unittest.TestCase):
         self.assertNotIn("＝", result)
         self.assertNotIn("=", result)
 
+    def test_listed_cost_separates_signed_delivery_and_spending_gaps(self):
+        from quote_compare import listed_cost
+        for cash, day, subtotal in (("30000", "少10,000.00元", "多1,000.00元"),
+                                    ("20000", "相差0.00元", "多11,000.00元"),
+                                    ("19500", "多500.00元", "多11,500.00元")):
+            lines = listed_cost("20000", "5*2100", "500", cash).splitlines()
+            self.assertTrue(any("分期提车日实付" in line and day in line for line in lines))
+            self.assertTrue(any("分期已列小计" in line and subtotal in line for line in lines))
+            self.assertIn("表内笔数不能证明合同期数", lines[-1])
+            self.assertIn("全期支出和实际节省待核", lines[-1])
+
     def test_declared_zero_is_not_a_missing_balloon_and_variable_final_is_not_duplicated(self):
         for zero in ("0", "0.00"):
             text = self.inline_cli("--listed-cost", "15500.14", "7*1245.27,1*4143.96", zero)

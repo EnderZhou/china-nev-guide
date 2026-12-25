@@ -429,13 +429,15 @@ def listed_cost(delivery, payments, balloon, cash=None):
              f"分期已列支出小计{yuan(subtotal)}。"]
     if cash is not None:
         upfront = cents(cash)
-        difference = subtotal - upfront
         lines.append(f"全款提车日实付{yuan(upfront)}。")
-        if difference:
-            lines.append(f"分期已列小计比全款提车日实付{'多' if difference > 0 else '少'}{yuan(abs(difference))}。")
-        else:
-            lines.append("分期已列小计与全款提车日实付相差0.00元。")
-    lines.append(f"仅比较所列金额。{CONTEXT_RULE}条件未齐时，全期支出和实际节省待核。")
+        for label, value in (("分期提车日实付", today), ("分期已列小计", subtotal)):
+            difference = value - upfront
+            if difference:
+                direction = "多" if difference > 0 else "少"
+                lines.append(f"{label}比全款提车日实付{direction}{yuan(abs(difference))}。")
+            else:
+                lines.append(f"{label}与全款提车日实付相差0.00元。")
+    lines.append(f"仅比较所列金额。{CONTEXT_RULE}{SUBTOTAL_ONLY}首句、表头和结尾均用已列小计。")
     return "\n".join(lines)
 
 
