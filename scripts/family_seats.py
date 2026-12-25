@@ -269,6 +269,18 @@ def summary_counts(result):
                 by_seats=by_seats, pending=len(result["pending"]), excluded=len(result["excluded"]))
 
 
+def seat_scope(entries, unit, other_reader):
+    """Describe only the reported eligible and pending rows, without changing evidence."""
+    counts = {}
+    for power, bucket in entries:
+        counts.setdefault(power, dict(eligible=0, pending=0))[bucket] += 1
+    details = "，".join(f"{power}入围{n['eligible']}{unit}、待核{n['pending']}{unit}"
+                       for power, n in sorted(counts.items()))
+    totals = details or "该范围内暂无可统计的入围或待核项"
+    return (f"{totals}。未核页面不能据此排除。首句和结尾均限定类别与范围，勿称全市场或跨类别唯一。"
+            f"追问即使指代不明，也先按最新条件重查前轮涉及的各表。若前轮用过 {other_reader}，本轮也须重跑并保留完整结果。")
+
+
 def by_model(result, *, include_body_fields=True, include_fee=True):
     """Only count over-budget rows with a confirmed matching seat layout."""
     groups = {}
@@ -314,10 +326,13 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     sources = {name: {k:v for k,v in data.items() if k != "trims"} for name,data in report["models"].items()}
+    entries = ((row["power"], bucket) for bucket in ("eligible", "pending") for row in result[bucket])
+    scope = seat_scope(entries, "组", "wuling_passenger.py")
     print(json.dumps(dict(status=report["status"], checked_at=report["checked_at"], filters=args,
         counts=summary_counts(result), by_model_version=3, by_model=by_model(result),
-        scope="仅核所列厂家页面的部分新能源版型，人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
-              "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值不推定免费。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。车型指代不清时先问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
+        scope=f"仅统计本表乘用车候选，客车另列。{scope}"
+              "金额为人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
+              "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值不推定免费。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。重查后车型指代仍不清时只问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
               "车身结构只引本版 body。seat_layout 是座椅排列，independent_second_row 是二排独立座椅。null 表示初筛未核，未问则省略，不能沿用别款。人数、滑动调节、独立扶手均不能证明独立座椅。"
               "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。另有布局收费条件或未证实同价的多座位列留待核。",
         sources=sources, **result), ensure_ascii=False, separators=(",", ":")))

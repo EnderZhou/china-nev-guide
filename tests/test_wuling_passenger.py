@@ -62,6 +62,26 @@ def check(pages, budget=150000, **seats):
 
 
 class PassengerTests(unittest.TestCase):
+    def test_scope_counts_explicit_coach_columns_only_and_preserves_other_uses(self):
+        def change(key, rows, meta):
+            if key in (16, 334):
+                rows[0][1] = "123km 客车版"
+                rows[0][2] = "123km 客车版"
+            if key == 334:
+                meta["isOnSale"] = 0
+
+        pages = sample(change)
+        report = check(pages, seats=6)
+        self.assertEqual(report["counts"], dict(eligible=3, pending=1, excluded=4))
+        scope = report["scope"]
+        for phrase in ("乘用车", "客车", "纯电入围1列、待核1列", "唯一",
+                       "指代不明", "重查", "family_seats.py"):
+            self.assertIn(phrase, scope)
+        self.assertIn("纯电入围2列、待核2列", check(pages, min_seats=6)["scope"])
+        failed = check({**pages, passenger.CATALOG: ""}, seats=6)
+        self.assertIn("未核", failed["scope"])
+        self.assertNotIn("纯电入围", failed["scope"])
+
     def test_duplicate_names_keep_both_columns_and_their_own_price(self):
         pages = sample()
         broad = check(pages, min_seats=6)

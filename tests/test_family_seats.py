@@ -1,6 +1,7 @@
 """Exercise the cross-brand reader with synthetic HTML only."""
 
 from collections import Counter
+from io import StringIO
 import json
 from pathlib import Path
 import sys
@@ -70,6 +71,20 @@ def read(pages):
 
 
 class FamilySeatsTests(unittest.TestCase):
+    def test_scope_limits_power_counts_to_this_screen_and_rechecks_prior_columns(self):
+        data = read({**jac_pages(), **sgmw_pages()})
+        args = ["family_seats.py", "--budget", "124500", "--seats", "6"]
+        with patch.object(sys, "argv", args), patch.object(family, "check_family", return_value=data), \
+                patch("sys.stdout", new_callable=StringIO) as output:
+            self.assertEqual(family.main(), 0)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["counts"]["eligible"], 4)
+        self.assertEqual(report["counts"]["pending"], 1)
+        scope = report["scope"]
+        for phrase in ("乘用车候选", "插混入围4组、待核0组", "纯电入围0组、待核1组",
+                       "客车另列", "唯一", "指代不明", "重查", "wuling_passenger.py"):
+            self.assertIn(phrase, scope)
+
     def test_jac_fee_once_per_layout_and_one_yuan_boundary(self):
         report = read({**jac_pages(), **sgmw_pages()})
         self.assertEqual(report["status"], "ok")

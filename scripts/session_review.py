@@ -436,18 +436,20 @@ def stated_eligible_count(answer):
     return values[0] if len(values) == 1 else None
 
 
-def _legacy_listed_output(current, with_cash):
-    """Recompute the older receipt without the delivery gap. Never upgrade its evidence."""
-    lines = current.splitlines()
-    if len(lines) != (9 if with_cash else 6):
-        return None
+def _legacy_listed_outputs(current, with_cash):
+    """Recompute both historical formats. Never upgrade their evidence."""
+    lines = current.splitlines()[1:-1]
+    if len(lines) != (8 if with_cash else 5):
+        return
+    if with_cash and not lines[6].startswith(("分期提车日实付比全款", "分期提车日实付与全款")):
+        return
+    prefix = ("仅比较所列金额。定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，"
+              "已含款不重复计，未说才待核。")
+    yield "\n".join([*lines, prefix + "表内笔数不能证明合同期数。约定未核清前只报已列小计，"
+                     "全期支出和实际节省待核。首句、表头和结尾均用已列小计。"])
     if with_cash:
-        if not lines[6].startswith(("分期提车日实付比全款", "分期提车日实付与全款")):
-            return None
         del lines[6]
-    lines[-1] = ("仅比较所列金额。定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，"
-                 "已含款不重复计，未说才待核。条件未齐时，全期支出和实际节省待核。")
-    return "\n".join(lines)
+    yield "\n".join([*lines, prefix + "条件未齐时，全期支出和实际节省待核。"])
 
 
 def installment_observation(command, output, question):
@@ -463,6 +465,19 @@ def installment_observation(command, output, question):
         if words[:1] == ["cd"] and words[2:3] == ["&&"]:
             root = words[1].rstrip("/") + "/"
             words = words[3:]
+        schedule = None
+        if "&&" in words:
+            # Accept only this client pattern, never execute any captured text.
+            if words.count("&&") != 1 or command.count(" && ") != 1:
+                return None
+            at = words.index("&&")
+            first, second = words[:at], words[at + 1:]
+            prefix = first[:-3]
+            if (len(prefix) not in (2, 4) or first[-3] != "--compare-payments"
+                    or second[:-5] != prefix or second[-5] != "--check-installments"):
+                return None
+            schedule = first[-2:]
+            words = second
         if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
             return None
         if words[:2] == ["-X", "utf8"]:
@@ -486,21 +501,27 @@ def installment_observation(command, output, question):
             tail = "unknown" if words[4] == "?" else "none" if Decimal(words[4]) == 0 else "separate"
             if current == actual:
                 return dict(directory=directory, tail=tail)
-            if actual == _legacy_listed_output(current, len(words) == 6):
+            if actual in _legacy_listed_outputs(current, len(words) == 6):
                 return dict(directory=directory, tail=tail, legacy=True)
             return None
         if words[1] == "--compare-payments":
             return dict(directory=directory) if compare_payments(*words[2:]) == actual else None
-        if check_installments(*words[2:]) != actual:
+        expected = check_installments(*words[2:])
+        if schedule:
+            expected = compare_payments(*schedule) + "\n" + expected
+        if expected != actual:
             return None
     except (InvalidOperation, ValueError):
         return None
+    verified = dict(directory=directory)
+    if schedule:
+        verified["combined"] = True
     if words[2] == "?":
-        return dict(directory=directory, contract_unverified=True)
+        return dict(verified, contract_unverified=True)
     # Only the current prompt is examined. A parent turn or attachment needs manual review.
     text = re.sub(r"\s+", "", normalize("NFKC", question))
     terms = re.findall(r"合同(?:约定|写明|写|注明|为|共|是|明确)?[:为]?(\d+)期", text)
-    return dict(directory=directory, review_contract_term=set(terms) != {words[2]})
+    return dict(verified, review_contract_term=set(terms) != {words[2]})
 
 
 def quote_document(path, body):
@@ -628,7 +649,7 @@ def quote_hints(answer, question, checks, listed=()):
     full = (r"全期(?:支出|合计|口径|费用|总额)"
             r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?(?:待核|暂不下结论))")
     if ((limited or listed) and any(re.search(full, c) and
-            not re.search(r"不能说|无法确定|不代表|不等于|暂不下结论|暂不判断|"
+            not re.search(r"不能说|无法确定|不代表|不等于|暂不下结论|暂不判断|再比(?:实际)?全期(?:支出|费用|总额)$|"
                           r"(?:再|请|待|需要?|尚未|无法|不能|未能|不宜)(?:确认|核实|核对|判断|比较|计算)(?:实际)?全期", c)
             for c in re.split(r"[。;!?]|(?<!\d),|,(?!\d)", text))):
         hints.append("full_total_with_unverified_term")
@@ -680,16 +701,33 @@ def store_hints(answer):
     return hints
 
 
+def family_advice_hints(answer):
+    """Ask for manual checks only. Row usage is not implied by seat count."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    for sentence in re.split(r"[。!?;]", text):
+        if (re.search(r"不想(?:常|经常)?坐|少(?:坐|用)|不用(?:坐|用)?|无需(?:坐|用)?", sentence)
+                and re.search(r"第[三3]排", sentence)
+                and re.search(r"[六七67]座", sentence)
+                and not re.search(r"不能|无法|不代表|不要认定|并非|未必|不等于|不能确定|待核", sentence)):
+            return ["third_row_assumption"]
+    return []
+
+
 def inspect_turns(events, cases, vehicles=None, inputs=None):
     questions = {c["question"]: c["id"] for c in cases}
     prompts = {c["id"]: c["question"] for c in cases}
     targets = {c["id"]: c.get("target_trims", []) for c in cases}
     contexts = {c["id"]: c.get("context", {}) for c in cases}
+    parents = {c["id"]: c.get("parent_case") for c in cases}
+    passenger_cases = {c["id"] for c in cases if "family.passenger" in c.get("depends", [])}
+    previous = None
     turns = []
     turn = None
     for event in events:
         kind = event["type"]
         if kind == "message" and event.get("role") == "user":
+            if turn is not None:
+                previous = None
             turn = None
             text = "".join(item.get("text", "") for item in event["content"]
                            if item.get("type") == "input_text")
@@ -702,6 +740,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 gaps, answer = set(), ""
                 family_counts = []
                 start = event["timestamp"]
+            else:
+                previous = None
             continue
         if turn is None:
             continue
@@ -723,6 +763,18 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["budget_hint"] = "positive_margin_any_surcharge"
             elif turn["ended"] and answer and zero_balance_conflict(answer):
                 turn["budget_hint"] = "zero_balance_discount_required"
+            if turn["ended"] and answer:
+                hints = family_advice_hints(answer) if family_counts else []
+                if (previous and parents[turn["case"]] == previous["case"]
+                        and turn["case"] in passenger_cases
+                        and any(x["product"] == PASSENGER_KEY for x in previous["readers"])
+                        and not any(x["product"] == PASSENGER_KEY for x in turn["readers"])):
+                    hints.append("previous_passenger_rows_missing")
+                if hints:
+                    turn["family_hints"] = hints
+                previous = turn
+            else:
+                previous = None
             if turn["ended"] and answer and len(family_counts) == 1:
                 counts, = family_counts
                 turn["family_counts"] = counts
@@ -764,7 +816,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                   and contexts[turn["case"]].get("scenario") == "quote"
                   and start <= call.get("timestamp", start) <= event.get("timestamp", 0)):
                 check = installment_observation(args["command"], result, prompts[turn["case"]])
-                if check:
+                if check and check.pop("combined", False):
+                    turn.setdefault("schedule_checks", []).append(dict(directory=check["directory"]))
+                    turn.setdefault("installment_checks", []).append(check)
+                elif check:
                     key = ("legacy_listed_checks" if check.get("legacy") else
                            "listed_checks" if "tail" in check else
                            "schedule_checks" if "--compare-payments" in args["command"] else "installment_checks")

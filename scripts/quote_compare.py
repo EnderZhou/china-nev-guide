@@ -415,6 +415,7 @@ def listed_cost(delivery, payments, balloon, cash=None):
     today = cents(delivery)
     runs, regular = _payment_runs(payments)
     repayments = regular
+    extra = None
     if balloon == "?":
         tail = "独立尾款待核，未计入已列小计。"
     else:
@@ -437,7 +438,18 @@ def listed_cost(delivery, payments, balloon, cash=None):
                 lines.append(f"{label}比全款提车日实付{direction}{yuan(abs(difference))}。")
             else:
                 lines.append(f"{label}与全款提车日实付相差0.00元。")
-    lines.append(f"仅比较所列金额。{CONTEXT_RULE}{SUBTOTAL_ONLY}首句、表头和结尾均用已列小计。")
+    # Derive the opening from the same rounded rows used in the comparison.
+    opening = "".join(lines[-2:]) if cash is not None else lines[-1]
+    lines.insert(0, f"按已列金额，{opening}")
+    pending = "合同约定期数和各笔扣款日期"
+    if balloon == "?":
+        pending += "、是否另付尾款及其金额"
+    elif extra:
+        pending += "、独立尾款的收款方和付款日期"
+    note = f"仅比较所列金额。{CONTEXT_RULE}{SUBTOTAL_ONLY}首句、表头和结尾均用已列小计。"
+    if cash is not None:
+        note += "首句保留两种口径的数值差，不判断付款优劣。"
+    lines.append(f"{note}下一步只问未说明项。请贷款方书面列明{pending}。")
     return "\n".join(lines)
 
 

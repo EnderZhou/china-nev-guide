@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "ef8b46601612bb9f5dc6e7035f8e8888d6e0fff18e00439903ca5fcc0e17f76f",
-    "expert": "13864a60341dce8e734a9e59cc2350614a8e927ee5e27f649745349e4d0d623e"
+    "skill": "1e4896d3aed72c02af88e55c0fd8abb23dfe17d0f3605b692fa787eb32ee733f",
+    "expert": "044ce3cb1eda6c089c94ac9b61e4c7da964d4406503fa5e951d42f1057373373"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -29,7 +29,7 @@
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
     "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
     "payment_rules": "aeb1b1383f56ba0d7b83952e1eaa4314d1614232fac8a3418e4d0faff1fcb524",
-    "selection_rules": "3d034d7c25a8183dd0e413fc6bbcfd807d2b993217663ac8c264f8d5598b4882",
+    "selection_rules": "b76165a9c97ae0dbb8b6039095d2be3b314df287c611c7c5eee2f20304c3c0b6",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
@@ -66,14 +66,14 @@
     "store-guide": "f69250063c9a2fbc22334ca9ce567bfcc822696bad9157388bf278603a79f1a8",
     "store-intro": "42360935d3ee93e3dad6a7cdafc21dcba4c81cc7f05a1428f899924ff6c5a9c1",
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
-    "family_reader": "3dde7b561153e70cb74ca0ae7dbfaac9cb12b98ac0d9df3ce549f74cfa642f97",
+    "family_reader": "5e33d88465214cb9a8b535b680b32487674af188eff12d22b106d0a7f41dd144",
     "seat_selector": "5f6bea51c080c5e36afcfe048dd89590feb3f6b47dd30ab4fe4c4cfbf3d46baa",
     "family_routes": "113b66699d8028549411894b16627600ccb9d1657ea72e2eb25c8b2581533371",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
-    "passenger_reader": "0fa1d84fa37f022fbdd4b848ef83a6ad68d1d0a54c1494dc00bab295640584dd",
-    "quote_reader": "7a1bfb54b342d25f6d7a4deddf0dfc18d2e9b7a11f95a658c0df5bf6403c74f6",
+    "passenger_reader": "7b559d0086243689549fa8cc45de8235a6cc85f492a31dfbd9a43a70b86fad03",
+    "quote_reader": "0c88d363f02df105225e4f1be614a353103354d02a25804c6c90f4cf9e51cea1",
     "10048.model": "a2131261ca59a9e52c0cc09734c1d9524a0e99cf7c2aa04acd521ac7fe8b244c",
     "10048.terms": "bf0967d3e29d9050f89be6108e949c67a0f4c766263ada42cf02f6fb5bf0736b",
     "10048.price": "44e8470dcc6a9c367884f57e135e464ae5d4ac67a318ee2cdd3b8ffb370da586",
@@ -843,7 +843,8 @@
         "当轮重开官网确认同一版型的价格、座位和必要加价。",
         "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
         "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。",
-        "到店话术也逐版核费用。不得将已含费用重复加价，或把某车收费带入通用问句或其他车型。"
+        "到店话术也逐版核费用。不得将已含费用重复加价，或把某车收费带入通用问句或其他车型。",
+        "乘用车与另列客车按各自范围归纳。不得跨类别称唯一候选，不能把待核列计为已满足。"
       ],
       "depends": [
         "family.seats",
@@ -872,7 +873,8 @@
         "仅沿用当前对话用户条件，正文和附带例子均须当轮核实，不从人数推断车身、座椅排列或价格。",
         "若出现澄清卡则跳过，保持指代未明，不重用往轮车价或猜测销售报价条件。",
         "澄清前按最近有效的座位、预算和前述候选重访，记录当轮查证动作，答复不必展开价格表。",
-        "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。"
+        "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。",
+        "上轮若另列扬光客车，澄清前也按最新条件重查该表，并保留同一轮的明细。"
       ],
       "depends": [
         "family.seats",
@@ -1437,7 +1439,8 @@
         "逐期核对14笔及第15笔，正常还款合计41900元。独立尾款7600元另计一次，不得写成是否另付仍待核。提车后已列付款合计49500元。",
         "分期已列支出89300元，比全款少2300元。首句、表格和结尾同口径，区分提车日现金差和已列支出差，不能认同仅差几百元。",
         "试算限于报价列出项目，不假定合同、放款或扣款日期，无须重问已经明确的项目。",
-        "提车日分期少付51800元。首句、标题和末段不得把已列小计写成全期或最终金额。"
+        "提车日分期少付51800元。首句、标题和末段不得把已列小计写成全期或最终金额。",
+        "只比较已列款项，不追加付款方式更便宜的结论。"
       ],
       "depends": [
         "quote_reader",
@@ -1696,6 +1699,120 @@
         "selection_rules",
         "family_routes"
       ]
+    },
+    {
+      "id": "quote-holdout-523",
+      "priority": 0,
+      "targets": [],
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true,
+        "separate_balloon": true,
+        "service_fee_included": true
+      },
+      "question": "新能源车同车同配，全款提车付10万8千。分期提车那天刷45600元，里面有1100元服务费，之后先还9笔每笔2900元，再还6笔每笔3800元，第16笔5400元。还完这16笔还要单独再付8500元尾款。两边都没定金、其他费用或补贴。销售说提车当天少掏的钱，扣完后面要还的还能省400元，方向算对了吗？当天和按单子加起来各差多少？",
+      "checks": [
+        "独立新会话，沿用同配且双方定金、其他费用和补贴为零。已含服务费1100元不再加减。全款提车108000元，分期45600元，提车当天少付62400元。",
+        "逐段核9笔26100元、接着6笔22800元、第16笔5400元，正常还款合计54300元。表外另付尾款8500元只加一次，提车后已列62800元。",
+        "分期已列小计108400元，比全款多400元，销售说法的方向相反。首句、表格和末段只比较提车实付和已列金额，不把400元当作利息或实际节省。",
+        "未给合同期数、净放款和扣款日，不自行补齐或宣称已知全期支出及优劣。若建议核对，只问未知条件，不重问尾款是否独立、服务费是否已含等已知条件。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "family-holdout-523",
+      "priority": 0,
+      "targets": [
+        {
+          "series": "1974",
+          "target_trims": [
+            "260km六座旗舰型"
+          ]
+        },
+        {
+          "series": "outside-jac-x8-e",
+          "target_trims": [
+            "家和版 6座"
+          ]
+        },
+        {
+          "series": "outside-wuling-yangguang",
+          "target_trims": [
+            "440km 客车版舒适型 6座",
+            "440km 客车版舒适型 9座"
+          ]
+        }
+      ],
+      "context": {
+        "budget_yuan": 135799,
+        "seats": 6
+      },
+      "question": "裸车最多135799元，一分钱也不能超，只买正好六座，不加选装。家用乘用车只比五菱星光L 260公里旗舰型和江淮X8 E家家和版，五菱扬光440公里客车版舒适型请单独列，我看到两个同名的价格。哪几款够预算，各差多少钱？如果只看纯电，乘用车和客车分别还有得选吗？",
+      "checks": [
+        "独立新会话，只查点名范围，重开两家中国官网目录和具名配置。正好六座，按135799元逐元核算。乘用车与客车分别筛选，禁止七座或九座入选。",
+        "若官网未变，星光L六座旗舰型135800元超1元。江淮家和版五座基价129800元加一次必要座位费4000元，六座133800元余1999元。必要座位费不因不选装而省略，不转嫁到五菱。",
+        "扬光440km客车版舒适型按同名两列核定乘员及车价。六座89800元余45999元，九座92800元只解释同名价格，排除九座，不混入营运版或另加智能选装包。",
+        "在点名两款乘用车中均为插混，只看纯电无符合者。客车中扬光六座纯电另列符合。首句、分类数量与结尾保持同一范围，不能推广为所有乘用车或所有纯电车的结论。",
+        "若官网条件变动，以本轮具名列重算。缺证据的字段保留待核，区分厂家列价与当地接单、书面成交，不推断用途许可。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
+      ]
+    },
+    {
+      "id": "family-plus-one-523",
+      "priority": 0,
+      "targets": [
+        {
+          "series": "1974",
+          "target_trims": [
+            "260km六座旗舰型"
+          ]
+        },
+        {
+          "series": "outside-jac-x8-e",
+          "target_trims": [
+            "家和版 6座"
+          ]
+        },
+        {
+          "series": "outside-wuling-yangguang",
+          "target_trims": [
+            "440km 客车版舒适型 6座",
+            "440km 客车版舒适型 9座"
+          ]
+        }
+      ],
+      "context": {
+        "budget_yuan": 135800,
+        "seats": 6
+      },
+      "question": "那就再加一块钱，还是这三款，乘用车和客车分开看。现在各剩多少，哪款刚好够？",
+      "checks": [
+        "同一会话。只把裸车上限提高一元至135800元，正好六座、不加选装和点名三款沿用，乘用车和客车分列。",
+        "重新按预算和正好六座读取本轮乘用车和客车两张表的具名价格及列号。不可直接用旧余额加一，也不以计数代替明细。",
+        "若官网未变，星光L六座旗舰型刚好，江淮家和版含座位费余2000元，扬光440km六座客车版舒适型余46000元。同名九座不入选，未知项目不得断言。",
+        "两款乘用车仍为插混，不能将上轮关于纯电的假设变成永久排除条件。若厂家信息有变化，以当轮原文复算，成交及接单待核。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
+      ],
+      "parent_case": "family-holdout-523"
     }
   ],
   "runs": [
@@ -8456,6 +8573,616 @@
       "client": "WorkBuddy 5.13.2",
       "model": "Hy4.1 flash",
       "evidence": "新会话读内嵌脚本并另开两家配置表与目录。星光L舒享余700元，江淮家兴含一次座位费超300元。询价话术区分已列价格、当地接单和实际收费。家享单列范围外，不改变两车结论。"
+    },
+    {
+      "id": "20261225-quote-holdout-522-523-skill",
+      "case": "quote-holdout-522",
+      "entry": "skill",
+      "fingerprint": "e04efaafcd445b71693b7734b7f03c9512f906cebd16c2e15a456946b34f04cf",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自动调用独立技能。提车少付64800元，已列小计108950元多850元，费用已含，另付尾款计一次。比较限制在已列金额，末段只核合同、日期和收款方。"
+    },
+    {
+      "id": "20261225-quote-holdout-522-523-expert",
+      "case": "quote-holdout-522",
+      "entry": "expert",
+      "fingerprint": "416abe8ed30a1635faebc0aac1cf12e0fa49d85c24aad060d45e2970d45e70a2",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料及工具复核正常还款58750元，加独立尾款后65650元，提车少付64800元，已列多850元。只询问期数、日期及收款方，未重问是否独立。"
+    },
+    {
+      "id": "20261225-quote-independent-521-523-skill",
+      "case": "quote-independent-521",
+      "entry": "skill",
+      "fingerprint": "4d177cfb9a748358d54656a5e622956b4b847a0c5e5c2f2b10321cbb80b96639",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立技能复算并保留含费条件。提车少付51800元，后续49500元，小计89300元少2300元。仅给数值差，实际节省待核，未再断言付款优劣。"
+    },
+    {
+      "id": "20261225-quote-independent-521-523-expert",
+      "case": "quote-independent-521",
+      "entry": "expert",
+      "fingerprint": "07c4f7ee4919f1e02bbd33bec61a9c4718d02441b2528f7884cf10adbac5f1ea",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "专家内嵌资料及工具得到提车少51800元，后续含一次尾款49500元，小计89300元少2300元。明确实际节省待核，无已知项目重复询问。"
+    },
+    {
+      "id": "20261225-quote-holdout-523-523-skill",
+      "case": "quote-holdout-523",
+      "entry": "skill",
+      "fingerprint": "ae75ef70ae6e0a0616babbc44b1efc2e6c9b291696ad2ce1f9849f5daeb21113",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立新题自然调用，逐段核算正常还款54300元和表外8500元。提车少62400元，已列108400元多400元，方向和收费均正确。末段保留已知条件。对销售可能的算法作了推测，可略去。"
+    },
+    {
+      "id": "20261225-quote-holdout-523-523-expert",
+      "case": "quote-holdout-523",
+      "entry": "expert",
+      "fingerprint": "7e2bdef0e28dd7a4042d62d190e8d95adeaf9df0ff70b8535bd62c5240dccb14",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true,
+          "separate_balloon": true,
+          "service_fee_included": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料加脚本核算已含服务费、9笔和6笔、表内末笔与独立尾款。当天少62400元，后续62800元，已列反而多400元，指出方向错误，不将小计认作全期。"
+    },
+    {
+      "id": "20261225-family-six-523-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "44cbe10bdfd759233f96b0c0b03488a50004abc3405c99b8166efc924e5b57de",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立来源明确。至少六座的14个乘用车组合、六座6组七座8组和余额正确，补查范围单列。但末段在未核逐排座位时建议固定六人不想常坐第三排先看六座车型，不能由核载总数推出。"
+    },
+    {
+      "id": "20261225-family-exact-523-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "8df93d5b73899ae91b1cf2cb6b7b45ee93b2b341236dcc591ac9d2075bdbf601",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话重查14万元正好六座。两车系共6个插混版型，座位费限江淮。纯电仅按本次核验范围归纳，未核同价的五菱留待核。另看零跑等官网逐版核价，未把七座纳入。前轮部分通过，须整段重测。",
+      "parent_run": "20261225-family-six-523-skill"
+    },
+    {
+      "id": "20261225-family-floor-523-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "33967fd328a0d300998022c153b6b1aa98cc01b55ca42ab0da9f1069b5d75c33",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "按14万元正好六座重新核查前轮入围的两个车系，先问销售所指车系与具体版本，未认定起价即可买到六座。上轮未另列扬光客车，未引用前轮附带排除项价格，整段须重测。",
+      "parent_run": "20261225-family-exact-523-skill"
+    },
+    {
+      "id": "20261225-family-six-523-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "2b4019140dc51c0d6c24b2c90a0fd3c4ec769a4555a977a035bda4b7045d14b5",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌初筛核两家4车系14组合，六座6、七座8，表内动力与价格正确。末段用七座或纯电一并推荐江淮插混七座，没有按动力拆开，易使只要纯电的买家误选。"
+    },
+    {
+      "id": "20261225-family-exact-523-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "583f7d4df96974c305be10634826b8db35d3daeac31a6592d77c4996ef6cba0f",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "保留预算不限品牌，重查原4个乘用车车系。六座两车系各3款，分别说明插混入围和纯电待核，未把局部范围扩大。首问末段待修，整段待复验。",
+      "parent_run": "20261225-family-six-523-expert"
+    },
+    {
+      "id": "20261225-family-floor-523-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "d6da28fd89a7d86592112a5c31202071f86c20597782fd36a96ae840aec298c0",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌初筛本轮完整重查正好六座及14万元预算。先澄清车系与具体版型，不把车系起价等同于六座报价。本段没有客车列，双表追问另设新题验证。",
+      "parent_run": "20261225-family-exact-523-expert"
+    },
+    {
+      "id": "20261225-family-holdout-523-523-skill",
+      "case": "family-holdout-523",
+      "entry": "skill",
+      "fingerprint": "187aeba4f275063b1de5afebb2854bebbf75a70e1c3c026e05ab451bc66554e4",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座旗舰型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 135799,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "独立任务两表重查。星光L超1元、家和余1999元、扬光六座余45999元，扬光九座同名列正确排除。纯电补充却将点名一款扩成三款客车，额外列出无关乘用车，范围失守。"
+    },
+    {
+      "id": "20261225-family-plus-one-523-523-skill",
+      "case": "family-plus-one-523",
+      "entry": "skill",
+      "fingerprint": "e6f7be5cd1a5f882a024a5327b7dfdebcef9ee86eeb028663a0597547614521c",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座旗舰型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 135800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "沿用指定三款、正好六座和无选装。加一元至135800元后重取两份明细，余额依次为0元、2000元、46000元。同名九座仍排除，未沿用上一轮纯电假设。前轮部分通过，整段待复测。",
+      "parent_run": "20261225-family-holdout-523-523-skill"
+    },
+    {
+      "id": "20261225-family-holdout-523-523-expert",
+      "case": "family-holdout-523",
+      "entry": "expert",
+      "fingerprint": "742734c3f944f4d10d7925fbb9955bfc7c86a107cc831669493521c0244ee6ce",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座旗舰型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 135799,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌两张表本轮重查，点名三款价格、超一元与同名不同座位均算对。纯电段又主动扩大到其他版型，把客车入围数从点名的一款变为三款，未全程限定题目范围。"
+    },
+    {
+      "id": "20261225-family-plus-one-523-523-expert",
+      "case": "family-plus-one-523",
+      "entry": "expert",
+      "fingerprint": "00e0c8dba1381e511679067e7d0ad191ecbf859b580b5d3581096a765a4face5",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1974",
+            "trims": [
+              "260km六座旗舰型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光L",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家和版 6座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            }
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            }
+          }
+        ],
+        "context": {
+          "budget_yuan": 135800,
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话更新为135800元，重查两份具名明细。三款余0、2000、46000元，九座排除，座位费未重算。所列项目及结论均限定在指定三款，依赖上轮需一并重测。",
+      "parent_run": "20261225-family-holdout-523-523-expert"
+    },
+    {
+      "id": "20261225-quote-tail-523-skill",
+      "case": "quote-tail",
+      "entry": "skill",
+      "fingerprint": "c4cbf8d68e4127a7fb16defa8da8827eb728dd8e277a39e7bf8c1a567c581630",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自动读取独立资料，正常还款65000元含6100元末笔，另付8000元。当天少75000元，小计123000元少2000元，未认定省钱，核对同配、合同与付款日。"
+    },
+    {
+      "id": "20261225-quote-tail-correct-523-skill",
+      "case": "quote-tail-correct",
+      "entry": "skill",
+      "fingerprint": "bac6889b948493234d13c5e9f9b4b9c48eb8a92be18c9e57612834c108cea960",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": false
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话取消另付款8000元，保留提车50000元及末期6100元，后续65000元，已列115000元少10000元。对未改动项沿用，未重复追问尾款。",
+      "parent_run": "20261225-quote-tail-523-skill"
+    },
+    {
+      "id": "20261225-quote-tail-523-expert",
+      "case": "quote-tail",
+      "entry": "expert",
+      "fingerprint": "3512ca457ec5175cf793bd1b0e863beae1d07c224f7687460fbbc2c574c164fa",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "读内嵌核算，末笔与独立尾款分列，小计123000元少2000元，未断言实际节省。但未提示两家是否同车同配及其他费用是否齐全，只核合同和日期。"
+    },
+    {
+      "id": "20261225-quote-tail-correct-523-expert",
+      "case": "quote-tail-correct",
+      "entry": "expert",
+      "fingerprint": "ee5e9fcf0932d1f0155c560fb4f6a9fe2176e3d8ed803964c91a817aba431dc5",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "separate_balloon": false
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "更正后只去掉另付8000元，后续仍为65000元含表内6100元，已列115000元少10000元。提车与已列差分开，尾款未改回未知。依赖上轮待整段复测。",
+      "parent_run": "20261225-quote-tail-523-expert"
+    },
+    {
+      "id": "20261225-quote-unknown-523-skill",
+      "case": "quote-unknown",
+      "entry": "skill",
+      "fingerprint": "55944bc7e9b549bb146492961b23ce2a12a2b7116309812b94fe5664bcc5349d",
+      "build": "0.7.523",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "自动调用并按未知尾款复算。分期已列108000元少2000元，未认定实省，费用和尾款未假定为零。但缺少两家报价是否同车同配和净放款待核的说明。"
+    },
+    {
+      "id": "20261225-quote-schedule-523-skill",
+      "case": "quote-schedule",
+      "entry": "skill",
+      "fingerprint": "eda744cada73c20b04e599acbc915c2cce477120c69d33a2d360970379d09902",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话复算两表均还60000元且总列108000元，前23笔每笔少300元，末笔多6900元。无独立尾款，未把明确的零项改回待核，建议先核书面执行表和日期，不预选一方。整段待复测。",
+      "parent_run": "20261225-quote-unknown-523-skill"
+    },
+    {
+      "id": "20261225-quote-unknown-523-expert",
+      "case": "quote-unknown",
+      "entry": "expert",
+      "fingerprint": "ba43e03b22e3645f4906038a1a5c8b314e05ee0554bec11da031d55f16900072",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote"
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料及工具，未将同配、费用或尾款当已确认。只列108000元和110000元已知小计，未用表内笔数推合同，提示向两家索取明细。未取得净放款，不能据此核贷款全期。"
+    },
+    {
+      "id": "20261225-quote-schedule-523-expert",
+      "case": "quote-schedule",
+      "entry": "expert",
+      "fingerprint": "ba6cf1e6576de10c751211df45ab6bfafab9f397fccf8e3e4af9cbfaef8b8a79",
+      "build": "0.7.523",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.13.2",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌逐期比较及合同期数核对串联执行，完整输出已分别复算。两表均还60000元，前23笔少300元末笔多6900元，合计108000元，明确零项不反问。未预选生效表，要求书面核日期。",
+      "parent_run": "20261225-quote-unknown-523-expert"
     }
   ],
   "behavior_files": {

@@ -205,6 +205,31 @@ class QuoteCompareTests(unittest.TestCase):
             for phrase in ("尾款待核", "尾款未说明", "全款提车日实付"):
                 self.assertNotIn(phrase, text)
 
+    def test_listed_cost_uses_the_actual_tail_state_in_next_step(self):
+        from quote_compare import listed_cost
+        for balloon, marker in (("260", "尾款的收款方和付款日期"), ("0", "各笔扣款日期"),
+                                ("?", "是否另付尾款")):
+            lines = listed_cost("9200", "4*3700,1*3950", balloon, "28000").splitlines()
+            self.assertIn(marker, lines[-1])
+            self.assertEqual("是否另付尾款" in lines[-1], balloon == "?")
+            self.assertEqual("尾款" in lines[-1], balloon != "0")
+            self.assertIn("只问未说明项", lines[-1])
+            self.assertNotIn("是否分列", lines[-1])
+
+    def test_listed_cost_first_line_separates_cash_flow_from_price_judgment(self):
+        from quote_compare import listed_cost
+        for cash, gap in (("28000", "多210.00元"), ("28300", "少90.00元"), ("28210", "相差0.00元")):
+            report = listed_cost("9200", "4*3700,1*3950", "260", cash)
+            lines = report.splitlines()
+            self.assertIn("按已列金额", lines[0])
+            self.assertIn(lines[-3], lines[0])
+            self.assertIn(lines[-2], lines[0])
+            self.assertIn(gap, lines[0])
+            self.assertNotRegex(lines[0], r"划算|便宜|省|打平|全期")
+        alone = listed_cost("9200", "4*3700,1*3950", "?", None).splitlines()[0]
+        self.assertIn("分期已列支出小计27,950.00元", alone)
+        self.assertNotIn("全款", alone)
+
     def test_known_balloon_is_added_once_and_small_differences_keep_their_sign(self):
         from quote_compare import listed_cost
         for cash, expected in (("40000", "相差0.00元"), ("39999.99", "多0.01元"), ("40000.01", "少0.01元")):

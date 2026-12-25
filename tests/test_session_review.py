@@ -238,6 +238,34 @@ class SessionReviewTests(unittest.TestCase):
         report["checked_at"] = "1970-01-01T00:00:01+00:00"
         return f"python -X utf8 scripts/wuling_passenger.py --budget {budget} ", report, expected_digest
 
+    def test_advice_about_avoiding_third_row_needs_separate_review(self):
+        from session_review import family_advice_hints
+        for text in ("全家不想常坐第三排，优先看六座车型。", "七座车型能少用第三排。",
+                     "选六座就不用坐第三排。"):
+            self.assertIn("third_row_assumption", family_advice_hints(text))
+        for text in ("不能只凭六座就认为不用坐第三排。", "第三排能否坐得舒服请带家人试乘。",
+                     "第三排免拆可放平，需核对具体版本。", "只看六座，第三排空间待核。"):
+            self.assertNotIn("third_row_assumption", family_advice_hints(text))
+
+    def test_follow_up_detects_loss_of_verified_passenger_rows(self):
+        user, call, result, answer, end = self.events
+        cmd, report, expected = self.passenger_fixture(seats=6)
+        events = [user, dict(call, arguments=dict(command=cmd + "--seats 6"), timestamp=700),
+                  dict(result, output={"text": "Stdout: " + json.dumps(report) + "\nExit Code: 0"}), answer, end]
+        def ask(q):
+            template = user["content"][0]
+            return dict(user, content=[dict(template, text=template["text"].replace("example", q))])
+        cases = [dict(self.cases[0], depends=["family.passenger"]),
+                 dict(id="next", question="continue", depends=["family.passenger"], parent_case="x")]
+        def audit(extra):
+            return inspect_turns(events + extra, cases, {}, {"family.passenger": expected})[-1]
+        follow = [ask("continue"), answer, end]
+        self.assertEqual(audit(follow)["family_hints"], ["previous_passenger_rows_missing"])
+        self.assertNotIn("family_hints", audit([ask("continue")] + events[1:]))
+        self.assertNotIn("family_hints", audit([ask("unrelated"), answer, end] + follow))
+        self.assertNotIn("family_hints", audit([ask("example"), answer, end]))
+        self.assertNotIn("family_hints", audit([ask("continue"), answer, dict(end, stopReason="cancelled")]))
+
     def test_passenger_rebuilds_all_21_columns_across_filters_and_both_entries(self):
         for budget, flags, filters in [(100000, "--seats 6", dict(seats=6)),
                                        (100001, "--min-seats 9", dict(min_seats=9)),
@@ -487,6 +515,14 @@ class SessionReviewTests(unittest.TestCase):
             self.assertIn("mixed_full_subtotal", quote_hints(answer, "", []))
         self.assertEqual(quote_hints("已列支出 7 万元，全期金额待核。", "", []), [])
 
+    def test_future_comparison_is_not_a_statement_of_the_total(self):
+        from session_review import quote_hints
+        flags = [{"tail": "unknown"}]
+        for pending in ("同样的条件核实后再比全期支出。", "等合同再比实际全期费用。"):
+            self.assertEqual(quote_hints(pending, "", [], flags), [])
+            self.assertIn("full_total_with_unverified_term",
+                          quote_hints(pending + "全期支出共12万元。", "", [], flags))
+
     def test_payment_advantage_on_subtotal_is_a_review_hint_only(self):
         from session_review import quote_hints
         flag = "payment_advantage_on_subtotal"
@@ -605,6 +641,47 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("17200", json.dumps(turn))
             self.assertNotIn("listed_checks", read(tail, body + " altered"))
             self.assertNotIn("listed_checks", read(tail, body, " && echo ok"))
+
+    def test_combined_schedule_and_contract_are_verified_together(self):
+        from quote_compare import compare_payments, check_installments
+        user, call, result, answer, end = self.events
+        prefix = 'python -X utf8 "C:/demo path/.workbuddy/skills/china-nev-guide/scripts/quote_compare.py" '
+        first = prefix + '--compare-payments "6*700" "5*600,1*1200"'
+        second = prefix + '--check-installments "?" 6 4200 4180'
+        body = compare_payments("6*700", "5*600,1*1200") + "\n" + check_installments("?", "6", "4200", "4180")
+        def review(cmd, data=body, code=0):
+            reply = dict(result, output={"text": "Stdout: " + data + f"\nExit Code: {code}"})
+            return inspect_turns([user, dict(call, arguments=dict(command=cmd)), reply, answer, end],
+                                 [dict(self.cases[0], context={"scenario": "quote"})])[0]
+        cmd = first + " && " + second
+        turn = review(cmd)
+        self.assertEqual(turn["schedule_checks"], [dict(directory="standalone")])
+        self.assertEqual(turn["installment_checks"], [dict(directory="standalone", contract_unverified=True)])
+        self.assertNotIn("4180", json.dumps(turn))
+        for bad in (review(cmd, body, 1), review(cmd, body[:-2]), review(cmd, body + " extra"),
+                    review(cmd.replace("700", "710")), review(cmd.replace("4180", "4190")),
+                    review(cmd + " && echo ok"), review(cmd.replace(" && ", " ; ")),
+                    review(first + " && " + second.replace("demo path", "another folder")),
+                    review(first + " && " + second.replace("/.workbuddy/", "/china-nev-guide-workbuddy/"))):
+            self.assertNotIn("schedule_checks", bad)
+            self.assertNotIn("installment_checks", bad)
+
+    def test_delivery_gap_only_receipt_is_verified_as_legacy(self):
+        from session_review import installment_observation
+        cmd = "python /.workbuddy/skills/china-nev-guide/scripts/quote_compare.py --listed-cost 400 2*100 20"
+        body = ("分期提车日实付400.00元。\n已列正常还款小计200.00元（2笔，含表内末笔）。\n"
+                "独立尾款20.00元，另计一次，与表内末期分列。\n已列还款小计220.00元。\n分期已列支出小计620.00元。\n")
+        note = ("仅比较所列金额。定金、费用、补贴按买家最新说明逐项保留，明确没有的记零，"
+                "已含款不重复计，未说才待核。表内笔数不能证明合同期数。约定未核清前只报已列小计，"
+                "全期支出和实际节省待核。首句、表头和结尾均用已列小计。")
+        gaps = ("全款提车日实付610.00元。\n分期提车日实付比全款提车日实付少210.00元。\n"
+                "分期已列小计比全款提车日实付多10.00元。\n")
+        for arg, extra in (("", ""), (" 610", gaps)):
+            output = "Stdout: " + body + extra + note + "\nExit Code: 0"
+            self.assertEqual(installment_observation(cmd + arg, output, ""),
+                             dict(directory="standalone", tail="separate", legacy=True))
+            self.assertIsNone(installment_observation(cmd + arg, output.replace("620.00", "600.00"), ""))
+            self.assertIsNone(installment_observation(cmd + arg, output.replace("首句", "首行"), ""))
 
     def test_legacy_receipts_are_separate_and_exactly_recomputed(self):
         from quote_compare import listed_cost
