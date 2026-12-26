@@ -502,7 +502,7 @@ class PackageTests(unittest.TestCase):
                 amounts = subprocess.check_output(
                     [sys.executable, "-X", "utf8", str(script), "--listed-cost",
                      "14200", "8*2400", "0", "37000"], cwd=root, encoding="utf-8")
-                for expected in ("19,200", "33,400", "3,600"):
+                for expected in ("19,200", "33,400", "3,600", "两项均少付", "提车少付22,800.00元"):
                     self.assertIn(expected, amounts)
                 self.assertIn("表二多340.00元", second)
                 self.assertIn("表二少20.00元", second)

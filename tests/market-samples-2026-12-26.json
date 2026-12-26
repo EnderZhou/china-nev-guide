@@ -1,0 +1,446 @@
+{
+  "scope": "中国厂家公开目录的座位、动力和裸车指导价抽样。金额单位为元。仅作当日复核与回归依据，未核年款、订单资格、权益与落地价。未见明确有效期，每次回答重新打开官网。",
+  "vehicles": [
+    {
+      "series": "1907",
+      "brand": "华境",
+      "model": "华境S",
+      "power": "插混",
+      "year_model": null,
+      "position": "华境目录车型 325 与参数配置表同列核对，首个版型为第 1 列。第 1、2、5、20、23、246 行分别为配置命名、上市指导价、能源类型、车身结构、座位数和座椅布局。",
+      "limits": "目录标记在售。接单、地区和成交另核。",
+      "sources": [
+        {
+          "url": "https://www.sgmw.com.cn/huajing",
+          "checked_at": "2026-12-26T10:56:18+08:00"
+        },
+        {
+          "url": "https://www.sgmw.com.cn/cardetail?id=325",
+          "checked_at": "2026-12-26T10:56:18+08:00"
+        }
+      ],
+      "rows": [
+        {
+          "column": 1,
+          "trim": "235km 四驱乾崑尊享鸿蒙座舱 五座版",
+          "price_yuan": 204800,
+          "power": "插混",
+          "seats": 5,
+          "layout": [
+            2,
+            3
+          ]
+        },
+        {
+          "column": 2,
+          "trim": "255km 乾崑尊享鸿蒙座舱 五座版",
+          "price_yuan": 186800,
+          "power": "插混",
+          "seats": 5,
+          "layout": [
+            2,
+            3
+          ]
+        },
+        {
+          "column": 3,
+          "trim": "235km 四驱乾崑尊享鸿蒙+ 六座版",
+          "price_yuan": 206800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 4,
+          "trim": "255km 乾崑尊享鸿蒙+ 六座版",
+          "price_yuan": 188800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 5,
+          "trim": "255km 乾崑臻享鸿蒙+ 六座版",
+          "price_yuan": 178800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 6,
+          "trim": "200km 乾崑悦享鸿蒙+ 六座版",
+          "price_yuan": 162800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 7,
+          "trim": "235km 四驱乾崑尊享 六座版",
+          "price_yuan": 203800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 8,
+          "trim": "255km 乾崑尊享 六座版",
+          "price_yuan": 185800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 9,
+          "trim": "255km 乾崑臻享 六座版",
+          "price_yuan": 175800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "column": 10,
+          "trim": "200km 乾崑悦享 六座版",
+          "price_yuan": 159800,
+          "power": "插混",
+          "seats": 6,
+          "layout": [
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "series": "1203",
+      "brand": "零跑汽车",
+      "model": "零跑C16",
+      "power": "纯电、增程",
+      "year_model": null,
+      "position": "当轮客户端读取零跑中国官网，按纵享五座、从容六座两个区块内的版型与全国指导价逐项配对，每组从第 1 行计数。",
+      "limits": "该处未明示年款。配置链接参数和搜索摘要不作年款依据，接单、地区和成交另核。",
+      "sources": [
+        {
+          "url": "https://www.leapmotor.com/C16.html",
+          "checked_at": "2026-12-26T10:36:00+08:00"
+        }
+      ],
+      "rows": [
+        {
+          "seats": 5,
+          "row": 1,
+          "power": "纯电",
+          "trim": "630尊享版",
+          "price_yuan": 152800
+        },
+        {
+          "seats": 5,
+          "row": 2,
+          "power": "纯电",
+          "trim": "630激光雷达智尊版",
+          "price_yuan": 166800
+        },
+        {
+          "seats": 5,
+          "row": 3,
+          "power": "增程",
+          "trim": "280尊享版",
+          "price_yuan": 145800
+        },
+        {
+          "seats": 5,
+          "row": 4,
+          "power": "增程",
+          "trim": "280激光雷达智尊版",
+          "price_yuan": 159800
+        },
+        {
+          "seats": 6,
+          "row": 1,
+          "power": "纯电",
+          "trim": "630尊享版",
+          "price_yuan": 155800
+        },
+        {
+          "seats": 6,
+          "row": 2,
+          "power": "纯电",
+          "trim": "630激光雷达智尊版",
+          "price_yuan": 169800
+        },
+        {
+          "seats": 6,
+          "row": 3,
+          "power": "增程",
+          "trim": "280尊享版",
+          "price_yuan": 148800
+        },
+        {
+          "seats": 6,
+          "row": 4,
+          "power": "增程",
+          "trim": "280激光雷达智尊版",
+          "price_yuan": 162800
+        }
+      ]
+    },
+    {
+      "series": "931",
+      "brand": "捷途山海",
+      "model": "山海L7 PLUS",
+      "power": "插混",
+      "year_model": null,
+      "position": "分车型页读取 carName，按对应代码访问配置表。同一 data[i] 内核对 carCode、carId、modelName、carPrice、powerAssembly 和基本参数的座位数。下标从 0 起。动力归类结合燃油、馈电油耗、纯电续航和外接充电口。",
+      "limits": "两入口均有车型展示与预约。代际名不能证明年款，不能据此认定接单、停售或仅有库存。“电七座”不等于纯电车型。",
+      "sources": [
+        {
+          "url": "https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/",
+          "checked_at": "2026-12-26T11:02:31+08:00"
+        },
+        {
+          "url": "https://manager.jetour.com.cn/cmsapi/business/carModelConfig/carModelInfo/xinshanhaiL7Plus",
+          "checked_at": "2026-12-26T11:02:32+08:00"
+        },
+        {
+          "url": "https://www.jetour.com.cn/vehicles/shanhail7plus",
+          "checked_at": "2026-12-26T11:02:31+08:00"
+        },
+        {
+          "url": "https://manager.jetour.com.cn/cmsapi/business/carModelConfig/carModelInfo/shanhail7plus",
+          "checked_at": "2026-12-26T11:02:32+08:00"
+        }
+      ],
+      "rows": [
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 0,
+          "power": "插混",
+          "trim": "220km五座启航版",
+          "price_yuan": 119900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 1,
+          "power": "插混",
+          "trim": "220km五座标准版",
+          "price_yuan": 129900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 2,
+          "power": "插混",
+          "trim": "220km五座舒适版",
+          "price_yuan": 139900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 3,
+          "power": "插混",
+          "trim": "220km电七座舒适版",
+          "price_yuan": 145900,
+          "seats": 7
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 4,
+          "power": "插混",
+          "trim": "220km五座智享精英版",
+          "price_yuan": 149900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 5,
+          "power": "插混",
+          "trim": "220km电七座智享精英版",
+          "price_yuan": 155900,
+          "seats": 7
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 6,
+          "power": "插混",
+          "trim": "220km五座激光雷达豪华版",
+          "price_yuan": 159900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 7,
+          "power": "插混",
+          "trim": "220km电七座激光雷达豪华版",
+          "price_yuan": 165900,
+          "seats": 7
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 8,
+          "power": "插混",
+          "trim": "220km五座激光雷达旗舰版",
+          "price_yuan": 169900,
+          "seats": 5
+        },
+        {
+          "entry": "全新一代捷途山海L7 PLUS",
+          "code": "xinshanhaiL7Plus",
+          "car_id": "200",
+          "index": 9,
+          "power": "插混",
+          "trim": "220km电七座激光雷达旗舰版",
+          "price_yuan": 175900,
+          "seats": 7
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 0,
+          "power": "插混",
+          "trim": "121km五座标准版",
+          "price_yuan": 119900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 1,
+          "power": "插混",
+          "trim": "121km五座舒适版",
+          "price_yuan": 129900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 2,
+          "power": "插混",
+          "trim": "121km五座豪华版",
+          "price_yuan": 139900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 3,
+          "power": "插混",
+          "trim": "121km七座豪华版",
+          "price_yuan": 143900,
+          "seats": 7
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 4,
+          "power": "插混",
+          "trim": "220km五座精英版",
+          "price_yuan": 145900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 5,
+          "power": "插混",
+          "trim": "220km电七座精英版",
+          "price_yuan": 149900,
+          "seats": 7
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 6,
+          "power": "插混",
+          "trim": "220km五座豪华版",
+          "price_yuan": 155900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 7,
+          "power": "插混",
+          "trim": "220km电七座豪华版",
+          "price_yuan": 159900,
+          "seats": 7
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 8,
+          "power": "插混",
+          "trim": "220km五座旗舰版",
+          "price_yuan": 161900,
+          "seats": 5
+        },
+        {
+          "entry": "山海L7 PLUS",
+          "code": "shanhail7plus",
+          "car_id": "174",
+          "index": 9,
+          "power": "插混",
+          "trim": "220km电七座旗舰版",
+          "price_yuan": 165900,
+          "seats": 7
+        }
+      ]
+    }
+  ]
+}

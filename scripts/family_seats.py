@@ -52,13 +52,35 @@ def extra_layout_terms(note, labels):
     for clause in re.split(r"[；;。\n]", note):
         clause = re.sub(r"^\s*\d+、", "", normalize("NFKC", clause))
         layouts = declared_seats(clause)
-        if not layouts or not re.search(
-                r"\d\s*万?元|另收|另付|加收|加价|另购|收费|免费|必选|须搭配|需搭配|需加装|基础上增加", clause):
+        monetary = re.search(r"\d\s*万?元|另收|另付|加收|加价|另购|收费|免费|必选|须搭配|需搭配|需加装|基础上增加|"
+                             r"费用另计|价格另计|必装|需选购|需购买|必须|强制", clause)
+        if not layouts or not monetary:
             continue
-        if re.search(r"自愿|可另选|可选装|可选配", clause) and not re.search(r"强制|必须|必选|另购|需搭配", clause):
+        optional = re.search(r"自愿|可另选|可选装|可选配", clause)
+        required = re.search(r"强制|必须|必选|必装|须搭配|需搭配|需加装|需选购|需购买|需另|另购|加收|另付|另收|"
+                             r"费用另计|价格另计", clause)
+        if optional and optional.start() < monetary.start() and not required:
             continue
         named = {label for label in labels if label[6:].removesuffix("版") in clause}
         affected.update((label, seat) for label in named or labels for seat in layouts)
+    return affected
+
+
+def grid_layout_terms(equipment, names, listed):
+    """Join fee rows by the table header. A shortened row cannot prove column identity."""
+    affected = set()
+    for row in equipment:
+        if len(row) < 2:
+            continue
+        label, cells = row[0], row[1:]
+        aligned = len(cells) == len(names)
+        for index, cell in enumerate(cells):
+            if cell in ("无", "—", "-"):
+                continue
+            if aligned and names[index] not in listed:
+                continue
+            columns = [names[index]] if aligned else listed
+            affected.update(extra_layout_terms(label + " " + cell, columns))
     return affected
 
 
@@ -117,6 +139,7 @@ def jac_trims(page, directory):
     other_terms = [note[:fee_clause.start()], note[fee_clause.end():]]
     other_terms.extend(r[0] for r in equipment if len(r) == 1 and r[0] != note)
     unresolved = extra_layout_terms("；".join(other_terms), listed)
+    unresolved.update(grid_layout_terms(equipment, names, listed))
     rows = []
     for label, floor in listed.items():
         base = wan(by_trim[label])
@@ -179,6 +202,10 @@ def sgmw_trims(car_id, page, state):
             else:
                 power = trim.split()[0]
                 require(power in ("插混", "纯电"))
+        declared = declared_seats(trim)
+        if declared:
+            possible = {str(seats)} if seats is not None else set(chair.split("，"))
+            require(declared <= possible)
         result.append(dict(trim=trim, power=power, seats=seats, column=trim, base=price,
                            label=price_key, seat_field=seat_key, seat_cell=chair))
     require(result)
@@ -342,6 +369,23 @@ def named_rows(rows, only, seats):
     return selected, unresolved
 
 
+def fee_evidence(row):
+    if "seat_fee" in row:
+        return f"座位加价{row['seat_fee']}元已计入本行总价"
+    if row["model"] == "江淮X8 E家":
+        return "座位加价条件待核，不能按基础价入围"
+    return "只核到本版列价"
+
+
+def power_rows(rows):
+    """One-based positions in this response, not the original manufacturer columns."""
+    choices = {key: [] for key in ("纯电", "插混", "增程")}
+    for position, row in enumerate(rows, 1):
+        if row["bucket"] == "eligible":
+            choices[row["power"]].append(position)
+    return choices
+
+
 def named_report(report, only, passenger=False):
     """Project fresh rows before computing any counts, including conditional power choices."""
     buckets = ("eligible", "pending", "excluded")
@@ -363,16 +407,20 @@ def named_report(report, only, passenger=False):
         for row in rows:
             row["same_name_columns"] = sorted(r["column"] for r in flat
                                                if (r["model"], r["trim"]) == (row["model"], row["trim"]))
-    counts = {b: sum(row["bucket"] == b for row in rows) for b in buckets}
-    by_power = {}
     for row in rows:
-        if row["bucket"] == "eligible":
-            power = row["power"]
-            by_power[power] = by_power.get(power, 0) + 1
+        row["fee_evidence"] = fee_evidence(row)
+    choices = power_rows(rows)
+    counts = {b: sum(row["bucket"] == b for row in rows) for b in buckets}
+    by_power = {power: len(indexes) for power, indexes in choices.items() if indexes}
+    category = "本表" if passenger else "乘用车"
+    limit = "、".join(f"{k}{len(v)}项" for k, v in choices.items())
+    status = "已匹配部分" if missing else "点名名单"
     return dict(status="unverified" if missing else "ok", checked_at=report["checked_at"],
                 filters=report["filters"], only=only, rows=rows, unresolved=missing,
-                counts=counts, eligible_by_power=by_power,
-                scope="只回答本轮点名车系和版型。问特定动力时只从本名单 eligible 中按 power 再筛，不补其他车。"
+                counts=counts, eligible_by_power=by_power, eligible_rows_by_power=choices,
+                scope=f"{category}{status}入围数为{limit}。按动力只取 eligible_rows_by_power 对应的 rows 行，从1开始。"
+                      "空数组表示没有已核入围项，待核另列。禁止补入全表、其他续航、同系列或另一个车系。"
+                      "只核到本版列价时省略座位费，不写免费、已含或另付。只有本行有 seat_fee 才能写该加价已计入。"
                       "同名列按座位分别说明，未匹配的请求序号见 unresolved，须澄清或重查。"
                       "balance 为裸车预算减车价，元。零为刚好，负数为超出。total 已含 seat_fee，不能重复加。"
                       "只按厂家列价初筛，订单、当地接单和选装条件另核。"
@@ -410,7 +458,7 @@ def main():
         counts=summary_counts(result), by_model_version=3, by_model=by_model(result),
         scope=f"仅统计本表乘用车候选，客车另列。{scope}"
               "金额为人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
-              "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值不推定免费。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。重查后车型指代仍不清时只问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
+              "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值只报本版列价，不能说座位费免费、已含或另付。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。重查后车型指代仍不清时只问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
               "车身结构只引本版 body。seat_layout 是座椅排列，independent_second_row 是二排独立座椅。null 表示初筛未核，未问则省略，不能沿用别款。人数、滑动调节、独立扶手均不能证明独立座椅。"
               "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。另有布局收费条件或未证实同价的多座位列留待核。",
         sources=sources, **result), ensure_ascii=False, separators=(",", ":")))

@@ -136,14 +136,66 @@ class FamilySeatsTests(unittest.TestCase):
             self.assertTrue(any(r["trim"] == "家享版 6座" for r in boundary["pending"]))
             self.assertEqual(review_batch.family_summary(report, "family.seats")["status"], "unverified")
 
+    def assert_extra_fee_held_only_for_named_layout(self, pages):
+        data = read(pages)
+        result = family.shortlist(data, 104500, seats=6)
+        report = dict(filters=dict(budget=104500, seats=6), sources=data["models"],
+                      checked_at=data["checked_at"], **result)
+        named = family.named_report(report, [["江淮X8 E家", "家享版"]])
+        row, = named["rows"]
+        self.assertEqual((row["trim"], row["bucket"]), ("家享版 6座", "pending"))
+        self.assertFalse({"total", "balance", "option_limit"} & row.keys())
+        self.assertEqual(named["counts"], {"eligible": 0, "pending": 1, "excluded": 0})
+        broad = family.shortlist(data, 150000, min_seats=6)
+        jac = {r["trim"]: r["total"] for r in broad["eligible"] if r["model"] == "江淮X8 E家"}
+        self.assertEqual(len(jac), 7)
+        self.assertEqual(jac["家享版 7座"], 104500)
+        self.assertEqual(jac["家兴版 6座"], 114500)
+        self.assertTrue(any(r["model"] == "星光L" for r in broad["eligible"]))
+
+    def test_optional_accessory_does_not_cancel_required_layout_fee(self):
+        pages = {**jac_pages(), **sgmw_pages()}
+        pages[family.JAC] = pages[family.JAC].replace("其他说明", "家享版六座需另付2000元，可选装天窗")
+        self.assert_extra_fee_held_only_for_named_layout(pages)
+
+    def test_layout_fee_in_equipment_grid_tracks_header_not_reversed_directory(self):
+        pages = {**jac_pages(), **sgmw_pages()}
+        row = table([["6座加价", "另收2000元", "无", "无", "无", "无"]])[7:-8]
+        pages[family.JAC] = pages[family.JAC].replace("<tr><td>注：", row + "<tr><td>注：")
+        self.assert_extra_fee_held_only_for_named_layout(pages)
+
     def test_unrelated_footnote_keeps_layout_fee(self):
         for note in ("全景天窗另收2000元", "6座和7座请以实车为准", "3座另收1000元",
-                     "6座可选装天窗，在原基础上增加2000元"):
+                     "6座可选装天窗，在原基础上增加2000元", "家享版六座可选装天窗，选装价2000元"):
             pages = {**jac_pages(), **sgmw_pages()}
             pages[family.JAC] = pages[family.JAC].replace("其他说明", note)
             result = family.shortlist(read(pages), 104500, min_seats=6)
             self.assertEqual({r["trim"] for r in result["eligible"] if r["model"] == "江淮X8 E家"},
                              {"家享版 6座", "家享版 7座"})
+
+    def test_unaligned_charge_column_must_not_be_assigned_by_position(self):
+        pages = {**jac_pages(), **sgmw_pages()}
+        row = table([["7座费用另计", "无", "另付1200元"]])[7:-8]
+        pages[family.JAC] = pages[family.JAC].replace("<tr><td>注：", row + "<tr><td>注：")
+        result = family.shortlist(read(pages), 150000, min_seats=6)
+        self.assertEqual({r["trim"] for r in result["pending"] if r["model"] == "江淮X8 E家"},
+                         {k + "版 7座" for k in ("家享", "家兴", "家和", "家悦")})
+        self.assertEqual(sum(r["model"] == "江淮X8 E家" for r in result["eligible"]), 4)
+
+    def test_layout_claim_in_name_cannot_override_body_even_with_matching_state(self):
+        for old, new in (("纯电 试验版", "纯电 6座试验版"), ("六座试验版", "六座试验版七座")):
+            pages = {**jac_pages(), **sgmw_pages()}
+            # Both the separate catalogue state and visible table now give this name.
+            for url, raw in pages.items():
+                before, after = old, new
+                for _ in range(3):
+                    raw = raw.replace(before, after)
+                    before, after = (json.dumps(x)[1:-1] for x in (before, after))
+                pages[url] = raw
+            report = read(pages)
+            model = "星光730" if old.startswith("纯电") else "星光L"
+            self.assertEqual(report["models"][model]["status"], "unverified")
+            self.assertEqual(report["models"]["江淮X8 E家"]["status"], "ok")
 
     def test_sgmw_skip_petrol_and_hold_mixed_capacity(self):
         report = read({**jac_pages(), **sgmw_pages()})
@@ -313,6 +365,16 @@ class NamedRowsTests(unittest.TestCase):
             self.assertNotIn("家享版", str(data))
             self.assertNotIn("星光730", str(data))
             self.assertEqual(data["eligible_by_power"], {"插混": data["counts"]["eligible"]})
+
+    def test_named_power_selection_uses_only_matching_rows_and_proven_fees(self):
+        code, data = self.run_named(("星光L", "试验版"), ("江淮X8 E家", "家兴版"))
+        self.assertEqual(code, 0)
+        self.assertEqual(data["eligible_rows_by_power"], {"纯电": [], "插混": [1, 2], "增程": []})
+        self.assertEqual(data["rows"][0]["fee_evidence"], "只核到本版列价")
+        self.assertEqual(data["rows"][1]["fee_evidence"], "座位加价4000元已计入本行总价")
+        code, data = self.run_named(("星光L", "试验版"), ("江淮X8 E家", "家兴版"), budget=123399)
+        self.assertEqual(data["eligible_rows_by_power"]["插混"], [2])
+        self.assertEqual(data["eligible_rows_by_power"]["纯电"], [])
 
     def test_missing_ambiguous_or_cross_model_trims_never_expand(self):
         for pair in (("星光L", "家和版"), ("星光730", "试验版"), ("其他", "舒适版"),

@@ -56,6 +56,41 @@ class SessionReviewTests(unittest.TestCase):
         self.events = user, call, result, answer, end
         self.cases = [{"id": "x", "question": "example"}]
 
+    def clock_pair(self):
+        user = dict(self.events[0], id="first", sessionId="demo", _replacementBatch="input")
+        stamp = ("<system-reminder>\n<additional-data>\n<current_time>\n"
+                 "Friday, February 9, 2024 at 09:07:55 GMT+8\n"
+                 "</current_time>\n</additional-data>\n</system-reminder>")
+        clock = dict(type="message", role="user", timestamp=510, sessionId="demo", parentId="first",
+                     _replacementBatch="generated", _replacementEnd="done",
+                     content=[dict(type="input_text", text=stamp)])
+        return user, clock
+
+    def test_client_clock_retains_the_original_turn_and_next_real_question(self):
+        user, clock = self.clock_pair()
+        rest = list(self.events[1:])
+        follow = dict(user, id="next", content=[dict(type="input_text",
+                      text=user["content"][0]["text"].replace("example", "continue"))])
+        prompts = self.cases + [dict(id="y", question="continue", parent_case="x")]
+        turns = inspect_turns([user, clock, *rest, follow, dict(clock, parentId="next"), *rest], prompts)
+        self.assertEqual([t["case"] for t in turns], ["x", "y"])
+        self.assertTrue(all(t["ended"] and t["orders"] and t["final_chars"] for t in turns))
+        self.assertNotIn("demo", json.dumps(turns))
+        self.assertNotIn("February", json.dumps(turns))
+
+    def test_clock_with_extra_text_missing_link_or_duplicate_never_joins_answers(self):
+        user, clock = self.clock_pair()
+        text = clock["content"][0]["text"]
+        for bad in (dict(clock, parentId="other"), dict(clock, sessionId="other"), dict(clock, timestamp=299),
+                    dict(clock, _replacementEnd=""), dict(clock, content=clock["content"] * 2),
+                    dict(clock, content=[dict(type="input_text", text=text + " another question")]),
+                    dict(clock, content=[dict(type="input_text", text=text.replace("February", "unknown"))])):
+            turn, = inspect_turns([user, bad, *self.events[1:]], self.cases)
+            self.assertFalse(turn["ended"] or turn["orders"])
+        for seq in ([clock, clock], [self.events[1], clock]):
+            turn, = inspect_turns([user, *seq, *self.events[1:]], self.cases)
+            self.assertFalse(turn["ended"] or turn["orders"])
+
     def modely_report(self):
         waiting = {"status": "unverified", "reason": "private"}
         return dict(waiting, source=DESIGN, checked_at="1970-01-01T00:00:01+00:00",
@@ -102,7 +137,9 @@ class SessionReviewTests(unittest.TestCase):
         for change in (lambda v: v["rows"].pop(), lambda v: v["rows"].append(dict(report["eligible"][1])),
                        lambda v: v["rows"][1].update(balance=1), lambda v: v["rows"][1].update(seat_fee=0),
                        lambda v: v["rows"][0].update(source="wrong"), lambda v: v.update(eligible_by_power={}),
-                       lambda v: v.update(unresolved=[1]), lambda v: v["counts"].update(eligible=True)):
+                       lambda v: v.update(unresolved=[1]), lambda v: v["counts"].update(eligible=True),
+                       lambda v: v["rows"][0].update(fee_evidence="已含"),
+                       lambda v: v["eligible_rows_by_power"].update(纯电=[1, 2])):
             edited = deepcopy(scoped)
             change(edited)
             self.assertFalse(self.family_readers(command, edited, vehicles))
@@ -540,6 +577,7 @@ class SessionReviewTests(unittest.TestCase):
         from session_review import quote_hints
         checks = [{"contract_unverified": True}]
         for body in ("全期支出与实际节省待核", "实际全期支出与能否省钱待核",
+                     "全期支出与实际节省仍待合同确认。",
                      "约定未核清前只报已列小计，全期支出和实际节省待核。",
                      "已列 9 万元。**全期支出待核**，请核对合同。"):
             self.assertEqual(quote_hints(body, "", checks), [])
@@ -715,6 +753,15 @@ class SessionReviewTests(unittest.TestCase):
             self.assertIn("legacy_listed_checks", read(tail, old))
             confirmed = listed_cost("17200", "11*2100,1*6450", tail, "47000", same_configuration=True)
             flag = " --same-configuration"
+            for receipt, option in ((body, ""), (confirmed, flag)):
+                old_scope, sep, _ = receipt.partition("差额复核。")
+                self.assertTrue(sep)
+                legacy = read(tail, old_scope, option)
+                self.assertNotIn("listed_checks", legacy)
+                self.assertIn("legacy_listed_checks", legacy)
+                modified = read(tail, old_scope + sep + "方向已改", option)
+                self.assertNotIn("listed_checks", modified)
+                self.assertNotIn("legacy_listed_checks", modified)
             marked = read(tail, confirmed, flag)
             self.assertEqual(marked["listed_checks"], [dict(directory="standalone", tail=state, same_configuration=True)])
             self.assertNotIn("17200", json.dumps(marked))

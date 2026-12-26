@@ -406,6 +406,33 @@ def yuan(cents):
 
 
 LISTED_SCOPE = "本次报价范围。"
+DELTA_CHECK = "差额复核。"
+
+
+def cash_flow_check(day_delta, later):
+    """Both signed differences use the same cash quote. All amounts are integer cents."""
+    listed_delta = day_delta + later
+
+    def describe(delta):
+        if delta == 0:
+            return "差额为零"
+        return ("多付" if delta > 0 else "少付") + yuan(abs(delta))
+
+    if day_delta == listed_delta == 0:
+        relation = "两项差额均为零"
+    elif day_delta == 0:
+        relation = "提车差额为零"
+    elif listed_delta == 0:
+        relation = "已列差额为零"
+    elif day_delta < 0 < listed_delta:
+        relation = "提车少付，已列小计反而多付"
+    else:
+        relation = "两项均少付" if listed_delta < 0 else "两项均多付"
+    gap = "相差0.00元" if not listed_delta else ("多" if listed_delta > 0 else "少") + yuan(abs(listed_delta))
+    return (f"{DELTA_CHECK}以全款提车实付为基准，分期提车{describe(day_delta)}，"
+            f"后续已列{yuan(later)}，分期已列小计比全款{gap}。{relation}。"
+            "按实际付款核算，不拆出已含费用重新比较。")
+
 
 
 def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=False):
@@ -460,6 +487,8 @@ def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=Fa
         scope += ("已确认同车同配，沿用该条件。" if same_configuration else
                   "两份报价是否同车同配待核。先请两店逐项对齐年款、动力、版型和选装。")
     scope += "向门店核实未说明的已含费用和另付项目，向贷款方核实未说明的净放款。明确为零或已含的项目不再追问。"
+    if cash is not None:
+        scope += cash_flow_check(today - upfront, repayments)
     lines.append(f"{note}下一步只问未说明项。请贷款方书面列明{pending}。{scope}")
     return "\n".join(lines)
 

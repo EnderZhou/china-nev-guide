@@ -1,4 +1,4 @@
-"""Read one explicitly selected WorkBuddy 5.13.1/5.13.2 JSONL locally. Never assign a score."""
+"""Read one explicitly selected WorkBuddy 5.13.1/5.13.2/5.14.1 JSONL locally. Never assign a score."""
 import argparse
 from datetime import datetime
 from decimal import Decimal
@@ -58,7 +58,7 @@ def family_filters(command, filters, context, script="family_seats.py", only=Non
 
 def named_observation(command, report, context, vehicles, passenger):
     """A limited read can support manual review, never an unfiltered audit digest."""
-    from family_seats import JAC, SGMW, URLS, named_rows
+    from family_seats import JAC, SGMW, URLS, fee_evidence, named_rows, power_rows
     from wuling_passenger import BUCKETS, MODELS, URLS as DETAIL, package_info, valid_brakes
     only, rows, filters = report["only"], report["rows"], report["filters"]
     script = "wuling_passenger.py" if passenger else "family_seats.py"
@@ -66,6 +66,10 @@ def named_observation(command, report, context, vehicles, passenger):
     if (not accepts or not only or not isinstance(rows, list) or not rows or report["unresolved"] != []
             or not nonempty(report["scope"]) or named_rows(rows, only, filters["seats"]) != (rows, [])):
         return None
+    if "eligible_rows_by_power" in report or any("fee_evidence" in row for row in rows):
+        if (digest(report["eligible_rows_by_power"]) != digest(power_rows(rows))
+                or any(row["fee_evidence"] != fee_evidence(row) for row in rows)):
+            return None
     budget = filters["budget"]
     counts, powers, seen = dict.fromkeys(BUCKETS, 0), {}, set()
     groups = {g: [] for g in BUCKETS}
@@ -85,7 +89,7 @@ def named_observation(command, report, context, vehicles, passenger):
         key, = [k for k, m in MODELS.items() if m == model]
         column, yuan, holds = row["column"], row["yuan"], row["model_reasons"]
         columns = sorted(r["column"] for r in rows if (r["model"], r["trim"]) == (model, name))
-        if (type(column) is not int or column <= 0 or (model, column) in seen
+        if ("seat_fee" in row or "total" in row or type(column) is not int or column <= 0 or (model, column) in seen
                 or digest(columns) != digest(row["same_name_columns"])
                 or row["source"] != DETAIL[key] or power != ("增程" if key == 278 else "纯电")
                 or type(seats) is not int or not 1 <= seats <= 9
@@ -527,7 +531,7 @@ def _legacy_listed_outputs(current, with_cash):
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
-    from quote_compare import LISTED_SCOPE, check_installments, compare_payments, listed_cost
+    from quote_compare import DELTA_CHECK, LISTED_SCOPE, check_installments, compare_payments, listed_cost
 
     if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
         return None
@@ -583,6 +587,12 @@ def installment_observation(command, output, question):
                 if confirmed:
                     verified["same_configuration"] = True
                 return verified
+            previous, marker, _ = current.partition(DELTA_CHECK)
+            if marker and previous == actual:
+                legacy = dict(directory=directory, tail=tail, legacy=True)
+                if confirmed:
+                    legacy["same_configuration"] = True
+                return legacy
             if confirmed:
                 return None
             prior, marker, _ = current.rpartition(LISTED_SCOPE)
@@ -760,7 +770,7 @@ def quote_hints(answer, question, checks, listed=()):
     limited = (any(item.get("contract_unverified") for item in checks)
                or re.search("合同(?:约定)?期数.{0,6}(?:待核|未确认|未明确|未核)", text))
     full = (r"全期(?:支出|合计|口径|费用|总额)"
-            r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?(?:待核|暂不下结论))")
+            r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?(?:待核|待(?:书面)?合同确认|暂不下结论))")
     if ((limited or listed) and any(re.search(full, c) and
             not re.search(r"不能说|无法确定|不代表|不等于|暂不下结论|暂不判断|再比(?:实际)?全期(?:支出|费用|总额)$|"
                           r"(?:再|请|待|需要?|尚未|无法|不能|未能|不宜)(?:确认|核实|核对|判断|比较|计算)(?:实际)?全期", c)
@@ -828,6 +838,40 @@ def family_advice_hints(answer):
     return []
 
 
+_CLOCK = re.compile(
+    r"\s*<system-reminder>\s*<additional-data>\s*<current_time>\s*"
+    r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), "
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December) "
+    r"[0-3]?\d, \d{4} at [0-2]?\d:[0-5]\d:[0-5]\d GMT[+-]\d{1,2}(?::[0-5]\d)?"
+    r"\s*</current_time>\s*</additional-data>\s*</system-reminder>\s*")
+
+
+def linked_clock(parent, event):
+    """5.14.1 can emit a separate user-role clock directly after a real prompt."""
+    if (not parent or parent.get("type") != "message" or parent.get("role") != "user"
+            or event.get("type") != "message" or event.get("role") != "user"
+            or not parent.get("_replacementBatch") or not event.get("_replacementBatch")
+            or not event.get("_replacementEnd") or not parent.get("id") or not parent.get("sessionId")
+            or event.get("sessionId") != parent["sessionId"] or event.get("parentId") != parent["id"]
+            or type(event.get("timestamp")) is not int or type(parent.get("timestamp")) is not int
+            or event["timestamp"] < parent["timestamp"]):
+        return False
+    content = event.get("content")
+    return (isinstance(content, list) and len(content) == 1 and isinstance(content[0], dict)
+            and content[0].get("type") == "input_text" and isinstance(content[0].get("text"), str)
+            and bool(_CLOCK.fullmatch(content[0]["text"])))
+
+
+def conversation_events(events):
+    previous = None
+    for event in events:
+        if linked_clock(previous, event):
+            previous = None
+            continue
+        previous = event
+        yield event
+
+
 def inspect_turns(events, cases, vehicles=None, inputs=None):
     questions = {c["question"]: c["id"] for c in cases}
     prompts = {c["id"]: c["question"] for c in cases}
@@ -838,7 +882,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
     previous = None
     turns = []
     turn = None
-    for event in events:
+    for event in conversation_events(events):
         kind = event["type"]
         if kind == "message" and event.get("role") == "user":
             if turn is not None:

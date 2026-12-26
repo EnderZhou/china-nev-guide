@@ -185,6 +185,36 @@ class QuoteCompareTests(unittest.TestCase):
         self.assertNotIn("＝", result)
         self.assertNotIn("=", result)
 
+    def test_cash_flow_check_tracks_direction_including_both_zero_boundaries(self):
+        from quote_compare import listed_cost
+        for cash, relation, final in [
+                ("16250.01", "两项均少付", "少0.01元"),
+                ("16250", "已列差额为零", "相差0.00元"),
+                ("16249.99", "提车少付，已列小计反而多付", "多0.01元"),
+                ("10000", "提车差额为零", "多6,250.00元"),
+                ("9999.99", "两项均多付", "多6,250.01元")]:
+            with self.subTest(cash=cash):
+                lines = listed_cost("10000", "2*1900,1*2250", "200", cash).splitlines()
+                self.assertIn(relation, lines[-1])
+                self.assertIn(final, lines[0])
+                self.assertIn("后续已列6,250.00元", lines[-1])
+                self.assertNotRegex(lines[-1], r"打平|实省|扣掉服务费")
+
+    def test_check_uses_actual_delivery_including_fees_and_handles_an_unknown_tail(self):
+        from quote_compare import listed_cost
+        value = listed_cost("12745.83", "1*1050.09,1*2082.08", "?", "15863.39", same_configuration=True)
+        self.assertIn("提车少付3,117.56元", value.splitlines()[-1])
+        self.assertIn("后续已列3,132.17元", value.splitlines()[-1])
+        self.assertIn("多14.61元", value.splitlines()[-1])
+        self.assertIn("独立尾款待核", value)
+        self.assertIn("不拆出已含费用", value)
+        self.assertNotIn("差额复核", listed_cost("12745.83", "1*1050.09,1*2082.08", "?"))
+
+    def test_zero_repayment_does_not_flip_the_comparison(self):
+        from quote_compare import listed_cost
+        for cash, expected in (("103", "两项均少付"), ("99", "两项均多付"), ("100", "两项差额均为零")):
+            self.assertIn(expected, listed_cost("100", "1*0", "0", cash).splitlines()[-1])
+
     def test_listed_cost_separates_signed_delivery_and_spending_gaps(self):
         from quote_compare import listed_cost
         for cash, day, subtotal in (("30000", "少10,000.00元", "多1,000.00元"),
