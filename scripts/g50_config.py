@@ -9,6 +9,8 @@ import json
 import re
 from urllib.request import Request, urlopen
 
+from family_seats import check_seat_terms
+
 
 BASE = "https://www.saicmaxus.com"
 SOURCE = BASE + "/car/g50phev.shtml"
@@ -88,6 +90,7 @@ def details(pages):
     data = doc["data"]
     require(doc["status"] == 1 and data["car_info"]["series_name"] == MODEL)
     require(not re.search("座椅|布局|座位|加价|另付|另收", data["car_info"]["configure_remark"]))
+    check_seat_terms("备注", data["car_info"]["configure_remark"], 7)
     columns = SHEETS["G50混动配置表"][2]
     require(data["category"] == {MODEL: [dict(id=x[4], name=x[0]) for x in columns]})
     for model, (name, yuan, _, _, code) in zip(data["list"], columns, strict=True):
@@ -95,6 +98,10 @@ def details(pages):
                 and model["model_version"] == MODEL and model["status"] == 1 and model["is_deleted"] == 0
                 and model["model_msrp_text"] == "官方指导价" and model["model_msrp"] == str(yuan))
         sections = unique([(g["name"], g["list"]) for g in model["model_configuration"]])
+        for group, items in sections.items():
+            if group != "座椅布局":
+                for item in items:
+                    check_seat_terms(item["field"], item["value"], 7, (2, 2, 3))
         engine = unique([(c["field"], c["value"]) for c in sections["基础参数"]])
         require([engine[k] for k in ("发动机排量", "CLTC纯电续航（km）", "馈电油耗（L/100km）", "交流慢充")]
                 == ["1.5L", "115", "5.4", "●"])
@@ -141,7 +148,7 @@ def check(budget):
                 rows=sorted(rows, key=lambda r: r["price_yuan"]), pending=pending,
                 scope="仅按当前附件和对应配置列核对标配七座。余额按标配，负数为超额。"
                       "2+3+2可选不等于免费，空值为待核。选装后余额须再减全部净加价。"
-                      "领航及旗舰的可选布局依据配置详情，内饰搭配另核。"
+                      "只在本列 optional_layout 已核时写可选，空值待核。领航及旗舰的可选布局依据配置详情，内饰搭配另核，不可套用到其他版型。"
                       "年款、地区接单及成交待核。预约试驾或未见订购入口均不能判断可否下单。")
 
 

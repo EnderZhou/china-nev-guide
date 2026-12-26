@@ -8,12 +8,13 @@ import re
 from unicodedata import normalize
 from urllib.parse import urlsplit
 
-from screen_verified_trims import screen
+from screen_verified_trims import screen, seat_filter_label
 from wuling_config import BASE, CATALOG, fetch, lookup, state_and_page, unique, visible
 
 JAC = "https://passengercar.jac.com.cn/jhX8Ej/"
 JAC_MODELS = "https://passengercar.jac.com.cn/model/"
 SGMW = {328: "星光L", 329: "星光730", 265: "五菱宏光纯电版"}
+BRANDS = {**dict.fromkeys(SGMW.values(), "五菱"), "江淮X8 E家": "江淮"}
 URLS = {i: f"{BASE}/carDetail?id={i}" for i in SGMW}
 ERRORS = (ValueError, TypeError, IndexError, KeyError, AttributeError, RecursionError)
 
@@ -164,6 +165,32 @@ def jac_trims(page, directory):
     return rows
 
 
+def check_seat_terms(label, value, count, standard=None):
+    """Reject unpriced mandatory packages and conflicting default capacity disclosures."""
+    key, cell = (re.sub(r"\s+", "", normalize("NFKC", str(x))) for x in (label, value))
+    text = key + cell
+    require(not re.search(
+        r"(?:需|须|要|务必|强制|应当)(?:另行|额外|另外|同时|再|另)?"
+        r"(?:增购|购入|购买|加购|订购|选购|加装|选装|选配|支付|付费|补价|补差|搭配|捆绑|绑定)"
+        r"|另(?:行)?(?:收费|加收|付费)|必选|差价|加价|补款|增配费|座位费|座椅费", text))
+    if re.search(r"(?:可选|选装|选配|○)", key + cell) and "●" not in text and "标配" not in text:
+        return
+    if capacity_field(key):
+        n = cell.translate(str.maketrans("一二三四五六七八九两", "1234567892"))
+        require(re.fullmatch(rf"{count}[人位座个]?", n))
+    layout = re.search(r"(?:座椅|座位|座席|乘员)(?:布局|排列|排布|布置)", key)
+    explicit = re.match(r"^[1-9](?:[+\-][1-9])+(?:[人座]|[一二三四五六七八九]座|$)", key)
+    if not layout and not explicit:
+        return
+    if cell in ("—", "-", "无", "×"):
+        return
+    found = re.findall(r"(?<![\d+\-])[1-9](?:[+\-][1-9])+(?![\d+\-])", text)
+    require(len(found) == 1)
+    row_counts = tuple(map(int, re.split(r"[+\-]", found[0])))
+    require(sum(row_counts) == count and (standard is None or row_counts == standard))
+    require(not declared_seats(text) or declared_seats(text) == {str(count)})
+
+
 def capacity_field(label):
     """A whole-vehicle seat count, not a row count or seat accessory."""
     key = re.sub(r"\s+", "", normalize("NFKC", label))
@@ -259,10 +286,9 @@ def check_family():
             if key:
                 state, _ = state_and_page(listing, catalog, "五菱银标")
                 item["trims"] = sgmw_trims(key, detail, state)
-                item["brand"] = "五菱"
             else:
                 item["trims"] = jac_trims(detail, listing)
-                item["brand"] = "江淮"
+            item["brand"] = BRANDS[name]
             item["status"] = "ok"
         except ERRORS:
             item["reason"] = "目录、车型、版型、座位、价格或脚注待核"
@@ -314,15 +340,36 @@ def shortlist(report, budget, **seats):
     return result
 
 
-def summary_counts(result):
-    """Count only verified configurations. One trim offered with two layouts counts twice."""
-    included = result["eligible"]
+def _seat_counts(included):
     by_seats = {}
     for row in included:
         seats = str(row["seats"])
         by_seats[seats] = by_seats.get(seats, 0) + 1
+    return by_seats
+
+
+def eligible_series(rows):
+    """Group verified combinations by the canonical series in this reader's catalogue."""
+    included = [r for r in rows if r.get("bucket", "eligible") == "eligible"]
+    by_brand = {}
+    for row in included:
+        model = row["model"]
+        layouts = by_brand.setdefault(BRANDS[model], {}).setdefault(model, {})
+        seat = str(row["seats"])
+        layouts[seat] = layouts.get(seat, 0) + 1
+    by_seats = _seat_counts(included)
+    count = sum(len(models) for models in by_brand.values())
+    split = "、".join(f"{n}座{v}组" for n, v in sorted(by_seats.items()))
+    summary = f"本表乘用车入围{count}个车系，共{len(included)}组版型与座位组合"
+    return dict(series_count=count, combinations=len(included), by_seats=by_seats,
+                by_brand=by_brand, summary=summary + (f"（{split}）。" if split else "。"))
+
+
+def summary_counts(result):
+    """Count only verified configurations. One trim offered with two layouts counts twice."""
+    included = result["eligible"]
     return dict(eligible=len(included), models=len({r["model"] for r in included}),
-                by_seats=by_seats, pending=len(result["pending"]), excluded=len(result["excluded"]))
+                by_seats=_seat_counts(included), pending=len(result["pending"]), excluded=len(result["excluded"]))
 
 
 def seat_scope(entries, unit, other_reader):
@@ -445,8 +492,10 @@ def named_report(report, only, passenger=False):
     limit = "、".join(f"{k}{len(v)}项" for k, v in choices.items())
     status = "已匹配部分" if missing else "点名名单"
     return dict(status="unverified" if missing else "ok", checked_at=report["checked_at"],
-                filters=report["filters"], only=only, rows=rows, unresolved=missing,
+                filters=report["filters"], seat_scope=seat_filter_label(**report["filters"]),
+                only=only, rows=rows, unresolved=missing,
                 counts=counts, eligible_by_power=by_power, eligible_rows_by_power=choices,
+                **({} if passenger else dict(eligible_series=eligible_series(rows))),
                 scope=f"{category}{status}入围数为{limit}。按动力只取 eligible_rows_by_power 对应的 rows 行，从1开始。"
                       "空数组表示没有已核入围项，待核另列。禁止补入全表、其他续航、同系列或另一个车系。"
                       "只核到本版列价时省略座位费，不写免费、已含或另付。只有本行有 seat_fee 才能写该加价已计入。"
@@ -484,9 +533,11 @@ def main():
     entries = ((row["power"], bucket) for bucket in ("eligible", "pending") for row in result[bucket])
     scope = seat_scope(entries, "组", "wuling_passenger.py")
     print(json.dumps(dict(status=report["status"], checked_at=report["checked_at"], filters=args,
-        counts=summary_counts(result), by_model_version=3, by_model=by_model(result),
+        seat_scope=seat_filter_label(**args),
+        counts=summary_counts(result), eligible_series=eligible_series(result["eligible"]),
+        by_model_version=3, by_model=by_model(result),
         scope=f"仅统计本表乘用车候选，客车另列。{scope}"
-              "金额为人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。预算内但座位待核的行不放在超预算段。分表列出各自范围，跨厂合计前逐表去重。"
+              "金额为人民币元。按 eligible_series.summary 报本表入围数，by_brand 按品牌、车系、座位列出组合数。跨表按品牌和车系去重，动力或座位不同仍属同一车系；组合另计。预算内但座位待核的行不放在超预算段。"
               "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值只报本版列价，不能说座位费免费、已含或另付。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。重查后车型指代仍不清时只问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
               "车身结构只引本版 body。seat_layout 是座椅排列，independent_second_row 是二排独立座椅。null 表示初筛未核，未问则省略，不能沿用别款。人数、滑动调节、独立扶手均不能证明独立座椅。"
               "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。另有布局收费条件或未证实同价的多座位列留待核。",

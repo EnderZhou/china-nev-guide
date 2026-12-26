@@ -43,6 +43,7 @@ class SessionReviewTests(unittest.TestCase):
         options = "--budget 90001 --allowed-seats 6 7"
         row, = self.market_turn(report, options)["readers"]
         self.assertTrue(row["decision_checked"])
+        self.assertFalse(self.market_turn(dict(report, seat_scope="至少6座"), options)["readers"])
         report["verified"]["山海L7 PLUS"]["decision"]["conclusion"] = "全部超预算"
         self.assertFalse(self.market_turn(report, options)["readers"])
         for item in report["verified"].values():
@@ -408,6 +409,8 @@ class SessionReviewTests(unittest.TestCase):
                        lambda v: v["rows"][0].update(source="wrong"), lambda v: v.update(eligible_by_power={}),
                        lambda v: v.update(unresolved=[1]), lambda v: v["counts"].update(eligible=True),
                        lambda v: v["rows"][0].update(fee_evidence="已含"),
+                       lambda v: v["eligible_series"].update(combinations=2),
+                       lambda v: v.update(seat_scope="至少6座"),
                        lambda v: v["eligible_rows_by_power"].update(纯电=[1, 2])):
             edited = deepcopy(scoped)
             change(edited)
@@ -505,6 +508,13 @@ class SessionReviewTests(unittest.TestCase):
         self.assertFalse(self.family_readers(cmd, report, vehicles))
         report.pop("by_model")
         self.assertTrue(self.family_readers(cmd, report, vehicles))
+
+    def test_do_not_credit_a_rewritten_series_count_or_seat_scope(self):
+        cmd, report, vehicles = self.family_fixture("--allowed-seats", "6", "7")
+        self.assertTrue(self.family_readers(cmd, report, vehicles))
+        bad = dict(report["eligible_series"], series_count=99)
+        self.assertFalse(self.family_readers(cmd, dict(report, eligible_series=bad), vehicles))
+        self.assertFalse(self.family_readers(cmd, dict(report, seat_scope="至少6座"), vehicles))
 
     def test_family_totals_are_verified_not_trusted(self):
         cmd, report, vehicles = self.family_fixture("--min-seats", "6")

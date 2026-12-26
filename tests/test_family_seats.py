@@ -74,6 +74,38 @@ def read(pages):
 
 
 class FamilySeatsTests(unittest.TestCase):
+    def test_multiple_layouts_and_powertrains_do_not_multiply_series(self):
+        data = read({**jac_pages(), **sgmw_pages()})
+        args = ["family_seats.py", "--budget", "124500", "--allowed-seats", "6", "7"]
+        with patch.object(sys, "argv", args), patch.object(family, "check_family", return_value=data), \
+                patch("sys.stdout", new_callable=StringIO) as output:
+            self.assertEqual(family.main(), 0)
+        report = json.loads(output.getvalue())
+        # Two powertrains of the same model and 3 trims with two seat choices.
+        split = report["eligible_series"]
+        self.assertEqual(split["by_brand"], {
+            "五菱": {"星光L": {"6": 1}, "星光730": {"7": 2}, "五菱宏光纯电版": {"7": 1}},
+            "江淮": {"江淮X8 E家": {"6": 3, "7": 3}},
+        })
+        self.assertEqual((split["series_count"], split["combinations"], split["by_seats"]),
+                         (4, 10, {"6": 4, "7": 6}))
+        self.assertIn("4个车系", split["summary"])
+        self.assertIn("10组", split["summary"])
+        self.assertEqual(report["counts"], dict(models=4, eligible=10, pending=1,
+                                                excluded=2, by_seats={"6": 4, "7": 6}))
+
+    def test_series_groups_ignore_unverified_sources_and_empty_results(self):
+        pages = {**jac_pages(), **sgmw_pages(), family.JAC: ""}
+        data = read(pages)
+        self.assertEqual(data["status"], "unverified")
+        result = family.shortlist(data, 123400, seats=6)
+        split = family.eligible_series(result["eligible"])
+        self.assertEqual(split["by_brand"], {"五菱": {"星光L": {"6": 1}}})
+        self.assertEqual(split["series_count"], 1)
+        empty = family.eligible_series(family.shortlist(data, 123399, seats=6)["eligible"])
+        self.assertEqual((empty["series_count"], empty["combinations"], empty["by_brand"],
+                          empty["by_seats"]), (0, 0, {}, {}))
+
     def test_scope_limits_power_counts_to_this_screen_and_rechecks_prior_columns(self):
         data = read({**jac_pages(), **sgmw_pages()})
         args = ["family_seats.py", "--budget", "124500", "--seats", "6"]
@@ -398,6 +430,17 @@ class FamilySeatsTests(unittest.TestCase):
 
 
 class NamedRowsTests(unittest.TestCase):
+    def test_named_series_use_only_eligible_rows_after_alias_resolution(self):
+        code, data = self.run_named(("五菱星光 L", "试验版"), ("江淮X8 E家", "家享版"),
+                                    ("江淮X8 E家", "家兴版"), ("江淮 X8 E 家", "家兴版六座"),
+                                    ("五菱宏光纯电版", "纯电版 甲"), budget=123399)
+        self.assertEqual(code, 0)
+        self.assertEqual(data["counts"], {"eligible": 2, "pending": 1, "excluded": 1})
+        split = data["eligible_series"]
+        self.assertEqual(split["by_brand"], {"江淮": {"江淮X8 E家": {"6": 2}}})
+        self.assertEqual((split["series_count"], split["combinations"]), (1, 2))
+        self.assertEqual(split, family.eligible_series(data["rows"]))
+
     def run_named(self, *pairs, budget=123400, seats=6):
         from contextlib import redirect_stdout
         data = read({**jac_pages(), **sgmw_pages()})

@@ -138,6 +138,17 @@ def seat_predicate(seats, min_seats, allowed_seats):
     return lambda n: n == target
 
 
+def seat_filter_label(seats=None, min_seats=None, allowed_seats=None, *, budget=None):
+    """Echo the exact CLI semantics so a broad filter cannot pass as a fixed set."""
+    seat_predicate(seats, min_seats, allowed_seats)
+    if allowed_seats is not None:
+        return "仅接受" + "、".join(f"{n}座" for n in sorted(allowed_seats)) + "，其他座位数全部排除。"
+    if seats is not None:
+        return f"仅接受正好{seats}座。"
+    return (f"至少{min_seats}座，无人数上限。若用户列出了接受的座位数，"
+            "本次筛选条件不符，先用 --allowed-seats 传入完整集合重查。")
+
+
 def screen(rows, budget, seats=None, *, min_seats=None, allowed_seats=None):
     """Filter a bare-car budget. seats means exact layout, min_seats means capacity."""
     if type(budget) is not int or budget <= 0:

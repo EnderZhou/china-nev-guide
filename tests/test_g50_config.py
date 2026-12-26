@@ -98,3 +98,19 @@ class G50ConfigTests(unittest.TestCase):
         self.assertEqual(self.run_check()["status"], "partial")
         self.pages[g.SOURCE] = b""
         self.assertEqual(self.run_check()["status"], "unverified")
+
+    def test_extra_group_cannot_contradict_the_standard_layout_or_price(self):
+        groups = self.data["list"][0]["model_configuration"]
+        for field, value in (("核定载客人数", "5"), ("座椅排列", "2+3+2"),
+                             ("说明", "七座需增购2000元座椅包"), ("座位数（人）", "六人")):
+            with self.subTest(field=field):
+                groups.append(dict(name="其他参数", list=[dict(field=field, value=value)]))
+                result = self.run_check(139800)
+                groups.pop()
+                self.assertEqual(set(result["pending"]), {"G50混动配置表"})
+                self.assertEqual([row["trim"] for row in result["rows"]], ["行政版", "臻享版"])
+
+    def test_second_layout_marked_optional_does_not_conflict(self):
+        self.data["list"][1]["model_configuration"].append(
+            dict(name="其他参数", list=[dict(field="座椅排列（可选）", value="2+3+2")]))
+        self.assertEqual(self.run_check()["status"], "ok")

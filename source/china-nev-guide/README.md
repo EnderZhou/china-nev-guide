@@ -1,6 +1,6 @@
 # 新能源汽车导购技能
 
-面向中国大陆在售新能源汽车的独立导购技能。每次查询重新核对相关车企官网。见[跨品牌资料与覆盖顺序](references/market-coverage.md)。按家庭人数、指定座位和预算比较车型时，参考[跨品牌多座筛选](references/selection-rules.md#按人数和布局跨品牌筛选)。[查询脚本](scripts/family_seats.py)按厂家配置列和必要费用筛选，分开统计入围组合与待核项。选装以同版配置为准，未列价格的项目须再核订单。华境 S、捷途山海 L7 PLUS 另用[分入口核价](scripts/market_seats.py)。七座前两排人数可查[同列座位布局](scripts/review_layout.py)，先确认所问版型在支持范围内。大通 G50 混动用[现行附件和在线配置](scripts/g50_config.py)核标配与可选布局，未列选装净价时只报标配余额。
+面向中国大陆在售新能源汽车的独立导购技能。每次查询重新核对相关车企官网。见[跨品牌资料与覆盖顺序](references/market-coverage.md)。按家庭人数、指定座位和预算比较车型时，参考[跨品牌多座筛选](references/selection-rules.md#按人数和布局跨品牌筛选)。[查询脚本](scripts/family_seats.py)按厂家配置列和必要费用筛选，指定几种座位数时只保留对应布局，入围车系与座位组合分开统计，待核项另列。选装以同版配置为准，未列价格的项目须再核订单。华境 S、捷途山海 L7 PLUS 另用[分入口核价](scripts/market_seats.py)。七座前两排人数可查[同列座位布局](scripts/review_layout.py)，先确认所问版型在支持范围内。大通 G50 混动用[现行附件和在线配置](scripts/g50_config.py)核标配与可选布局，未列选装净价时只报标配余额。
 
 [同名客车版型核对](scripts/wuling_passenger.py)按相同表头列读取乘员数、车价和制动配置。标配和可选分开核对。
 [全款与分期对账](references/quote-comparison.md)分别列出提车当天和全期支出。报价未确认同配或还款计划冲突时只列已知小计，即使还款合计相同也要比较逐期金额、日期与尾款。

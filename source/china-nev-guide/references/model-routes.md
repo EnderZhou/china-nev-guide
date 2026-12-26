@@ -8,7 +8,7 @@
 
 ## 华境 S 与捷途山海 L7 PLUS
 
-华境 S、捷途山海 L7 PLUS 座位、预算及配置比较先运行 `python -X utf8 scripts/market_seats.py --budget 150000 --min-seats 6`。按实际条件替换示例，单车系用 `--series huajing` 或 `--series l7`。按[华境目录](https://www.sgmw.com.cn/huajing)及[配置表](https://www.sgmw.com.cn/cardetail?id=325)核价。捷途查[山海 L7 PLUS](https://www.jetour.com.cn/vehicles/shanhail7plus/)和[全新一代](https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/)，分别读取同代际配置表。对照同列动力总成、燃料、馈电油耗和充电口。按各自 decision.conclusion 报同一范围的入围名单。电七座说的是座椅调节，不能据此确定动力。两个入口不可拼成一款。
+华境 S、捷途山海 L7 PLUS 座位、预算及配置比较先运行 `python -X utf8 scripts/market_seats.py --budget 金额`，补上座位参数。接受多种布局用 `--allowed-seats 6 7`（按用户指定替换），一种用 `--seats`，只给人数才用 `--min-seats`。单车系用 `--series huajing` 或 `--series l7`。按[华境目录](https://www.sgmw.com.cn/huajing)及[配置表](https://www.sgmw.com.cn/cardetail?id=325)核价。捷途查[山海 L7 PLUS](https://www.jetour.com.cn/vehicles/shanhail7plus/)和[全新一代](https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/)，分别读取同代际配置表。对照同列动力总成、燃料、馈电油耗和充电口。按各自 decision.conclusion 报同一范围的入围名单。电七座说的是座椅调节，不能据此确定动力。两个入口不可拼成一款。
 
 ## 零跑 C16
 
@@ -20,9 +20,9 @@
 
 ## 五菱星光 L、五菱星光 730 和五菱宏光纯电版
 
-五菱扬光、五菱扬光 L、五菱扬光 Pro、五菱宏光增程版的座位、配置及订单先运行 `python -X utf8 scripts/wuling_passenger.py --budget 100000 --min-seats 5`，按实际条件替换金额和人数，指定布局改用 `--seats`。核对[品牌目录](https://www.sgmw.com.cn/wulingSilverBadge)及[扬光](https://www.sgmw.com.cn/carDetail?id=16)、[扬光 L](https://www.sgmw.com.cn/carDetail?id=334)、[扬光 Pro](https://www.sgmw.com.cn/carDetail?id=331)、[宏光增程版](https://www.sgmw.com.cn/carDetail?id=278)配置表。车型名称相同仍须按列号、乘员数和同列价格逐项对应。按车系说明用途和分组，pending 不计入选。只问人数和车价时无需扩展到其他配置。若问制动，按该列 brakes 读标配和可选方案，核对 package 内具名包脚注、选装标记、含包总价和选后余量。单项能否选、实际成交净价另核。空值、图例不明或行列不齐的部分待核。不要混入名称相近的电卡。
+五菱扬光、五菱扬光 L、五菱扬光 Pro、五菱宏光增程版的座位、配置及订单先运行 `python -X utf8 scripts/wuling_passenger.py --budget 金额`，补上座位参数。接受多种布局用 `--allowed-seats 6 7`（按用户指定替换），一种用 `--seats`，只给人数才用 `--min-seats`。核对[品牌目录](https://www.sgmw.com.cn/wulingSilverBadge)及[扬光](https://www.sgmw.com.cn/carDetail?id=16)、[扬光 L](https://www.sgmw.com.cn/carDetail?id=334)、[扬光 Pro](https://www.sgmw.com.cn/carDetail?id=331)、[宏光增程版](https://www.sgmw.com.cn/carDetail?id=278)配置表。车型名称相同仍须按列号、乘员数和同列价格逐项对应。按车系说明用途和分组，pending 不计入选。只问人数和车价时无需扩展到其他配置。若问制动，按该列 brakes 读标配和可选方案，核对 package 内具名包脚注、选装标记、含包总价和选后余量。单项能否选、实际成交净价另核。空值、图例不明或行列不齐的部分待核。不要混入名称相近的电卡。
 
-五菱星光 L、五菱星光 730、五菱宏光纯电版核座位、配置及预算时先运行 `python -X utf8 scripts/family_seats.py --budget 150000 --min-seats 5`，按实际条件替换参数，指定正好几座改为 `--seats`。对照[五菱官网](https://www.sgmw.com.cn/wulingSilverBadge)与[星光 L](https://www.sgmw.com.cn/carDetail?id=328)、[星光 730](https://www.sgmw.com.cn/carDetail?id=329)、[宏光纯电](https://www.sgmw.com.cn/carDetail?id=265)各自具名列。扩展配置单独查证。
+五菱星光 L、五菱星光 730、五菱宏光纯电版核座位、配置及预算时先运行 `python -X utf8 scripts/family_seats.py --budget 金额`，补上座位参数。接受多种布局用 `--allowed-seats 6 7`（按用户指定替换），一种用 `--seats`，只给人数才用 `--min-seats`。对照[五菱官网](https://www.sgmw.com.cn/wulingSilverBadge)与[星光 L](https://www.sgmw.com.cn/carDetail?id=328)、[星光 730](https://www.sgmw.com.cn/carDetail?id=329)、[宏光纯电](https://www.sgmw.com.cn/carDetail?id=265)各自具名列。扩展配置单独查证。
 
 ## 五菱第五代宏光 MINIEV 同价选车与黑顶选装
 

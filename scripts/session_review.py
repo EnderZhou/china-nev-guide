@@ -85,6 +85,16 @@ def g50_observation(command, report, context):
     return "g50.config", [g50_summary(report)]
 
 
+def seat_scope_matches(report, filters):
+    from screen_verified_trims import seat_filter_label
+    return "seat_scope" not in report or report["seat_scope"] == seat_filter_label(**filters)
+
+
+def series_match(report, rows):
+    from family_seats import eligible_series
+    return "eligible_series" not in report or digest(report["eligible_series"]) == digest(eligible_series(rows))
+
+
 def market_observation(command, report, context):
     """Bind the requested scope to each complete official table, before checking the answer."""
     verified, pending = report["verified"], report["pending"]
@@ -102,7 +112,7 @@ def market_observation(command, report, context):
     budget = report["budget_yuan"]
     filters = {k: report[k] for k in ("seats", "min_seats", "allowed_seats")}
     accepts = family_filters(command, dict(filters, budget=budget), context, "market_seats.py", series=series)
-    if not accepts:
+    if not accepts or not seat_scope_matches(report, filters):
         return None
     fields = []
     for key, name in MARKET_KEYS.items():
@@ -139,6 +149,8 @@ def named_observation(command, report, context, vehicles, passenger):
     only, rows, filters = report["only"], report["rows"], report["filters"]
     script = "wuling_passenger.py" if passenger else "family_seats.py"
     accepts = family_filters(command, filters, context, script, only)
+    if not accepts or not seat_scope_matches(report, filters):
+        return None
     if (not accepts or not only or not isinstance(rows, list) or not rows or report["unresolved"] != []
             or not nonempty(report["scope"]) or named_rows(rows, only, filters["seats"]) != (rows, [])):
         return None
@@ -190,7 +202,8 @@ def named_observation(command, report, context, vehicles, passenger):
             return None
     if digest(counts) != digest(report["counts"]) or digest(powers) != digest(report["eligible_by_power"]):
         return None
-    if not passenger and not validate_family_rows(groups, vehicles, sources, accepts, budget, True, named=True):
+    if not passenger and (not validate_family_rows(groups, vehicles, sources, accepts, budget, True, named=True)
+                          or not series_match(report, rows)):
         return None
     return PASSENGER_KEY if passenger else "family", [dict(report, named_only=True)]
 
@@ -209,6 +222,8 @@ def family_observation(command, report, context, vehicles):
                            or report["by_model_version"] not in (2, 3) or "by_model" not in report):
         return None
     if validate_family_rows(report, vehicles, expected, accepts, report["filters"]["budget"], grouped_fields):
+        if not seat_scope_matches(report, report["filters"]) or not series_match(report, report["eligible"]):
+            return None
         counts = summary_counts(report)
         # Check JSON types too. A boolean is not a valid count even when equal to 1.
         if "counts" in report and digest(report["counts"]) != digest(counts):
@@ -292,6 +307,8 @@ def passenger_observation(command, report, context):
     """Validate the actual screening, then recover the unfiltered audit by column."""
     from wuling_passenger import BUCKETS, package_info
     accepts = family_filters(command, report["filters"], context, "wuling_passenger.py")
+    if not accepts or not seat_scope_matches(report, report["filters"]):
+        return None
     if not accepts or not nonempty(report["scope"]):
         return None
     budget = report["filters"]["budget"]

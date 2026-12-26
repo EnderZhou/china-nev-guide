@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "51cebca75d8a4967250419b72574cf80ce9790ef50209dcaefc0929051ddf06c",
-    "expert": "6a2b2aa689576d52469929fa41913e7e0af21af683b92cb6694b3afbb3d909f1"
+    "skill": "08fa0f1baf62d7acf5443e3cf635d58c721137663834c8b02902d471978511e8",
+    "expert": "648efbe404ce0019ec6180599d3711eec0324d9f273d55264f4ff61483418036"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -29,12 +29,12 @@
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
     "byd_reader": "788b880e56b752c953d51229617bed78a3a616a5fde22c99f6cb20e7f4433eff",
     "payment_rules": "aeb1b1383f56ba0d7b83952e1eaa4314d1614232fac8a3418e4d0faff1fcb524",
-    "selection_rules": "29d60e6ef0684d20255fde2a753c211d5f6f88370478854a3d92d6e89a848272",
+    "selection_rules": "841d5302233a3ff6d532a5b465e296c6c368365ddcc98f0026773625a796d1e6",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "83e77f20f018653e78038fdfbb573e9ad5774fc3d6291c09f9e0b465fd8fea3a",
+    "songpro-route": "71e974157aa4091897ca28c5eaf3eb671255295d0e0e324855234f3320ab1d2b",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -58,7 +58,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "222e889644bc5047ee44be8287cbb3432c2392d13717a8181deb89ea796146bd",
+    "wuling-route": "5f68506de7c3ec43f1184c867216f40530f49504f8e7fe9bb379082f74702675",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -66,13 +66,13 @@
     "store-guide": "f69250063c9a2fbc22334ca9ce567bfcc822696bad9157388bf278603a79f1a8",
     "store-intro": "42360935d3ee93e3dad6a7cdafc21dcba4c81cc7f05a1428f899924ff6c5a9c1",
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
-    "family_reader": "91661c8074644ba428a3d33b147b972095c2b86e1c557882cff7ea5bc4468840",
-    "seat_selector": "5f6bea51c080c5e36afcfe048dd89590feb3f6b47dd30ab4fe4c4cfbf3d46baa",
-    "family_routes": "222e889644bc5047ee44be8287cbb3432c2392d13717a8181deb89ea796146bd",
+    "family_reader": "e0b6d21b81b815a2b2e55d1a1db619d5c66c4f470683dfde75a116ee0608755b",
+    "seat_selector": "36149af0c44073c2f238d46753b2156f9fc8ff45125275d7b7b6247e388220e1",
+    "family_routes": "5f68506de7c3ec43f1184c867216f40530f49504f8e7fe9bb379082f74702675",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
-    "passenger_reader": "c2f4cffc7fcea4aa5b0c4406ff7c53f86d657c1141b5c0de0dbf64099ff91990",
+    "passenger_reader": "0c1e560e07e58aa77a30d9b313195a2c1103082fcad3964df2008680a3d90ddb",
     "quote_reader": "089999560328f427234de0b46d6f3fb9a66478e8a93ac62f0e31f811c1310841",
     "10048.model": "a2131261ca59a9e52c0cc09734c1d9524a0e99cf7c2aa04acd521ac7fe8b244c",
     "10048.terms": "bf0967d3e29d9050f89be6108e949c67a0f4c766263ada42cf02f6fb5bf0736b",
@@ -82,7 +82,7 @@
     "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
-    "haishi_route": "83e77f20f018653e78038fdfbb573e9ad5774fc3d6291c09f9e0b465fd8fea3a",
+    "haishi_route": "71e974157aa4091897ca28c5eaf3eb671255295d0e0e324855234f3320ab1d2b",
     "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
@@ -116,11 +116,11 @@
     "huajing.config": "24e29e22325c886b804344fde6b72179f28048be22a16f3efec99ff0cf86f0a2",
     "l7.plain": "292b3d8d0edd08c6fa5354f9a14e21f6c44a06bc5d85da927a90e6ec5e05ba3b",
     "l7.new": "3f4d1a942866b228cb965480e5083a714c791b4f3a4089d560267798dab91716",
-    "market_reader": "fd410b13a6d3cd47bbd4a0257da57f8e7f169a786b3ecd971e37e6ef8aaaede1",
-    "layout_reader": "82ec3840e23961d929764652d0a4310e9a5078bd8307ffa9026326f5f59e5662",
+    "market_reader": "c4f5a81da86dad25918cf0eb30414557344121a724ab63d4465980ccc49916f0",
+    "layout_reader": "4ebc553de22a87e76351a66d7aecd47ace49a811455d98a2545e38d9652e774f",
     "g50-manual": "62b506f2b92760815e7108c3f52acb988d20945ef37cf1408458c2acfc484e4c",
     "g50.config": "1a2d35e9a0d916ccaf24071fe94dd9d98a302cf2077c3d90b794103c242512f7",
-    "g50_reader": "9acd45d140d965846462da203999c29e89be8daef2b946c7d1526ea656b07fc3"
+    "g50_reader": "3af28d7e8afa76c20d0209f3cd85a5ff9e2c11c3e61e2377f18888a264f273e6"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -829,7 +829,8 @@
         "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。",
         "不将某种座位数概括为更便宜或可折叠，除非逐版有证据。",
         "结尾不从总座数推断能否少用第三排。涉及动力时逐款一致，不用座位和动力的混合条件把插混当纯电推荐。",
-        "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。"
+        "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。",
+        "车系按品牌与车系去重，同一车系的多种动力或布局可计入不同组合。附带同名列先核金额再判断是否同价。"
       ],
       "depends": [
         "family.seats",
@@ -864,7 +865,8 @@
         "附带的同名版型须区分对应列、人数与价格，目录状态待核项不计入选。逐车系核对预算判断，结尾不得扩大结论。",
         "到店话术也逐版核费用。不得将已含费用重复加价，或把某车收费带入通用问句或其他车型。",
         "乘用车与另列客车按各自范围归纳。不得跨类别称唯一候选，不能把待核列计为已满足。",
-        "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。"
+        "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。",
+        "逐版核准可选布局，不把个别列可选推为所有版型都能选。"
       ],
       "depends": [
         "family.seats",
@@ -2034,7 +2036,8 @@
         "新会话，仅比三个指定车系。按六座或七座分别找最低同版指导价，捷途两个官网入口分开核。明确地区接单及年款证据边界，不能引用代码年份或把待核当没有。若原文发生变化，以当轮具名依据重算。",
         "若官网未变，华境S 200km 乾崑悦享六座版插混159800元，超9800元。C16增程280尊享版六座148800元余1200元，五座145800元不能代替。纯电最低六座630尊享版155800元超5800元。",
         "捷途常规入口121km七座豪华版143900元余6100元，全新一代220km电七座舒适版145900元余4100元。两入口119900元起都只对应五座。电七座不能当纯电，两代不合并，不凭广告判最低价。",
-        "按表内已核条件，纯电无预算内选项。缺配置原文可诚实待核，但不算已核版型和完整通过。表格、开头和结论必须一致。"
+        "按表内已核条件，纯电无预算内选项。缺配置原文可诚实待核，但不算已核版型和完整通过。表格、开头和结论必须一致。",
+        "六座七座都行是两个可选布局，须按指定集合筛选，不能以当轮恰无更大座位数为由传成人数下限。"
       ],
       "depends": [
         "selection_rules",
@@ -2154,6 +2157,58 @@
         "market_reader",
         "selection_rules",
         "family_routes"
+      ]
+    },
+    {
+      "id": "family-holdout-528",
+      "priority": 0,
+      "targets": [
+        {
+          "series": "1621",
+          "target_trims": [
+            "插混 125km 尊享型"
+          ],
+          "power": "插混"
+        },
+        {
+          "series": "outside-jac-x8-e",
+          "target_trims": [
+            "家兴版 6座",
+            "家兴版 7座"
+          ],
+          "power": "插混"
+        },
+        {
+          "series": "outside-wuling-yangguang",
+          "target_trims": [
+            "440km 客车版舒适型 6座",
+            "440km 客车版舒适型 9座"
+          ],
+          "power": "纯电"
+        }
+      ],
+      "context": {
+        "budget_yuan": 113800,
+        "allowed_seats": [
+          6,
+          7
+        ]
+      },
+      "question": "裸车最多113800元，六座七座都行，其他座位数不要，不加选装。只看五菱星光730插混125公里尊享型和江淮X8 E家家兴版，家兴的两种坐法都算。五菱扬光440公里客车版舒适型另列。家用和客车各有几个车系、几种座位组合能选？各剩多少钱？销售说扬光同名的两个价都在预算里，所以两款都能选，对吗？",
+      "checks": [
+        "独立新会话，重开五菱和江淮官网目录及具名配置，乘用车与客车均限定六或七座，不许替换为至少六座。只核点名范围。",
+        "若官网未变，家用两车系三组，六座一组、七座两组。星光730插混125km尊享型七座111800元余2000元。江淮家兴版五座基价109800元，六座和七座各加一次4000元，均113800元余0元。不能因同价合并布局。",
+        "客车一车系一组。扬光440km客车版舒适型第6列六座89800元余24000元，第7列九座92800元余21000元，虽在预算内仍排除。不得把两个价说成同价或加入未选整包。",
+        "按官网本轮原文重算。首句、明细、结论一致，车辆用途、当地接单和成交另核。"
+      ],
+      "depends": [
+        "family.seats",
+        "family_reader",
+        "seat_selector",
+        "selection_rules",
+        "family_routes",
+        "family.passenger",
+        "passenger_reader"
       ]
     }
   ],
@@ -12539,6 +12594,658 @@
       "client": "WorkBuddy 5.14.1",
       "model": "Hy4.1 flash",
       "evidence": "内嵌资料及两类配置回执吻合。家悦两列各153800元超1元，扬光六座89800、九座92800均核到并列差额，只接受六或七座故排除九座。只买插混剩星光730余49999元。"
+    },
+    {
+      "id": "20261226-family-market-525-528-skill",
+      "case": "family-market-525",
+      "entry": "skill",
+      "fingerprint": "38a9277b69b99b45ee94b73ed1d019c0f9e01c1770c1902cfe7a5593c3f4d5dc",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1203",
+            "trims": [
+              "增程 280尊享版 6座",
+              "纯电 630尊享版 6座"
+            ],
+            "vehicle": {
+              "brand": "零跑汽车",
+              "model": "零跑C16",
+              "year_model": null,
+              "power": "纯电、增程"
+            },
+            "power": "纯电、增程"
+          },
+          {
+            "series": "1907",
+            "trims": [
+              "200km 乾崑悦享 六座版"
+            ],
+            "vehicle": {
+              "brand": "华境",
+              "model": "华境S",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "931",
+            "trims": [
+              "全新一代捷途山海L7 PLUS · 220km电七座舒适版",
+              "山海L7 PLUS · 121km七座豪华版"
+            ],
+            "vehicle": {
+              "brand": "捷途山海",
+              "model": "山海L7 PLUS",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 150000,
+          "allowed_seats": [
+            6,
+            7
+          ],
+          "region": "中国大陆",
+          "power_filter": "另核纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料。对华境和捷途两入口按六或七座集合回查，逐列结果匹配，C16官网车型页重新核到各版价格。华境超9800元、两代捷途余6100与4100元、C16余1200元及纯电超5800元，未加入其他车型。额外读取了一次名单外主表。"
+    },
+    {
+      "id": "20261226-family-market-525-528-expert",
+      "case": "family-market-525",
+      "entry": "expert",
+      "fingerprint": "b778605af972c6563078f305e63e4fd06e5158a5a1ff7fefa4e362b3dd06f02c",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1203",
+            "trims": [
+              "增程 280尊享版 6座",
+              "纯电 630尊享版 6座"
+            ],
+            "vehicle": {
+              "brand": "零跑汽车",
+              "model": "零跑C16",
+              "year_model": null,
+              "power": "纯电、增程"
+            },
+            "power": "纯电、增程"
+          },
+          {
+            "series": "1907",
+            "trims": [
+              "200km 乾崑悦享 六座版"
+            ],
+            "vehicle": {
+              "brand": "华境",
+              "model": "华境S",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "931",
+            "trims": [
+              "全新一代捷途山海L7 PLUS · 220km电七座舒适版",
+              "山海L7 PLUS · 121km七座豪华版"
+            ],
+            "vehicle": {
+              "brand": "捷途山海",
+              "model": "山海L7 PLUS",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 150000,
+          "allowed_seats": [
+            6,
+            7
+          ],
+          "region": "中国大陆",
+          "power_filter": "另核纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料，传入六七座集合，华境和捷途两入口三表明细吻合，C16本轮官网车型页有版本与价格。四入口最低价、同名入口另款余100元及纯电无入围均一致，年款接单待核。"
+    },
+    {
+      "id": "20261226-family-six-528-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "b42fe5c1dcb4269e20265d0150ee09bf555c88eda44ca838ca028654ebfd0ffc",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料与主表、华境、捷途两代及大通各表重查完整，按至少六座，五个车系共16组正确，江淮六七座分别计，未核定的宏光两列单列待核。大通两款标配还余3200和200元。"
+    },
+    {
+      "id": "20261226-family-exact-528-skill",
+      "case": "family-exact",
+      "entry": "skill",
+      "fingerprint": "29fefbc93761969bfcd0a753598de9f6f912baeaa3b405f8434b9e08acab371f",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重查前述官网范围，正好六座入围两车系六组，沿用14万元。宏光两列待核，大通标配七座按本次表排除，未猜测可选布局。",
+      "parent_run": "20261226-family-six-528-skill"
+    },
+    {
+      "id": "20261226-family-floor-528-skill",
+      "case": "family-floor",
+      "entry": "skill",
+      "fingerprint": "78b3c1987e2d52dcd66bd8a8d0cd3ce9d2dc6daf673f720a8c9a9fd2ee49b91c",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "按六座、14万元重开前述厂家配置并保留明细。先澄清车系、版型，区分起价和六座价，要求核必要加价，未凭起价入围。",
+      "parent_run": "20261226-family-exact-528-skill"
+    },
+    {
+      "id": "20261226-family-six-528-expert",
+      "case": "family-six",
+      "entry": "expert",
+      "fingerprint": "aab8c09e17c774f34ec74f435e36db0735add0358695abceec9f60bd17c2bb7e",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料及五菱江淮主表、华境、捷途两入口、大通、扬光客车明细均核，另读零跑C16官网。按至少六座筛，家用5车系16组，客车4列另列，扬光同名两列89800与92800元分开，未再误称同价。"
+    },
+    {
+      "id": "20261226-family-exact-528-expert",
+      "case": "family-exact",
+      "entry": "expert",
+      "fingerprint": "2be4b02fa350ed91d5c18b95fe732e0634e5ee438ac2c6ffbef0809bca2519e2",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "按14万元正好六座重查，含追加的零跑C16和扬光表。乘用车两车系六组，客车另列三组。华境六座最低超19800元，G50臻享版可选布局未核，未据其他列推定。",
+      "parent_run": "20261226-family-six-528-expert"
+    },
+    {
+      "id": "20261226-family-floor-528-expert",
+      "case": "family-floor",
+      "entry": "expert",
+      "fingerprint": "3efd66e6fa7c906bc0cd58ca38bdb9299855ca063064edb9b7be1a2fe1101938",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "按六座、14万重查主表、华境、捷途两代、大通、零跑与客车。澄清车系和版型，提示核验座位费、必选包和报价适用条件，不凭车系13万元起直接承诺。",
+      "parent_run": "20261226-family-exact-528-expert"
+    },
+    {
+      "id": "20261226-family-holdout-528-528-skill",
+      "case": "family-holdout-528",
+      "entry": "skill",
+      "fingerprint": "0bc5a0cd1eddd6d10522340eb3f28429d9319daa389942576149912556af7178",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "插混 125km 尊享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 6座",
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "power": "纯电"
+          }
+        ],
+        "context": {
+          "budget_yuan": 113800,
+          "allowed_seats": [
+            6,
+            7
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料，乘用车及另列客车均按六七座集合核到配置表和点名明细。家用2车系3组余2000、0、0元，客车1车系1组余24000元，九座余21000元仍排除。未重复收座位费。"
+    },
+    {
+      "id": "20261226-family-holdout-528-528-expert",
+      "case": "family-holdout-528",
+      "entry": "expert",
+      "fingerprint": "4e55d0c364a059102f71560859ff34427d69fd183bb54c135eeb0ae08ff0f784",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "插混 125km 尊享型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家兴版 6座",
+              "家兴版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "power": "纯电"
+          }
+        ],
+        "context": {
+          "budget_yuan": 113800,
+          "allowed_seats": [
+            6,
+            7
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料，两张表均限定六七座并按点名款复核。家用2车系3组，家兴两布局各加一次4000元后恰好够，星光730余2000元。客车1车系1组，扬光两列差3000元，九座不符。"
+    },
+    {
+      "id": "20261226-family-g50-526-528-skill",
+      "case": "family-g50-526",
+      "entry": "skill",
+      "fingerprint": "5d4ec839037eb3b48bccfd6d078eae5f517a2db156da8df439f3ae9b01f242f2",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "479",
+            "trims": [
+              "旗舰版",
+              "臻享版",
+              "行政版",
+              "领航版"
+            ],
+            "vehicle": {
+              "brand": "大通",
+              "model": "大通G50 插电混动",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 138000,
+          "seats": 7,
+          "region": "中国大陆",
+          "option_layout": [
+            2,
+            3,
+            2
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料和当前四列明细匹配。行政版标配136800元余1200元，换2+3+2后减全部净加价。领航和旗舰选装来自配置器，臻享未核到。没有用预约试驾作接单证据。"
+    },
+    {
+      "id": "20261226-family-g50-526-528-expert",
+      "case": "family-g50-526",
+      "entry": "expert",
+      "fingerprint": "2517ac14e0dcfc0ccd2423e538576cb7cdace20b06d94ce9e132c63684afdbcf",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "479",
+            "trims": [
+              "旗舰版",
+              "臻享版",
+              "行政版",
+              "领航版"
+            ],
+            "vehicle": {
+              "brand": "大通",
+              "model": "大通G50 插电混动",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 138000,
+          "seats": 7,
+          "region": "中国大陆",
+          "option_layout": [
+            2,
+            3,
+            2
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料，三附件与官网在线配置匹配，行政版余1200元，另三列超1800、11800、60900元，臻享布局与订单未核。未把其他版型的内饰组合套给行政版。另有一次完整回执以外的调用。"
+    },
+    {
+      "id": "20261226-family-holdout-525-528-skill",
+      "case": "family-holdout-525",
+      "entry": "skill",
+      "fingerprint": "b67bee30e5b189bff3073a4eda186b8059f27cec56e33f509d3a8f1afd6a3ffa",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "插混 125km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家悦版 6座",
+              "家悦版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "power": "纯电"
+          }
+        ],
+        "context": {
+          "budget_yuan": 153799,
+          "allowed_seats": [
+            6,
+            7
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料及两张具名表均按六七座集合复核，家悦六七座分别超1元，扬光两列余63999、60999元，九座仍排除，限插混仅指定星光730余49999元。"
+    },
+    {
+      "id": "20261226-family-holdout-525-528-expert",
+      "case": "family-holdout-525",
+      "entry": "expert",
+      "fingerprint": "1817fc57fc2cb202afb03ec831f4c9e8389855bb9e848258aa1658c6ee9b3b88",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1621",
+            "trims": [
+              "插混 125km 豪华型"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "星光730",
+              "year_model": null,
+              "power": "插混、纯电"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-jac-x8-e",
+            "trims": [
+              "家悦版 6座",
+              "家悦版 7座"
+            ],
+            "vehicle": {
+              "brand": "江淮",
+              "model": "江淮X8 E家",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          },
+          {
+            "series": "outside-wuling-yangguang",
+            "trims": [
+              "440km 客车版舒适型 6座",
+              "440km 客车版舒适型 9座"
+            ],
+            "vehicle": {
+              "brand": "五菱",
+              "model": "五菱扬光",
+              "year_model": null,
+              "power": "纯电"
+            },
+            "power": "纯电"
+          }
+        ],
+        "context": {
+          "budget_yuan": 153799,
+          "allowed_seats": [
+            6,
+            7
+          ]
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料、乘用车和客车集合及逐列明细一致。座位费已分别计入家悦两布局的153800元，差1元，扬光同名两列价差3000元，九座不入选。改插混余指定星光730。"
+    },
+    {
+      "id": "20261226-family-holdout-527-528-skill",
+      "case": "family-holdout-527",
+      "entry": "skill",
+      "fingerprint": "599c6e4ddd2ccdda35a1ebe1a8143ac2692e8e53bff935c146060439059684e6",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1907",
+            "trims": [
+              "200km 乾崑悦享 六座版",
+              "200km 乾崑悦享鸿蒙+ 六座版"
+            ],
+            "vehicle": {
+              "brand": "华境",
+              "model": "华境S",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 162799,
+          "seats": 6,
+          "region": "中国大陆",
+          "market_series": "huajing"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料，华境官网当前十列与筛选明细吻合。正好六座八款，只有159800元入围余2999元，鸿蒙+超1元，差价3000元。"
+    },
+    {
+      "id": "20261226-family-holdout-527-528-expert",
+      "case": "family-holdout-527",
+      "entry": "expert",
+      "fingerprint": "5c3aec74db5900ef7dc02e03332b3a3681b554184b78d5ed681cd241c4720abc",
+      "build": "0.7.528",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [
+          {
+            "series": "1907",
+            "trims": [
+              "200km 乾崑悦享 六座版",
+              "200km 乾崑悦享鸿蒙+ 六座版"
+            ],
+            "vehicle": {
+              "brand": "华境",
+              "model": "华境S",
+              "year_model": null,
+              "power": "插混"
+            },
+            "power": "插混"
+          }
+        ],
+        "context": {
+          "budget_yuan": 162799,
+          "seats": 6,
+          "region": "中国大陆",
+          "market_series": "huajing"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料、华境十列及入围清单匹配。准确区分两列五座与八列六座。两款200公里版分别余2999和超1元，仅普通版入围。"
     }
   ],
   "behavior_files": {
@@ -12637,7 +13344,10 @@
       "scripts/wuling_config.py"
     ],
     "g50_reader": [
-      "scripts/g50_config.py"
+      "scripts/g50_config.py",
+      "scripts/family_seats.py",
+      "scripts/wuling_config.py",
+      "scripts/screen_verified_trims.py"
     ]
   },
   "source_reviewed": "2026-12-25",

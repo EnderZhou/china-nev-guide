@@ -8,7 +8,7 @@ import re
 from unicodedata import normalize
 
 from family_seats import add_named_option, declared_seats, named_report, require, seat_scope, tables
-from screen_verified_trims import seat_predicate
+from screen_verified_trims import seat_predicate, seat_filter_label
 from wuling_config import BASE, CATALOG, ERRORS, fetch, lookup, state_and_page, unique, visible
 
 
@@ -238,12 +238,13 @@ def check(budget, seats=None, *, min_seats=None, allowed_seats=None):
                for row in item.get(bucket, ()) if "客车" in row["trim"])
     scope = seat_scope(coaches, "列", "family_seats.py")
     return dict(status="unverified" if failed else "ok", checked_at=checked, directory=CATALOG,
+                seat_scope=seat_filter_label(seats, min_seats, allowed_seats),
                 filters=dict(budget=budget, seats=seats, min_seats=min_seats, allowed_seats=allowed_seats),
                 scope=f"客车与乘用车候选分列。本表版型名含“客车”的列中，{scope}"
                       "counts 覆盖所列车系全部用途，不用乘员数推断用途。"
                       f"status=ok表示表格读取成功。按{PRICE}初筛，列号从首个版型算1，"
                       "同名必须带车系、列号和人数。pending不计入符合，非停售判断。"
-                      "eligible 只代表基础版。出行人数用最少座位，未指定正好几座时保留更多座位。问配置时对照本列 brakes 和 package。"
+                      "eligible 只代表基础版。按 seat_scope 核对布局。同名列分别对账，不能因同名断言同价。问配置时对照本列 brakes 和 package。"
                       "package 是具名整包表价，total_yuan 为整包试算，balance_yuan 为选后余额，负数表示超出。仅证实整包包含。能否单选、单价、是否必须整包均待核。"
                       "净加价等于选前余额仍在预算内，只有超过余额才超限。空值或待核不作判断。车辆用途、当地接单、选装净价及成交另核。",
                 unverified_models=failed, counts=counts, models=models)

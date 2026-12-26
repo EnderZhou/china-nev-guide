@@ -5,8 +5,8 @@ from datetime import datetime, timedelta, timezone
 import json
 import re
 
-from family_seats import capacity_field, declared_seats, require, tables, wan
-from screen_verified_trims import seat_predicate
+from family_seats import capacity_field, check_seat_terms, declared_seats, require, tables, wan
+from screen_verified_trims import seat_predicate, seat_filter_label
 from wuling_config import BASE, ERRORS, card_prices, fetch, lookup, state_and_page, unique, visible
 
 HUA = "华境S"
@@ -34,6 +34,7 @@ def huajing(directory, detail):
     note, = re.findall(r'<div class="remark-content"[^>]*>(.*?)</div>', body, re.S)
     require(visible(note) == lookup(state, config["remark"]).strip() and "● — 装备" in visible(note)
             and not re.search("加价|另付|必选|另收|须搭配", visible(note)))
+    check_seat_terms("备注", visible(note), None)
     html, = re.findall(r'<table class="config-table"[^>]*>(.*?)</table>', body, re.S)
     grid, = tables("<table>" + html + "</table>")
 
@@ -47,6 +48,13 @@ def huajing(directory, detail):
     # Hold any newly introduced count source until it can be aligned to this table.
     keys = {key for key, _ in fields} | {r[0] for r in grid}
     require({k for k in keys if capacity_field(k)} == {"座位数（个）"})
+    for key, values in fields:
+        if key in labels:
+            continue
+        if re.search("布局|排列|排布|布置|说明|注释|差价|选装|座位费|座椅费", key):
+            require(len(values) == len(row(labels[2])))
+            for value, n in zip(values, row(labels[2]), strict=True):
+                check_seat_terms(key, value, int(n))
     rows = []
     for name, amount, count, structure, layout, energy, km in zip(*map(row, labels), strict=True):
         require(re.fullmatch("[1-9][0-9]{1,3}", km) and energy == "插电式混合动力" and amount.endswith("万") and name.startswith(km + "km "))
@@ -96,6 +104,10 @@ def jetour(title, home, page, route, raw):
         require([k for _, k, _ in cells if capacity_field(k)] == ["座位数"])
         seat = field("基本参数", "座位数")
         count = {"五座": 5, "手动七座": 7, "电动七座": 7}[seat]
+        check_seat_terms("备注", model["remark"], count)
+        for _, key, value in cells:
+            if key != "座位数":
+                check_seat_terms(key, value, count)
         km = field("基本参数", "CLTC纯电续航里程（km）")
         require(re.fullmatch("[1-9][0-9]{1,3}", km) and declared_seats(name) == {str(count)} and name.startswith(km + "km")
                 and ("电七座" in name) == (seat == "电动七座"))
@@ -187,6 +199,7 @@ def check(budget, *, seats=None, min_seats=None, allowed_seats=None, series="all
             rows=checked)
     return dict(status="ok" if not pending else "partial" if verified else "unverified",
                 checked_at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
+                seat_scope=seat_filter_label(seats, min_seats, allowed_seats),
                 budget_yuan=budget, seats=seats, min_seats=min_seats, allowed_seats=allowed_seats,
                 columns=["版型（官网原序）", "座位数", "指导价元", "余额元（负为超出）", "初筛"],
                 verified=verified, pending=pending,
