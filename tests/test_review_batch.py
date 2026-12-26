@@ -217,6 +217,45 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn("每次调用和追问", entry)
 
 
+class G50ReviewTests(unittest.TestCase):
+    def setUp(self):
+        from g50_config import SOURCE, SOURCES, SHEETS
+        rows = [dict(trim=name, power="插混", price_yuan=price, balance_yuan=200000-price,
+                     price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
+                     layout=[2, 2, 3], seats=7, optional_layout=[2, 3, 2] if option else None,
+                     option_net_yuan=None, source=url, position=pos)
+                for url, _, cols in SHEETS.values() for name, price, option, pos, code in cols]
+        self.report = dict(status="ok", checked_at="2026-12-26T08:00:23+08:00", sources=SOURCES,
+                           source=SOURCE, budget_yuan=200000, order_status="unverified", pending={}, rows=rows)
+
+    def test_digest_excludes_budget_but_checks_all_row_balances(self):
+        from review_batch import g50_summary
+        result = g50_summary(self.report)
+        self.assertEqual(result["status"], "ok")
+        self.report["budget_yuan"] += 1
+        self.assertEqual(g50_summary(self.report)["status"], "unverified")
+        for row in self.report["rows"]:
+            row["balance_yuan"] += 1
+        self.assertEqual(g50_summary(self.report)["sha256"], result["sha256"])
+
+    def test_changed_file_missing_row_option_price_and_order_claim_cannot_certify(self):
+        from review_batch import g50_summary
+        rows = self.report["rows"]
+        for override in [dict(order_status="ok"), dict(status="partial"), dict(rows=rows[:-1]),
+                         dict(rows=[*rows, rows[0]]), dict(sources=self.report["sources"][:-1]),
+                         dict(rows=[dict(rows[0], option_net_yuan=0), *rows[1:]])]:
+            self.assertEqual(g50_summary(dict(self.report, **override))["status"], "unverified")
+
+    def test_partial_g50_blocks_dependent_followup(self):
+        data = dict(entries={"skill": "a", "expert": "b"}, live_inputs=["g50.config"],
+                    inputs={"g50.config": "g", "guide": "v"}, runs=[],
+                    cases=[dict(id="g", question="g", checks=["核对"], depends=["g50.config"]),
+                           dict(id="next", question="n", checks=["核对"], depends=["guide"], parent_case="g")])
+        with patch("review_batch.check_g50", return_value=dict(self.report, status="partial")):
+            result = inspect_batch(data, refresh=True)
+        self.assertEqual(result["plan"]["counts"], {"blocked": 4})
+
+
 class MarketReviewTests(unittest.TestCase):
     def setUp(self):
         from test_market_seats import check, hua, jet

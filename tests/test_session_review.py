@@ -19,6 +19,64 @@ class SessionReviewTests(unittest.TestCase):
         cases = [dict(self.cases[0], context=context or dict(budget_yuan=90001, allowed_seats=[6, 7]))]
         return inspect_turns([user, call, result, answer, end], cases, inputs=inputs)[0]
 
+    def test_market_minimum_does_not_replace_an_explicit_seat_set(self):
+        from test_market_seats import check, hua, jet
+        report = check({**hua(), **jet()}, min_seats=6)
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        options = "--budget 90001 --min-seats 6"
+        turn = self.market_turn(report, options, answer_text="按表列价初筛。")
+        self.assertFalse(turn["readers"] or turn.get("partial_readers"))
+        self.assertIn("minimum_instead_of_set", turn["family_hints"])
+        def inspect(data=report, flags=options, **kwargs):
+            return self.market_turn(data, flags, answer_text="按表列价初筛。", **kwargs)
+
+        right = inspect(context=dict(budget_yuan=90001, min_seats=6))
+        self.assertTrue(right["readers"])
+        for other in (right, inspect(code=1), inspect(flags=options.replace("90001", "90000")),
+                      inspect(dict(report, checked_at="1970-01-01T00:00:04+00:00"))):
+            self.assertNotIn("minimum_instead_of_set", other.get("family_hints", []))
+
+    def test_market_decision_cannot_disagree_with_its_columns(self):
+        from test_market_seats import check, hua, jet
+        report = check({**hua(), **jet()}, allowed_seats=[6, 7])
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        options = "--budget 90001 --allowed-seats 6 7"
+        row, = self.market_turn(report, options)["readers"]
+        self.assertTrue(row["decision_checked"])
+        report["verified"]["山海L7 PLUS"]["decision"]["conclusion"] = "全部超预算"
+        self.assertFalse(self.market_turn(report, options)["readers"])
+        for item in report["verified"].values():
+            item.pop("decision")
+        self.assertFalse(self.market_turn(report, options)["readers"][0]["decision_checked"])
+
+    def test_g50_budget_must_match_the_question_and_four_verified_rows(self):
+        import g50_config as g
+        from test_g50_config import fixture
+        from plan_checks import digest
+        from review_batch import g50_summary
+        sheets, pages, data = fixture()
+        pages[g.API] = json.dumps(dict(status=1, data=data)).encode()
+        with patch.object(g, "SHEETS", sheets), patch.object(g, "fetch", side_effect=pages.get):
+            doc = g.check(130001)
+            doc["checked_at"] = "1970-01-01T00:00:01+00:00"
+            summary = g50_summary(doc)
+            inputs = {"g50.config": digest([g.SOURCE, summary["sha256"]])}
+
+            def inspect(amount):
+                user, call, result, answer, end = self.events
+                command = f"python /.workbuddy/skills/china-nev-guide/scripts/g50_config.py --budget {amount}"
+                call = dict(call, arguments={"command": command})
+                result = dict(result, output={"text": "Stdout: " + json.dumps(doc) + chr(10) + "Exit Code: 0"})
+                cases = [dict(self.cases[0], context=dict(budget_yuan=130001, seats=7))]
+                return inspect_turns([user, call, result, answer, end], cases, inputs=inputs)[0]["readers"]
+
+            row, = inspect(130001)
+            self.assertTrue(row["matches_input"])
+            self.assertEqual((row["trim_count"], row["order_status"]), (4, "unverified"))
+            self.assertFalse(inspect(130000))
+            doc["rows"].pop()
+            self.assertFalse(inspect(130001))
+
     def test_market_tables_command_and_per_entry_digest(self):
         from test_market_seats import check, hua, jet
         from review_batch import MARKET_KEYS, market_summary
@@ -76,6 +134,111 @@ class SessionReviewTests(unittest.TestCase):
         for bad in [dict(report, status="ok"), dict(report, pending={}), dict(report, verified={})]:
             result = self.market_turn(bad, options, context=ctx)
             self.assertFalse(result["readers"] or result.get("partial_readers"))
+
+    def traced_turns(self, *steps, budget=120000):
+        user, call, result, answer, end = self.events
+        cases, events = [], []
+        for index, requests in enumerate(steps):
+            question = f"example {index}"
+            case = dict(id=str(index), question=question, context=dict(budget_yuan=budget, seats=6))
+            if index:
+                case["parent_case"] = str(index - 1)
+            cases.append(case)
+            wrapper = "user_query"
+            text = f"<{wrapper}>{question}</{wrapper}>"
+            events.append(dict(user, content=[dict(type="input_text", text=text)]))
+            events.extend(requests)
+            events.extend([answer, end])
+        return inspect_turns(events, cases)
+
+    def trace_pair(self, value, body="private", *, when=700, code=0):
+        _, call, result, _, _ = self.events
+        url = value.startswith("https://")
+        name = "WebFetch" if url else "Bash"
+        args = dict(url=value) if url else dict(command=value)
+        text = body if url else f"Stdout: {body}\nStderr: (empty)\nExit Code: {code}"
+        return [dict(call, name=name, timestamp=when, arguments=json.dumps(args)),
+                dict(result, name=name, output=dict(text=text))]
+
+    def test_supplementary_makers_follow_only_linked_turns_without_exporting_urls(self):
+        car = self.trace_pair("https://www.saicmaxus.com/car/example?private=1")
+        other = self.trace_pair("https://fulwin.chery.cn/private")
+        again = self.trace_pair('curl -s "https://www.saicmaxus.com/private"')
+        turns = self.traced_turns(car + other, again, again)
+        self.assertEqual(turns[0]["family_trace"], {"attempted": ["chery", "maxus"]})
+        for turn in turns[1:]:
+            self.assertEqual(turn["family_trace"]["not_repeated"], ["chery"])
+            self.assertEqual(turn["family_hints"], ["seat_not_repeated"])
+        self.assertNotIn("private", json.dumps(turns))
+        self.assertNotIn("https", json.dumps(turns))
+        self.assertNotIn("family_hints", self.traced_turns(car, again)[1])
+        # An unregistered question breaks the link before this follow-up.
+        user, _, _, answer, end = self.events
+        turns = self.traced_turns(car + [answer, end, user], [])
+        self.assertNotIn("family_trace", turns[1])
+
+    def test_two_extra_catalogues_are_checked_separately_on_followups(self):
+        jac = self.trace_pair("https://refine.jac.com.cn/private")
+        other = self.trace_pair("https://www.landian.com.cn/private")
+        fake = self.trace_pair("https://refine.jac.com.cn.invalid/private")
+        turns = self.traced_turns(jac + other, other + fake, jac + other)
+        self.assertEqual(turns[0]["family_trace"]["attempted"], ["jac.refine", "landian"])
+        self.assertEqual(turns[1]["family_trace"]["not_repeated"], ["jac.refine"])
+        self.assertNotIn("not_repeated", turns[2]["family_trace"])
+        self.assertNotIn("private", json.dumps(turns))
+
+    def test_website_attempts_require_matching_completed_calls_and_exact_hosts(self):
+        url = "https://www.leapmotor.cn/private"
+        call, result = self.trace_pair(url)
+        for bad in ([call, dict(result, callId="other")], [call, dict(result, status="failed")],
+                    self.trace_pair(url, when=490), self.trace_pair(url, when=1600),
+                    self.trace_pair("https://www.leapmotor.cn.invalid/private"),
+                    self.trace_pair(url.replace("/private", "@host.invalid/private")),
+                    self.trace_pair("echo " + url), self.trace_pair("curl " + url, code=1)):
+            self.assertNotIn("family_trace", self.traced_turns(bad)[0])
+        self.assertEqual(self.traced_turns([call, result])[0]["family_trace"]["attempted"], ["leapmotor"])
+        self.assertNotIn("family_trace", self.traced_turns([call, result], budget=None)[0])
+
+    def test_redirected_reader_chain_is_a_trace_not_a_receipt(self):
+        family = "python -X utf8 scripts/family_seats.py --budget 120000 --seats 6"
+        market = family.replace("family_seats", "market_seats")
+        command = f'cd "C:/private folder" && {family} >a && {market} >b && echo 已重查'
+        turn, = self.traced_turns(self.trace_pair(command, "本轮已重查全部相关官方入口"))
+        self.assertEqual(turn["family_hints"], ["seat_message_only"])
+        self.assertEqual(turn["family_trace"]["message_only"], ["family", "huajing.config", "l7.new", "l7.plain"])
+        self.assertFalse(turn["readers"] or turn.get("partial_readers"))
+        self.assertNotIn("private", json.dumps(turn))
+        follow = self.trace_pair(market + " --series=l7", "")
+        first, second = self.traced_turns(self.trace_pair(market), follow)
+        self.assertNotIn("family_hints", first)
+        self.assertEqual(second["family_trace"]["not_repeated"], ["huajing.config"])
+        self.assertEqual(second["family_trace"]["message_only"], ["l7.new", "l7.plain"])
+
+    def test_unit_mistake_then_same_reader_retry_preserves_only_verified_rows(self):
+        from test_market_seats import check, hua
+        cmd = "python scripts/market_seats.py --series huajing --budget=120000 --seats 6"
+        report = check(hua(), 120000, seats=6, series="huajing")
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        bad = self.trace_pair(cmd.replace("120000", "12"), json.dumps(report))
+        good = self.trace_pair(cmd, json.dumps(report), when=850)
+        turn, = self.traced_turns(bad + good)
+        self.assertEqual(turn["family_hints"], ["seat_budget_unit_retry"])
+        self.assertEqual(turn["family_trace"]["budget_unit_retry"], ["huajing.config"])
+        self.assertEqual([row["product"] for row in turn["readers"]], ["market"])
+        self.assertNotIn("120000", json.dumps(turn["family_trace"]))
+        self.assertNotIn("family_hints", self.traced_turns(good)[0])
+        self.assertIn("seat_budget_unit_mismatch", self.traced_turns(bad)[0]["family_hints"])
+        self.assertNotIn("family_trace", self.traced_turns(self.trace_pair("echo " + cmd))[0])
+        self.assertNotIn("family_hints", self.traced_turns(self.trace_pair(cmd.replace("120000", "119999")))[0])
+        other = self.trace_pair(cmd.replace("huajing", "l7"))
+        self.assertNotIn("seat_budget_unit_retry", self.traced_turns(bad + other)[0]["family_hints"])
+
+    def test_third_row_passengers_do_not_imply_a_fixed_vacancy(self):
+        from session_review import family_scope_hints
+        for claim in ("即使空一个座，也一定有人要坐第三排。", "空一个座，仍必须有两人坐后排。"):
+            self.assertFalse(family_scope_hints(claim))
+        self.assertEqual(family_scope_hints("空一个座，那一定得留在第三排。"),
+                         ["vacancy_position_assumed"])
 
     def test_capacity_is_not_a_mandatory_empty_row(self):
         from session_review import family_scope_hints

@@ -169,3 +169,10 @@ python -X utf8 scripts/review_fcb.py 34
 月榜刷新分别核对 `huajing.config`、`l7.plain` 和 `l7.new`，同轮共享同一页。价、座、动力、来源定位及版型顺序进入摘要，用户预算和时间不入摘要。对照[当日逐列样本](../tests/market-samples-2026-12-26.json)逐项确认后再改登记表。缺列、跨入口、价格或同版容量冲突保留待核。零跑 C16 的网页读取另行人工复核。
 
 实答回读中 `readers` 的 `market` 项按入口给出 `tables`、入围数和摘要匹配情况。核对脚本路径、同轮时间、地区与预算、座位参数和每列余额。只核到部分表时看 `partial_readers`，参数不一致时不算完整回执。检查所有试算是否统一使用元。超预算列被归入入围段，或已核入围的续航与座位组合随后被一概否定时，查看 `family_hints` 的 `over_budget_in_shortlist` 或 `eligible_group_denied` 并人工对照全文。空位位置被推成唯一安排、未核到订单入口却断言不能下订时，另看 `vacancy_position_assumed` 和 `negative_order_claim`。提示不自动打分。
+
+### 用同一批原文复算结论和追问
+
+- `market_seats.py` 的每个入口按原表列号给出 `decision`。先核 `seat_counts`、预算条件和逐列余差，再核 `conclusion` 与用户看到的首段、表格和结尾。六座版总数、六座中入围数、其他座位数分别计算。回读的 `decision_checked` 用于确认当轮开发脚本已核到本次分组，不代替答复判定。
+- 在技能目录运行 `python -X utf8 scripts/g50_config.py --budget 138000`。逐轮打开大通车型页，核对当时列出的三份附件与人工逐列查过的原文摘要。主表两列还要与官网配置详情互证。附件缺失、目录换版或冲突时只用已核部分，按 `pending` 重新打开原文定位，不能只替换摘要。标配余额减去全部选装净价才是换布局后的余额。是否可订须另核。月榜刷新与客户端回读均看 `g50.config`。
+- 七座载六人时，`review_layout.py` 的 `third_row_min_for_six` 和 `third_row_max_for_six` 分别给出第三排最少与最多乘坐人数。用 `front_vacancy_example_for_six` 验证空位可以留在前两排。若只核到前两排合计，不拆分每排人数。
+- 逐轮查 `family_trace` 的未重访来源 `not_repeated`、仅有提示的调用 `message_only` 和预算单位问题 `budget_unit_mismatch`。若出现 `budget_unit_retry`，还要确认答复只用了纠正后的明细。`attempted` 只代表尝试，仍须比对当轮回执、目录、具体列和答案。重放从最早受影响的首问开始。瑞风和蓝电分别按独立官网跟踪。出现 `minimum_instead_of_set` 时说明本轮把指定的座位集合改成了人数下限，即使现有配置表中两种条件结果相同，也不能算完整回执。

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shlex
 from unicodedata import normalize
+from urllib.parse import urlsplit
 
 from arcfox_lease import URL as T1_URL
 from modely_offer import DESIGN, L, NAMES, PROMO
@@ -19,7 +20,7 @@ from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
 READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
            "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py",
-           "market_seats.py", "q05_config.py", "leapmotor_store.py")
+           "market_seats.py", "g50_config.py", "q05_config.py", "leapmotor_store.py")
 
 
 def family_filters(command, filters, context, script="family_seats.py", only=None, *, series=None):
@@ -66,6 +67,24 @@ def family_filters(command, filters, context, script="family_seats.py", only=Non
     return accepts if args in (price + layout, layout + price) else None
 
 
+def g50_observation(command, report, context):
+    from review_batch import g50_summary
+    words = shlex.split(command.replace(chr(92), "/"))
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        words = words[3:]
+    if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if not words or words.pop(0).split("/")[-1] != "g50_config.py":
+        return None
+    expected = context.get("budget_yuan")
+    if (type(expected) is not int or report["budget_yuan"] != expected
+            or [arg for word in words for arg in word.split("=", 1)] != ["--budget", str(expected)]):
+        return None
+    return "g50.config", [g50_summary(report)]
+
+
 def market_observation(command, report, context):
     """Bind the requested scope to each complete official table, before checking the answer."""
     verified, pending = report["verified"], report["pending"]
@@ -93,6 +112,11 @@ def market_observation(command, report, context):
         if summary["status"] != "ok":
             return None
         item, prices = verified[name], []
+        # A previous release did not emit this field. Its older observations remain legible.
+        if "decision" in item:
+            from market_seats import decision
+            if digest(item["decision"]) != digest(decision(item["rows"], budget, accepts)):
+                return None
         for _, seats, price, balance, label in item["rows"]:
             fits = accepts(seats)
             expected = "座位不符" if not fits else "入围" if price <= budget else "超预算"
@@ -104,7 +128,7 @@ def market_observation(command, report, context):
         if (type(item["eligible_count"]) is not int or count != item["eligible_count"]
                 or digest(item["lowest_seat_match_yuan"]) != digest(min(prices, default=None))):
             return None
-        fields.append(dict(summary, key=key, eligible=count))
+        fields.append(dict(summary, key=key, eligible=count, decision_checked="decision" in item))
     return "market", fields
 
 
@@ -912,7 +936,7 @@ def family_scope_hints(answer):
     """Flag stronger claims than a capacity count or an absent order page can prove."""
     text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
     hints = []
-    if any(re.search(r"空(?:出的?|着的?)?(?:那)?(?:一|1)?个?座(?:位)?[^。;]{0,8}(?:只能|必须|一定)[^。;]{0,5}(?:第[三3]排|后排)", part)
+    if any(re.search(r"空(?:出的?|着的?)?(?:那)?(?:一|1)?个?座(?:位)?[^。;]{0,8}(?:只能|必须|一定)(?!有[^。;]{0,2}人)[^。;]{0,5}(?:第[三3]排|后排)", part)
            and not re.search("不能断言|不代表|并非|不一定|不能说|不意味着|未必|等于吗|是否", part)
            for part in re.split(r"[。!?;]", text)):
         hints.append("vacancy_position_assumed")
@@ -968,6 +992,116 @@ def conversation_events(events):
         yield event
 
 
+# Only these fixed labels can leave the local review. A request, even to an
+# official site, is a trace of scope, not proof of a usable response.
+_EXTRA_SITES = {
+    "www.leapmotor.cn": "leapmotor", "www.leapmotor.com": "leapmotor",
+    "www-app.leapmotor.cn": "leapmotor", "www.saicmaxus.com": "maxus",
+    "refine.jac.com.cn": "jac.refine", "www.landian.com.cn": "landian",
+    "fulwin.chery.cn": "chery", "www.chery.cn": "chery", "www.byd.com": "byd",
+}
+_SEAT_TOOLS = {"family_seats.py": "family", "wuling_passenger.py": PASSENGER_KEY,
+               "market_seats.py": "market", "g50_config.py": "maxus"}
+
+
+def _extra_site(url):
+    if not isinstance(url, str):
+        return None
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return None
+    if parts.scheme == "https":
+        return _EXTRA_SITES.get(parts.netloc.lower())
+
+
+def _seat_commands(command):
+    """Understand direct invocations only. Never execute or retain shell text."""
+    lexer = shlex.shlex(command.replace(chr(92), "/"), posix=True, punctuation_chars=";&|<>")
+    lexer.whitespace_split = True
+    try:
+        words = list(lexer)
+    except ValueError:
+        return
+    if any(w in words for w in ("||", "&", "|")):
+        return
+    start = 0
+    for end, separator in enumerate(words + [";"]):
+        if separator not in ("&&", ";"):
+            continue
+        args = words[start:end]
+        start = end + 1
+        if not args:
+            continue
+        exe = args.pop(0).split("/")[-1].lower().removesuffix(".exe")
+        if exe in ("curl", "wget", "invoke-webrequest", "invoke-restmethod"):
+            for url in args:
+                site = _extra_site(url)
+                if site:
+                    yield site, None
+        if exe not in ("python", "python3", "py"):
+            continue
+        if args[:2] == ["-X", "utf8"]:
+            args = args[2:]
+        tool = _SEAT_TOOLS.get(args[0].split("/")[-1]) if args else None
+        if not tool:
+            continue
+        flags = [s for arg in args[1:] for s in arg.split("=", 1)]
+        if flags.count("--budget") != 1:
+            continue
+        value = flags[flags.index("--budget") + 1:][:1]
+        if not value or not re.fullmatch(r"[0-9]{1,12}", value[0]):
+            continue
+        scope = {tool}
+        if tool == "market":
+            index = flags.index("--series") + 1 if "--series" in flags else len(flags)
+            series = (flags[index:] or ["all"])[0]
+            scope = {k for k in MARKET_KEYS if series == "all" or k.partition(".")[0] == series}
+        for source in sorted(scope):
+            yield source, int(value[0])
+
+
+def _seat_attempts(name, args, result, expected):
+    if name == "WebFetch":
+        site = _extra_site(args.get("url"))
+        if site:
+            yield site, None, False
+    if name != "Bash" or not result.startswith("Stdout:"):
+        return
+    if re.findall(r"(?m)^Exit Code: (\d+)\r?$", result) != ["0"]:
+        return
+    body = reader_stdout(result).strip()
+    bare = body in ("", "(empty)") or (len(body) < 120 and not re.search(r"[{\[\d]", body) and
+                         re.search(r"已(?:全部)?(?:重查|复核|核对|查完)|^(?:OK|done)$", body, re.I) is not None)
+    for source, amount in _seat_commands(args.get("command", "")):
+        scale = None
+        if amount is not None:
+            if amount == expected:
+                scale = "correct"
+            elif amount * 10000 == expected or amount == expected * 10000:
+                scale = "unit"
+        yield source, scale, bare and amount is not None
+
+
+def _seat_trace(attempts, parent):
+    """Carry missing sources through linked turns, without copying identifiers."""
+    previous = (parent or {}).get("family_trace", {})
+    required = set(previous.get("attempted", [])) | set(previous.get("not_repeated", []))
+    seen, bare, wrong, retried = set(), set(), set(), set()
+    for _, entries in sorted(attempts, key=lambda row: row[0]):
+        for source, scale, empty in entries:
+            seen.add(source)
+            if empty:
+                bare.add(source)
+            if scale == "unit":
+                wrong.add(source)
+            elif scale == "correct" and source in wrong:
+                retried.add(source)
+    parts = dict(attempted=seen, not_repeated=required - seen, message_only=bare,
+                 budget_unit_retry=retried, budget_unit_mismatch=wrong - retried)
+    return {key: sorted(tags) for key, tags in parts.items() if tags}
+
+
 def inspect_turns(events, cases, vehicles=None, inputs=None):
     questions = {c["question"]: c["id"] for c in cases}
     prompts = {c["id"]: c["question"] for c in cases}
@@ -995,6 +1129,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 gaps, answer = set(), ""
                 family_counts = []
                 eligible_groups = set()
+                context = contexts[turn["case"]]
+                trace_budget = context.get("budget_yuan")
+                trace_seats = (type(trace_budget) is int and trace_budget > 0
+                               and any(context.get(k) for k in ("seats", "min_seats", "allowed_seats")))
+                attempts = []
+                market_minimum = False
                 start = event["timestamp"]
             else:
                 previous = None
@@ -1021,6 +1161,14 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["budget_hint"] = "zero_balance_discount_required"
             if turn["ended"] and answer:
                 hints = family_advice_hints(answer) if family_counts else []
+                if market_minimum:
+                    hints.append("minimum_instead_of_set")
+                if trace_seats:
+                    parent = previous if previous and parents[turn["case"]] == previous["case"] else None
+                    trace = _seat_trace(attempts, parent)
+                    if trace:
+                        turn["family_trace"] = trace
+                        hints.extend("seat_" + k for k in trace if k != "attempted")
                 if "budget_yuan" in contexts[turn["case"]] and contexts[turn["case"]].get("scenario") != "quote":
                     hints.extend(family_scope_hints(answer))
                 if "budget_yuan" in contexts[turn["case"]] and shortlist_conflict(answer):
@@ -1061,6 +1209,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
             args = call["arguments"]
             if isinstance(args, str):
                 args = json.loads(args)
+            if trace_seats and start <= call.get("timestamp", start) <= event.get("timestamp", 0):
+                entries = list(_seat_attempts(name, args, result, trace_budget))
+                if entries:
+                    attempts.append((call.get("timestamp", start), entries))
             if name == "Read" and start <= call.get("timestamp", start) <= event.get("timestamp", 0):
                 doc = quote_document(args.get("file_path"), result)
                 if doc and doc not in turn.setdefault("quote_guides", []):
@@ -1094,12 +1246,29 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     r"""(?:^|[/\\\s"'])modely_offer\.py(?=$|[\s"'])""", args["command"])
                 try:
                     earliest = start
-                    if "market_seats.py" in args["command"]:
+                    if "g50_config.py" in args["command"]:
                         earliest = call.get("timestamp", start)
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
                             continue
                         report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
-                        observation = market_observation(args["command"], report, contexts[turn["case"]])
+                        observation = g50_observation(args["command"], report, contexts[turn["case"]])
+                    elif "market_seats.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        context = contexts[turn["case"]]
+                        observation = market_observation(args["command"], report, context)
+                        if not observation and context.get("allowed_seats") and report.get("min_seats"):
+                            # Diagnose a valid read for the wrong filter. Never credit it as a receipt.
+                            actual = dict(context, allowed_seats=None, min_seats=report["min_seats"])
+                            wrong = market_observation(args["command"], report, actual)
+                            if wrong:
+                                stamps = [datetime.fromisoformat(f["checked_at"]) for f in wrong[1]]
+                                if stamps and all(t.tzinfo and earliest - 999 <= t.timestamp() * 1000
+                                                  <= event["timestamp"] for t in stamps):
+                                    market_minimum = True
+                            continue
                     elif any(script in args["command"] for script in ("family_seats.py", "wuling_passenger.py")):
                         earliest = call.get("timestamp", start)
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
@@ -1148,7 +1317,14 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     group = "orders" if product.isdecimal() else "readers"
                     record = {"product": product, "at": max(times).isoformat(),
                               "directory": source_kind(args["command"])}
+                    if product == "g50.config":
+                        summary = fields[0]
+                        token = digest([summary["source"], summary["sha256"]])
+                        record.update(trim_count=summary["trim_count"], input_digest=token, order_status="unverified")
+                        if inputs is not None:
+                            record["matches_input"] = token == inputs.get(product)
                     if product == "market":
+                        record["decision_checked"] = all(x["decision_checked"] for x in fields)
                         record["tables"] = {}
                         for field in fields:
                             token = digest([field["source"], field["sha256"]])

@@ -24,7 +24,7 @@ PASSENGER_KEY = "family.passenger"
 PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
 FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
 MARKET_KEYS = {"huajing.config": "华境S", "l7.plain": "山海L7 PLUS", "l7.new": "全新一代捷途山海L7 PLUS"}
-LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | set(MARKET_KEYS) | {
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | set(MARKET_KEYS) | {"g50.config",
     "arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config", "n90.config"} | {
     f"{series}.config" for series in WULING}
 
@@ -304,6 +304,46 @@ def family_summary(report, key, vehicles=None):
         return pending
 
 
+def check_g50():
+    from g50_config import check
+    return check(PASSENGER_BUDGET)
+
+
+def g50_summary(report):
+    """Hash the dated manufacturer evidence separately from the buyer's budget."""
+    from g50_config import SOURCE, SOURCES, SHEETS
+    failed = dict(status="unverified", source=SOURCE, reason="本轮大通官网目录或配置附件待核")
+    try:
+        failed["checked_at"] = report["checked_at"]
+        if (not datetime.fromisoformat(report["checked_at"]).tzinfo or report["status"] != "ok"
+                or report["source"] != SOURCE or report["sources"] != SOURCES
+                or report["order_status"] != "unverified" or report["pending"] != {}
+                or type(report["budget_yuan"]) is not int or report["budget_yuan"] <= 0):
+            return failed
+        expected = {name: (url, price, optional, position)
+                    for url, _, cols in SHEETS.values() for name, price, optional, position, _ in cols}
+        columns = {}
+        for row in report["rows"]:
+            key = row["trim"]
+            url, price, optional, position = expected[key]
+            if (key in columns or row["power"] != "插混" or row["source"] != url or row["position"] != position
+                    or type(row["price_yuan"]) is not int or row["price_yuan"] != price
+                    or type(row["balance_yuan"]) is not int or row["balance_yuan"] != report["budget_yuan"]-price
+                    or row["seats"] != 7 or row["layout"] != [2, 2, 3] or row["option_net_yuan"] is not None
+                    or row["optional_layout"] != ([2, 3, 2] if optional else None)
+                    or row["price_label"] not in ("售价", "官方指导价", "厂商指导价")):
+                return failed
+            columns[key] = {k: v for k, v in row.items() if k != "balance_yuan"}
+        if columns.keys() != expected.keys():
+            return failed
+        files = {url: sha for url, sha, _ in SHEETS.values()}
+        return dict(status="ok", checked_at=report["checked_at"], source=SOURCE, sources=SOURCES,
+                    attachments=files, trim_count=len(columns), order_status="unverified",
+                    sha256=digest([SOURCES, files, columns]))
+    except (KeyError, TypeError, AttributeError, ValueError):
+        return failed
+
+
 def market_summary(report, key):
     """Digest one entry's full ordered manufacturer table, never the user's shortlist."""
     from family_seats import declared_seats
@@ -370,7 +410,7 @@ def refresh_sources(data, *, current_orders=None):
             raise ValueError(f"未登记商品或字段 {key}")
 
     result = {}
-    readers = {"n90": check_n90_config, "q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
+    readers = {"g50": check_g50, "n90": check_n90_config, "q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
                "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
                "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
@@ -402,7 +442,9 @@ def refresh_sources(data, *, current_orders=None):
                 item = jobs[requested[key]].result()
                 if key in QQ3_TRIMS:
                     item = item.get(QQ3_TRIMS[key]) if isinstance(item, dict) else None
-                if key in MARKET_KEYS:
+                if key == "g50.config":
+                    result[key] = g50_summary(item)
+                elif key in MARKET_KEYS:
                     result[key] = market_summary(item, key)
                 elif key in FAMILY_KEYS:
                     result[key] = family_summary(item, key, data.get("vehicles"))

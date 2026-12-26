@@ -108,6 +108,18 @@ def split_rows(key, cells, total):
     return [first, second, third], total - third
 
 
+def third_row_bounds(total, front, people):
+    """Keep the driver in front. Only the combined first two rows need be known."""
+    family.require(all(type(n) is int for n in (total, front, people))
+                   and 2 <= front < total and 1 <= people <= total)
+    low = max(0, people - front)
+    high = min(total - front, people - 1)
+    # Filling the back up to its feasible limit leaves the most vacancies in front.
+    occupied = people - high
+    example = dict(first_two=occupied, third=high) if occupied < front else None
+    return low, high, example
+
+
 def review_model(name, pages):
     source, directory, key = SOURCES[name]
     result = dict(status="unverified", source=source, directory=directory, rows=[])
@@ -141,8 +153,10 @@ def review_model(name, pages):
             if key is not None:
                 row["capacity_cell"] = {trim["seat_field"]: trim["seat_cell"]}
             layout, front = split_rows(key, evidence, trim["seats"])
+            low, high, example = third_row_bounds(trim["seats"], front, 6)
             row.update(status="ok", layout=layout, first_two_seats=front,
-                       six_in_first_two=front >= 6, third_row_min_for_six=max(0, 6 - front))
+                       six_in_first_two=low == 0, third_row_min_for_six=low,
+                       third_row_max_for_six=high, front_vacancy_example_for_six=example)
         except family.ERRORS:
             row["reason"] = "本列座椅排列未确认，需核对具体版型"
     if not result["rows"]:
@@ -161,7 +175,9 @@ def review():
     return dict(checked_at=when, status="ok" if all(m["status"] == "ok" for m in models.values()) else "unverified",
                 scope="仅核对本次目录与配置表同名的新能源七座组合。列号从首个版型算 1。"
                       "前两排席位合计按同列核载减第三排人数计算。layout 为空表示未确认每一排人数。"
-                      "六人含驾驶员。不据此推断儿童座椅、乘坐舒适性、当地接单或价格。", models=models)
+                      "六人含驾驶员。按容量核算第三排实坐人数上下限。前两排也能留空位时，"
+                      "front_vacancy_example_for_six 给出前两排合计和第三排各坐几人的例子。"
+                      "不据此推断儿童座椅、乘坐舒适性、当地接单或价格。", models=models)
 
 
 if __name__ == "__main__":

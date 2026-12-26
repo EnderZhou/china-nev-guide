@@ -62,6 +62,44 @@ def check(pages):
 
 
 class LayoutReviewTests(unittest.TestCase):
+    def test_vacancy_example_keeps_unknown_front_rows_combined(self):
+        cars = check(sample())[0]["models"]
+        for row in cars["江淮X8 E家"]["rows"]:
+            self.assertIsNone(row["layout"])
+            self.assertEqual(row["third_row_max_for_six"], 2)
+            self.assertEqual(row["front_vacancy_example_for_six"], {"first_two": 4, "third": 2})
+        van, = cars["五菱宏光纯电版"]["rows"]
+        self.assertEqual(van["third_row_max_for_six"], 3)
+        self.assertEqual(van["front_vacancy_example_for_six"], {"first_two": 3, "third": 3})
+
+    def test_bounds_match_all_capacity_assignments_with_driver(self):
+        for total in range(3, 11):
+            for front in range(2, total):
+                for people in range(1, total + 1):
+                    with self.subTest(total=total, front=front, people=people):
+                        placements = [(a, b) for a in range(1, front + 1)
+                                      for b in range(total - front + 1) if a + b == people]
+                        low, high, example = audit.third_row_bounds(total, front, people)
+                        self.assertEqual(list(range(low, high + 1)), sorted(b for _, b in placements))
+                        self.assertEqual(example is not None, any(a < front for a, _ in placements))
+                        if example:
+                            self.assertLess(example["first_two"], front)
+                            self.assertIn((example["first_two"], example["third"]), placements)
+
+    def test_invalid_or_missing_capacity_has_no_vacancy_claim(self):
+        for invalid in ((7, 0, 6), (7, 7, 6), (7, 4, 8), (7, 4, 0), (7, 3.5, 6), (7, 4, True)):
+            with self.assertRaises(ValueError):
+                audit.third_row_bounds(*invalid)
+        def change(key, grid, catalogue):
+            if key == 329:
+                for rows in (grid, catalogue):
+                    rows[-1][-1] = "2-2-2"
+
+        row = check(sample(change))[0]["models"]["星光730"]["rows"][-1]
+        self.assertEqual(row["status"], "unverified")
+        self.assertNotIn("third_row_max_for_six", row)
+        self.assertNotIn("front_vacancy_example_for_six", row)
+
     def test_same_column_and_no_assumed_row_split(self):
         pages = sample()
         report, calls = check(pages)

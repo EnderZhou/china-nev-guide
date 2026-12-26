@@ -149,6 +149,49 @@ class MarketSeatsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(pages, allowed_seats=[6, 6])
 
+    def test_named_matches_and_extra_fees_cannot_enter_the_same_group(self):
+        data = check({**hua(), **jet()}, 90003, allowed_seats=[6, 7])
+        one, two = m.L7
+        first, other = (data["verified"][title]["decision"] for title in (one, two))
+        self.assertEqual(first["eligible_columns"], [2, 3, 4])
+        self.assertEqual(other["eligible_columns"], [2, 3])
+        self.assertEqual(first["seat_counts"], {"5": 1, "7": 9})
+        self.assertEqual(first["lowest_columns"], [2])
+        self.assertEqual(first["over_budget_columns"], list(range(5, 11)))
+        self.assertEqual(first["mismatch_columns"], [1])
+        self.assertIn("160km电七座测试3版", first["conclusion"])
+        self.assertIn("刚好", first["conclusion"])
+        self.assertNotIn("160km电七座测试4版", first["conclusion"])
+        self.assertEqual(data["verified"][m.HUA]["decision"]["seat_counts"], {"5": 1, "6": 9})
+
+    def test_decision_keeps_equal_minima_and_does_not_turn_a_failed_read_into_zero(self):
+        pages = jet()
+        first, other = m.L7
+        url = m.CONFIG + m.L7[first][0]
+        data = json.loads(pages[url])
+        data["data"][2]["carPrice"] = data["data"][1]["carPrice"]
+        pages[url] = json.dumps(data)
+        pages.pop(m.CONFIG + m.L7[other][0])
+        partial = check(pages, 90000, series="l7", seats=7)
+        group = partial["verified"][first]["decision"]
+        self.assertEqual(group["lowest_columns"], [2, 3])
+        self.assertIn("超1元", group["conclusion"])
+        self.assertEqual(group["eligible_columns"], [])
+        self.assertNotIn("decision", partial["pending"][other])
+        six = check(pages, 90000, series="l7", seats=6)["verified"][first]["decision"]
+        self.assertEqual(six["lowest_columns"], [])
+        self.assertEqual(six["over_budget_columns"], [])
+        self.assertIn("未见符合座位", six["conclusion"])
+
+    def test_render_rejects_contradictory_eligibility_and_bad_balance(self):
+        rows = [["160km电七座测试版", 7, 110001, -1, "超预算"]]
+        self.assertEqual(m.decision(rows, 110000, lambda n: n == 7)["eligible_columns"], [])
+        for index, wrong in ((3, 1), (4, "入围"), (4, "座位不符")):
+            broken = [rows[0].copy()]
+            broken[0][index] = wrong
+            with self.assertRaises(ValueError):
+                m.decision(broken, 110000, lambda n: n == 7)
+
     def test_bad_targets_are_rejected(self):
         for target in ({}, dict(seats=0), dict(seats=6, min_seats=6)):
             with self.assertRaises(ValueError):

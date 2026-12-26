@@ -2,9 +2,13 @@
 
 以下为查找线索和条件算例。每次调用重开相关车企的当前页面，按本次读到的同版型字段判断。
 
+## 上汽大通 G50 混动
+
+上汽大通 G50 混动配置、七座和选装按实际裸车预算运行 `python -X utf8 scripts/g50_config.py --budget 金额`，金额用整数元。查[厂家车型页](https://www.saicmaxus.com/car/g50phev.shtml)当前车型配置附件及[在线配置详情](https://www.saicmaxus.com/configure?seriesId=82)。在线配置只覆盖其中部分版型。对照各列标配、选配符号，领航和旗舰的可选布局看在线配置详情。只核实当前目录绑定且内容已复核的表。附件有改动，重开最新版逐列核验，旧表及搜索结果不能并入。可选与免费、当地接单是三个问题。未核实订单入口时，建议按完整配置向经销商确认书面订单。
+
 ## 华境 S 与捷途山海 L7 PLUS
 
-华境 S、捷途山海 L7 PLUS 座位、预算及配置比较先运行 `python -X utf8 scripts/market_seats.py --budget 150000 --min-seats 6`。按实际条件替换示例，单车系用 `--series huajing` 或 `--series l7`。按[华境目录](https://www.sgmw.com.cn/huajing)及[配置表](https://www.sgmw.com.cn/cardetail?id=325)核价。捷途查[山海 L7 PLUS](https://www.jetour.com.cn/vehicles/shanhail7plus/)和[全新一代](https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/)，分别读取同代际配置表。对照同列动力总成、燃料、馈电油耗和充电口。电七座说的是座椅调节，不能据此确定动力。两个入口不可拼成一款。
+华境 S、捷途山海 L7 PLUS 座位、预算及配置比较先运行 `python -X utf8 scripts/market_seats.py --budget 150000 --min-seats 6`。按实际条件替换示例，单车系用 `--series huajing` 或 `--series l7`。按[华境目录](https://www.sgmw.com.cn/huajing)及[配置表](https://www.sgmw.com.cn/cardetail?id=325)核价。捷途查[山海 L7 PLUS](https://www.jetour.com.cn/vehicles/shanhail7plus/)和[全新一代](https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/)，分别读取同代际配置表。对照同列动力总成、燃料、馈电油耗和充电口。按各自 decision.conclusion 报同一范围的入围名单。电七座说的是座椅调节，不能据此确定动力。两个入口不可拼成一款。
 
 ## 零跑 C16
 

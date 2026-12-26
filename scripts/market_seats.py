@@ -110,6 +110,42 @@ def jetour(title, home, page, route, raw):
     return rows
 
 
+def decision(rows, budget, accepts):
+    """Keep eligibility, layout counts and the final wording tied to the same source columns."""
+    require(type(budget) is int and budget > 0 and rows)
+    counts, included, over, mismatch = {}, [], [], []
+    for col, (name, seats, price, balance, label) in enumerate(rows, 1):
+        require(isinstance(name, str) and name.strip() and type(seats) is int and seats > 0)
+        require(type(price) is int and price > 0 and type(balance) is int and balance == budget - price)
+        counts[str(seats)] = counts.get(str(seats), 0) + 1
+        if not accepts(seats):
+            require(label == "座位不符")
+            mismatch.append(col)
+        elif balance < 0:
+            require(label == "超预算")
+            over.append(col)
+        else:
+            require(label == "入围")
+            included.append(col)
+    matched = included + over
+    lowest = min((rows[i - 1][2] for i in matched), default=None)
+    minima = [i for i in matched if rows[i - 1][2] == lowest]
+
+    def describe(i):
+        name, _, price, balance, _ = rows[i - 1]
+        gap = f"余{balance}元" if balance > 0 else f"超{-balance}元" if balance < 0 else "刚好"
+        return f"{name} {price}元（{gap}）"
+
+    if included:
+        conclusion = f"本入口已核入围{len(included)}款，" + "、".join(map(describe, included))
+    elif minima:
+        conclusion = "本入口符合座位要求的版本均超预算，最低为" + "、".join(map(describe, minima))
+    else:
+        conclusion = "本入口已核表中未见符合座位要求的版本"
+    return dict(seat_counts=counts, eligible_columns=included, over_budget_columns=over,
+                mismatch_columns=mismatch, lowest_columns=minima, conclusion=conclusion)
+
+
 def check(budget, *, seats=None, min_seats=None, allowed_seats=None, series="all"):
     require(type(budget) is int and budget > 0 and series in ("all", "huajing", "l7"))
     accepts = seat_predicate(seats, min_seats, allowed_seats)
@@ -136,24 +172,25 @@ def check(budget, *, seats=None, min_seats=None, allowed_seats=None, series="all
         except ERRORS:
             pending[title] = dict(sources=links, reason="入口、列数、版型、座位、动力或价格未能相互印证")
             continue
-        limits, checked = [], []
+        checked = []
         for name, n, price in rows:
             match = accepts(n)
-            if match:
-                limits.append(price)
             state = "座位不符" if not match else "入围" if price <= budget else "超预算"
             checked.append([name, n, price, budget-price, state])
-        verified[title] = dict(sources=links, power="插混",
+        summary = decision(checked, budget, accepts)
+        cheapest = summary["lowest_columns"]
+        verified[title] = dict(sources=links, power="插混", decision=summary,
             position=("目录配置与详情同列，上市指导价、座位数、车身、布局、能源类型" if title == HUA else
                       "同一 data[i] 的 modelName、carPrice、座位数、动力总成、汽油、馈电油耗和外接充电"),
-            lowest_seat_match_yuan=min(limits, default=None), eligible_count=sum(v <= budget for v in limits),
+            lowest_seat_match_yuan=checked[cheapest[0]-1][2] if cheapest else None,
+            eligible_count=len(summary['eligible_columns']),
             rows=checked)
     return dict(status="ok" if not pending else "partial" if verified else "unverified",
                 checked_at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
                 budget_yuan=budget, seats=seats, min_seats=min_seats, allowed_seats=allowed_seats,
                 columns=["版型（官网原序）", "座位数", "指导价元", "余额元（负为超出）", "初筛"],
                 verified=verified, pending=pending,
-                scope="只比较所列入口。年款、地区接单、实际成交和权益待核。电七座指座椅，非纯电动力。未核入口不能判无。")
+                scope="各入口分开使用decision.conclusion，列号从1起，seat_counts是全表布局计数。只比较所列入口。年款、地区接单、实际成交和权益待核。电七座指座椅，非纯电动力。未核入口不能判无。")
 
 
 def main(argv=None):

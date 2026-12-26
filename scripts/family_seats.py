@@ -486,7 +486,7 @@ def main():
     print(json.dumps(dict(status=report["status"], checked_at=report["checked_at"], filters=args,
         counts=summary_counts(result), by_model_version=3, by_model=by_model(result),
         scope=f"仅统计本表乘用车候选，客车另列。{scope}"
-              "金额为人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。"
+              "金额为人民币元。数量取 counts，eligible 是版型和座位的组合数，按 by_seats 核对合计。不计待核项。预算内但座位待核的行不放在超预算段。分表列出各自范围，跨厂合计前逐表去重。"
               "按 by_model 逐车系核对。seat_fee_included_yuan 仅指本行 yuan 已含的座位费，空值只报本版列价，不能说座位费免费、已含或另付。通用询价不带入某款收费。over_budget 只含所需座位的超预算版型。比较各版分别列余额。重查后车型指代仍不清时只问具体版型，不展开报价或判断能否买到。指导价或参数表初筛，当地接单、选装和成交另核。"
               "车身结构只引本版 body。seat_layout 是座椅排列，independent_second_row 是二排独立座椅。null 表示初筛未核，未问则省略，不能沿用别款。人数、滑动调节、独立扶手均不能证明独立座椅。"
               "选装只用同版 equipment，●标配、○选装、—无此配置，空值待核，净价另查。回答加价条件照录 option_limit。余额为可接受的净加价上限。江淮按目录与参数表同名列取五座基价，按表下注2叠加一次座位费用。另有布局收费条件或未证实同价的多座位列留待核。",
