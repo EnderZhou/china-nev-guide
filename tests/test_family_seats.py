@@ -33,7 +33,7 @@ def jac_pages():
     return {family.JAC: detail, family.JAC_MODELS: directory}
 
 
-def sgmw_pages():
+def sgmw_pages(change=None):
     rows = {
         328: [["车型配置", "六座试验版"], ["上市指导价", "12.34万元"], ["车身结构", "5门6座SUV"],
               ["座位数（个）", "6"], ["能源类型", "插电式混合动力"]],
@@ -56,7 +56,10 @@ def sgmw_pages():
     for car, grid in rows.items():
         name = family.SGMW[car]
         url = family.URLS[car]
-        details = json.dumps([dict(value=[dict(name=row[0], value=row[1:]) for row in grid])])
+        catalogue = [r.copy() for r in grid]
+        if change:
+            change(car, grid, catalogue)
+        details = json.dumps([dict(value=[dict(name=row[0], value=row[1:]) for row in catalogue])])
         ref = add(car)
         add(dict(id=ref, marketNaming=add(name), isOnSale=add(1), enableStatus=add(1), isDelete=add(0),
                  vehicleConfigDetails=add(dict(vehicleId=ref, configDetails=add(details)))))
@@ -158,6 +161,23 @@ class FamilySeatsTests(unittest.TestCase):
         pages[family.JAC] = pages[family.JAC].replace("其他说明", "家享版六座需另付2000元，可选装天窗")
         self.assert_extra_fee_held_only_for_named_layout(pages)
 
+    def test_fee_after_optional_accessory_with_separate_or_shared_layout(self):
+        for note in ("全车系可选装天窗，家享版六座须加价2000元", "全系可选装天窗，但家享版六座另付2,000元",
+                     "家享版六座可选装天窗，另收座位费2000元", "家享版，六座，须加价2000元"):
+            with self.subTest(note=note):
+                pages = {**jac_pages(), **sgmw_pages()}
+                pages[family.JAC] = pages[family.JAC].replace("其他说明", note)
+                self.assert_extra_fee_held_only_for_named_layout(pages)
+
+    def test_unit_in_charge_header_and_plain_value_belong_to_same_column(self):
+        for label, value in (("6座额外费用（元）", "2000"), ("六座差额（元）", "2,000"),
+                             ("６座差额/元", "+２，０００.００")):
+            with self.subTest(label=label):
+                pages = {**jac_pages(), **sgmw_pages()}
+                row = table([[label, value, "无", "无", "无", "无"]])[7:-8]
+                pages[family.JAC] = pages[family.JAC].replace("<tr><td>注：", row + "<tr><td>注：")
+                self.assert_extra_fee_held_only_for_named_layout(pages)
+
     def test_layout_fee_in_equipment_grid_tracks_header_not_reversed_directory(self):
         pages = {**jac_pages(), **sgmw_pages()}
         row = table([["6座加价", "另收2000元", "无", "无", "无", "无"]])[7:-8]
@@ -166,6 +186,7 @@ class FamilySeatsTests(unittest.TestCase):
 
     def test_unrelated_footnote_keeps_layout_fee(self):
         for note in ("全景天窗另收2000元", "6座和7座请以实车为准", "3座另收1000元",
+                     "家享版六座可选装天窗，选装费用另计", "家享版六座可选配行李架，另付2,000元",
                      "6座可选装天窗，在原基础上增加2000元", "家享版六座可选装天窗，选装价2000元"):
             pages = {**jac_pages(), **sgmw_pages()}
             pages[family.JAC] = pages[family.JAC].replace("其他说明", note)
@@ -196,6 +217,40 @@ class FamilySeatsTests(unittest.TestCase):
             model = "星光730" if old.startswith("纯电") else "星光L"
             self.assertEqual(report["models"][model]["status"], "unverified")
             self.assertEqual(report["models"]["江淮X8 E家"]["status"], "ok")
+
+    def test_new_capacity_fields_cannot_conflict_with_body_or_appear_on_only_one_page(self):
+        for label, value, side in (("座位数（个）", "5", "both"), ("乘员数（人）", "5/7", "both"),
+                                   ("座椅数/个", "待核", "both"), ("核定载客人数", "7", "detail"),
+                                   ("乘员数（人）", "7", "catalogue")):
+            with self.subTest(label=label, value=value, side=side):
+                def change(car, grid, catalogue):
+                    if car == 329:
+                        field = [label, "7", value, "7"]
+                        if side != "catalogue":
+                            grid.append(field)
+                        if side != "detail":
+                            catalogue.append(field)
+
+                data = read({**jac_pages(), **sgmw_pages(change)})
+                self.assertEqual(data["models"]["星光730"]["status"], "unverified")
+                result = family.shortlist(data, 150000, seats=7)
+                self.assertFalse(any(r["model"] == "星光730" for r in result["eligible"]))
+                self.assertTrue(any(r["model"] == "江淮X8 E家" for r in result["eligible"]))
+
+    def test_repeated_capacity_requires_the_same_set_and_ignores_accessories(self):
+        def change(car, grid, catalogue):
+            for rows in (grid, catalogue):
+                if car == 329:
+                    rows.append(["座位数（个）", "7", "七座", "７"])
+                    rows.append(["第三排座椅加热", "无", "无", "无"])
+                if car == 265:
+                    rows.append(["核定载客人数（人）", "5/6", "7人"])
+
+        data = read({**jac_pages(), **sgmw_pages(change)})
+        self.assertEqual(data["status"], "ok")
+        result = family.shortlist(data, 150000, seats=7)
+        self.assertEqual(sum(r["model"] == "星光730" for r in result["eligible"]), 2)
+        self.assertFalse(any(r["trim"] == "纯电版 甲" for r in result["eligible"]))
 
     def test_sgmw_skip_petrol_and_hold_mixed_capacity(self):
         report = read({**jac_pages(), **sgmw_pages()})

@@ -75,7 +75,7 @@ def build(output=None):
     }
     for name in ("catalog_budget.py", "facts.py", "quote_compare.py", "screen_verified_trims.py", "fangchengbao_order.py", "xiaomi_n90_config.py", "lynk_config.py", "aion_config.py", "avatr_config.py", "sales_rank.py", "find_sources.py", "byd_order.py",
                  "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py", "modely_offer.py", "wuling_config.py",
-                 "family_seats.py", "wuling_passenger.py", "q05_config.py", "leapmotor_store.py"):
+                 "family_seats.py", "market_seats.py", "review_layout.py", "wuling_passenger.py", "q05_config.py", "leapmotor_store.py"):
         standard[f"scripts/{name}"] = (ROOT / "scripts" / name).read_text(encoding="utf-8").encode("utf-8")
     check_reference_links(standard)
     entry = (src / "SKILL.md").read_text(encoding="utf-8")

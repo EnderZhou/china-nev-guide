@@ -47,22 +47,29 @@ def declared_seats(text):
 
 
 def extra_layout_terms(note, labels):
-    """Keep unrelated accessories and general disclaimers out of the layout price."""
+    """A comma can start a new charge, or continue an optional accessory's price."""
     affected = set()
-    for clause in re.split(r"[；;。\n]", note):
-        clause = re.sub(r"^\s*\d+、", "", normalize("NFKC", clause))
-        layouts = declared_seats(clause)
-        monetary = re.search(r"\d\s*万?元|另收|另付|加收|加价|另购|收费|免费|必选|须搭配|需搭配|需加装|基础上增加|"
-                             r"费用另计|价格另计|必装|需选购|需购买|必须|强制", clause)
-        if not layouts or not monetary:
-            continue
-        optional = re.search(r"自愿|可另选|可选装|可选配", clause)
-        required = re.search(r"强制|必须|必选|必装|须搭配|需搭配|需加装|需选购|需购买|需另|另购|加收|另付|另收|"
-                             r"费用另计|价格另计", clause)
-        if optional and optional.start() < monetary.start() and not required:
-            continue
-        named = {label for label in labels if label[6:].removesuffix("版") in clause}
-        affected.update((label, seat) for label in named or labels for seat in layouts)
+    for sentence in re.split(r"[;。\n]", normalize("NFKC", note)):
+        sentence = re.sub(r"^\s*\d+、", "", sentence)
+        sentence = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", sentence)
+        layouts, named, accessory = set(), set(), False
+        for clause in re.split(r",|但是|但|然而", sentence):
+            seats = declared_seats(clause)
+            models = {label for label in labels if label[6:].removesuffix("版") in clause}
+            if seats or models:
+                accessory = False
+                layouts, named = seats or layouts, models or named
+            money = re.search(r"\d\s*万?元|另收|另付|加收|加价|另购|收费|免费|基础上增加|附加费|额外费用|差价|"
+                              r"费用另计|价格另计", clause)
+            required = re.search(r"强制|必须|必选|必装|[需须](?:搭配|加装|选购|购买|另|加价|加收|额外)|"
+                                 r"座位(?:附加|额外)?费|座位(?:价格|差价)另计", clause)
+            optional = re.search(r"自愿|可另选|可选装|可选配", clause)
+            if optional:
+                # Selecting the requested layout itself is not an unrelated extra.
+                accessory = (not declared_seats(clause[optional.end():])
+                             and (not money or optional.start() < money.start()))
+            if layouts and (required or (money and not accessory)):
+                affected.update((label, seat) for label in named or labels for seat in layouts)
     return affected
 
 
@@ -80,7 +87,11 @@ def grid_layout_terms(equipment, names, listed):
             if aligned and names[index] not in listed:
                 continue
             columns = [names[index]] if aligned else listed
-            affected.update(extra_layout_terms(label + " " + cell, columns))
+            # Unit may belong to the row header, e.g. "六座差额（元）" and "2,000".
+            value = normalize("NFKC", cell).strip()
+            if "元" in label and re.fullmatch(r"[+＋]?[\d,]+(?:\.\d+)?", value):
+                value += "元"
+            affected.update(extra_layout_terms(label + " " + value, columns))
     return affected
 
 
@@ -153,6 +164,20 @@ def jac_trims(page, directory):
     return rows
 
 
+def capacity_field(label):
+    """A whole-vehicle seat count, not a row count or seat accessory."""
+    key = re.sub(r"\s+", "", normalize("NFKC", label))
+    return bool(re.fullmatch(r"(?:核定|额定|最大|整车)?(?:座位数|座椅数|乘员数|载客人数|乘坐人数|乘员人数)"
+                             r"(?:量)?(?:\([人座个]\)|/[人座个])?", key))
+
+
+def capacity_values(cell):
+    text = re.sub(r"\s+", "", normalize("NFKC", cell)).translate(
+        str.maketrans("一二三四五六七八九两", "1234567892"))
+    require(re.fullmatch(r"[1-9][人座个]?(?:[,/、或][1-9][人座个]?)*", text))
+    return set(re.findall("[1-9]", text))
+
+
 def sgmw_trims(car_id, page, state):
     name = SGMW[car_id]
     _, body = state_and_page(page, URLS[car_id], name)
@@ -182,8 +207,13 @@ def sgmw_trims(car_id, page, state):
         columns.extend([row("座位数（个）"), row("能源类型")])
     if car_id == 265:
         columns.append(row("动力形式"))
+    # Extra capacity fields may appear on either page after a catalogue change.
+    # Require both pages and the primary body/capacity cell to agree column by column.
+    keys = {key for key, _ in fields} | {r[0] for r in grid}
+    counts = [row(key) for key in keys if capacity_field(key) and key != seat_key]
+    require(all(len(values) == len(names) for values in counts))
     result = []
-    for trim, amount, chair, *extras in zip(*columns, strict=True):
+    for index, (trim, amount, chair, *extras) in enumerate(zip(*columns, strict=True)):
         if car_id == 329 and trim.startswith("1.5T "):
             continue  # shared table also includes petrol variants
         if car_id == 265:
@@ -202,10 +232,9 @@ def sgmw_trims(car_id, page, state):
             else:
                 power = trim.split()[0]
                 require(power in ("插混", "纯电"))
-        declared = declared_seats(trim)
-        if declared:
-            possible = {str(seats)} if seats is not None else set(chair.split("，"))
-            require(declared <= possible)
+        possible = {str(seats)} if seats is not None else capacity_values(chair)
+        require(declared_seats(trim) <= possible)
+        require(all(capacity_values(values[index]) == possible for values in counts))
         result.append(dict(trim=trim, power=power, seats=seats, column=trim, base=price,
                            label=price_key, seat_field=seat_key, seat_cell=chair))
     require(result)

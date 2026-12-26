@@ -441,6 +441,110 @@
           "seats": 7
         }
       ]
+    },
+    {
+      "series": "479",
+      "brand": "大通",
+      "model": "大通G50 插电混动",
+      "power": "插混",
+      "year_model": null,
+      "position": "当前车型页的车型配置三附件及更多配置详情，按附件内具名列读取价格与布局。各表均有发动机、纯电续航、馈电油耗与交流慢充字段。",
+      "limits": "附件售价或官方指导价，单位为元。所核表内未见六座。选装净价、搭配条件、年款、当地接单和实际成交另核，不能以预约试驾或网页展示代替。",
+      "sources": [
+        {
+          "url": "https://www.saicmaxus.com/car/g50phev.shtml",
+          "checked_at": "2026-12-26T12:19+08:00",
+          "position": "车型配置下三个附件，网页车型亮点的座椅布局及插混系统，车型配置领航版官方指导价"
+        },
+        {
+          "url": "https://www.saicmaxus.com/uploads/month_202607/files/608bd87d1914ec10bfd5989837d3159e.png",
+          "checked_at": "2026-12-26T12:19+08:00",
+          "position": "主表领航、旗舰两列，售价（元）与 2+2+3 七座标记"
+        },
+        {
+          "url": "https://www.saicmaxus.com/uploads/month_202609/files/dd2ea53576dbb698361476a968c3c1ef.pdf",
+          "checked_at": "2026-12-26T12:19+08:00",
+          "position": "行政版第 1 页，售价（元）、两种七座布局配备和可选标记"
+        },
+        {
+          "url": "https://www.saicmaxus.com/uploads/month_202608/files/0bd3bb4b8e2cde5a2b476385b478e4c2.pdf",
+          "checked_at": "2026-12-26T12:19+08:00",
+          "position": "臻享版第 1 页，厂商指导价、动力类型和座位数，第 3 页座椅配置"
+        },
+        {
+          "url": "https://www.saicmaxus.com/configure?seriesId=82",
+          "checked_at": "2026-12-26T12:21:57+08:00",
+          "position": "更多配置详情，官网 queryCarModel 的车系 82 下两列 2080 和 2081，官方指导价、座椅布局及配备图例。只含领航和旗舰。"
+        }
+      ],
+      "rows": [
+        {
+          "trim": "行政版",
+          "price_yuan": 136800,
+          "power": "插混",
+          "seats": 7,
+          "layout": [
+            2,
+            2,
+            3
+          ],
+          "source_number": 3,
+          "optional_layout": [
+            2,
+            3,
+            2
+          ],
+          "option_net_yuan": null
+        },
+        {
+          "trim": "领航版",
+          "price_yuan": 139800,
+          "power": "插混",
+          "seats": 7,
+          "layout": [
+            2,
+            2,
+            3
+          ],
+          "source_number": 2,
+          "optional_layout": [
+            2,
+            3,
+            2
+          ],
+          "option_net_yuan": null
+        },
+        {
+          "trim": "旗舰版",
+          "price_yuan": 149800,
+          "power": "插混",
+          "seats": 7,
+          "layout": [
+            2,
+            2,
+            3
+          ],
+          "source_number": 2,
+          "optional_layout": [
+            2,
+            3,
+            2
+          ],
+          "option_net_yuan": null
+        },
+        {
+          "trim": "臻享版",
+          "price_yuan": 198900,
+          "power": "插混",
+          "seats": 7,
+          "layout": [
+            2,
+            2,
+            3
+          ],
+          "source_number": 4
+        }
+      ]
     }
   ]
 }

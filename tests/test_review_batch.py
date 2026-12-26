@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from find_sources import locate
 from plan_checks import digest
-from review_batch import LEDGER, family_summary, inspect_batch, refresh_sources, source_summary
+from review_batch import LEDGER, family_summary, inspect_batch, market_summary, refresh_sources, source_summary
 from test_release_packages import RELEASE, SKILL
 
 
@@ -215,6 +215,73 @@ class ReviewTests(unittest.TestCase):
                 for name in ("model-routes", "selection-rules", "payment-rules", "leapmotor-examples"):
                     self.assertIn(f"(references/{name}.md)", entry)
                 self.assertIn("每次调用和追问", entry)
+
+
+class MarketReviewTests(unittest.TestCase):
+    def setUp(self):
+        from test_market_seats import check, hua, jet
+        self.pages = {**hua(), **jet()}
+        self.report = check(self.pages, min_seats=6)
+        keys = ["huajing.config", "l7.plain", "l7.new"]
+        self.data = dict(entries={"skill": "a", "expert": "b"}, live_inputs=keys,
+                         inputs=dict.fromkeys(keys), runs=[],
+                         cases=[dict(id=k, question=k, checks=["核对"], depends=[k]) for k in keys])
+
+    def test_share_one_request_and_block_only_the_failed_entry(self):
+        import market_seats as m
+        urls = [m.DETAIL, *(m.CONFIG + code for code, _ in m.L7.values())]
+        for key, url in zip(self.data["live_inputs"], urls, strict=True):
+            with self.subTest(failure=key), patch.object(m, "fetch", side_effect=lambda u: (
+                    ("", "未返回") if u == url else (self.pages[u], None))) as read:
+                result = inspect_batch(self.data, refresh=True)
+                self.assertCountEqual([c.args[0] for c in read.call_args_list], self.pages)
+                self.assertEqual(result["plan"]["counts"], {"blocked": 2, "untested": 4})
+                self.assertEqual({r["case"] for r in result["plan"]["queue"] if r["missing"]}, {key})
+                for k, summary in result["sources"].items():
+                    if k == key:
+                        self.assertEqual(summary["status"], "unverified")
+                    else:
+                        self.assertEqual(summary["sha256"], market_summary(self.report, k)["sha256"])
+
+    def test_single_brand_does_not_request_the_other_manufacturer(self):
+        for keys, series in [(["huajing.config"], "huajing"), (["l7.new", "l7.plain"], "l7")]:
+            with patch("review_batch.check_market_seats", return_value=self.report) as check:
+                result = refresh_sources(dict(self.data, live_inputs=keys))
+                check.assert_called_once_with(series)
+                self.assertEqual(list(result), keys)
+
+    def test_only_observed_columns_and_sources_change_the_digest(self):
+        from test_market_seats import check
+        other = check(self.pages, 150000, seats=6)
+        other["checked_at"] = "2025-03-14T15:01:02+08:00"
+        for key in self.data["live_inputs"]:
+            expected = market_summary(self.report, key)
+            self.assertEqual(market_summary(other, key), dict(expected, checked_at=other["checked_at"]))
+        item = other["verified"]["山海L7 PLUS"]
+        first = market_summary(other, "l7.plain")["sha256"]
+        item["rows"][0][2] += 1
+        second = market_summary(other, "l7.plain")["sha256"]
+        self.assertNotEqual(first, second)
+        item["rows"][0][:2] = ["160km电七座测试0版", 7]
+        third = market_summary(other, "l7.plain")["sha256"]
+        self.assertNotEqual(second, third)
+        item["position"] += " 新表"
+        self.assertNotEqual(third, market_summary(other, "l7.plain")["sha256"])
+        self.assertEqual(market_summary(other, "l7.new")["sha256"], market_summary(self.report, "l7.new")["sha256"])
+
+    def test_missing_column_or_wrong_generation_never_confirms_a_table(self):
+        from market_seats import HUA, L7
+        for key, title in zip(self.data["live_inputs"], [HUA, *L7], strict=True):
+            for change in (lambda v: v["rows"].pop(), lambda v: v["rows"][0].pop(1),
+                           lambda v: v["rows"][0].__setitem__(1, 6),
+                           lambda v: v["rows"].__setitem__(0, v["rows"][1]),
+                           lambda v: v.update(position=""), lambda v: v.update(power="纯电"),
+                           lambda v: v["sources"].__setitem__(-1, "https://example.org")):
+                report = deepcopy(self.report)
+                change(report["verified"][title])
+                summary = market_summary(report, key)
+                self.assertEqual(summary["status"], "unverified")
+                self.assertNotIn("sha256", summary)
 
 
 class FamilyReviewTests(unittest.TestCase):

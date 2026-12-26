@@ -1,4 +1,4 @@
-"""Developer check of the first two rows in named seven-seat configurations."""
+"""Live check of the first two rows in named seven-seat configurations."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
@@ -10,9 +10,15 @@ SOURCES = {family.SGMW[i]: (family.URLS[i], family.CATALOG, i) for i in (329, 26
 SOURCES["江淮X8 E家"] = (family.JAC, family.JAC_MODELS, None)
 # A seat split, capacity, or count from a second field must be reconciled
 # before changing an answer. Accessories and seat adjustment axes are not seats.
-LAYOUT_FIELD = re.compile(r"^(?:座椅布局|座位布局|座位排列|座椅排列|座位数|乘员数|核定载客人数|"
-                          r"第?[一二三四1234]排(?:[0-9]|座位数)|第?[一二三四1234]排座椅$)")
+LAYOUT_FIELD = re.compile(r"^(?:座椅布局|座位布局|座位排列|座椅排列|"
+                          r"(?:第?[一二三四1234]|前|后)排(?:[0-9]|座椅$|座位数|座椅数|乘员数|"
+                          r"乘员人数|载客人数|乘坐人数|可坐人数|人数))")
 JAC_LEGEND = "“●”表示标准配置，“○”表示选装配置，“—”表示无此配置"
+
+
+def layout_field(label):
+    compact = re.sub(r"\s+", "", family.normalize("NFKC", label))
+    return family.capacity_field(compact) or bool(LAYOUT_FIELD.match(compact))
 
 
 def sgmw_grid(key, page, state):
@@ -34,7 +40,9 @@ def sgmw_grid(key, page, state):
     labels = ("座椅布局",) if key == 329 else ("乘员数（人）", "第二排座椅", "第三排座椅")
     names, = [r[1:] for r in grid if r[0] == header]
     for keys in ([r[0] for r in grid], [r["name"] for r in fields]):
-        family.require(sorted(k for k in keys if LAYOUT_FIELD.match(k)) == sorted(labels))
+        # sgmw_trims already reconciled additional whole-vehicle counts.
+        observed = [k for k in keys if layout_field(k) and (k in labels or not family.capacity_field(k))]
+        family.require(sorted(observed) == sorted(labels))
     cells = {}
     for label in labels:
         shown, = [r[1:] for r in grid if r[0] == label]
@@ -43,7 +51,8 @@ def sgmw_grid(key, page, state):
         cells[label] = shown
     if "remark" in detail:
         note = family.lookup(state, detail["remark"])
-        family.require(not re.search(r"座椅布局|座位排列|第?[一二三四1234]排(?:座椅|座位|[0-9])", note))
+        family.require(not re.search(r"座椅布局|座位排列|第?[一二三四1234]排(?:座椅|座位|乘员|人数|[0-9])",
+                                     family.normalize("NFKC", note)))
     return names, cells
 
 
@@ -55,7 +64,7 @@ def jac_grid(page):
     names = header[1]
     note, = [r[0] for r in equipment if len(r) == 1 and "表上价格为5座价格" in r[0]]
     family.require(JAC_LEGEND in note and not re.search(r"第二排|第三排|座椅布局", note))
-    rows = [r for r in equipment if LAYOUT_FIELD.match(r[0])]
+    rows = [r for r in equipment if layout_field(r[0])]
     second, = [r for r in rows if re.fullmatch(r"第二排[1-9](?:/[1-9])*个座(?:\(六座前后滑动，靠背角度可调\))?", r[0])]
     third, = [r for r in rows if re.fullmatch(r"第三排[1-9]个座", r[0])]
     family.require(len(rows) == 2 and len(second) == len(third) == len(names) + 1)
@@ -157,5 +166,5 @@ def review():
 
 if __name__ == "__main__":
     report = review()
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
     raise SystemExit(0 if report["status"] == "ok" else 1)

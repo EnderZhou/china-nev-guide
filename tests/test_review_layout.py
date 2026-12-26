@@ -117,6 +117,27 @@ class LayoutReviewTests(unittest.TestCase):
             self.assertEqual(row["status"], "unverified")
             self.assertNotIn("six_in_first_two", row)
 
+    def test_added_row_count_fields_cannot_be_ignored(self):
+        for label in ("第三排座椅数（个）", "第三排乘员数（人）", "第３排乘员人数", "第三排座位数"):
+            with self.subTest(label=label):
+                def change(key, grid, catalogue):
+                    for rows in (grid, catalogue):
+                        rows.append([label] + ["1"] * (len(rows[0]) - 1))
+
+                jac = [[SECOND] + [MARK] * 5, [THIRD] + [MARK] * 5, [label] + ["1"] * 5]
+                for model in check(sample(change, jac))[0]["models"].values():
+                    self.assertEqual(model["status"], "unverified")
+                    self.assertFalse(model["rows"])
+
+    def test_accessory_and_agreeing_capacity_do_not_hide_layout(self):
+        def change(key, grid, catalogue):
+            for rows in (grid, catalogue):
+                if key == 329:
+                    rows.append(["座位数（个）", "7", "7", "7"])
+                rows.append(["第三排座椅加热"] + ["—"] * (len(rows[0]) - 1))
+
+        self.assertEqual(check(sample(change))[0]["status"], "ok")
+
     def test_missing_or_duplicate_row_and_duplicate_header(self):
         for mutate in (lambda r: r.pop(), lambda r: r[-1].pop(), lambda r: r.append(r[-1].copy()),
                        lambda r: r[0].__setitem__(-1, r[0][-2]), lambda r: r.append(["座位布局", "2-3-2", "2-2-3"])):

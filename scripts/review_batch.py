@@ -23,7 +23,9 @@ WULING = ("miniev", "xingguangs")
 PASSENGER_KEY = "family.passenger"
 PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
 FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
-LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | {"arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config", "n90.config"} | {
+MARKET_KEYS = {"huajing.config": "华境S", "l7.plain": "山海L7 PLUS", "l7.new": "全新一代捷途山海L7 PLUS"}
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | set(MARKET_KEYS) | {
+    "arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config", "n90.config"} | {
     f"{series}.config" for series in WULING}
 
 
@@ -71,6 +73,11 @@ def check_family_seats():
 def check_wuling_passenger():
     from wuling_passenger import check
     return check(PASSENGER_BUDGET, min_seats=1)
+
+
+def check_market_seats(series):
+    from market_seats import check
+    return check(PASSENGER_BUDGET, min_seats=1, series=series)
 
 
 def check_sgmw_launch():
@@ -297,6 +304,49 @@ def family_summary(report, key, vehicles=None):
         return pending
 
 
+def market_summary(report, key):
+    """Digest one entry's full ordered manufacturer table, never the user's shortlist."""
+    from family_seats import declared_seats
+    from market_seats import CONFIG, DETAIL, DIRECTORY, HOME, HUA, L7, ROUTES
+    if key not in MARKET_KEYS:
+        raise ValueError("未知华境或捷途配置入口")
+    title = MARKET_KEYS[key]
+    if title == HUA:
+        urls = [DIRECTORY, DETAIL]
+    else:
+        code = L7[title][0]
+        urls = [HOME, HOME + "vehicles/" + code + "/", ROUTES, CONFIG + code]
+    checked = report.get("checked_at") if isinstance(report, dict) else None
+    failed = dict(status="unverified", source=urls[1], reason="该入口的目录、版型列或同列配置待核")
+    if isinstance(checked, str):
+        failed["checked_at"] = checked
+    try:
+        item = report["verified"][title]
+        rows = item["rows"]
+        if (not datetime.fromisoformat(checked).tzinfo or report["status"] not in ("ok", "partial")
+                or not isinstance(report["pending"], dict) or title in report["pending"]
+                or item["sources"] != urls or item["power"] != "插混"
+                or not isinstance(item["position"], str) or not item["position"].strip()
+                or report["columns"][:3] != ["版型（官网原序）", "座位数", "指导价元"]
+                or not isinstance(rows, list) or len(rows) != 10):
+            return failed
+        names, columns = set(), []
+        for row in rows:
+            name, seats, price, _, _ = row
+            if (not isinstance(row, list) or not isinstance(name, str) or name in names
+                    or type(seats) is not int or seats not in ((5, 6) if title == HUA else (5, 7))
+                    or declared_seats(name) != {str(seats)}
+                    or type(price) is not int or not 10_000 <= price <= 999_999):
+                return failed
+            names.add(name)
+            columns.append([name, seats, price])
+        evidence = dict(sources=urls, position=item["position"], power=item["power"])
+        return dict(status="ok", source=urls[1], checked_at=checked, **evidence, trim_count=len(columns),
+                    sha256=digest(dict(evidence, title=title, rows=columns)))
+    except (KeyError, TypeError, ValueError):
+        return failed
+
+
 def refresh_sources(data, *, current_orders=None):
     products = data.get("products", {})
     inputs = data["inputs"]
@@ -326,6 +376,11 @@ def refresh_sources(data, *, current_orders=None):
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
     readers.update({key: partial(check_store_card, *store) for key, store in stores.items()})
     requested = {key: key if key in readers else key.partition(".")[0] for key in live}
+    market = set(live).intersection(MARKET_KEYS)
+    if market:
+        series = {key.partition(".")[0] for key in market}
+        readers["market"] = partial(check_market_seats, series.pop() if len(series) == 1 else "all")
+        requested.update(dict.fromkeys(market, "market"))
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
         # One fetch per reader, even when two QQ3 trims or both entries need it.
         jobs = {name: pool.submit(readers[name]) for name in set(requested.values())}
@@ -347,8 +402,12 @@ def refresh_sources(data, *, current_orders=None):
                 item = jobs[requested[key]].result()
                 if key in QQ3_TRIMS:
                     item = item.get(QQ3_TRIMS[key]) if isinstance(item, dict) else None
-                result[key] = (family_summary(item, key, data.get("vehicles"))
-                               if key in FAMILY_KEYS else source_summary(item))
+                if key in MARKET_KEYS:
+                    result[key] = market_summary(item, key)
+                elif key in FAMILY_KEYS:
+                    result[key] = family_summary(item, key, data.get("vehicles"))
+                else:
+                    result[key] = source_summary(item)
             except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
                 result[key] = {"status": "unverified", "reason": f"读取失败（{type(exc).__name__}）"}
     return result

@@ -9,6 +9,112 @@ from session_review import DESIGN, HOMES, L, NAMES, PAGES, PROMO, T1_URL, inspec
 
 
 class SessionReviewTests(unittest.TestCase):
+    def market_turn(self, data, options, *, context=None, inputs=None, start=900, code=0, answer_text=""):
+        user, call, result, answer, end = self.events
+        command = "cd /china-nev-guide-workbuddy/skills/china-nev-guide && python -X utf8 scripts/market_seats.py "
+        call = dict(call, timestamp=start, arguments=dict(command=command + options))
+        output = "Stdout: " + json.dumps(data) + "\nExit Code: " + str(code)
+        result = dict(result, output=dict(text=output))
+        answer = dict(answer, content=[dict(type="output_text", text=answer_text)])
+        cases = [dict(self.cases[0], context=context or dict(budget_yuan=90001, allowed_seats=[6, 7]))]
+        return inspect_turns([user, call, result, answer, end], cases, inputs=inputs)[0]
+
+    def test_market_tables_command_and_per_entry_digest(self):
+        from test_market_seats import check, hua, jet
+        from review_batch import MARKET_KEYS, market_summary
+        from plan_checks import digest
+        report = check({**hua(), **jet()}, allowed_seats=[6, 7])
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        fields = {k: market_summary(report, k) for k in MARKET_KEYS}
+        inputs = {k: digest([s["source"], s["sha256"]]) for k, s in fields.items()}
+        inputs["l7.new"] = "old"
+        options = "--budget 90001 --allowed-seats 6 7"
+        turn = self.market_turn(report, options, inputs=inputs)
+        item, = turn["readers"]
+        self.assertEqual((item["directory"], item["product"]), ("embedded", "market"))
+        self.assertEqual({k: (v["eligible"], v["matches_input"]) for k, v in item["tables"].items()},
+                         {"huajing.config": (0, True), "l7.plain": (1, True), "l7.new": (0, False)})
+        self.assertNotIn("private", json.dumps(turn))
+        for bad in ["--budget 90002 --allowed-seats 6 7", options + " --series l7",
+                    options + " | head", options + " --series all --series all",
+                    "--budget 90001 --seats 7", "--budget 90001 --min-seats 6"]:
+            self.assertFalse(self.market_turn(report, bad)["readers"])
+        for extra in [dict(start=490), dict(start=1600), dict(code=1),
+                      dict(context=dict(budget_yuan=90000)), dict(context=dict(seats=7))]:
+            self.assertFalse(self.market_turn(report, options, **extra)["readers"])
+        for when in ["1970-01-01T00:00:02+00:00", "1969-12-31T23:59:58+00:00", "1970-01-01T00:00:01"]:
+            self.assertFalse(self.market_turn(dict(report, checked_at=when), options)["readers"])
+
+    def test_market_checks_balances_labels_counts_and_same_generation(self):
+        from copy import deepcopy
+        from test_market_seats import check, jet
+        report = check(jet(), seats=7, series="l7")
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        options = "--seats 7 --series=l7 --budget=90001"
+        context = dict(seats=7, budget_yuan=90001, market_series="l7")
+        self.assertTrue(self.market_turn(report, options, context=context)["readers"])
+        for change in (lambda v: v["rows"].pop(), lambda v: v["rows"][1].__setitem__(3, False),
+                       lambda v: v["rows"][1].__setitem__(3, -1), lambda v: v["rows"][0].__setitem__(4, "入围"),
+                       lambda v: v["rows"][2].__setitem__(4, "入围"), lambda v: v.update(eligible_count=True),
+                       lambda v: v.update(lowest_seat_match_yuan=80000), lambda v: v["sources"].pop()):
+            bad = deepcopy(report)
+            change(bad["verified"]["山海L7 PLUS"])
+            self.assertFalse(self.market_turn(bad, options, context=context)["readers"])
+        self.assertFalse(self.market_turn(report, options, context=dict(context, market_series="all"))["readers"])
+
+    def test_market_partial_is_not_a_full_receipt(self):
+        from test_market_seats import check, jet
+        report = check(jet(), min_seats=6)
+        report["checked_at"] = "1970-01-01T00:00:01+00:00"
+        options = "--budget 90001 --min-seats 6"
+        ctx = dict(budget_yuan=90001, min_seats=6)
+        turn = self.market_turn(report, options, context=ctx)
+        self.assertFalse(turn["readers"])
+        item, = turn["partial_readers"]
+        self.assertEqual(item["pending"], ["huajing.config"])
+        self.assertEqual(set(item["tables"]), {"l7.new", "l7.plain"})
+        for bad in [dict(report, status="ok"), dict(report, pending={}), dict(report, verified={})]:
+            result = self.market_turn(bad, options, context=ctx)
+            self.assertFalse(result["readers"] or result.get("partial_readers"))
+
+    def test_capacity_is_not_a_mandatory_empty_row(self):
+        from session_review import family_scope_hints
+        self.assertEqual(family_scope_hints("空出的那一个座只能在第三排。"), ["vacancy_position_assumed"])
+        self.assertFalse(family_scope_hints("至少一人坐第三排，不代表空座只能在第三排。"))
+        self.assertFalse(family_scope_hints("第三排需要坐两人，空位可按实际安排。"))
+
+    def test_unverified_orders_are_not_a_refusal(self):
+        from session_review import family_scope_hints
+        self.assertEqual(family_scope_hints("本次没看到订单入口，所以现在不能下订。"), ["negative_order_claim"])
+        self.assertFalse(family_scope_hints("未核到接单入口，建议先不要下订。"))
+        self.assertFalse(family_scope_hints("厂家已明示本版停售，无法订购。"))
+
+    def test_denied_range_matches_verified_group_only(self):
+        from session_review import excluded_group_hint
+        sample = "两个入口内，360km 七座没有一款在 138,700 元以内。"
+        groups = {(360, 7)}
+        self.assertTrue(excluded_group_hint(sample, groups, 138700))
+        self.assertTrue(excluded_group_hint("两代360公里7座均不入围。", groups, 138700))
+        for text in ("销售说" + sample, sample.replace("七", "六"), sample.replace("360", "300"),
+                     sample.replace("两个入口", "原入口"), sample.replace("138,700", "123,600")):
+            self.assertFalse(excluded_group_hint(text, groups, 138700))
+        self.assertFalse(excluded_group_hint(sample, set(), 138700))
+
+    def test_over_budget_in_shortlist_is_only_a_manual_hint(self):
+        user, _, _, answer, end = self.events
+        cases = [dict(self.cases[0], context=dict(budget_yuan=150000))]
+
+        def review(text):
+            item = dict(answer, content=[dict(type="output_text", text=text)])
+            return inspect_turns([user, item, end], cases)[0].get("family_hints")
+
+        self.assertEqual(review("另有其余入围版：甲 149900元（余100元）；乙 155900元（超5900元）。"),
+                         ["over_budget_in_shortlist"])
+        for correct in ["入围/未入围：甲余100元；乙超5900元。", "入围版：甲；排除乙（超5900元）。",
+                        "入围版：甲，不含乙（超5900元）。", "入围版：甲余100元。乙超5900元。",
+                        "未入围：乙超5900元。", "入围版：甲余100元；超预算组：乙超5900元。"]:
+            self.assertIsNone(review(correct))
+
     def test_xingyuan_dynamic_order_and_model_y_incomplete_campaign(self):
         from session_review import XINGYUAN, TARGETS
         user, call, result, answer, end = self.events

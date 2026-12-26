@@ -12,15 +12,17 @@ from unicodedata import normalize
 from arcfox_lease import URL as T1_URL
 from modely_offer import DESIGN, L, NAMES, PROMO
 from qq3_config import HOMES, PAGES
-from review_batch import LEDGER, PASSENGER_BUDGET, PASSENGER_KEY, WULING, passenger_summary, source_summary
+from review_batch import (LEDGER, MARKET_KEYS, PASSENGER_BUDGET, PASSENGER_KEY, WULING,
+                          market_summary, passenger_summary, source_summary)
 from plan_checks import digest, labels, text as nonempty
 from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
 READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
-           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py", "q05_config.py", "leapmotor_store.py")
+           "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py",
+           "market_seats.py", "q05_config.py", "leapmotor_store.py")
 
 
-def family_filters(command, filters, context, script="family_seats.py", only=None):
+def family_filters(command, filters, context, script="family_seats.py", only=None, *, series=None):
     """Recognize a single Python invocation, optionally following a directory change."""
     from screen_verified_trims import seat_predicate
     words = shlex.split(command.replace("\\", "/"))
@@ -53,7 +55,57 @@ def family_filters(command, filters, context, script="family_seats.py", only=Non
             return None
         words = words[:-len(suffix)]
     args = [arg for word in words for arg in word.split("=", 1)]
+    if series is not None:
+        if "--series" in args:
+            pos = args.index("--series")
+            if args[pos:pos + 2] != ["--series", series]:
+                return None
+            args = args[:pos] + args[pos + 2:]
+        elif series != "all":
+            return None
     return accepts if args in (price + layout, layout + price) else None
+
+
+def market_observation(command, report, context):
+    """Bind the requested scope to each complete official table, before checking the answer."""
+    verified, pending = report["verified"], report["pending"]
+    if (not isinstance(verified, dict) or not verified or not isinstance(pending, dict)
+            or set(verified) & set(pending) or report["status"] != ("partial" if pending else "ok")
+            or report["columns"][3:] != ["余额元（负为超出）", "初筛"] or not nonempty(report["scope"])):
+        return None
+    names = set(verified) | set(pending)
+    groups = {"all": set(MARKET_KEYS.values())}
+    for key, name in MARKET_KEYS.items():
+        groups.setdefault(key.partition(".")[0], set()).add(name)
+    series, = [k for k, titles in groups.items() if names == titles]
+    if series != context.get("market_series", series):
+        return None
+    budget = report["budget_yuan"]
+    filters = {k: report[k] for k in ("seats", "min_seats", "allowed_seats")}
+    accepts = family_filters(command, dict(filters, budget=budget), context, "market_seats.py", series=series)
+    if not accepts:
+        return None
+    fields = []
+    for key, name in MARKET_KEYS.items():
+        if name not in verified:
+            continue
+        summary = market_summary(report, key)
+        if summary["status"] != "ok":
+            return None
+        item, prices = verified[name], []
+        for _, seats, price, balance, label in item["rows"]:
+            fits = accepts(seats)
+            expected = "座位不符" if not fits else "入围" if price <= budget else "超预算"
+            if type(balance) is not int or balance != budget - price or label != expected:
+                return None
+            if fits:
+                prices.append(price)
+        count = sum(p <= budget for p in prices)
+        if (type(item["eligible_count"]) is not int or count != item["eligible_count"]
+                or digest(item["lowest_seat_match_yuan"]) != digest(min(prices, default=None))):
+            return None
+        fields.append(dict(summary, key=key, eligible=count))
+    return "market", fields
 
 
 def named_observation(command, report, context, vehicles, passenger):
@@ -826,6 +878,50 @@ def store_hints(answer):
     return hints
 
 
+def excluded_group_hint(answer, groups, budget):
+    """Only flag a blanket denial against a matched, complete pair of tables."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer).lower())
+    for sentence in re.split(r"[。!?;]", text):
+        if re.search(r"销售|据说|是否|吗|不是|并非|不代表|[“”「」]", sentence):
+            continue
+        denial = re.search(r"(?:两(?:个)?(?:官网)?入口|两代)(?:内|中|里)?[:,]?(\d+)(?:km|公里)"
+                           r"([1-9一二三四五六七八九])座(?:版)?(?:没有一款|均不|都不|没有)(?:能)?"
+                           r"(?:在([\d,]+)元以[内下]|入围|够预算)", sentence)
+        if denial:
+            distance, seats, amount = denial.groups()
+            seats = seats.translate(str.maketrans("一二三四五六七八九", "123456789"))
+            if amount and (not amount.replace(",", "").isdigit() or int(amount.replace(",", "")) != budget):
+                continue
+            if (int(distance), int(seats)) in groups:
+                return True
+    return False
+
+
+def shortlist_conflict(answer):
+    """A heading may contradict a later row. Flag for manual review, never decide a score."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    for sentence in re.split(r"[。!?]", text):
+        if re.search(r"未入围|不入围|不含|排除|不包括|不符合|淘汰|备选|候补|未通过|超预算(?:组|项|版|名单|车型|:)", sentence):
+            continue
+        if re.search(r"入围(?:的)?(?:版型?|款|车型|名单|项)?[:：][^。!?]*超(?:出|预算)?(?:了)?[¥￥]?\d[\d,.]*万?元", sentence):
+            return True
+    return False
+
+
+def family_scope_hints(answer):
+    """Flag stronger claims than a capacity count or an absent order page can prove."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    hints = []
+    if any(re.search(r"空(?:出的?|着的?)?(?:那)?(?:一|1)?个?座(?:位)?[^。;]{0,8}(?:只能|必须|一定)[^。;]{0,5}(?:第[三3]排|后排)", part)
+           and not re.search("不能断言|不代表|并非|不一定|不能说|不意味着|未必|等于吗|是否", part)
+           for part in re.split(r"[。!?;]", text)):
+        hints.append("vacancy_position_assumed")
+    if (re.search("未核到|没看到|未见|未披露|未查到|没查到", text)
+            and re.search(r"(?<!建议)(?:不能|无法)(?:直接|在线)?(?:下单|下订|订购)(?:[。!,;]|$)", text)):
+        hints.append("negative_order_claim")
+    return hints
+
+
 def family_advice_hints(answer):
     """Ask for manual checks only. Row usage is not implied by seat count."""
     text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
@@ -898,6 +994,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 calls = {}
                 gaps, answer = set(), ""
                 family_counts = []
+                eligible_groups = set()
                 start = event["timestamp"]
             else:
                 previous = None
@@ -924,6 +1021,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["budget_hint"] = "zero_balance_discount_required"
             if turn["ended"] and answer:
                 hints = family_advice_hints(answer) if family_counts else []
+                if "budget_yuan" in contexts[turn["case"]] and contexts[turn["case"]].get("scenario") != "quote":
+                    hints.extend(family_scope_hints(answer))
+                if "budget_yuan" in contexts[turn["case"]] and shortlist_conflict(answer):
+                    hints.append("over_budget_in_shortlist")
+                if eligible_groups and excluded_group_hint(answer, eligible_groups, contexts[turn["case"]].get("budget_yuan")):
+                    hints.append("eligible_group_denied")
                 if (previous and parents[turn["case"]] == previous["case"]
                         and turn["case"] in passenger_cases
                         and any(x["product"] == PASSENGER_KEY for x in previous["readers"])
@@ -991,7 +1094,13 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     r"""(?:^|[/\\\s"'])modely_offer\.py(?=$|[\s"'])""", args["command"])
                 try:
                     earliest = start
-                    if any(script in args["command"] for script in ("family_seats.py", "wuling_passenger.py")):
+                    if "market_seats.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        observation = market_observation(args["command"], report, contexts[turn["case"]])
+                    elif any(script in args["command"] for script in ("family_seats.py", "wuling_passenger.py")):
                         earliest = call.get("timestamp", start)
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
                             continue
@@ -1039,6 +1148,24 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     group = "orders" if product.isdecimal() else "readers"
                     record = {"product": product, "at": max(times).isoformat(),
                               "directory": source_kind(args["command"])}
+                    if product == "market":
+                        record["tables"] = {}
+                        for field in fields:
+                            token = digest([field["source"], field["sha256"]])
+                            row = dict(eligible=field["eligible"], input_digest=token)
+                            if inputs is not None:
+                                row["matches_input"] = token == inputs.get(field["key"])
+                            record["tables"][field["key"]] = row
+                        if report["pending"]:
+                            record["pending"] = [k for k, title in MARKET_KEYS.items() if title in report["pending"]]
+                            turn.setdefault("partial_readers", []).append(record)
+                            continue
+                        if {"l7.plain", "l7.new"} <= set(record["tables"]):
+                            for key in ("l7.plain", "l7.new"):
+                                for trim, seats, _, _, label in report["verified"][MARKET_KEYS[key]]["rows"]:
+                                    distance = re.match(r"([0-9]{2,4})km", trim)
+                                    if distance and label == "入围":
+                                        eligible_groups.add((int(distance[1]), seats))
                     if product.isdecimal() and inputs is not None:
                         record["matches_fields"] = {
                             key: (isinstance(field.get("source"), str) and "value" in field
