@@ -122,9 +122,13 @@ class ModelYTests(unittest.TestCase):
         response.geturl = lambda: address
         return response
 
-    def run_cli(self, down=None, status=0):
+    def run_cli(self, down=None, status=0, *, order=None, delivery=None):
+        args = [] if down is None else ["--down", str(down)]
+        for option, value in (("--order", order), ("--delivery", delivery)):
+            if value is not None:
+                args.extend((option, value))
         with redirect_stdout(StringIO()) as out:
-            self.assertEqual(my.main([] if down is None else ["--down", str(down)]), status)
+            self.assertEqual(my.main(args), status)
         line = out.getvalue()
         self.assertEqual(len(line.splitlines()), 1)
         self.assertEqual(line.count('"checked_at"'), 1)
@@ -291,6 +295,50 @@ class ModelYTests(unittest.TestCase):
                 result = self.run_cli(40000, 1)
                 self.assertEqual(result["promo"]["discount"]["status"], "unverified")
                 self.assertNotIn("estimate", result)
+
+    def test_month_precision_and_next_period_are_separate(self):
+        result = self.run_cli(40000, order="2030-11", delivery="2031-01")
+        timing = result["answer_checks"]["timing"]
+        self.assertEqual(timing["order"], "2030-11")
+        self.assertEqual(timing["delivery"], "2031-01")
+        for key in ("discount", "finance"):
+            self.assertEqual(timing[key]["order"], "partial")
+            self.assertEqual(timing[key]["delivery"], "outside")
+            self.assertEqual(timing[key]["result"], "excluded")
+            self.assertIn("本期不适用", timing[key]["message"])
+            self.assertNotIn("本期待核", timing[key]["message"])
+        self.assertIn("同享", result["answer_checks"]["payment"])
+
+    def test_exact_delivery_boundary_partial_month_and_leap_day(self):
+        for delivery, expected in [("2030-12-24", "within"), ("2030-12-25", "excluded"),
+                                   ("2030-12", "clarify"), (None, "clarify")]:
+            timing = self.run_cli(order="2030-12-02", delivery=delivery)["answer_checks"]["timing"]
+            self.assertEqual(timing["discount"]["result"], expected)
+        self.assertEqual(my.date_range("2032-02")[1].day, 29)
+        self.assertEqual(my.date_range("2031-02")[1].day, 28)
+        for invalid in ("2030-02-29", "2030-13", "20300201", "2030-1", "2030-07-01Z"):
+            with self.assertRaises(ValueError):
+                my.date_range(invalid)
+
+    def test_different_component_windows_and_irreconcilable_dates(self):
+        self.promo = DISCOUNT + FINANCE.replace("12 月 24 日（含）前提车", "12 月 19 日（含）前提车")
+        timing = self.run_cli(order="2030-11-26", delivery="2030-12-20")["answer_checks"]["timing"]
+        self.assertEqual(timing["discount"]["result"], "within")
+        self.assertEqual(timing["finance"]["result"], "excluded")
+        reversed_dates = self.run_cli(order="2030-12", delivery="2030-11")["answer_checks"]["timing"]
+        self.assertEqual(reversed_dates["finance"]["result"], "conflict")
+        self.assertEqual(reversed_dates["discount"]["result"], "conflict")
+
+    def test_no_new_dates_when_original_is_missing_or_disputed(self):
+        self.promo = DISCOUNT.replace("计入订单总价", "不计入订单总价") + FINANCE
+        timing = self.run_cli(status=1, order="2030-12-02", delivery="2030-12-19")["answer_checks"]["timing"]
+        self.assertEqual(timing["finance"]["result"], "within")
+        self.assertEqual(timing["discount"]["result"], "unverified")
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        fallback = self.run_cli(status=1, delivery="2031-01")["answer_checks"]
+        self.assertEqual(fallback["timing"]["finance"]["result"], "unverified")
+        self.assertNotIn("2030-12-24", str(fallback))
+        self.assertIn("搜索摘要", fallback["dates"])
 
     def test_order_discount_cannot_establish_loan_amount(self):
         for down in (60099, 60100, 60101):

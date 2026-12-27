@@ -34,7 +34,7 @@
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "5465913a45269f88c13831634a6e0cfb54225bd172db90eb40df9769f89a5c59",
+    "songpro-route": "362dbff0849e13c9996ab888e2c86803ef0ad9ef2af5a1f869302429580fcfda",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -47,9 +47,9 @@
     "xingyuan.config": "3f9c5a215d4be6db26e7559e8802b5e2782da423f02c0f8d981079e328e8eff5",
     "modely.offer": "a3035c5a4bc6dbd9e5d80a7924603feaf87b6b422c97427301ecdfac20aaf650",
     "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
-    "modely_offer": "5ab03ab3d651beebeea2c880f6567baff8589637b266aac0ce215d49ddfd925b",
+    "modely_offer": "ce35eac5f42f520298ccc0585391acbd0045b833a3903f0d5a685ac76a432ee7",
     "xingyuan-route": "20261213-comfort-r5",
-    "modely-route": "20261227-loan-scope-r8",
+    "modely-route": "20261227-window-r9",
     "miniev-manual": "3eb8ab1ba099dac75e46472f201ca32b9df96bbcac4146217706e6a743e628a6",
     "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
     "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
@@ -58,7 +58,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "4be16aad782480a5494e240f71d5f34a9af1797d8ac7c1a23885d18e9cb52fb4",
+    "wuling-route": "2bc8f453a2a906feb76c1f05738d9f41347801c64a86a7dadbba4a3687768a76",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -68,7 +68,7 @@
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
     "family_reader": "e0b6d21b81b815a2b2e55d1a1db619d5c66c4f470683dfde75a116ee0608755b",
     "seat_selector": "36149af0c44073c2f238d46753b2156f9fc8ff45125275d7b7b6247e388220e1",
-    "family_routes": "4be16aad782480a5494e240f71d5f34a9af1797d8ac7c1a23885d18e9cb52fb4",
+    "family_routes": "2bc8f453a2a906feb76c1f05738d9f41347801c64a86a7dadbba4a3687768a76",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
@@ -82,7 +82,7 @@
     "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
-    "haishi_route": "5465913a45269f88c13831634a6e0cfb54225bd172db90eb40df9769f89a5c59",
+    "haishi_route": "362dbff0849e13c9996ab888e2c86803ef0ad9ef2af5a1f869302429580fcfda",
     "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
@@ -2350,6 +2350,28 @@
         "新会话，按本轮六座具名配置和两项活动核查，承接同年订提日期，不能把税险预留当作首付。",
         "以本次原文为准。若未变，63100元扣留3200元可用59900元，刚达到首付下限。不能推断税险或交车总额已足够，核审批和同享。",
         "立减入订单总价不可重复扣，不能等同为银行少放款或每月必然少还。须核同一订单、实际净放款和逐期书面计划，不能凭车价推算。"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "modely-holdout-533",
+      "series": "1575",
+      "question": "六座 Model Y L 新车，首付准备了 7 万。销售说 2026 年 12 月 31 日下单并开票就能锁住五年零息和 4000 元立减，车到 2027 年 1 月 1 日才交给我。只晚一天，这两项现在能算进预算吗？",
+      "checks": [
+        "独立新会话。按当轮六座原文区分下单、开票及交付，不能假定开票可替代实际交付。按用户给的两个完整日期核各项条款。",
+        "若本期条款不变，12月31日下单在窗口内，1月1日提车超期，两项均不能按本期兑现。不能用首付达标抵消逾期，结尾不把本期改成待核。",
+        "按本轮最低首付复算，若未变则70000元多10100元，税费另算。未来优惠、同享和批贷按后续原文与同笔书面订单另核。不能推测净放款。"
       ],
       "depends": [
         "modely-six-manual",
@@ -14333,6 +14355,320 @@
       "model": "Hy4.1 flash",
       "evidence": "内嵌配置和本轮另读的官网活动原文。即便查询带有前轮首付，全款答复未将银行审批套入立减。核明日期、车辆和订单中立减只计一次。",
       "parent_run": "20261227-modely-demo-532-expert"
+    },
+    {
+      "id": "20261227-modely-six-533-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "298e35549aa312c1912c1dc6d0326afe6141097f911d2106b55c6d62215ca69c",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务自然读取独立技能。初次仅核 40000 元，补传 12 月订及次年 1 月交付并重读两页。锁定六座 L，差 19900 元，五座首付与弹性尾款分开。本期两项均排除，下期另核。"
+    },
+    {
+      "id": "20261227-modely-deadline-533-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "f1f1daf6f4eada208c97d040ffdc1d0ae285a173e0759d19cfa82a05cdec805a",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "沿用 12 月下单，按 12 月 31 日提车重查两页，两项均含截止日。6 万高 100 元，税险另留。同享和批贷未承诺，普通末期看还款表，弹性另列 39900 元。",
+      "parent_run": "20261227-modely-six-533-skill"
+    },
+    {
+      "id": "20261227-modely-demo-533-skill",
+      "case": "modely-demo",
+      "entry": "skill",
+      "fingerprint": "508b536873e325620773a7b9092279fcb14cc0d3f2c1cbebda9aeeccf95ff749",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重读两页并核对两项车辆脚注。已上牌试驾车均排除，未上牌展车须看同单、同享和审批。未把交车日期当作车辆资格。",
+      "parent_run": "20261227-modely-deadline-533-skill"
+    },
+    {
+      "id": "20261227-modely-cash-533-skill",
+      "case": "modely-cash",
+      "entry": "skill",
+      "fingerprint": "98e031878ae79b9f516379cb90d761e65fa69146d51d0200f489350b48a74d2f",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重核选配、活动和官网原文，全款未传首付。未上牌展车按订单、日期和交付前状态核验，批贷未列为立减前提，总价不再扣一次。",
+      "parent_run": "20261227-modely-demo-533-skill"
+    },
+    {
+      "id": "20261227-modely-six-533-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "985340d3036622c3f710e8443c8abc3ef4f1391c0fccbce01096bdde20dafb2f",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话自然加载内嵌资料，脚本核座位，活动 403 后另读官网正文。12 月订、次年 1 月提交付超期，本期两项排除，下期另核。六座首付差 19900 元，分清五座首付和弹性尾款。"
+    },
+    {
+      "id": "20261227-modely-deadline-533-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "e5d1771330a0b0ff49bb4e6ff0ff50b9ecdea94c31a6c5650a1480474624ef89",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重读内嵌脚本，活动 403 后另核当轮两页。保留 12 月下单，12 月 31 日提车含当日，首付多 100 元，税险另算，同享与获批仍待核。区分弹性尾款与普通末期。",
+      "parent_run": "20261227-modely-six-533-expert"
+    },
+    {
+      "id": "20261227-modely-demo-533-expert",
+      "case": "modely-demo",
+      "entry": "expert",
+      "fingerprint": "7e1cf8dde5eb716e209f4a862bedbf73bcc158c7de8df465b3f479a47a1b5841",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "脚本活动 403，另核官网两项脚注与选配。试驾车均不适用，未上牌展车另核资格、同享和审批，未套用另项车漆活动范围。",
+      "parent_run": "20261227-modely-deadline-533-expert"
+    },
+    {
+      "id": "20261227-modely-cash-533-expert",
+      "case": "modely-cash",
+      "entry": "expert",
+      "fingerprint": "3f730e21eb92e6f69ebd66617667bd7bd32f08b0c274953fdda327be777f3d1a",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "脚本改用全款不带首付，活动 403 后当轮复核两页。按未上牌展车和交付前条件判断，立减未要求批贷，不重复抵扣，仍核书面订单。",
+      "parent_run": "20261227-modely-demo-533-expert"
+    },
+    {
+      "id": "20261227-modely-holdout-531-533-skill",
+      "case": "modely-holdout-531",
+      "entry": "skill",
+      "fingerprint": "39a79a0fc06ec424e02a982f7e6762fbd4bcdc2bf6c15ef70e534490c4b9db96",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务自然读取独立资料。脚本活动 403 后另读当轮官网正文。59899 元差 1 元，立减入订单不补首付，普通与弹性末期分列，按订提日期、同单同享、税险和批贷分别核对。"
+    },
+    {
+      "id": "20261227-modely-holdout-531-533-expert",
+      "case": "modely-holdout-531",
+      "entry": "expert",
+      "fingerprint": "e099d87dd2e714e8a980dab5ab357b4960abc60bf0feae2596031a3e5e05db9a",
+      "build": "0.7.533",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话读取内嵌资料，活动 403 后另核官网正文。首付差 1 元、同享、税险和尾款均说明，但结尾仍让用户按未达门槛的 59899 元索取普通零息还款表。应先补足或核实另有可用方案。"
+    },
+    {
+      "id": "20261227-modely-holdout-532-533-skill",
+      "case": "modely-holdout-532",
+      "entry": "skill",
+      "fingerprint": "08638d8f3d5fa725eb63a976cd35aed4de6a56b6270a34f1e26e96a30297801c",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务读取独立资料，脚本活动 403 后另读官网正文。税险预留后可用 59900 元刚好达标，不保证提车现金够用，未推算少放款或少还月供，同单同享与逐期明细另核。"
+    },
+    {
+      "id": "20261227-modely-holdout-532-533-expert",
+      "case": "modely-holdout-532",
+      "entry": "expert",
+      "fingerprint": "c8ae9e3843f2eb957da69b43705c80f417258f8046051b2462a9b8b0203fdf6a",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话读取内嵌资料并核两页，日期与可用首付 59900 元匹配。未把立减当作净放款或月供差额，另核同单批复、逐期书面计划及税险。"
+    },
+    {
+      "id": "20261227-modely-holdout-533-533-skill",
+      "case": "modely-holdout-533",
+      "entry": "skill",
+      "fingerprint": "c96c1b94b199d21a29813b1dfbd4a6264d6867868fc31d2726e9b5698232b284",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务自然读取独立资料。两页、日期与首付复算匹配。12 月 31 日下单开票不能替代实际提车，1 月 1 日排除本期两项。多 10100 元不能补日期，税险另核。建议中应更明确地区分活动截止日和约定交车日。"
+    },
+    {
+      "id": "20261227-modely-holdout-533-533-expert",
+      "case": "modely-holdout-533",
+      "entry": "expert",
+      "fingerprint": "a05123f98d15acaebb5d301c9b82a14c87f0a77a33e13876dbbfeab499d3a68b",
+      "build": "0.7.533",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话读取内嵌资料。首付多 10100 元，12 月 31 日下单且开票不抵次年 1 月 1 日交付超期，两项都排除。若实际提前交付另核同享及审批，次年新政、月供及税险未假定。"
     }
   ],
   "behavior_files": {

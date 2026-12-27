@@ -1,6 +1,7 @@
 """Check Tesla China's Model Y configurator against its current public promotions."""
 
 import argparse
+from calendar import monthrange
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
@@ -428,13 +429,64 @@ def compare_down(promo, down):
                 scope="尾款立减和弹性方案到期尾款均不抵首付，实际首付及审批待金融机构确认。")
 
 
-def answer_checks(promo):
+def date_range(value):
+    """Keep a month as a range, never turn it into a promised order day."""
+    if not re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value):
+        raise ValueError("日期请填 YYYY-MM 或 YYYY-MM-DD")
+    if len(value) == 7:
+        first = date.fromisoformat(value + "-01")
+        return first, first.replace(day=monthrange(first.year, first.month)[1])
+    exact = date.fromisoformat(value)
+    return exact, exact
+
+
+def timing_check(promo, order=None, delivery=None):
+    ordered = date_range(order) if order else None
+    handed = date_range(delivery) if delivery else None
+
+    def classify(interval, low, high):
+        if not interval:
+            return "unknown"
+        if interval[1] < low or interval[0] > high:
+            return "outside"
+        if low <= interval[0] and interval[1] <= high:
+            return "within"
+        return "partial"
+
+    def check(item):
+        if ordered and handed and ordered[0] > handed[1]:
+            return dict(result="conflict", message="提车早于下单，先核对两项日期。")
+        if item.get("status") != "ok" or item.get("inclusive") is not True:
+            return dict(result="unverified", message="未核到本项活动原文，另查本轮官方活动正文再判。")
+        start, end, due = [date.fromisoformat(item[k]) for k in ("order_start", "order_end", "delivery_by")]
+        # Respect chronology without treating the possible dates as supplied by the buyer.
+        a = classify(ordered, start, min(end, due))
+        b = classify(handed, start, due)
+        if "outside" in (a, b):
+            reason = "、".join(k for k, v in (("下单", a), ("提车", b)) if v == "outside")
+            state, note = "excluded", reason + "超出窗口，本期不适用。后续活动另核。"
+        elif a == b == "within":
+            state, note = "within", "仅日期符合，仍核对具名版本、车辆身份及生效订单。"
+        else:
+            need = "、".join(k for k, v in (("下单", a), ("提车", b)) if v != "within")
+            state, note = "clarify", "请确认" + need + "的具体日期。"
+        return dict(order=a, delivery=b, result=state, message=note)
+
+    return dict(order=order, delivery=delivery, finance=check(promo.get("finance", {})),
+                discount=check(promo.get("discount", {})))
+
+
+def answer_checks(promo, order=None, delivery=None):
     checks = {
         "payment": PAYMENT_SCOPE + "无论脚本或另读官网，普通方案未列弹性尾款时只答“官网未列这笔尾款，"
                    "末期金额须看书面还款表”。不能承诺免尾款、末期为零或推荐普通方案免付。",
         "dates": "下单只给月份就保留月份。提车截止写明月、日和是否含当天。"
-                 "结尾不要再简写日期或给出和前文冲突的建议。",
+                 "已确定不符合的本期条件，首尾都写本期不适用。下一期另核。"
+                 "同时问贷款和立减，明确同享须核同一订单及批复。"
+                 "引用只用本轮读到正文的官方页面，不引搜索摘要、未读的计算器或第三方解读。",
     }
+    if order or delivery:
+        checks["timing"] = timing_check(promo, order, delivery)
     for key in ("finance", "discount"):
         terms = promo.get(key, {})
         if terms.get("status") == "ok" and terms.get("inclusive") is True:
@@ -443,9 +495,17 @@ def answer_checks(promo):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--down", type=int, help="可用于 Model Y L 首付的金额（元）")
+    parser.add_argument("--order", help="买家下单月或下单日，YYYY-MM 或 YYYY-MM-DD")
+    parser.add_argument("--delivery", help="提车月或提车日，YYYY-MM 或 YYYY-MM-DD")
     args = parser.parse_args(argv)
+    for value in (args.order, args.delivery):
+        if value is not None:
+            try:
+                date_range(value)
+            except ValueError:
+                parser.error("日期请按 YYYY-MM 或 YYYY-MM-DD 填写有效月份或日期")
     if args.down is not None and args.down < 0:
         parser.error("--down 须为非负整数")
     result = check_offer()
@@ -454,7 +514,7 @@ def main(argv=None):
         "若另查活动原文，仍须核对高性能版是否单独列名，未列不得纳入。"
         "下单日与提车日分开，用户只说下单月份就只写月份，不能补成提车那天。"
         "首问即使首付不足，也用一句话分清六座弹性尾款、六座普通方案与五座首付。"
-        "首问和追问每轮都按本轮首付重新核对选配与活动两页。仅引用本轮核到的字段。"
+        "首问及追问每轮重查两页。全款不沿用贷款首付。只引用本轮已核正文。"
         "回答立减时说明是否已计入订单，避免重复扣。比较首付时提醒提车还要另算税费、保险等。"
         "若活动页读取失败，另查同轮官方原文，未读到就保留待核。"
     )
@@ -469,7 +529,7 @@ def main(argv=None):
         result["interpretation"] += (
             "另读本轮活动原文后逐项核对 design_only.comparison，首问也保留六座两种方案的区别。"
             "两页冲突或活动未核实，不作资格判断。")
-    result["answer_checks"] = answer_checks(result["promo"])
+    result["answer_checks"] = answer_checks(result["promo"], args.order, args.delivery)
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if result["status"] == "ok" else 1
 

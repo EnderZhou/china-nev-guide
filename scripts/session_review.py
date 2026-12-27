@@ -471,9 +471,9 @@ def source_kind(value):
     return "unknown"
 
 
-def modely_comparison(command, payload):
-    """Verify a single invocation separately from the public-page digest."""
-    from modely_offer import compare_down
+def modely_arguments(command):
+    """Accept a single reader invocation and only supported, nonrepeated arguments."""
+    from modely_offer import date_range
     words = shlex.split(command.replace(chr(92), "/"))
     root = ""
     if words[:1] == ["cd"] and words[2:3] == ["&&"]:
@@ -494,19 +494,59 @@ def modely_comparison(command, payload):
             or ".." in script.split("/") or directory != source_kind(command)
             or re.search(r"[|;&<>$\x0a\x0d]", command.replace(" && ", "", 1) if root else command)):
         return None
-    if not words:
-        return "mismatch" if "estimate" in payload else "not_requested"
-    if len(words) == 1 and words[0].startswith("--down="):
-        words = words[0].split("=", 1)
-    if len(words) != 2 or words[0] != "--down" or not re.fullmatch("[0-9]{1,10}", words[1]):
+    params = {}
+    while words:
+        key, separator, raw = words.pop(0).partition("=")
+        if key not in ("--down", "--order", "--delivery") or key in params:
+            return None
+        if not separator:
+            if not words:
+                return None
+            raw = words.pop(0)
+        if key == "--down":
+            if not re.fullmatch("[0-9]{1,10}", raw):
+                return None
+        else:
+            try:
+                date_range(raw)
+            except ValueError:
+                return None
+        params[key] = raw
+    return params
+
+
+def modely_timing(command, payload):
+    """Recompute both windows while retaining only the verification state."""
+    from modely_offer import timing_check
+    params = modely_arguments(command)
+    if params is None:
         return None
+    actual = payload.get("answer_checks", {}).get("timing")
+    if "--order" not in params and "--delivery" not in params:
+        return "mismatch" if actual is not None else "not_requested"
+    expected = timing_check(payload["promo"], params.get("--order"), params.get("--delivery"))
+    if digest(actual) != digest(expected):
+        return "mismatch"
+    if any(expected[key]["result"] == "unverified" for key in ("discount", "finance")):
+        return "unverified"
+    return "matched"
+
+
+def modely_comparison(command, payload):
+    """Verify a single invocation separately from the public-page digest."""
+    from modely_offer import compare_down
+    params = modely_arguments(command)
+    if params is None:
+        return None
+    if "--down" not in params:
+        return "mismatch" if "estimate" in payload else "not_requested"
     if payload.get("status") == "unverified":
         return "unverified"
     actual = payload.get("estimate")
     if not isinstance(actual, dict):
         return "mismatch"
     try:
-        expected = compare_down(payload["promo"], int(words[1]))
+        expected = compare_down(payload["promo"], int(params["--down"]))
         # JSON distinguishes true from 1 and rejects missing or extra fields.
         if digest(expected) == digest(actual):
             return "matched"
@@ -546,6 +586,20 @@ def modely_partial(payload):
         return "modely", [payload]
 
 
+def short_down_reused(text):
+    """Look for the same yuan amount in a stated shortfall and a later request for terms."""
+    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    short = re.compile(
+        r"(?<![\d.])(\d{1,9})元比[^。!?;]{1,36}首付(?:还)?(?:少|差)\d+元"
+        r"|首付(\d{1,9})元(?:还)?(?:少|差)\d+元")
+    advice = re.compile(
+        r"(?:请|建议)按(\d{1,9})元首付(?:给出|提供|出具)[^。!?;]{0,36}(?:还款表|还款计划|月供)")
+    first = {}
+    for match in short.finditer(text):
+        first.setdefault(match[1] or match[2], match.end())
+    return any(first.get(m[1], len(text)) <= m.start() for m in advice.finditer(text))
+
+
 def modely_answer_hints(answer, calculator_body):
     """Point to possible scope changes and extra citations. Never grade the answer."""
     text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
@@ -557,6 +611,8 @@ def modely_answer_hints(answer, calculator_body):
     if not calculator_body and re.search(
             r"https://www\.tesla\.cn/financing-calculator(?=$|[/?#)\s])", answer):
         flags.append("calculator_body_missing")
+    if short_down_reused(text):
+        flags.append("short_down_reused")
     return flags
 
 
@@ -1434,6 +1490,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         comparison = modely_comparison(args["command"], report)
                         if not comparison:
                             continue
+                        timing = modely_timing(args["command"], report)
                         observation = modely_partial(report) if partial else live_fields(args["command"], report)
                     elif "0" in codes:
                         observation = read_observation(args["command"], result)
@@ -1507,6 +1564,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                             record["matches_input"] = token == inputs.get(PASSENGER_KEY)
                     if product == "modely":
                         record["down_comparison"] = comparison
+                        if timing != "not_requested":
+                            record["timing_check"] = timing
                     if partial:
                         record.update(verified=["seats", "price_yuan"], promo_status="unverified")
                         turn.setdefault("partial_readers", []).append(record)

@@ -75,6 +75,7 @@ class PackageTests(unittest.TestCase):
                                              ("奇瑞QQ3", "配置", "qq3_config.py"),
                                              ("吉利星愿", "配置", "xingyuan_config.py"),
                                              ("Model Y L", "分期", "modely_offer.py"),
+                                             ("特斯拉Model Y L", "权益", "modely_offer.py"),
                                              ("宏光 MINI EV", "配置", "wuling_config.py"),
                                              ("五菱星光S", "订单", "wuling_config.py"),
                                              ("极狐贝塔T1", "权益", "arcfox_lease.py"),

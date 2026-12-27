@@ -1402,6 +1402,38 @@ class SessionReviewTests(unittest.TestCase):
         self.assertFalse(check("echo " + cmd, data))
         self.assertFalse(check(cmd + " | cat", data))
 
+    def test_modely_checks_order_and_delivery_independently_from_down(self):
+        from modely_offer import timing_check
+        from session_review import modely_timing, modely_comparison
+        cmd = "python /.workbuddy/skills/china-nev-guide/scripts/modely_offer.py"
+        bounds = dict(status="ok", order_start="2029-12-01", order_end="2029-12-31",
+                      delivery_by="2029-12-31", inclusive=True)
+        promo = dict(finance=bounds, discount=bounds)
+        payload = dict(promo=promo, answer_checks=dict(timing=timing_check(promo, "2029-12", "2030-01")))
+        dates = " --delivery 2030-01 --order=2029-12"
+        self.assertEqual(modely_timing(cmd + dates, payload), "matched")
+        self.assertEqual(modely_comparison(cmd + dates, payload), "not_requested")
+        self.assertEqual(modely_timing(cmd + dates + " --down 70100", payload), "matched")
+        self.assertEqual(modely_timing(cmd, payload), "mismatch")
+        self.assertEqual(modely_timing(cmd + dates.replace("2030-01", "2030-01-01"), payload), "mismatch")
+        for extra in (" --order 2029-12", " --delivery=2030-02", " --bad", " | cat"):
+            self.assertIsNone(modely_timing(cmd + dates + extra, payload))
+        payload["answer_checks"]["timing"]["discount"]["result"] = "within"
+        self.assertEqual(modely_timing(cmd + dates, payload), "mismatch")
+
+    def test_modely_missing_promo_can_never_verify_window(self):
+        from modely_offer import timing_check
+        data = self.modely_report()
+        timing = timing_check(data["promo"], None, "2030-01")
+        data["answer_checks"] = dict(timing=timing)
+        turn = self.modely_turn(json.dumps(data), script="modely_offer.py --delivery 2030-01")
+        note, = turn["partial_readers"]
+        self.assertEqual(note["timing_check"], "unverified")
+        self.assertNotIn("2030-01", json.dumps(turn))
+        timing["finance"]["result"] = "within"
+        turn = self.modely_turn(json.dumps(data), script="modely_offer.py --delivery 2030-01")
+        self.assertEqual(turn["partial_readers"][0]["timing_check"], "mismatch")
+
     def test_modely_partial_only_verifies_configurator_not_campaign(self):
         data = self.modely_report()
         for discount in (data["promo"]["discount"], dict(status="ok", delivery_by="2026-12-31", amount_yuan=4000)):
@@ -1434,6 +1466,23 @@ class SessionReviewTests(unittest.TestCase):
         self.assertEqual(modely_answer_hints(prefix + "本期两项权益的适用条件待核。", False),
                          ["current_offer_reopened"])
         for tail in ("后续政策待核。", "下期两项活动是否适用待核。", "本期同享待核。"):
+            self.assertEqual(modely_answer_hints(prefix + tail, False), [])
+
+    def test_down_payment_advice_reuses_known_shortfall(self):
+        user, _, _, answer, end = self.events
+        for prefix in ("45,800 元比本版的 46,000 元起首付少 200 元。",
+                       "这笔首付 45800 元还差 200 元。"):
+            text = "Model Y L " + prefix + "建议问门店「请按 **４５８００** 元首付提供免息还款表」。"
+            data = dict(answer, content=[dict(type="output_text", text=text)])
+            turn = inspect_turns([user, data, end], self.cases)[-1]
+            self.assertEqual(turn.get("modely_hints"), ["short_down_reused"])
+            self.assertNotIn("45800", json.dumps(turn))
+
+    def test_down_payment_advice_allows_a_revised_amount_or_verification(self):
+        from session_review import modely_answer_hints
+        prefix = "首付 45800 元还差 200 元。"
+        for tail in ("请按 46000 元首付提供还款表。", "请按 45800 元首付核实其他方案。",
+                     "不要按 45800 元首付给出还款表。", "请按 45800 元首付提供购车清单。"):
             self.assertEqual(modely_answer_hints(prefix + tail, False), [])
 
     def test_finance_reference_requires_its_own_turn_and_body(self):
