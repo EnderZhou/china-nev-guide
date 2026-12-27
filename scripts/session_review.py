@@ -471,6 +471,55 @@ def source_kind(value):
     return "unknown"
 
 
+def modely_comparison(command, payload):
+    """Verify a single invocation separately from the public-page digest."""
+    from modely_offer import compare_down
+    words = shlex.split(command.replace(chr(92), "/"))
+    root = ""
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        root = words[1].rstrip("/") + "/"
+        words = words[3:]
+    if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if not words:
+        return None
+    script = words.pop(0).removeprefix("./")
+    if not re.match("^([a-zA-Z]:)?/", script):
+        script = root + script
+    directory = source_kind(script)
+    suffix = ("/.workbuddy/skills/" if directory == "standalone" else "/china-nev-guide-workbuddy/skills/")
+    if (directory == "unknown" or not script.lower().endswith(suffix + "china-nev-guide/scripts/modely_offer.py")
+            or ".." in script.split("/") or directory != source_kind(command)
+            or re.search(r"[|;&<>$\x0a\x0d]", command.replace(" && ", "", 1) if root else command)):
+        return None
+    if not words:
+        return "mismatch" if "estimate" in payload else "not_requested"
+    if len(words) == 1 and words[0].startswith("--down="):
+        words = words[0].split("=", 1)
+    if len(words) != 2 or words[0] != "--down" or not re.fullmatch("[0-9]{1,10}", words[1]):
+        return None
+    if payload.get("status") == "unverified":
+        return "unverified"
+    actual = payload.get("estimate")
+    if not isinstance(actual, dict):
+        return "mismatch"
+    try:
+        expected = compare_down(payload["promo"], int(words[1]))
+        # JSON distinguishes true from 1 and rejects missing or extra fields.
+        if digest(expected) == digest(actual):
+            return "matched"
+        # Legacy receipts did not carry a separate minimum_met flag. Preserve
+        # only an exact match to the previous output, never promote its status.
+        del expected["minimum_met"]
+        expected["explanation"] = expected["explanation"].replace(
+            "车款立减不抵首付，同享和月供待", "同享和月供待")
+        return "legacy" if digest(actual) == digest(expected) else "mismatch"
+    except (KeyError, TypeError, ValueError):
+        return "mismatch"
+
+
 def modely_partial(payload):
     """Recognize the configurator portion of an incomplete Model Y report only."""
     promo, trims = payload["promo"], payload["trims"]
@@ -495,6 +544,20 @@ def modely_partial(payload):
             return None
     if missing:
         return "modely", [payload]
+
+
+def modely_answer_hints(answer, calculator_body):
+    """Point to possible scope changes and extra citations. Never grade the answer."""
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    flags = []
+    excluded = re.search(r"不(?:符合|适用|满足|能享受?)(?:这期|本期|现行)|(?:这期|本期|现行)[^。!?]{0,26}不适用", text)
+    if excluded and re.search(r"(?:本期|现行)(?:两项|这两项)?(?:权益|活动|优惠)(?:的)?"
+                              r"(?:适用条件|适用性|是否适用|能否享受)(?:仍|还)?待核", text[excluded.end():]):
+        flags.append("current_offer_reopened")
+    if not calculator_body and re.search(
+            r"https://www\.tesla\.cn/financing-calculator(?=$|[/?#)\s])", answer):
+        flags.append("calculator_body_missing")
+    return flags
 
 
 def modely_web_hint(url, text):
@@ -1180,6 +1243,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turns.append(turn)
                 calls = {}
                 gaps, answer = set(), ""
+                calculator_body = False
                 family_counts = []
                 eligible_groups = set()
                 context = contexts[turn["case"]]
@@ -1197,6 +1261,12 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
         if kind == "acp-terminal-state":
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
+            if turn["ended"] and answer and (
+                    "Model Y" in answer or any(x["product"] == "modely" for x in
+                                               turn["readers"] + turn.get("partial_readers", []))):
+                hints = modely_answer_hints(answer, calculator_body)
+                if hints:
+                    turn["modely_hints"] = hints
             if turn["ended"] and answer and contexts[turn["case"]].get("scenario") == "quote":
                 hints = quote_hints(answer, prompts[turn["case"]], turn.get("installment_checks", []),
                                     turn.get("listed_checks", []))
@@ -1276,7 +1346,13 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["directories"].append(source_kind(args.get("file_path", "")))
             elif name == "WebFetch":
                 hint = modely_web_hint(args.get("url"), result)
-                if hint and event.get("timestamp", 0) >= start:
+                if not start <= call.get("timestamp", start) <= event.get("timestamp", 0):
+                    continue
+                if (isinstance(args.get("url"), str)
+                        and args["url"].split("?", 1)[0] == "https://www.tesla.cn/financing-calculator"
+                        and "Model Y" in result and "首付" in result and "贷款" in result):
+                    calculator_body = True
+                if hint:
                     turn.setdefault("web_hints", []).append(hint)
             elif (name == "Bash" and any(flag in args.get("command", "")
                                         for flag in ("--check-installments", "--compare-payments", "--listed-cost"))
@@ -1350,9 +1426,15 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
                             continue
                         observation = live_fields(args["command"], json.loads(reader_stdout(result), object_pairs_hook=unique_fields))
-                    elif partial:
-                        # Only accept a single intact report, not fields from an unrelated command.
-                        observation = modely_partial(json.loads(reader_stdout(result), object_pairs_hook=unique_fields))
+                    elif "modely_offer.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if not start <= earliest <= event["timestamp"] or (not partial and codes != ["0"]):
+                            continue
+                        report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        comparison = modely_comparison(args["command"], report)
+                        if not comparison:
+                            continue
+                        observation = modely_partial(report) if partial else live_fields(args["command"], report)
                     elif "0" in codes:
                         observation = read_observation(args["command"], result)
                     else:
@@ -1423,6 +1505,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         record.update(input_digest=token, counts=page["counts"])
                         if inputs is not None:
                             record["matches_input"] = token == inputs.get(PASSENGER_KEY)
+                    if product == "modely":
+                        record["down_comparison"] = comparison
                     if partial:
                         record.update(verified=["seats", "price_yuan"], promo_status="unverified")
                         turn.setdefault("partial_readers", []).append(record)
@@ -1433,6 +1517,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         page = {k: v for k, v in fields[0].items() if k not in ("estimate", "answer_checks")}
                         summary = source_summary(page)
                         record["input_digest"] = digest([summary["source"], summary["sha256"]])
+                        if inputs is not None:
+                            record["matches_input"] = record["input_digest"] == inputs.get("modely.offer")
                     if product in WULING:
                         gaps = over_budget_amounts(fields[0], targets[turn["case"]])
                         page = {k: v for k, v in fields[0].items() if k not in ("estimate", "archive")}

@@ -292,6 +292,22 @@ class ModelYTests(unittest.TestCase):
                 self.assertEqual(result["promo"]["discount"]["status"], "unverified")
                 self.assertNotIn("estimate", result)
 
+    def test_order_discount_cannot_establish_loan_amount(self):
+        for down in (60099, 60100, 60101):
+            result = self.run_cli(down)
+            self.assertIn("贷款本金", result["answer_checks"]["payment"])
+            self.assertIn("同一订单", result["answer_checks"]["payment"])
+            self.assertEqual(result["estimate"]["margin_yuan"], down - 60100)
+            self.assertEqual(result["estimate"]["shortfall_yuan"], max(0, 60100 - down))
+            self.assertEqual(result["estimate"]["minimum_met"], down >= 60100)
+            self.assertIn("不抵首付", result["estimate"]["explanation"])
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        partial = self.run_cli(60099, 1)
+        self.assertNotIn("estimate", partial)
+        self.assertIn("贷款本金", partial["answer_checks"]["payment"])
+        self.assertIn("净放款", partial["design_only"]["comparison"])
+        self.assertNotIn("minimum_met", partial["design_only"])
+
     def test_answer_checks_survive_missing_page_without_reusing_dates(self):
         notes = self.run_cli(40000)["answer_checks"]
         for key in ("finance", "discount"):

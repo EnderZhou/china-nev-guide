@@ -1343,6 +1343,65 @@ class SessionReviewTests(unittest.TestCase):
         return inspect_turns([user, dict(call, arguments={"command": command}),
                               dict(result, output={"text": body}), answer, end], self.cases)[0]
 
+    def test_modely_down_payment_is_bound_to_arguments_and_receipt(self):
+        from modely_offer import compare_down
+        from session_review import modely_comparison
+        finance = dict(five_seat=dict(min_down_yuan=39100),
+                       model_y_l=dict(min_down_yuan=60100, flexible_zero_interest="5年",
+                                      flexible_balloon_yuan=38700, zero_interest="1至5年"))
+        promo = dict(finance=finance, discount=dict(amount_yuan=4500))
+        data = dict(promo=promo, estimate=compare_down(promo, 60099))
+        root = "/.workbuddy/skills/china-nev-guide"
+        script = "scripts/modely_offer.py"
+        cmd = f'cd "{root}" && python -X utf8 {script} --down 60099'
+        for command in (cmd, f"python {root}/{script} --down=60099"):
+            self.assertEqual(modely_comparison(command, data), "matched")
+        old = dict(data["estimate"])
+        del old["minimum_met"]
+        old["explanation"] = old["explanation"].replace("车款立减不抵首付，同享和月供待", "同享和月供待")
+        self.assertEqual(modely_comparison(cmd, dict(data, estimate=old)), "legacy")
+        self.assertEqual(modely_comparison(cmd, dict(data, estimate=dict(old, margin_yuan=0))), "mismatch")
+        for changed in (dict(margin_yuan=1), dict(shortfall_yuan=True), dict(minimum_met=True),
+                        dict(explanation="private"), dict(min_down_yuan=60000), dict(trim="private")):
+            bad = dict(data, estimate=dict(data["estimate"], **changed))
+            self.assertEqual(modely_comparison(cmd, bad), "mismatch")
+        for bad in (cmd.replace("60099", "60000"), cmd + " | cat", cmd + " --down 60099",
+                    cmd.replace("scripts/", "../scripts/"), "echo " + cmd, cmd.replace("python", "notpython")):
+            self.assertNotEqual(modely_comparison(bad, data), "matched")
+        self.assertEqual(modely_comparison(cmd, dict(promo=promo)), "mismatch")
+        self.assertEqual(modely_comparison(cmd.split(" --down")[0], dict(promo=promo)), "not_requested")
+
+    def test_modely_source_and_payment_proofs_are_separate(self):
+        from modely_offer import compare_down
+        from plan_checks import digest
+        from review_batch import source_summary
+        data = self.modely_report()
+        data.pop("reason")
+        data["status"] = data["promo"]["status"] = "ok"
+        promo = data["promo"]
+        promo["finance"] = dict(status="ok", delivery_by="2030-01-01",
+            five_seat=dict(min_down_yuan=39100), model_y_l=dict(min_down_yuan=60100,
+                flexible_zero_interest="5年", flexible_balloon_yuan=38700, zero_interest="1至5年"))
+        promo["discount"] = dict(status="ok", delivery_by="2030-01-01", amount_yuan=4500)
+        token = digest([DESIGN, source_summary(data)["sha256"]])
+        data["estimate"] = compare_down(promo, 40000)
+        user, call, result, answer, end = self.events
+        cmd = "python /.workbuddy/skills/china-nev-guide/scripts/modely_offer.py --down 40000"
+        def check(command, payload):
+            response = "Stdout: " + json.dumps(payload) + "\nExit Code: 0"
+            events = [user, dict(call, arguments={"command": command}),
+                      dict(result, output={"text": response}), answer, end]
+            return inspect_turns(events, self.cases, inputs={"modely.offer": token})[0]["readers"]
+        proof, = check(cmd, data)
+        self.assertTrue(proof["matches_input"])
+        self.assertEqual(proof["down_comparison"], "matched")
+        self.assertNotIn("40000", str({k:v for k,v in proof.items() if k != "input_digest"}))
+        bad, = check(cmd.replace("40000", "41000"), data)
+        self.assertTrue(bad["matches_input"])
+        self.assertEqual(bad["down_comparison"], "mismatch")
+        self.assertFalse(check("echo " + cmd, data))
+        self.assertFalse(check(cmd + " | cat", data))
+
     def test_modely_partial_only_verifies_configurator_not_campaign(self):
         data = self.modely_report()
         for discount in (data["promo"]["discount"], dict(status="ok", delivery_by="2026-12-31", amount_yuan=4000)):
@@ -1350,7 +1409,7 @@ class SessionReviewTests(unittest.TestCase):
             turn = self.modely_turn(json.dumps(data))
             self.assertEqual(turn["readers"], [])
             self.assertEqual(turn["orders"], [])
-            self.assertEqual(turn["partial_readers"], [dict(product="modely", directory="standalone",
+            self.assertEqual(turn["partial_readers"], [dict(product="modely", directory="standalone", down_comparison="unverified",
                              at=data["checked_at"], verified=["seats", "price_yuan"], promo_status="unverified")])
             self.assertNotIn("private", json.dumps(turn))
 
@@ -1368,6 +1427,30 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("partial_readers", self.modely_turn(raw, code, script))
         data["trims"].pop(NAMES[0])
         self.assertNotIn("partial_readers", self.modely_turn(json.dumps(data)))
+
+    def test_current_campaign_and_future_campaign_stay_distinct(self):
+        from session_review import modely_answer_hints
+        prefix = "次年提车不符合本期活动。"
+        self.assertEqual(modely_answer_hints(prefix + "本期两项权益的适用条件待核。", False),
+                         ["current_offer_reopened"])
+        for tail in ("后续政策待核。", "下期两项活动是否适用待核。", "本期同享待核。"):
+            self.assertEqual(modely_answer_hints(prefix + tail, False), [])
+
+    def test_finance_reference_requires_its_own_turn_and_body(self):
+        user, call, result, answer, end = self.events
+        url = "https://www.tesla.cn/financing-calculator"
+        data = dict(answer, content=[dict(type="output_text", text=f"Model Y L [参考]({url})")])
+        fetch = dict(call, name="WebFetch", arguments={"url": url})
+        page = dict(result, name="WebFetch", output={"text": "Model Y L 金融方案 首付 贷款 private"})
+        def inspect(*events):
+            return inspect_turns([user, *events, data, end], self.cases)[-1]
+        self.assertNotIn("modely_hints", inspect(fetch, page))
+        for pair in ([], [dict(fetch, name="WebSearch"), dict(page, name="WebSearch")],
+                     [fetch, dict(page, output={"text": url})], [fetch, page, user],
+                     [dict(fetch, timestamp=1), page], [dict(fetch, arguments={"url": url + "/other"}), page]):
+            turn = inspect(*pair)
+            self.assertEqual(turn["modely_hints"], ["calculator_body_missing"])
+            self.assertNotIn("private", json.dumps(turn))
 
     def test_modely_web_hints_require_paired_page_body_and_exact_official_url(self):
         user, call, result, answer, end = self.events

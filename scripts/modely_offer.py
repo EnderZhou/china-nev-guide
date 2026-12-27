@@ -384,7 +384,7 @@ def check_offer():
                     f"六座 Model Y L 首付 {six['min_down_yuan']:,} 元起。"
                     f"六座 {six['flexible_zero_interest']}弹性零息列尾款 {six['flexible_balloon_yuan']:,} 元，"
                     f"六座常规 {six['zero_interest']}零息未列这笔尾款，末期金额须看书面还款表。"
-                    f"五座三款的 {loans['five_seat']['min_down_yuan']:,} 元是首付。"))
+                    f"五座三款的 {loans['five_seat']['min_down_yuan']:,} 元是首付。" + PAYMENT_SCOPE))
         except FORMAT_ERRORS:
             pass
     try:
@@ -404,6 +404,11 @@ def check_offer():
     return result
 
 
+PAYMENT_SCOPE = ("立减计入总价须本轮核实，不能拿来抵首付。没有同一订单和贷款方书面方案时，"
+                 "不推算优惠后成交价、融资基数、贷款本金、净放款或月供，也不能断言立减会改变贷款金额。"
+                 "立减与贷款能否同享须另核订单及批复。")
+
+
 def compare_down(promo, down):
     finance = promo["finance"]
     terms = finance["model_y_l"]
@@ -416,16 +421,16 @@ def compare_down(promo, down):
         f"六座 {terms['flexible_zero_interest']}弹性零息的 {terms['flexible_balloon_yuan']:,} 元是到期尾款。"
         f"常规 {terms['zero_interest']}零息未列这笔尾款，末期看书面还款表。"
         f"符合条件的 {promo['discount']['amount_yuan']:,} 元立减计入订单总价，不重复扣。"
-        "同享和月供待同笔订单与贷款批复。"
+        "车款立减不抵首付，同享和月供待同笔订单与贷款批复。"
     )
     return dict(trim=L, down_yuan=down, min_down_yuan=minimum, shortfall_yuan=max(0, -delta),
-                margin_yuan=delta, explanation=explanation,
+                margin_yuan=delta, minimum_met=delta >= 0, explanation=explanation,
                 scope="尾款立减和弹性方案到期尾款均不抵首付，实际首付及审批待金融机构确认。")
 
 
 def answer_checks(promo):
     checks = {
-        "payment": "无论脚本或另读官网，普通方案未列弹性尾款时只答“官网未列这笔尾款，"
+        "payment": PAYMENT_SCOPE + "无论脚本或另读官网，普通方案未列弹性尾款时只答“官网未列这笔尾款，"
                    "末期金额须看书面还款表”。不能承诺免尾款、末期为零或推荐普通方案免付。",
         "dates": "下单只给月份就保留月份。提车截止写明月、日和是否含当天。"
                  "结尾不要再简写日期或给出和前文冲突的建议。",
