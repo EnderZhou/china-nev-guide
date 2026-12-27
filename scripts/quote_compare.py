@@ -48,6 +48,39 @@ def _delivery_conflict(rows, buckets, monthly):
     return False
 
 
+def _dated_conflicts(lines, invalid_schedule):
+    """A delivery can happen on just one day. Compare dated outflows, not line order."""
+    order = {"paid_before": 0, "today": 1, "future": 2}
+    dated = []
+    for index, row in enumerate(lines):
+        if row["bucket"] in order and row.get("date"):
+            dated.append((index, parse_date(row["date"]), order[row["bucket"]],
+                          row.get("loan_repayment", False)))
+    # Validate dated non-loan entries first. A contradictory pair is not an
+    # anchor for moving any other, unrelated scheduled payments.
+    anchors = [(i, d, b) for i, d, b, loan in dated if not loan]
+    def bounds(events):
+        ranges = {}
+        for i, day, bucket in events:
+            lo, hi = ranges.get(bucket, (day, day))
+            ranges[bucket] = min(lo, day), max(hi, day)
+        return ranges
+
+    def clashes(day, bucket, ranges):
+        return any((other < bucket and high >= day) or (other > bucket and low <= day)
+                   or (other == bucket == 1 and (low != day or high != day))
+                   for other, (low, high) in ranges.items())
+
+    all_bounds = bounds(anchors)
+    inconsistent = {i for i, d, b in anchors if clashes(d, b, all_bounds)}
+    fixed = bounds(row for row in anchors if row[0] not in inconsistent)
+    if invalid_schedule:
+        loans = {i for i, line in enumerate(lines) if line.get("loan_repayment")}
+    else:
+        loans = {i for i, d, b, loan in dated if loan and clashes(d, b, fixed)}
+    return inconsistent, loans
+
+
 def summarize(quote):
     unquoted = quote["unquoted"]
     if not isinstance(unquoted, list) or any(not isinstance(item, str) or not item.strip() for item in unquoted):
@@ -104,13 +137,17 @@ def summarize(quote):
             repayments.append((amount(item["amount"]), count, item.get("date"), balloon, item.get("due_month")))
             repayment_buckets.append(bucket)
         totals[bucket] += line_total
-    conflict = _delivery_conflict(repayments, repayment_buckets, quote.get("repayment_timing") == "monthly")
+    internal = _delivery_conflict(repayments, repayment_buckets, quote.get("repayment_timing") == "monthly")
+    inconsistent, loans = _dated_conflicts(lines, internal)
+    moved = inconsistent | loans
+    conflict = bool(moved)
     if conflict:
-        # Preserve all payments exactly once without inventing a delivery amount.
-        for (value, count, *_), bucket in zip(repayments, repayment_buckets):
-            totals[bucket] -= value * count
-        totals["delivery_timing_unknown"] += marked_repayments
-        paid_buckets = {line["bucket"] for line in lines if not line.get("loan_repayment")}
+        paid_buckets = {row["bucket"] for i, row in enumerate(lines) if i not in moved}
+        for i in moved:
+            line = lines[i]
+            total = amount(line["amount"]) * line.get("count", 1)
+            totals[line["bucket"]] -= total
+            totals["delivery_timing_unknown"] += total
         paid_buckets.add("delivery_timing_unknown")
     gross = sum(totals[key] for key in ("paid_before", "today", "future", "delivery_timing_unknown"))
     if gross == 0 and not unquoted:
@@ -122,6 +159,8 @@ def summarize(quote):
         "marked_repayments": marked_repayments,
         "repayments": repayments,
         "delivery_conflict": conflict,
+        "payment_conflicts": sorted(i + 1 for i in inconsistent),
+        "loan_conflicts": sorted(i + 1 for i in loans),
         "balloon_total": balloon_total,
         "roles": roles,
         "paid_buckets": paid_buckets,
@@ -245,8 +284,9 @@ def _repayment_check(credit, summary, estimate):
 def _audit(credit, summary, estimate):
     """Keep the loan's own annual estimate separate from reconciliation with the quote."""
     reasons = []
-    if summary["delivery_conflict"]:
-        reasons.append("还款与提车日的先后矛盾，逐笔核对后再分配还款，当前还款时间整体待核")
+    if summary["loan_conflicts"]:
+        lines = "、".join(map(str, summary["loan_conflicts"]))
+        reasons.append(f"还款与提车日的先后矛盾，分期清单第{lines}行还款时间待核，核对提车日和扣款日后再分配")
     # Count contractual installments on each side, even for exact dates and
     # when both tables omit the same payment but still cover the net proceeds.
     term = credit.get("term_months")
@@ -327,6 +367,10 @@ def _evaluate(cash, credit, same_configuration=False, loan_rate_estimate=None):
     difference = b["net_received"] - a["net_received"]
     audit = _audit(credit, b, loan_rate_estimate)
     issues = list(audit["reasons"])
+    for name, result in (("全款", a), ("分期", b)):
+        if result["payment_conflicts"]:
+            indexes = "、".join(map(str, result["payment_conflicts"]))
+            issues.append(f"{name}实付日期与提车日分栏矛盾，第{indexes}行付款时点待核，不能据此确定当天应备金额")
     if a["unquoted"] or b["unquoted"]:
         issues.append("存在待报价金额，仅比较已知小计")
     if not same_configuration:
@@ -435,7 +479,63 @@ def cash_flow_check(day_delta, later):
 
 
 
-def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=False):
+ADJUSTMENTS = {"paid_before": "此前已付", "received_rebate": "已到账返款", "pending_rebate": "待到账返款"}
+
+
+def _adjusted_cost(pairs, upfront, today, repayments, details, confirmed):
+    """Compare known outflows, then received funds, then a separate hypothetical."""
+    def signed(value):
+        return ("-" if value < 0 else "") + yuan(abs(value))
+
+    def difference(value, payment=False):
+        if value == 0:
+            return "相差" + yuan(0)
+        return ("多" if value > 0 else "少") + ("付" if payment else "") + yuan(abs(value))
+
+    names = ("全款", "分期")
+    gross = [upfront, today + repayments]
+    deltas = {}
+    inputs = []
+    unknown = False
+    for key, label in ADJUSTMENTS.items():
+        pair = pairs[key]
+        if pair is not None and (not isinstance(pair, (tuple, list)) or len(pair) != 2):
+            raise ValueError(f"{label}请分别填写全款、分期两个金额")
+        values = [0, 0]
+        for i, value in enumerate(pair if pair is not None else ("?", "?")):
+            if value == "?":
+                unknown = True
+                if pair is not None:
+                    inputs.append(f"{names[i]}{label}待核。")
+                continue
+            if not isinstance(value, str) or not re.fullmatch(PLAIN_YUAN, value):
+                raise ValueError(f"{label}请用非负元数，未知填 ?")
+            values[i] = int(amount(value) * 100)
+            inputs.append(f"{names[i]}{label}{yuan(values[i])}。")
+        deltas[key] = values
+
+    gross = [gross[i] + deltas["paid_before"][i] for i in range(2)]
+    net = [gross[i] - deltas["received_rebate"][i] for i in range(2)]
+    pending = [net[i] - deltas["pending_rebate"][i] for i in range(2)]
+    head = (f"提车日分期{difference(today - upfront, True)}。"
+            f"相对全款，分期已列支出{difference(gross[1] - gross[0])}，"
+            f"分期已列净支出{difference(net[1] - net[0])}。")
+    lines = [head, f"全款提车日实付{yuan(upfront)}。", *details, "".join(inputs)]
+    for i, name in enumerate(names):
+        lines.append(f"{name}已列支出{yuan(gross[i])}，只扣已到账返款，{name}已列净支出{signed(net[i])}。")
+    if any(deltas["pending_rebate"]):
+        lines.append(f"仅假设所列待到账款全部到账后，全款{signed(pending[0])}，分期{signed(pending[1])}，"
+                     f"分期已列净支出{difference(pending[1] - pending[0])}。未到账款未冲减当前支出。")
+    if unknown:
+        lines.append("未传入或填问号的收付不在小计内，不代表已确认没有。")
+    lines.append("同车同配已确认。" if confirmed else "同车同配待核。")
+    lines.append(CONTEXT_RULE + SUBTOTAL_ONLY + "仅汇总所列项目。核对未说明的净放款、费用和合同扣款安排。")
+    lines.append(DELTA_CHECK + head + "定金与提车日余款各计一次，已抵车价的优惠不当作另到账返款。")
+    return "\n".join(lines)
+
+
+def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=False,
+                paid_before=None, received_rebate=None, pending_rebate=None):
     """Count each listed outflow once. The schedule excludes sums already paid at delivery."""
     if type(same_configuration) is not bool or (same_configuration and cash is None):
         raise ValueError("确认同配仅适用于有全款对照的两份报价")
@@ -461,6 +561,11 @@ def listed_cost(delivery, payments, balloon, cash=None, *, same_configuration=Fa
              tail,
              f"已列还款小计{yuan(repayments)}。",
              f"分期已列支出小计{yuan(subtotal)}。"]
+    pairs = dict(paid_before=paid_before, received_rebate=received_rebate, pending_rebate=pending_rebate)
+    if any(pair is not None for pair in pairs.values()):
+        if cash is None:
+            raise ValueError("需同时提供全款提车日实付金额")
+        return _adjusted_cost(pairs, cents(cash), today, repayments, lines[:-1], same_configuration)
     if cash is not None:
         upfront = cents(cash)
         lines.append(f"全款提车日实付{yuan(upfront)}。")
@@ -559,7 +664,17 @@ def main():
                              "还款表按 '笔数*单笔元数,...' 填，排除提车实付已含款项。独立尾款未知填 ?，明确无填 0。")
     parser.add_argument("--same-configuration", action="count", default=0,
                         help="仅在明确同车同配时与有全款对照的 --listed-cost 同用")
+    for key, label in ADJUSTMENTS.items():
+        parser.add_argument("--" + key.replace("_", "-"), nargs=2, action="append", metavar=("全款", "分期"),
+                            help=f"{label}，依次填全款、分期金额，未知填 ?。仅用于 --listed-cost 双报价")
     args = parser.parse_args()
+    adjustments = {}
+    for key in ADJUSTMENTS:
+        values = getattr(args, key)
+        if values is not None:
+            if len(values) != 1 or not args.listed_cost or len(args.listed_cost[0]) != 4:
+                parser.error("每种收付只能在同时传入两份提车金额的 --listed-cost 后追加一次")
+            adjustments[key] = values[0]
     if args.same_configuration and (args.same_configuration != 1 or not args.listed_cost
                                     or len(args.listed_cost[0]) != 4):
         parser.error("仅在 --listed-cost 分期实付 还款表 尾款 全款实付 后附一次 --same-configuration")
@@ -567,7 +682,7 @@ def main():
         if args.listed_cost:
             if len(args.listed_cost) != 1 or len(args.listed_cost[0]) not in (3, 4):
                 parser.error("请填写一组分期提车日实付、正常还款表、独立尾款，可再填全款提车日实付")
-            print(listed_cost(*args.listed_cost[0], same_configuration=bool(args.same_configuration)))
+            print(listed_cost(*args.listed_cost[0], same_configuration=bool(args.same_configuration), **adjustments))
             return
         if args.check_installments:
             if len(args.check_installments) != 1:
@@ -605,7 +720,7 @@ def main():
             if key == "today" and key not in result["paid_buckets"] and not audit["comparable"]:
                 print("  提车当天金额待核")
                 continue
-            if key in {"today", "future"} and result["delivery_timing_unknown"]:
+            if key in {"paid_before", "today", "future"} and result["delivery_timing_unknown"]:
                 if not result[key]:
                     print(f"  {label}金额待核")
                     continue

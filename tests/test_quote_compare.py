@@ -643,6 +643,66 @@ class QuoteCompareTests(unittest.TestCase):
                       dict(lines[4], count=1, bucket="today")]
         self.assertIn("提车当天 ￥53,500.00", self.run_cli())
 
+    def test_dated_down_payment_conflicts_only_with_same_day_future_installment(self):
+        self.dated_offer()
+        lines = self.quotes["credit"]["lines"]
+        lines[0]["date"] = "2026-02-01"
+        lines.append(dict(bucket="today", amount=200, date="2026-02-01"))
+        lines.append(dict(bucket="delivery_timing_unknown", amount=300, date="2026-02-01"))
+        result = self.check_pending("还款与提车日的先后矛盾")
+        credit = compare(**self.quotes)[1]
+        self.assertEqual((credit["today"], credit["future"], credit["delivery_timing_unknown"],
+                          credit["gross"], credit["marked_repayments"]), (42600, 40000, 20300, 102900, 60000))
+        self.assertIn("提车当天（已知小计） ￥42,600.00", result)
+        self.assertIn("提车后（已知小计） ￥40,000.00", result)
+        self.assertIn("与提车日的先后待核 ￥20,300.00", result)
+        lines[1]["bucket"] = "today"
+        credit = compare(**self.quotes)[1]
+        self.assertFalse(credit["delivery_conflict"])
+        self.assertEqual((credit["today"], credit["future"], credit["delivery_timing_unknown"],
+                          credit["gross"]), (62600, 40000, 300, 102900))
+
+    def test_cash_flow_dates_do_not_depend_on_fee_order_or_rebate_dates(self):
+        self.dated_offer()
+        lines = self.quotes["credit"]["lines"]
+        lines[0]["date"] = "2026-01-15"
+        lines.extend([dict(bucket="future", amount=200, date="2026-02-01"),
+                      dict(bucket="paid_before", amount=100, date="2026-01-14"),
+                      dict(bucket="today", amount=10, count=2, date="2026-01-15"),
+                      dict(bucket="pending_trade_in", amount=500, date="2026-01-13"),
+                      dict(bucket="received_rebate", amount=50, date="2026-01-14")])
+        credit = compare(**self.quotes)[1]
+        self.assertFalse(credit["delivery_conflict"])
+        self.assertEqual((credit["paid_before"], credit["today"], credit["future"],
+                          credit["gross"], credit["net_received"]), (100, 42420, 60200, 102720, 102670))
+        self.assertIn("现金已核净支出较低", self.run_cli())
+
+    def test_nonloan_dates_in_both_quotes_and_delivery_day_uniqueness(self):
+        for side, prefix in (("cash", "全款"), ("credit", "分期")):
+            for bucket, when in (("paid_before", "2026-01-04"), ("future", "2026-01-02"),
+                                 ("today", "2026-01-04"), ("future", "2026-01-03")):
+                with self.subTest(side=side, bucket=bucket, when=when):
+                    self.monthly_offer()
+                    lines = self.quotes[side]["lines"]
+                    lines[0]["date"] = "2026-01-03"
+                    lines.extend([dict(bucket=bucket, amount=700, date=when),
+                                  dict(bucket="paid_before", amount=100, date="2025-12-20"),
+                                  dict(bucket="today", amount=20)])
+                    self.check_pending(prefix + "实付日期与提车日分栏矛盾")
+                    result = summarize(self.quotes[side])
+                    self.assertTrue(result["delivery_conflict"])
+                    self.assertEqual((result["paid_before"], result["today"]), (100, 20))
+                    self.assertEqual(result["delivery_timing_unknown"], lines[0]["amount"] + 700)
+                    self.assertEqual(result["future"], 60000 if side == "credit" else 0)
+
+    def test_payment_before_delivery_cannot_follow_a_later_payment_after_delivery(self):
+        self.dated_offer()
+        self.quotes["credit"]["lines"].append(dict(bucket="paid_before", amount=900, date="2026-02-02"))
+        self.check_pending("还款与提车日的先后矛盾")
+        credit = compare(**self.quotes)[1]
+        self.assertEqual((credit["paid_before"], credit["today"], credit["future"],
+                          credit["delivery_timing_unknown"]), (900, 42400, 40000, 20000))
+
     def test_dated_shortfall_checks_cents_after_including_balloon(self):
         self.dated_offer()
         self.quotes["credit"]["net_proceeds"] = "60000.01"

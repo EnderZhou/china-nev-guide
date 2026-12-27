@@ -166,16 +166,31 @@ def section(html, title):
 
 
 def window(block, today):
-    text = plain(block)
-    dates = one("活动条件：" + DATE + "（含）至" + DATE + r"（含）期间[^。]{0,100}按订单中条款和条件于"
-                r"((?:\d{4}年)?\d{1,2}月\d{1,2}日)（含）前提车", text)
+    intro = plain(re.split(r"<h[34]\b", block, maxsplit=1, flags=re.I)[0])
+    dates = one("活动条件：" + DATE + "（含）至" + DATE + r"（含）期间(?P<action>[^。]{0,100})按订单中条款和条件于"
+                r"((?:\d{4}年)?\d{1,2}月\d{1,2}日)（含）前提车", intro)
+    action = dates["action"]
+    # Some offers specify the order action separately in the participation instructions.
+    vehicle = r"(?:指定版本|下方列明的对应版本的Model3或ModelY车型)，并"
+    if not (re.fullmatch("下单" + vehicle, action)
+            or (re.fullmatch(vehicle, action) and "参与方式：在官网定制车或现车购买页面下单，" in intro)):
+        raise ValueError
     start, end = [datetime.strptime(d, "%Y年%m月%d日").date() for d in dates.groups()[:2]]
-    due = dates[3] if "年" in dates[3] else f"{end.year}年{dates[3]}"
+    due = dates[4] if "年" in dates[4] else f"{end.year}年{dates[4]}"
     delivery = datetime.strptime(due, "%Y年%m月%d日").date()
-    if "下单" not in text or not start <= today <= min(end, delivery):
+    if not start <= today <= min(end, delivery):
         raise ValueError
     return dict(order_start=start.isoformat(), order_end=end.isoformat(),
                 delivery_by=delivery.isoformat(), inclusive=True)
+
+
+def activity_terms(block, note):
+    # The shared conditions and Model Y's own footnote apply. A sibling table
+    # cannot confirm (or negate) this offer.
+    intro = plain(re.split(r"<h[34]\b", block, maxsplit=1, flags=re.I)[0])
+    if re.search(r"暂停|中止|终止|已结束|已失效|不再适用|不适用|不参与|不享受|不支持|不可享|仅限|只限|取消活动", intro + note):
+        raise ValueError
+    return intro + note
 
 
 def table(block, title):
@@ -229,11 +244,11 @@ def vehicle_scope(note):
     raise ValueError
 
 
-def finance(block, design, today):
+def finance(block, design, checked_at):
     _, rows, note = table(block, "金融特惠方案")
     scope = vehicle_scope(note)
-    if ("不含试驾车" not in scope
-            or "符合申请资质的客户" not in plain(block) or "实际审核结果为准" not in plain(block)):
+    terms = activity_terms(block, note)
+    if ("不含试驾车" not in scope or "符合申请资质的客户" not in terms or "实际审核结果为准" not in terms):
         raise ValueError
     offers = {}
     for names, (details,) in rows:
@@ -244,7 +259,7 @@ def finance(block, design, today):
     for key, parsed in design_loans(design).items():
         if any(offers[key][k] != value for k, value in parsed.items()):
             raise ValueError
-    return dict(status="ok", **window(block, today), **offers, not_listed=[PERFORMANCE],
+    return dict(status="ok", **window(block, checked_at.date()), **offers, not_listed=[PERFORMANCE],
                 scope=scope + "符合资质可申请，按金融机构实际审核结果执行。")
 
 
@@ -255,7 +270,26 @@ def reward_time(value):
     return datetime.strptime(f"{day}-{number}-{rest}", "%d-%m-%Y %H:%M:%S")
 
 
-def check_rewards(lex, names, start, today, amount, exclude_registered):
+def reward_scope(groups, conditions, checked_at):
+    flags = {"used_order", "is_b2b", "order_not_for_sale", "is_enterprise"}
+    allowed = flags | {"order_sale_type", "order_placed_date", "order_option_codes",
+                       "model", "license_status", "version_date"}
+    for group in groups:
+        if len(group) != 1 and (len(group) != 2 or any(c["key"] != "version_date" for c in group)):
+            raise ValueError
+    keys = [key for key, _, _ in conditions]
+    if set(keys) - allowed or any(keys.count(k) > 1 for k in allowed - {"order_placed_date", "version_date"}):
+        raise ValueError
+    if any((op, v) != ("EQUAL_TO", "false") for key, op, v in conditions if key in flags):
+        raise ValueError
+    versions = unique([(op, datetime.fromisoformat(v.replace("Z", "+00:00")))
+                       for k, op, v in conditions if k == "version_date"])
+    if versions and (set(versions) != {"GREATER_THAN_OR_EQUAL_TO", "LESS_THAN"}
+                     or not versions["GREATER_THAN_OR_EQUAL_TO"] <= checked_at < versions["LESS_THAN"]):
+        raise ValueError
+
+
+def check_rewards(lex, names, start, checked_at, amount, exclude_registered):
     excluded, = [code.lower() for code, data in lex["options"].items()
                  if data.get("group") == "TRIM" and data["name"] == PERFORMANCE]
     included = {code.lower() for code, data in lex["options"].items()
@@ -273,16 +307,17 @@ def check_rewards(lex, names, start, today, amount, exclude_registered):
         stop = reward_time(bounds.pop("LESS_THAN")) if "LESS_THAN" in bounds else None
         if bounds or (stop is not None and stop <= first):
             raise ValueError
-        if first.date() > today or (stop is not None and stop <= start):
+        if first.date() > checked_at.date() or (stop is not None and stop <= start):
             continue
+        reward_scope(rule["condition_sets"], conditions, checked_at)
         (cmp, channel), = [(op, v) for k, op, v in conditions if k == "order_sale_type"] or [("EQUAL_TO", "order")]
         if (cmp != "EQUAL_TO" or channel not in ("order", "inventory")
                 or ("model", "CONTAINS_ANY", "my") not in conditions):
             raise ValueError
-        if channel == "inventory" and stop is None:
-            license_checks = [(op, v) for k, op, v in conditions if k == "license_status"]
-            if license_checks != ([("NOT_EQUAL_TO", "true")] if exclude_registered else []):
-                raise ValueError
+        license_checks = [(op, v) for k, op, v in conditions if k == "license_status"]
+        restrict = channel == "inventory" and stop is None and exclude_registered
+        if license_checks != ([("NOT_EQUAL_TO", "true")] if restrict else []):
+            raise ValueError
         (op, codes), = [(op, v) for k, op, v in conditions if k == "order_option_codes"]
         removed = set(codes.lower().split(","))
         if not ((op == "DOES_NOT_CONTAIN_ALL" and removed == {excluded})
@@ -304,15 +339,17 @@ def check_rewards(lex, names, start, today, amount, exclude_registered):
             raise ValueError
 
 
-def discount(block, lex, today):
-    dates = window(block, today)
+def discount(block, lex, checked_at):
+    dates = window(block, checked_at.date())
     header, rows, note = table(block, "限时尾款立减：" + MONEY)
     amount = int(header[1].replace(",", ""))
     scope = vehicle_scope(note)
-    if rows != [(list(FIVE) + [L], [])] or "计入订单总价" not in plain(block):
+    terms = activity_terms(block, note)
+    if (rows != [(list(FIVE) + [L], [])] or terms.count("计入订单总价") != 1
+            or not re.search(r"(?:。|「限时尾款立减」金额会直接体现并)计入订单总价(?:。|$|ModelY)", terms)):
         raise ValueError
     check_rewards(lex, rows[0][0], datetime.fromisoformat(dates["order_start"]),
-                  today, amount, "不含试驾车" in scope)
+                  checked_at, amount, "不含试驾车" in scope)
     return dict(status="ok", **dates, amount_yuan=amount, trims=rows[0][0], not_listed=[PERFORMANCE],
                 scope=scope + "立减计入订单总价，不重复扣减，交付前仍须符合条件。")
 
@@ -357,7 +394,7 @@ def check_offer():
     for key, title, parser, data in (("finance", "限时金融特惠方案", finance, design),
                                      ("discount", "限时尾款立减", discount, lex)):
         try:
-            promo[key] = parser(section(html, title), data, now.date())
+            promo[key] = parser(section(html, title), data, now)
         except FORMAT_ERRORS:
             promo[key] = dict(status="unverified", reason=f"{title}页面、当期条件或跨页一致性待核。")
     if all(promo[key]["status"] == "ok" for key in ("finance", "discount")):

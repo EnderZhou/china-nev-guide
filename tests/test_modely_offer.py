@@ -198,6 +198,61 @@ class ModelYTests(unittest.TestCase):
                 self.assertNotIn("estimate", result)
                 self.assertNotIn("design_only", result)
 
+    def test_negative_or_restricted_discount_cannot_authorize_an_estimate(self):
+        for phrase in ("不计入订单总价", "不再计入订单总价", "计入订单总价。活动已提前终止。",
+                       "计入订单总价。Model Y L 不参与本活动。", "计入订单总价。仅限通过银行审批的贷款购车客户。"):
+            with self.subTest(phrase=phrase):
+                self.promo = components().replace("计入订单总价", phrase)
+                result = self.run_cli(70000, 1)
+                self.assertNotIn("estimate", result)
+                self.assertEqual(result["promo"]["discount"]["status"], "unverified")
+                self.assertEqual(result["promo"]["finance"]["status"], "ok")
+
+    def test_positive_order_action_required_in_each_window(self):
+        for phrase in ("期间暂停下单", "期间仅接受预约", "期间暂不接受下单", "期间取消下单"):
+            with self.subTest(phrase=phrase):
+                self.promo = DISCOUNT + FINANCE.replace("期间下单", phrase).replace("符合申请", "下单后符合申请")
+                result = self.run_cli(70000, 1)
+                self.assertNotIn("estimate", result)
+                self.assertEqual(result["promo"]["finance"]["status"], "unverified")
+                self.assertEqual(result["promo"]["discount"]["status"], "ok")
+
+    def test_separate_participation_instructions_must_specify_how_to_order(self):
+        source = components().replace("期间下单指定版本", "期间指定版本", 1).replace(
+            "计入订单总价", "参与方式：在官网定制车或现车购买页面下单，符合条件则「限时尾款立减」金额会直接体现并计入订单总价。")
+        self.promo = source
+        self.assertIn("estimate", self.run_cli(70000))
+        self.promo = source.replace("购买页面下单", "购买页面暂缓下单")
+        self.assertNotIn("estimate", self.run_cli(70000, 1))
+
+    def test_separate_model3_note_does_not_change_modely_eligibility(self):
+        self.promo = DISCOUNT.replace("<td>Model 3</td>", "<td>Model 3 不参与本活动。仅限置换。 </td>") + FINANCE
+        self.assertIn("estimate", self.run_cli(70000))
+
+    def test_reward_scope_rejects_extra_or_contradictory_eligibility(self):
+        groups = self.lex["rewards"]["b2c"][1]["condition_sets"]
+        for key, op, value in (("model", "DOES_NOT_CONTAIN_ANY", "my"), ("is_enterprise", "EQUAL_TO", "true"),
+                               ("requires_loan", "EQUAL_TO", "true"), ("license_status", "EQUAL_TO", "true"),
+                               ("version_date", "GREATER_THAN_OR_EQUAL_TO", "2031-03-01T00:00:00Z")):
+            with self.subTest(key=key):
+                groups.append([dict(key=key, comparator=op, value=value)])
+                result = self.run_cli(70000, 1)
+                self.assertEqual(result["promo"]["finance"]["status"], "ok")
+                self.assertNotIn("estimate", result)
+                groups.pop()
+
+    def test_reward_version_range_and_group_structure(self):
+        groups = self.lex["rewards"]["b2c"][1]["condition_sets"]
+        groups.append([dict(key="is_enterprise", comparator="EQUAL_TO", value="false")])
+        groups.append([dict(key="version_date", comparator="GREATER_THAN_OR_EQUAL_TO", value="2030-10-01T00:00:00Z"),
+                       dict(key="version_date", comparator="LESS_THAN", value="2030-12-03T00:00:00Z")])
+        self.assertIn("estimate", self.run_cli(70000))
+        groups[-1][1]["value"] = "2030-11-10T00:00:00Z"
+        self.assertNotIn("estimate", self.run_cli(70000, 1))
+        groups.pop()
+        groups[1].extend(groups.pop())
+        self.assertNotIn("estimate", self.run_cli(70000, 1))
+
     def test_components_do_not_consume_hidden_prior_or_unrelated_scripts(self):
         self.promo = ('<!--' + components().replace("¥4,500", "¥2,500") + '-->'
                       + '<script type="application/json">{"data":{"text":"<h2>other</h2>"}}</script>'

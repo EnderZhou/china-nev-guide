@@ -624,7 +624,7 @@ def _legacy_listed_outputs(current, with_cash):
 def installment_observation(command, output, question):
     """Verify the result without retaining amounts. Flag terms needing independent review."""
     from decimal import InvalidOperation
-    from quote_compare import DELTA_CHECK, LISTED_SCOPE, check_installments, compare_payments, listed_cost
+    from quote_compare import ADJUSTMENTS, DELTA_CHECK, LISTED_SCOPE, check_installments, compare_payments, listed_cost
 
     if not output.startswith("Stdout:") or re.findall(r"(?m)^Exit Code: (\d+)\r?$", output) != ["0"]:
         return None
@@ -651,6 +651,17 @@ def installment_observation(command, output, question):
             return None
         if words[:2] == ["-X", "utf8"]:
             words = words[2:]
+        adjustments = {}
+        if len(words) > 6 and words[1] == "--listed-cost":
+            end = 6
+            pairs = {"--" + key.replace("_", "-"): key for key in ADJUSTMENTS}
+            while end < len(words) and words[end] in pairs:
+                key = pairs[words[end]]
+                if key in adjustments or end + 3 > len(words):
+                    return None
+                adjustments[key] = words[end + 1:end + 3]
+                end += 3
+            words = words[:6] + words[end:]
         confirmed = "--same-configuration" in words
         if confirmed:
             if len(words) != 7 or words.index("--same-configuration") not in (1, 6):
@@ -673,13 +684,17 @@ def installment_observation(command, output, question):
             return None
         actual = reader_stdout(output).replace(chr(13), "").strip()
         if words[1] == "--listed-cost":
-            current = listed_cost(*words[2:], same_configuration=confirmed)
+            current = listed_cost(*words[2:], same_configuration=confirmed, **adjustments)
             tail = "unknown" if words[4] == "?" else "none" if Decimal(words[4]) == 0 else "separate"
             if current == actual:
                 verified = dict(directory=directory, tail=tail)
+                if adjustments:
+                    verified["adjustments"] = sorted(adjustments)
                 if confirmed:
                     verified["same_configuration"] = True
                 return verified
+            if adjustments:
+                return None
             previous, marker, _ = current.partition(DELTA_CHECK)
             if marker and previous == actual:
                 legacy = dict(directory=directory, tail=tail, legacy=True)
