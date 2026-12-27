@@ -11,7 +11,7 @@
     "energy_type": 1,
     "nev_total": 411
   },
-  "ledger_sha256": "c4c7cf1cdc7654aaba6c5a42ffcacc8e73eaf2f74d7bf4f080ab176f7b0726db",
+  "ledger_sha256": "4e48f7abb574b771d381d3f91b6156b072f9eee91153231e1675461256e4ca60",
   "summary": {
     "ranked_series": {
       "unregistered": 386,
@@ -26,18 +26,17 @@
       "targeted_cases_passed": 0
     },
     "cross_series_cases": 16,
-    "quote_cases": 19,
+    "quote_cases": 20,
     "prior_outcomes": {
-      "passed": 123,
-      "partial": 7
+      "passed": 124,
+      "partial": 6
     },
     "same_build_conflicts": 0,
     "all_ledger_cells": {
       "retest": 122,
-      "partial": 2,
       "blocked": 8,
       "untested": 30,
-      "passed": 4
+      "passed": 8
     }
   },
   "review": {
@@ -53,265 +52,265 @@
     "sources": {
       "10060.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb"
       },
       "10060.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21"
       },
       "10060.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "675e72b0bc3bf39eec3f7c465bbf0284eea064be5075ce3e879f8728b19e6c74"
       },
       "10060.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c"
       },
       "164.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea"
       },
       "164.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3"
       },
       "164.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "aaaa1822e45f3e90076aeaaa62408e45149eaba2aafe64b7da3d134e0e6184fb"
       },
       "164.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b"
       },
       "154.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35"
       },
       "154.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc"
       },
       "154.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "fa2590c6c2f80e83c3d4572d299861066571eb8d04529c23f858de163f4dd15d"
       },
       "154.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640"
       },
       "10048.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "bb21f9942dd27992a665854da0719e1111c8e70ebacfe0a6f2df02614b5617fd"
       },
       "10048.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "6988b506838a0af7f18a80fb18e5a37ac8b63e0b1bb8e78211d3d6ffe06a6a78"
       },
       "10048.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "59a7852b2c30f64803ca63b1ce95177ba8f53fe6d05917cbf437f156dc850c37"
       },
       "10048.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "a51541cba9b28b5ce1254477f03f88ef63f6288060fd503d9c854f7cb8f610e4"
       },
       "10049.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "a7344eea0a23925ea259e9d9a93b37605389f58bd90391847e1ec6fa3ae90d25"
       },
       "10049.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "7a7c859d484e6ca3746629493d1a2e82f2e1a5d8bb9beb6c77bd7777dc6f3be7"
       },
       "10049.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "4c030da0078693b4cd8cac444ebf49c09592e578bfb619645707395aa66d93ab"
       },
       "10049.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "30f85033d9f49e2b2780b548c220f87788d4a2a4e1b62027e3c84a3d0685ff4d"
       },
       "10051.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "10fb158758732ca13bd50cf7d88fa7454587e9d87f4d5f1a984f762999e95034"
       },
       "10051.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "cf08824f3961262a10010adfb5e6a5f035bc9a26a73b56965cc87baaa36d7575"
       },
       "10051.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "2c0636ffdc65715b7506327e87025d0b12560f5bb98b9d5f3fc4ac85be1e8a93"
       },
       "10051.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "8092be990d72aea3437abf2933b5b46884f50d4062f40f92edbb468b29c02261"
       },
       "10041.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "9b2fbfe9d5536d8662f90e37f38232f267838ba0dcda3e86c9f4d6d09391bdaf"
       },
       "10041.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "4ec0a728ada78575f0b91c175343c7fc800d343cc9bc6a06114aa829d8a4bd29"
       },
       "10041.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "b6eadf6b9702ba82fd75ace6b1e7e6d49dac2d53b915507b0b8c2e722034ded1"
       },
       "10041.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "1dfd85c4860cb9c6d14a00727218d90541c71d9f2b6b87b1c2a43ee0eba154ee"
       },
       "159.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "d3a4dfefe55d269b17df6de57727b19c9372ec988306cf7cafe9716edcb86624"
       },
       "159.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "1239e6f12ce185728641d0d43fd3539f04e1ce850403891e8d95a747297c4957"
       },
       "159.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "21f1ef5423063acdfc03dc33a482c5c3db790a76d6b0b36600534c6a0edd0307"
       },
       "159.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "14be6e8b386aa59d6a592342d41335f2dc82aaa08e4d2a006a7d2cabc49d26b9"
       },
       "10011.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "3cb09f3992e03bba44b937b49c956cbf296162182ec87cfb00ba36e4ae93a2a8"
       },
       "10011.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "208fb5ed9625ea2fe22364c0a17b216ebabfae0c4607eb73679551a5afd6ce1e"
       },
       "10011.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "faa76f7d145d558d754491594437d929ca4f57995b052652e44f4cbe52055fff"
       },
       "10011.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "5ee6aeea9dd7fbfcdbbe4e31c46b86ba0d27e268e7094a6ce09759323e8d6614"
       },
       "10030.model": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "sha256": "299e1c3a796a772c8c86a20fc91f10e726f36dd8de5050b61f6d8bc6c9a022c4"
       },
       "10030.price": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "sha256": "31b188d7412598133d23d67363ddd8ea5a7dbd6ccef3462308d15ef1f792eef6"
       },
       "10030.terms": {
         "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "sha256": "204854dae5e9e3547dbe0adb37385a1e47ba3d1c051426c0ef4755e2916d2047"
       },
       "10030.stock": {
         "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "sha256": "0751597379e859c1eb9ca03370e7c0a3f4c57273a926959c72c8cdf9729bbc33"
       },
       "qq3.share": {
         "source": "https://qq.chery.cn/vehicles/newqq3/config/",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "aed456ba31c86090737691e8cc72e5cb7dedacd489de7a5880052c0915570a9b"
       },
       "qq3.modern": {
         "source": "https://qq.chery.cn/vehicles/qq3modern/config/",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "7551ca35834482fad2d47e4c9ad6f4cc7a5bc09cbb8fdb9e2aa919d67e67fb13"
       },
       "arcfox.offer": {
         "source": "https://www.arcfox.com.cn/T1/index.html",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "f7eae32f22f7cecc01b599e2b8abac1db74ff0b7b69bb2f2a1c83c1ac35d3547"
       },
       "xingyuan.config": {
         "source": "https://www.galaxy-geely.com/xingyuan",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "order": {
           "source": "https://matrix.geely.com/mall-design/overview/2059145367547113473",
@@ -321,7 +320,7 @@
       },
       "modely.offer": {
         "source": "https://www.tesla.cn/modely/design",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "unverified",
         "promo": {
           "source": "https://www.tesla.cn/campaign/sales-promo-overview",
@@ -331,7 +330,7 @@
       },
       "miniev.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=321",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -345,7 +344,7 @@
       },
       "xingguangs.config": {
         "source": "https://www.sgmw.com.cn/carDetail?id=301",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:54+08:00",
         "status": "ok",
         "order": {
           "source": "https://www.sgmw.com.cn/wulingSilverBadge",
@@ -359,31 +358,31 @@
       },
       "sgmw.launch": {
         "source": "https://www.saicmotor.com/chinese/xwzx/xwk/2025/62435.shtml",
-        "checked_at": "2026-12-27T10:48:09+08:00",
+        "checked_at": "2026-12-27T11:07:51+08:00",
         "status": "ok",
         "sha256": "d654c28760543c71033e57972ddc08624a6f6660b002d0f463cdb910fa4999e7"
       },
       "family.seats": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "6ab460d2beae59520f98149fc140f8ec2ba19cf77805640c76a3c1c691c7357c"
       },
       "family.jac": {
         "source": "https://passengercar.jac.com.cn/jhX8Ej/",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "4caac3cb13a909dd5448d3535184d86d116ba0992dd15c5801733e129e844459"
       },
       "family.sgmw": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-27T10:48:11+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "status": "ok",
         "sha256": "10e15bbba5b0c4b392abf8e33a1735ff40a7d57181e4828c0f003687dd334088"
       },
       "family.passenger": {
         "source": "https://www.sgmw.com.cn/wulingSilverBadge",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "status": "ok",
         "sha256": "e716eabdc9bf9accef8b33c64e7d804d899fe6f73f07ee44d7192a91240c9373",
         "pending_models": [
@@ -395,7 +394,7 @@
       },
       "q05.config": {
         "source": "https://www.changan.com.cn/qiyuan/#/Q05New",
-        "checked_at": "2026-12-27T10:48:19+08:00",
+        "checked_at": "2026-12-27T11:08:02+08:00",
         "status": "ok",
         "order": {
           "source": null,
@@ -409,7 +408,7 @@
       },
       "store.xintu": {
         "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
-        "checked_at": "2026-12-27T10:48:18+08:00",
+        "checked_at": "2026-12-27T11:07:59+08:00",
         "status": "ok",
         "card": {
           "labels": [
@@ -424,7 +423,7 @@
       },
       "store.jianshe": {
         "source": "https://www.leapmotor.cn/expreience/expreienceStore.html",
-        "checked_at": "2026-12-27T10:48:18+08:00",
+        "checked_at": "2026-12-27T11:07:58+08:00",
         "status": "ok",
         "card": {
           "labels": [
@@ -441,14 +440,14 @@
       },
       "n90.config": {
         "source": "https://www.xiaomiev.com/skynomad/car-config",
-        "checked_at": "2026-12-27T10:48:21+08:00",
+        "checked_at": "2026-12-27T11:08:03+08:00",
         "status": "ok",
         "sha256": "54114528511c2458786476c5770a154218e0f0e5fe38f44abb094a384a7267be"
       },
       "huajing.config": {
         "status": "ok",
         "source": "https://www.sgmw.com.cn/cardetail?id=325",
-        "checked_at": "2026-12-27T10:48:12+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "sources": [
           "https://www.sgmw.com.cn/huajing",
           "https://www.sgmw.com.cn/cardetail?id=325"
@@ -461,7 +460,7 @@
       "l7.plain": {
         "status": "ok",
         "source": "https://www.jetour.com.cn/vehicles/shanhail7plus/",
-        "checked_at": "2026-12-27T10:48:12+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "sources": [
           "https://www.jetour.com.cn/",
           "https://www.jetour.com.cn/vehicles/shanhail7plus/",
@@ -476,7 +475,7 @@
       "l7.new": {
         "status": "ok",
         "source": "https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/",
-        "checked_at": "2026-12-27T10:48:12+08:00",
+        "checked_at": "2026-12-27T11:07:53+08:00",
         "sources": [
           "https://www.jetour.com.cn/",
           "https://www.jetour.com.cn/vehicles/xinshanhaiL7Plus/",
@@ -490,7 +489,7 @@
       },
       "g50.config": {
         "status": "ok",
-        "checked_at": "2026-12-27T10:48:10+08:00",
+        "checked_at": "2026-12-27T11:07:52+08:00",
         "source": "https://www.saicmaxus.com/car/g50phev.shtml",
         "sources": [
           "https://www.saicmaxus.com/car/g50phev.shtml",
@@ -515,7 +514,7 @@
     "source": "https://www.byd.com/cn",
     "scope": "比亚迪中国官网首页王朝、海洋车型导航及对应商品。订购入口仅证页面列示。价格单位为元，starting_price 为起价标志。no_stock 为 1 时有缺货信号，0 不保证现车。预售、在售、仅存量、停订及当地可订性仍须另核。",
     "status": "ok",
-    "checked_at": "2026-12-27T10:48:21+08:00",
+    "checked_at": "2026-12-27T11:08:03+08:00",
     "directory_sha256": "1722921d93609e8e72f09930d3478215b29188b487bc28d9546dac51b77b60d8",
     "products": {
       "163": {
@@ -530,17 +529,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=163",
             "sha256": "c967bc2c90fb101adc535ad291c30cd1dbdcbfe9b31e63ba4d2e0d56844e026a",
-            "checked_at": "2026-12-27T10:48:21+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=163",
             "sha256": "a686e5e22056eff71d68025a8ebade549074f18759605292dc6f82d4f62ce87b",
-            "checked_at": "2026-12-27T10:48:21+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=163",
             "sha256": "2d798fd80691a070e52113091d8d72bd3f40222136553e710e04f2699c26035b",
-            "checked_at": "2026-12-27T10:48:21+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -581,17 +580,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=157",
             "sha256": "667d0d9c72dd29635d2e53c0d0c70d2d71ddfc64b75f808290e021e9a460b2ed",
-            "checked_at": "2026-12-27T10:48:21+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=157",
             "sha256": "b38fdf7e42c64db3b9a48d0532cd12f5e1e15d460d93dc649c8a6e2330868c3a",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=157",
             "sha256": "dd3ea42f357eac284cd73a21f06f21bf6cbcf642de562f92aab9ffe807ad4964",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -639,17 +638,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=142",
             "sha256": "f035eb9cf291e35d101d6e6da86afc48f5007c1af0c908dbcdc83f621470c5dd",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=142",
             "sha256": "d4adca135b7b271078d790111ae5a2fe6c66c12bf6a6b27739a7ec74daee7950",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=142",
             "sha256": "c10501414a30df85fb631dfd16f774b4dc4d3d44e338be62843a380722a0ee21",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -690,17 +689,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=143",
             "sha256": "92d70e8023dab120cb7722468c434cb858a5f727fae78b81aacd6b2fa9fc5e74",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=143",
             "sha256": "6668e759dd769be085ff3de982e747f32810deca53055c2e188b538b086b3470",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=143",
             "sha256": "f283e8be4a40043af662e4474d64e5ca57a20ecaccad76eaff98b0dfee2e5698",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -740,7 +739,7 @@
           "title": "汉DM-i智驾版",
           "order": "/cn/order-optional?goods_id=130",
           "parameters": "/cn/parameter-comparison?goodsId=130",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "model": "汉DM-i智驾版",
@@ -748,17 +747,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=130",
             "sha256": "ba08120b02d2121cdb502448c0fb7acc4cac940cfe549b9a105cf857eac77be6",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=130",
             "sha256": "355e6d2fd3fc50345977f71639f2bdc3f80398edeac2acfbc97cb175f0030392",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=130",
             "sha256": "0d53fecde362cc773a07d96624c3cd0c5467d511fac2d759e920be7f4ee7370c",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -840,7 +839,7 @@
           "title": "汉EV 智驾版",
           "order": "/cn/order-optional?goods_id=131",
           "parameters": "/cn/parameter-comparison?goodsId=131",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "model": "汉EV智驾版",
@@ -848,17 +847,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=131",
             "sha256": "fca6350467cab76058213ca151c3a61244aa53f25da5766b222bc02bc64f548b",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=131",
             "sha256": "e7943a20318834745c7ee07e5ba09f97f8259ff332fe46bdb5b695e6f4ccd0eb",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=131",
             "sha256": "24e3a4e3306f175f7a17ebf4456dd041e140f080e8eb88aab19aa4c269a3f330",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -913,17 +912,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=166",
             "sha256": "e518a92c961a74f54cfb5486c5ecaf4f8a55b8f56d9f825d9bf547c4f561ca76",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=166",
             "sha256": "3ef2026bcc8c7ac6792353b6b1ab7be28f2e5f678d9cc74fb4878cbe180a0b45",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=166",
             "sha256": "f50f571c0c7adff114a5a86a9a89d98d7ec707a75c919c86bc7e21aa39194398",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -971,17 +970,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=156",
             "sha256": "e2081e1741937c86b23054ef066312cbcd78fb4231556c299c14b75266ad4df9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=156",
             "sha256": "a38fb97edf769e6ebdbf6b10ea4f8d03fa7daebc29106a1a71a72319ebbfe693",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=156",
             "sha256": "fdb954ff6803daa86c02e6198fbd59e8c6c9424d5d6f09ece10d62f86d1fe054",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:03+08:00"
           }
         },
         "trims": [
@@ -1028,7 +1027,7 @@
           "title": "唐DM-i智驾版",
           "order": "/cn/order-optional?goods_id=132",
           "parameters": "/cn/parameter-comparison?goodsId=132",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "model": "唐DM-i智驾版",
@@ -1036,17 +1035,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=132",
             "sha256": "ec49ae9d406550363cfd13596f19eddf985148c90e870a6e97c674e63977f3e5",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=132",
             "sha256": "9e7e1abd3646d5b87d51a8fff204ba617fcc7ba79f054ad4b39020402b89349f",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=132",
             "sha256": "712a40d021f729d6be30afdd510ed190100a2605201d363ead7f0edf40b11048",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1108,17 +1107,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=167",
             "sha256": "63d57ca30c17f5f69b9eb01dfc52590db0ee845ab68d5cd71d0e9958820ff6a9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=167",
             "sha256": "3a7c8f5b026650b4bcd34bc3a8c859e5452997b9f18c116ed64ec2e0aa15b9af",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=167",
             "sha256": "7f5f5d9ca30239f6e687703326f7824bf6fb52431eac0faac2ef45e6c619d74f",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1152,17 +1151,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=165",
             "sha256": "ec9d33470a7c26db614015270b9e8e17a8118f1f7a901cb60e6cfe6fc2674143",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=165",
             "sha256": "2df31524941598b3ef344ec2ac90448b630c58071795bb2e6b4f6aa87dd73dc7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=165",
             "sha256": "6670c60401efdfe376857f68236670adb2f2e1b27fc64448517a7c0c2ddd9ae4",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1203,17 +1202,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=161",
             "sha256": "45ff41893bc739785c93725d4ffbc2282c89cc3d625377795516b12bc96a50be",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=161",
             "sha256": "52a8fea89c9f24d4b42d47d2ecd772272c1d80c6f1a40527e08a31697cbac4f9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=161",
             "sha256": "a581747fcce803573619714b069c4120f9afbdb1e38a993551e021300a572d8a",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1268,17 +1267,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=162",
             "sha256": "3ca427f8766627dc3f44e52b78a8c9ab21f0f07efb0665733570efbbfb83eb00",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=162",
             "sha256": "748b37336330443eae30cc87da8944e534e4571a731ba663631575aa31add492",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=162",
             "sha256": "a74ad4cea794960a413caefe08c3ddc4dcf9bbedb20fa3866f406d34fabeaa11",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1326,17 +1325,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=152",
             "sha256": "5747456ba0f70cb2779dca9191ba2cf8bef1bd1f7e9ffc4cf3ecdf5ef197da6f",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152",
             "sha256": "1db24628972d16d7778ab4932a90c3b38c0ef0da6f8e7c2bb975b0ae9cdfbcd2",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=152",
             "sha256": "956419846d68f8a08bd6c1025b47730a2439b7476afbb9282ad1ebbbd5896c08",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1390,7 +1389,7 @@
           "title": "第二代秦PLUS EV 智驾版",
           "order": "/cn/order-optional?goods_id=134",
           "parameters": "/cn/parameter-comparison?goodsId=134",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "pending_reason": "目录与商品身份未核实，不能借用其他版本的价格",
@@ -1409,17 +1408,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
             "sha256": "a9e8a7eb988d001c59b53b3d849f5089cdcb33205cce19d1f813bed5a562bd81",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
             "sha256": "41a45353b1f28430ae54733fcb396f2a57b22e7a0319c31764cab7aa656d9f4b",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
             "sha256": "3da3a2a8e8ca8e5fb09399a330e8a65c1345c7d975fdb0aa5c760adc7424f063",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1495,17 +1494,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=154",
             "sha256": "1efbbc04fc4cb481dae4345fc6eafac4bdf9ead0973507a4121468d1128d7b35",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
             "sha256": "f1459a97b3bfd8dbeadf0f7497b62eaded2e69c034610d799d062e82f358b0cc",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=154",
             "sha256": "fa6294854e2cb749f9420b8894452153ed78259db79c1c75f68ac10d02002640",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           }
         },
         "trims": [
@@ -1557,17 +1556,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
             "sha256": "1a1fc9907e39ad6fe9eb24c321ab12515ab2359312e59aced65780560b47b303",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
             "sha256": "67ef994fe364d78153d34c34d106a9affbecbce07b1f0b14eca6e3517b49558c",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
             "sha256": "37aafbb22763e0d7bf8bd06276d2f326530a331277773900195dd1da6da610e5",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1636,17 +1635,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=164",
             "sha256": "2837ce9e2e468f434f6e7816fcc118c4ee99913482485d59f5bfb24fedc7afea",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
             "sha256": "63322d3d2f86180a8520fc0790c17ce03ada46ffe0ebf813677e3a6652f3f4f3",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=164",
             "sha256": "c67c4e1c110335e41b280ed95c14593977d37827a6e3bbf7faedf52323b6ff2b",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           }
         },
         "trims": [
@@ -1703,17 +1702,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
             "sha256": "d3a4dfefe55d269b17df6de57727b19c9372ec988306cf7cafe9716edcb86624",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
             "sha256": "1239e6f12ce185728641d0d43fd3539f04e1ce850403891e8d95a747297c4957",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
             "sha256": "14be6e8b386aa59d6a592342d41335f2dc82aaa08e4d2a006a7d2cabc49d26b9",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           }
         },
         "trims": [
@@ -1784,17 +1783,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=151",
             "sha256": "97a521b5a1d938bd2f4f8804f2babf7ff95cf1cc2c406f4065662e8f34fde9b7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=151",
             "sha256": "870adef3ae2610dcb63a164494dbb7ec0ea78d5f7715a74d6251f89b409410be",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=151",
             "sha256": "5bab1955f822bbf4489bb6bdca1a239b5233f12272345342cb0eead806dc0f6a",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1856,17 +1855,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10053",
             "sha256": "248ed7d8a2ce93e006b2dbf8765234433d5cebae90be7120f102c48d3f95cb5d",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10053",
             "sha256": "cfb485bbe2c6cff762f4c582564d43da5e01dbe7314f3dc69fbe58a78fe9a6a3",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10053",
             "sha256": "6936fee11930c45c142eb45912dd4c804148cebf668dcf55fb8df0f2335060bf",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1921,17 +1920,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10061",
             "sha256": "2471156b37af4df00b7bfbbfd5cfe2e158d8693c77a834dfdba0650d1e70527d",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10061",
             "sha256": "9b9c8a547e578fd7587fa5e842187437a655aaef67d5fa0f912275976cec15b9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10061",
             "sha256": "0485e978c8ab8acb3902f3b0ea781b4b25d508e8618724c782c748ee319ce2ca",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -1986,17 +1985,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10062",
             "sha256": "333b9539497382f58bb76380c491995d2f12e740c77b7dbee9f39bccd1717a98",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10062",
             "sha256": "b91e0cd07c6183fb909d434308d5e1663421594284d067c19a3e1e0b7ab465c9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10062",
             "sha256": "5312e56bdd68c1d70efc69a881bda3fe730d1f3393538c571d37d2948bb58025",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2037,17 +2036,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10055",
             "sha256": "4431f202654ead997e02d480f4275167281b7793f5a5de85e9a5e1489fef48e8",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10055",
             "sha256": "9dbc62258b697e530b3ec35418942631dafd47c207352e02084d6fd18e3b1827",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10055",
             "sha256": "5890a3286a18802f6dd5042d61ac533951598c7338c7352284ebae2dd4ba1bc7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2102,17 +2101,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10056",
             "sha256": "802eeacd6e92e9caabe9a9dc51e79abe0db27fbb66127e90d055bcfc48c54770",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056",
             "sha256": "0e8d2abef2a0fd241219ca59608ad3064b40aae70b7d5a2c4bc535226554bd6c",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10056",
             "sha256": "9ff0190f4eb6028c5e3c288fcb2d592d78ad6313a90901e89794a1480aee9ac7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2181,17 +2180,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10057",
             "sha256": "c644256a12639e9e415477d20fc5d3835b19599acf17fb962f358e965c6c7dbb",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10057",
             "sha256": "c0e54d0c878c25f4df7934052ba77bcee35980513321aeedad7d87a592b8b2b2",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10057",
             "sha256": "b3a87f8fa099b47a6af464bcc454d30f547ffff89c67287f2a5ee7b72b99e273",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2259,7 +2258,7 @@
           "title": "2026款海豹06GT",
           "order": "/cn/order-optional?goods_id=10044",
           "parameters": "/cn/parameter-comparison?goodsId=10044",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "model": "2026款海豹06GT",
@@ -2267,17 +2266,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10044",
             "sha256": "fd23dce154feb06d82e031ef1de2b4c32bda7e45a7bec80d5ec68ea716d061f1",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10044",
             "sha256": "074e18e6749f1aa9bf19f6a0a62b7331bbf8e1c8d9fc26390d34d7e0b8283711",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10044",
             "sha256": "7dfaffe8c28deeae0c75686a5dc6b8ad877137a4583bade17a2fdd6f4466c0d3",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2332,17 +2331,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10043",
             "sha256": "ce22b986129bf2568fc5eef9427424c1fcccc7e6ab6ea2dc7b32ec0398c9a9c7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10043",
             "sha256": "658cb2334c0d30af3d15fc293a082a754e2d70f1d76d1653a569adfc701d8491",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10043",
             "sha256": "cd3356c7b80856de3f176368dc3632edc3cd5aa77bc4cd99af1d052e05c555be",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2411,17 +2410,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10042",
             "sha256": "619e1ac10073dcb77932d17e38cd7b8dc76cf5cd7150587b25fa9ba2fdd5beb8",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10042",
             "sha256": "a33d3de207dac658c6f35043b961b9f0008a36bfd0eccb4c28bcae2153f1d400",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10042",
             "sha256": "3912e4526486c6abe9b50fd047af2ffbba19753ae7972c2dedf01ce55fa90447",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2462,17 +2461,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10038",
             "sha256": "8a42795dc2f684e77e04327fb4b8e35a26e22701b9764ddd64c416e12e760ab7",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10038",
             "sha256": "064f6907bcea1530db10ab04bd6304f41445bb67e06c7a2befc33a3dfc62adbb",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10038",
             "sha256": "a2b1a4f5ed8e794ad92a3b2a4d8720f183a6597189808bed54cdc251a619e2f9",
-            "checked_at": "2026-12-27T10:48:22+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2520,17 +2519,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10058",
             "sha256": "5f9c20afb96ab16b03c83da5677f46949035fec48625749ba1b10ea515fe988b",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10058",
             "sha256": "7f84d277e8b447dcb3a4e6e541cb29ece9fc0877252833ef2c122feecf0bd2d1",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10058",
             "sha256": "940f5960e7d83dfac966b3491d094e6e1e2bd9caa97a06910e04aa20c32b7ec8",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2592,17 +2591,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10059",
             "sha256": "b9ca1c25d4860172f08a40b563f9ad64bd0a24bc2dde07122732ec3557311679",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10059",
             "sha256": "6f2729a7098de1a4d24819caf492d3623b58d3bfdd57c116553c3a482dcbbf5a",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10059",
             "sha256": "ddc37b48deb10eaeaff678c73577183a0bbe61e930365b266de8930faa00c2ae",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -2664,17 +2663,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
             "sha256": "10fb158758732ca13bd50cf7d88fa7454587e9d87f4d5f1a984f762999e95034",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
             "sha256": "cf08824f3961262a10010adfb5e6a5f035bc9a26a73b56965cc87baaa36d7575",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
             "sha256": "8092be990d72aea3437abf2933b5b46884f50d4062f40f92edbb468b29c02261",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           }
         },
         "trims": [
@@ -2745,17 +2744,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10048",
             "sha256": "bb21f9942dd27992a665854da0719e1111c8e70ebacfe0a6f2df02614b5617fd",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
             "sha256": "6988b506838a0af7f18a80fb18e5a37ac8b63e0b1bb8e78211d3d6ffe06a6a78",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10048",
             "sha256": "a51541cba9b28b5ce1254477f03f88ef63f6288060fd503d9c854f7cb8f610e4",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           }
         },
         "trims": [
@@ -2812,17 +2811,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10049",
             "sha256": "a7344eea0a23925ea259e9d9a93b37605389f58bd90391847e1ec6fa3ae90d25",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
             "sha256": "7a7c859d484e6ca3746629493d1a2e82f2e1a5d8bb9beb6c77bd7777dc6f3be7",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10049",
             "sha256": "30f85033d9f49e2b2780b548c220f87788d4a2a4e1b62027e3c84a3d0685ff4d",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           }
         },
         "trims": [
@@ -2894,17 +2893,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
             "sha256": "9b2fbfe9d5536d8662f90e37f38232f267838ba0dcda3e86c9f4d6d09391bdaf",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
             "sha256": "4ec0a728ada78575f0b91c175343c7fc800d343cc9bc6a06114aa829d8a4bd29",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
             "sha256": "1dfd85c4860cb9c6d14a00727218d90541c71d9f2b6b87b1c2a43ee0eba154ee",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:52+08:00"
           }
         },
         "trims": [
@@ -2982,17 +2981,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10036",
             "sha256": "61352232f8d271ed3a6bf411f7946384568019291442ed4db1b89d5e138cc514",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10036",
             "sha256": "62690478b6ee62376568ecb893a48a71b29aeaf0d06136f99fe672e0a9df856b",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10036",
             "sha256": "e278b99ee18758839add4438b809dae0da159b25e8e8f89465d0d8584a686177",
-            "checked_at": "2026-12-27T10:48:23+08:00"
+            "checked_at": "2026-12-27T11:08:04+08:00"
           }
         },
         "trims": [
@@ -3033,17 +3032,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10060",
             "sha256": "a9b35859535945726ba6ee2f9e80f0f49d5388642828f1075695a53c1f87f0fb",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
             "sha256": "ae88b03b8b3626be6c9aa66295c0e6d5c5fe5815523e62e1f92f7595d3136b21",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10060",
             "sha256": "cf17680f365501a669970c692c4d35056f9ba0d81454e3f7e29abcc978b32c6c",
-            "checked_at": "2026-12-27T10:48:09+08:00"
+            "checked_at": "2026-12-27T11:07:51+08:00"
           }
         },
         "trims": [
@@ -3100,7 +3099,7 @@
           "title": "海豚 智驾版",
           "order": "/cn/order-optional?goods_id=10030",
           "parameters": "/cn/parameter-comparison?goodsId=10030",
-          "checked_at": "2026-12-27T10:48:21+08:00"
+          "checked_at": "2026-12-27T11:08:03+08:00"
         },
         "sale_status": "待核",
         "model": "海豚智驾版",
@@ -3108,17 +3107,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030",
             "sha256": "299e1c3a796a772c8c86a20fc91f10e726f36dd8de5050b61f6d8bc6c9a022c4",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:54+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
             "sha256": "31b188d7412598133d23d67363ddd8ea5a7dbd6ccef3462308d15ef1f792eef6",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:54+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030",
             "sha256": "0751597379e859c1eb9ca03370e7c0a3f4c57273a926959c72c8cdf9729bbc33",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:54+08:00"
           }
         },
         "trims": [
@@ -3162,17 +3161,17 @@
           "model": {
             "source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011",
             "sha256": "3cb09f3992e03bba44b937b49c956cbf296162182ec87cfb00ba36e4ae93a2a8",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           },
           "price": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
             "sha256": "208fb5ed9625ea2fe22364c0a17b216ebabfae0c4607eb73679551a5afd6ce1e",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           },
           "stock": {
             "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011",
             "sha256": "5ee6aeea9dd7fbfcdbbe4e31c46b86ba0d27e268e7094a6ce09759323e8d6614",
-            "checked_at": "2026-12-27T10:48:10+08:00"
+            "checked_at": "2026-12-27T11:07:53+08:00"
           }
         },
         "trims": [
@@ -3228,9 +3227,9 @@
       "products_with_cases": 10,
       "products_with_passed_case": 0
     },
-    "ledger_sha256": "c4c7cf1cdc7654aaba6c5a42ffcacc8e73eaf2f74d7bf4f080ab176f7b0726db",
-    "sources_sha256": "a8440a3cb1dacae303a90ad622a4d294664d5dca5995c8d54a71a4d910a38f41",
-    "plan_sha256": "4532670cd1865302798dd8db239fc9ff9331def86c2273b0d5cf2a83f6b62797"
+    "ledger_sha256": "4e48f7abb574b771d381d3f91b6156b072f9eee91153231e1675461256e4ca60",
+    "sources_sha256": "7b889e48623ac4c65a5c68b0283d2f2836793bcdc84f32306c0e34b0d977fd93",
+    "plan_sha256": "d951aea1ee24cc2adb3d5d0644c5483545a63354a23f3ad6da8fe5af5258eb2c"
   },
   "series": [
     {
@@ -3251,7 +3250,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-496-skill",
               "missing": [],
-              "fingerprint": "ed614ccfaccf9d7c6ceecd44aec097345d892cadf8c171e48c9a216ed2156b21",
+              "fingerprint": "dabaa57c15d111f6d1ca2b7a61e37a60f0e933f1c602f7c87f31745b07cd6dc0",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3262,7 +3261,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-496-expert",
               "missing": [],
-              "fingerprint": "819910ae275f2ec96f03361c8b91abb7401df57aae3586ae11e41bc43a45fe87",
+              "fingerprint": "efcbfca842efa8a656c04d98bd864612c29e17fb1db4c0618c398be82ae06920",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3284,7 +3283,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-budget-496-skill",
               "missing": [],
-              "fingerprint": "06e06161fb4fec2b4f0ff52f5d71ef91413401e8fc7e71eedca47923402a78f3",
+              "fingerprint": "e20e0684e3d8cc2af7fa38e35240bd93206bdb727e524317b094a2a9238107f1",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3295,7 +3294,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-budget-496-expert",
               "missing": [],
-              "fingerprint": "4784fb121c45e44d770ad9eb569573c5f731e3615582d321df7944d384da0d5d",
+              "fingerprint": "660557d89e79ec170c450a8f50647196350772ba436f86257c6207aa275f18e4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3317,7 +3316,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-edge-496-skill",
               "missing": [],
-              "fingerprint": "9e1a093a88f7ad2d89c69b364608c58b1072e53924d2759bec4f758bcd4b7c94",
+              "fingerprint": "f61a16219392455387a59f580a23daf7e7afd100bed82997f1e5434bba56be88",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3328,7 +3327,7 @@
               "last_build": "0.7.496",
               "last_run": "20261213-xingyuan-edge-496-expert",
               "missing": [],
-              "fingerprint": "78658eefea7aa03f8ebbb9cf267e5a975ae43ff91c1ca67a218002179b52dcad",
+              "fingerprint": "d2d6481a1de391337227bd15ad3d5f1f062e2fd0f3393d15376a57e48744de5f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3443,7 +3442,7 @@
               "last_build": "0.7.483",
               "last_run": "20261212-yuanup-483-skill",
               "missing": [],
-              "fingerprint": "8dd2c7e1993da52a528d392b7e83f659b1573eb32415ec4e30025fefb6864e53",
+              "fingerprint": "22f13581e8cb43383640f2698ae3999c35ec4eedd9f2b81d2d72e133ba8ba1ab",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3454,7 +3453,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-yuanup-484-expert",
               "missing": [],
-              "fingerprint": "434368bc54cca141e58cc64594bc08fe7dab7f2bf754c8dd36a8147682e3f340",
+              "fingerprint": "dbf1de9911fac736cf0c917aed1a47ed2739edaa3ae039c3dede59ea08e473ce",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3523,7 +3522,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "c755d618db9b81832379c671c2c87ff64d84f20f5cb5bfe7a8e314f9989ce6f0",
+              "fingerprint": "69daa7d52e1ac916c32f83308a17a7cbf2a046a3ff4c9eb1e6b7344d095cd3b7",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3536,7 +3535,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "08c4606ca5fae2fdbd4806e311210c5a1244b43bf3e9559ddd69d28f256bb29e",
+              "fingerprint": "f8de62a0e77943dd9998cd996835cfb6827fb915f98490fe0d4ac10c1f415f34",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3558,7 +3557,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "8b2611961940045241b9d52d7f53d18396d2d4fed579c69b38940b06f09d8bd9",
+              "fingerprint": "fae6171779ecc87f76eef1bba6f33b432713a57f1f1bf84bbb2ce3b444532546",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3571,7 +3570,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "5c0e5ca19c45685024f1df1c9305abfa2bc9b803c75e75df6e22b51c437b91e8",
+              "fingerprint": "9e7c68436792105608c54de049c36e779b84f2ca850671dcffa0fc608cc8b7c8",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3594,7 +3593,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "76e8117ee4ebe5741e8c27711f96348986b96321fd2623a53565fe4ee70803cb",
+              "fingerprint": "26e7c4a588eb0a6acb0fe59c03e420ed865950993d7a5b33fd994fad3fe60d32",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3607,7 +3606,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "e0dd174696b268ca0a58fc87c2820e3f2bdf7971bbf06732209fce46348a5169",
+              "fingerprint": "ec383964e3a76399f0af8ab7334ac1dd56ff501b3d2783a2651efd9783e05b37",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3630,7 +3629,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "e5d3c04ca7a5b25634a161bd9e3fae5fc685583586cab78fd55f8f14340d518b",
+              "fingerprint": "270f83acca12f9b91ef5e8ded9198a1eb028e61ec2866009d3c141a72b3fc4f5",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3643,7 +3642,7 @@
               "missing": [
                 "modely.offer"
               ],
-              "fingerprint": "4d3eb35f90ceba1f8e946925948ef66848318e8b46c92a5d803e0c27253f19f5",
+              "fingerprint": "a7fb7f8ccef11f811e885499109a98d866458ee8930e9d9bd8ee4dc4d4f27780",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3735,7 +3734,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-504-skill",
               "missing": [],
-              "fingerprint": "2091a7828308f4f4883ad1e1172f1f0c28123f3291f52f9322fb27b069c6501b",
+              "fingerprint": "afe2c55c65d6c7cbac80aaf5585466a84fadbb925b4fef0a45777e7cb3545973",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3746,7 +3745,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-504-expert",
               "missing": [],
-              "fingerprint": "2129aa778f75ce225356624b83f37894f2e87dac9532c928eb078382cd4be523",
+              "fingerprint": "3a351d636aac79d34de0e0ac9cd8b9295f81527d8b771f656fbd1e5a5d2dc301",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3767,7 +3766,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-roof-504-skill",
               "missing": [],
-              "fingerprint": "d646170992b274dc4a83ebef4d5d08d8176ea76be4fa10e3a310ef29198a73d0",
+              "fingerprint": "43388b4dec0f54eba89cdd5c0445d2b6eb1127664ca67de0adfa9eadf8fd05ef",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3778,7 +3777,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-roof-504-expert",
               "missing": [],
-              "fingerprint": "70e6e5ee9ad32f77fe18fec53f6517cc796f2da254cb0c471e6dd19c5cf053f9",
+              "fingerprint": "e093657f769b95b3cb872ab68cea11f461c6c3a07c8b9feb662ecc55593430f4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3800,7 +3799,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-edge-504-skill",
               "missing": [],
-              "fingerprint": "9766b307167cb904e471f2103c369c5cb10b9227c1b767242259b80de665627a",
+              "fingerprint": "16ec2b482ce5199ab54250d1afd11a267819fb93900841c40ae127e0fe1c5bd3",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3811,7 +3810,7 @@
               "last_build": "0.7.504",
               "last_run": "20261213-miniev-edge-504-expert",
               "missing": [],
-              "fingerprint": "82bf58bb441e6c01e53bc69d2dd4ac9a83b38323311a201a67a77079cba97643",
+              "fingerprint": "2ecbd9a6ea06a91d53084db9d88634201dd86e1df8d8c149d8b3fbca0e5d45e0",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -3918,14 +3917,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "14fe4d1d47e7d8c75cdfd1dd79e7ae4d360292cc549144ac62c91785062b6160"
+              "fingerprint": "4481a1767738fdde3886941a9453d3e62953ee5dc3c34ea119f25ddb8343f4bb"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "29db64428235fc4f672c349a7637123bf98ec5e81515fced2df07b9053ec9ea2"
+              "fingerprint": "3108d0d81bd90d8c8e804ee187242b0f7ad41e1dddf71079004c45c3e7ac7b1f"
             }
           },
           "target_trims": [
@@ -3942,14 +3941,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "c29932e41b210ba2d167dea6981bb06f652604f668bb0bb98ea6ccf96ba537d6"
+              "fingerprint": "f5519ee1ba27ce312bd8a341c24e4ebc4d169108c022410b8aa56a7b2f02ebf7"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "f6c19fa92782d9fdc2932323b8c2df7d18591c31406db45cdaa58841aa30d285"
+              "fingerprint": "263d260eb5c313da00ad41e08050b77e41f21b6308a14f77f656f78fb5b826a8"
             }
           },
           "parent_case": "tai7dm",
@@ -4030,14 +4029,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "998e42a634373cd84ea92b9c5ee8200717142480494cc06ac7fc3339dec061ce"
+              "fingerprint": "bb9feaa42a734f400730ca5e0e3da484f5bf841240261520a24369dc30226765"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "5d5e8e7db72ef6deeddd176d3cdf27a17fd22796ef13f1f9c409bbbc2ef6af55"
+              "fingerprint": "bc8ed9410148bd89774bcd7d1085168bc79c44cc033ee7e39d9a4735b01cd3f7"
             }
           },
           "target_trims": [
@@ -4054,14 +4053,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "44db4ffe6056c0c6086fcc30d5e870b9d5cff658f84d67f3d648821157387011"
+              "fingerprint": "0ba3c17b53c29b18c1039543c13c1ce8329af7a4b1d338319b19ee4e30780117"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "23e3e7af92114dc70d87ff569c81c93f85507162c21c4b00e5a8d97605864beb"
+              "fingerprint": "bcd161989b726c813c9d09b5e33288ba49eb370238c63fa4c65e31056492968e"
             }
           },
           "parent_case": "a10",
@@ -4079,7 +4078,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-521-skill",
               "missing": [],
-              "fingerprint": "a9ca5ee0ef8d3a77931ded26ffeed717675f38e328affcd4d767eee20700c943",
+              "fingerprint": "de2fc072351eafbd4e29b1e18e2b7bd4a7683645b5b5b88b8267d2a650f9fb2e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4090,7 +4089,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-521-expert",
               "missing": [],
-              "fingerprint": "c8ca3775ff49026e0ab7db5c133464de3f20e780d009ca46a8c348d7cb5f1ce2",
+              "fingerprint": "12eac9819b7cb13b327f84f135ad63b35708158692fae6c2073d59200037ee76",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4114,7 +4113,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-label-521-skill",
               "missing": [],
-              "fingerprint": "e9c67f6ff91cc6f7235d69d5bbe620c16d2cadbb431b1b7a5fca604b9db1ea75",
+              "fingerprint": "f9f9b3988c43712a3bcd7bff8bb93b217ae5c52e057259f75c5b5f64f81c113f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4125,7 +4124,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-label-521-expert",
               "missing": [],
-              "fingerprint": "60ffcd83b8f1a9381402615cd847604ab717b1e0547759b9f49b79f392c02a26",
+              "fingerprint": "635b97086e268e9a663c23e129345a5e1f053c8239e2b4ae0d7f528c45e19e85",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4150,7 +4149,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-book-521-skill",
               "missing": [],
-              "fingerprint": "4abe86103c7d6e59f587113321d9e8b03ba546906534129b95df054a447e6802",
+              "fingerprint": "dd1355e8a99eec91b8057a5502c7de3f145961b6830e2200fb82057d1a181bfc",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4161,7 +4160,7 @@
               "last_build": "0.7.521",
               "last_run": "20261225-a10-store-book-521-expert",
               "missing": [],
-              "fingerprint": "2e36ca3204108df522f209ad4665fe19cb12e255d19874f5fdf76842824734b2",
+              "fingerprint": "a9e16ed0e6d4ca2cfe3f5f1b728c2df498df8ee6e53842f3496df1b8c809ae9c",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4293,14 +4292,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "37c7fd0e5f1292e24bc9ffc44c1e0f4ce85fe7b088681734d21aed3edda3bbd0"
+              "fingerprint": "442b4cf78ba09291eb73a218b7313668e927a7af26424149566925f932757418"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "983cb9c173345f014d649bf250f3c7996abebb33312a4e09051879c6e78cc0ca"
+              "fingerprint": "5f5f2ed2bdccd2a49828b1e759f8275d11e24aa3ef874760b97d8b2625550193"
             }
           },
           "target_trims": [
@@ -4317,14 +4316,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "a3f2ed26af44501c17c12242bb3a967cce412a28f7aa422f85eaf11c32197e81"
+              "fingerprint": "3aaf0852f8722369bea3012c9851e2e50c05df58d761029e60caa9e37d65b818"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "788f95ca0eb3f743992aeb981c468858f4e081130469560c260751c41b7dfb0e"
+              "fingerprint": "b214219ed197a3b527a3e07aa08c24a7461d4e50124a4db229804d76621d235f"
             }
           },
           "parent_case": "li-i6",
@@ -4401,7 +4400,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-q05-compare-519-skill",
               "missing": [],
-              "fingerprint": "6c630b77be5575ad8592f42b8e2032bf7e516c1c48ca7160edb6820d0bfb6032",
+              "fingerprint": "d2fefafb10e2264e466353286877e6aeb6443facf3ede043de73913bea88fb9d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4412,7 +4411,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-q05-compare-519-expert",
               "missing": [],
-              "fingerprint": "fdfcea315a60e4f48956f721026fb4c3df531f0667ee3504e79117ae5c2cb6bc",
+              "fingerprint": "d49e7fe847503ff1d09c485111c4705294f63cef750172a269b822b9d2ef57ed",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4583,14 +4582,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "b6b09fc734ef38a841bd170352b4b2bcc63d0702015e18fe6493507fb27b73db"
+              "fingerprint": "41fb0d3c10dd5d61be3120039207973a14cb71ce38b3858170c1a250959fb815"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "230757ca9285007dc7aa55178211f09f05a9f9fd68a57b81b0b17eaec1b57eb6"
+              "fingerprint": "e0ef48bb69e199cbf1af3e3b450619d02cd67a3bc805b79fae530e5e6db58911"
             }
           },
           "context": {
@@ -4611,14 +4610,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "a4eb0ad4d82d20fa64095c28689df2476f7ca15d4a9dea4b28bf86bdde9669ae"
+              "fingerprint": "e5b4235dfe9dd1537ce4bb4bf0591e941724c2e30d426d3652dce0c10755df94"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "c470ea71b73dec2749e9f884318884ce323d0c6b43c38a26a978d326ddb51cc0"
+              "fingerprint": "04b3f9adb5698674887712496709acd4c61be138df05888d58603717d6e4cdf5"
             }
           },
           "parent_case": "n90-family",
@@ -4724,7 +4723,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-haishi05-dm-519-skill",
               "missing": [],
-              "fingerprint": "811b52d52c2e11fa0a4911ff42dd6cc5ed7660d0695fc5855e61dfea861da470",
+              "fingerprint": "24ccb93dc49e6c813ae3a791e5d56db70230f567b0e444e6b53a014edc37fa8e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4735,7 +4734,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-haishi05-dm-519-expert",
               "missing": [],
-              "fingerprint": "bf4a00740252557d9f4e7c6e6ef3cffedf82377a0772c0e394cf87f410d0e2f2",
+              "fingerprint": "4a4a18dff6e6730c2d2dba21ee7d357989a0848280458d11516f35bb8d66a683",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4761,7 +4760,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-haishi05-ev-519-skill",
               "missing": [],
-              "fingerprint": "4a4dc6a019cad8571726430ce939f8ba39f8cc200ee920b8432f96752315bab0",
+              "fingerprint": "736672d80ea5b21dfa2772036ef23065aa5dbdb0330441f3b53ae9122694ab39",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4772,7 +4771,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-haishi05-ev-519-expert",
               "missing": [],
-              "fingerprint": "02ba131563e0e3de5f4020fa41fb4f0a0ef2d3931ace12f0956af86471c2872f",
+              "fingerprint": "53a640bf9bb8a4b608df6d14a78e823b67c25a425943af1d2b4f9f9b041af83b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4799,7 +4798,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-q05-compare-519-skill",
               "missing": [],
-              "fingerprint": "6c630b77be5575ad8592f42b8e2032bf7e516c1c48ca7160edb6820d0bfb6032",
+              "fingerprint": "d2fefafb10e2264e466353286877e6aeb6443facf3ede043de73913bea88fb9d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -4810,7 +4809,7 @@
               "last_build": "0.7.519",
               "last_run": "20261224-q05-compare-519-expert",
               "missing": [],
-              "fingerprint": "fdfcea315a60e4f48956f721026fb4c3df531f0667ee3504e79117ae5c2cb6bc",
+              "fingerprint": "d49e7fe847503ff1d09c485111c4705294f63cef750172a269b822b9d2ef57ed",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5029,14 +5028,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "c0fa185e4e158319ab94d2d7decc9602b6f8ce76855a4cf9230d2cd7b2cb25c0"
+              "fingerprint": "0fc0c1f5fd48fbb4ef5a4e82a75211d76ac8abe39e2d209c976d1dc361929f7e"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "0d067f168de84273887b90bf366331edb08e87067a583373622177e780c43235"
+              "fingerprint": "d1af7c62b99b041fffab755169f886b389f6bd1a0242ee085bb09c1a36b526b2"
             }
           },
           "context": {
@@ -5058,14 +5057,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "39de470898c9d9939ca3f893ae932ce299be8f7edf464525b14df25ce8728bd7"
+              "fingerprint": "dde0bd1831e7c95f2c251d3d6761f74423498860a7fc6c2e9d3f5b47ffe8930e"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "d0d8fae2d06c48f8ada8067439fe1e55e87438301005f7cdb9058c76cef4e63f"
+              "fingerprint": "8215eb817a76aa40a3a21a179a9cd094fa533953085e797ee142889697083dfe"
             }
           },
           "parent_case": "haishi06-dm",
@@ -5339,14 +5338,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "5e14bc1b691cb0d73d8dd6c97081a9c59e6ea5f29bacd9b7ca2e4310ae4f9c09"
+              "fingerprint": "44bffed9bad8d942336dfa995bf454ae046e4d7172f18ddeb65eb91f4f995e03"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "480ff2c208ba9c5f04de326c71d426579f3601533d9554141d1cde50def152f6"
+              "fingerprint": "a6d3b07f8806eeadcf19ada5856dde3cc0d89d4b52777c8b590f9a0ad31b54f7"
             }
           },
           "context": {
@@ -5499,14 +5498,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "988ac356d80941ff546e30412730cab39375fa7b079e8c4bd342074f8919bfe9"
+              "fingerprint": "75f2db999af35d85d7584147a50d811df7430479597b904e0842d82f36a99c5f"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "24a658a388f9d13e8edd4cbaff99700b4d7dc387bc5df8e65f67f54a0407d728"
+              "fingerprint": "5aafda5443de112fb04ad27ec8115d39c72b1850b3d01b9cbae8ee714e13ea41"
             }
           },
           "context": {
@@ -5527,14 +5526,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "6e9dae5b0a5b7bc0c1b99ad5ccfaf49636b600d0ed8d8c9fd0671779fc90ec69"
+              "fingerprint": "1973d1d46c52243dfef7f6de86ba20f68b513a07178f5e9f13ca8fd675263e40"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "df20385cd92698069bbad7ccdacab61dd7c8eaea65dc06bfcd927a7d4f732870"
+              "fingerprint": "0a3922ce95681986d8803f88e8c25aeb9a7ec0205ea622b0d40f7b3912eee0e6"
             }
           },
           "parent_case": "dolphin-same-name",
@@ -5778,7 +5777,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-songpro-486-skill",
               "missing": [],
-              "fingerprint": "1e35b590e960592d0486e2e4978a2bd6583c2605a91715ac42eff9328405396f",
+              "fingerprint": "89c5ced0a381f7966c062f7ccd6add29ca5e3f2ed89113b2775fce79ea5a084c",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5789,7 +5788,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-songpro-486-expert",
               "missing": [],
-              "fingerprint": "d8393b442528377839dff81d00c2b49ac77820801e45795f6071fda35167186b",
+              "fingerprint": "f29c4893aeedea2591e101d3bd2d7efbbb1b6d7f60387672c21c93b9b48616ba",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5810,7 +5809,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-487-skill",
               "missing": [],
-              "fingerprint": "7d877e92e23ca3d9381fcb342fbf4799ccf6e44f571048874b981f1a3d31a30e",
+              "fingerprint": "900d8b07a742ea94bcea555472f88d3f3b86927b98be9b377d6e7ff9ae95bafb",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5821,7 +5820,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-487-expert",
               "missing": [],
-              "fingerprint": "44999a92898be7ea51c79a53850d0693e11c0d3ac96c1107f0c6992c2b6681be",
+              "fingerprint": "557df1885d4dc3edf3d9b47d93f19965b8eea36c3f24f54e2f430a1768b60446",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5842,7 +5841,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-invoice-487-skill",
               "missing": [],
-              "fingerprint": "b049384d173da89989649cda3e592f3e7f5d36513c3d5c97e38f72e57ec83dae",
+              "fingerprint": "b755b539c41ce3d59f6d7d99eeb965b17595f05a9da0f1dba71c64cfbee95021",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5853,7 +5852,7 @@
               "last_build": "0.7.487",
               "last_run": "20261212-songpro-install-invoice-487-expert",
               "missing": [],
-              "fingerprint": "02eb29d2e427a11d9c54407ba7c4f4bc01bcd45fe50db8397e06efb9278cd797",
+              "fingerprint": "1a460f3f18bc317ff1166d58a5fcdf0101753ef02a7bfa48483be0ce788099fe",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5964,7 +5963,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-489-skill",
               "missing": [],
-              "fingerprint": "e6695fb3feaf6a8bd5a22dd0572e862c5a18e1017ddc154d393e0cb94e5153e6",
+              "fingerprint": "abf61205edda9c318547b3ac19ca6d9eead46351a669a390f918b6c7a9ceb087",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5975,7 +5974,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-489-expert",
               "missing": [],
-              "fingerprint": "94b63ad79c4365fe9747a32677c4d0c3c2562e57d4a7f24fb23b402474fd9cde",
+              "fingerprint": "257ced566ad2eb65b2d55de345c9e3958119f3024f962af80b0b9748ae8dda41",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -5996,7 +5995,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-budget-489-skill",
               "missing": [],
-              "fingerprint": "9dcf748715fd5dd6efbd6b03a6058ece937fd0f3949e0adeda70badc3b65eb52",
+              "fingerprint": "5bd07daa654e3c3337aaac248d6b9e8746fe5d02a5292ddfaeaa062f0057ef3f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6007,7 +6006,7 @@
               "last_build": "0.7.489",
               "last_run": "20261212-qq3-budget-489-expert",
               "missing": [],
-              "fingerprint": "a099da58e2b96f10e82b7b5fd7df0299be08deb42ba59c520266a5fa5c7597b0",
+              "fingerprint": "a689e53221dbb07de00b4e357b36fbe4da10f4f7a95f33760fb70a77edc3942f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6121,7 +6120,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-arcfox-486-skill",
               "missing": [],
-              "fingerprint": "650ec9e8d678244f71038ca1980731c3124eec005ca4551205edb51660eb475a",
+              "fingerprint": "5f1c6dad6e27db257b9ec0e515eb7dca07f882a840e5c3fe1ff139a87fff62d2",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6132,7 +6131,7 @@
               "last_build": "0.7.486",
               "last_run": "20261212-arcfox-486-expert",
               "missing": [],
-              "fingerprint": "7d9e7b97dab7f70ed96e8130016fd59ee1bb355f6b27049ccc048ac7cb62465c",
+              "fingerprint": "80df81026c3b8366ffff19d522a94bb3a61c5bc5da4480330ff87eeadb57d7e5",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6199,7 +6198,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-484-skill",
               "missing": [],
-              "fingerprint": "9ca6f6768c5b322b401fadc94b9beb232e0f599b129716482f4a2fdb3998902e",
+              "fingerprint": "9c0c974bd02b1f3372c19a5c227649cae30521cf336e3882f0c8d86bcbed79ee",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6210,7 +6209,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-484-expert",
               "missing": [],
-              "fingerprint": "112842494b2197f14b748f2d2fa54666f756575554a573a298b8d89cbd8458df",
+              "fingerprint": "ce41a7c115d2ed6f531f02c7a78bb9a3716f15311db8c7c34cfa5d06bf697803",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6230,7 +6229,7 @@
               "last_build": "0.7.483",
               "last_run": "20261212-seagull-finance-483-skill",
               "missing": [],
-              "fingerprint": "b248449d345d43a00a21ab145424489cbf5c30122103bb95f63f21ef17823d2d",
+              "fingerprint": "42a3ebf3617ddddcd8a81591cc14932985e5991954966d9a2c6b0e971e3baed4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6241,7 +6240,7 @@
               "last_build": "0.7.484",
               "last_run": "20261212-seagull-finance-484-expert",
               "missing": [],
-              "fingerprint": "a6d5b599be0967b9edc212d2f278bb42fdb2f76bc26ed762a56d741ca1fa474a",
+              "fingerprint": "4041597eff0dfd39af521dff43ca7a4b07ac5ca3b3f9879d948880cee5392921",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6625,7 +6624,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-skill",
               "missing": [],
-              "fingerprint": "5c7095af93c3388ccc6e4bc2a2aedaec40cefe6fd5623fd8de8356ee297092c3",
+              "fingerprint": "e3aa0ef802e3f63b0a872bc001ad2637a8ed7c606a84598747de7f92f76b9bcd",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6636,7 +6635,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-expert",
               "missing": [],
-              "fingerprint": "5af42018dc4adb045284450b5c476cd0200e8b193f23c94ff05629cafc219a9c",
+              "fingerprint": "ee275bdb1980512b7609f3bb16d72f891f20017e3eca8e9dc9ccaa3a58408ba2",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6660,7 +6659,7 @@
               "last_build": "0.7.522",
               "last_run": "20261225-family-holdout-522-522-skill",
               "missing": [],
-              "fingerprint": "1cb6836c9f3c24fcad64822a885d6442a83eff0f654d864135e1b80ec3117255",
+              "fingerprint": "e9cb91a84651f5ba95ada5cc7594c76d2f8fe6fd279c3abaf8ee792e64bbd627",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6671,7 +6670,7 @@
               "last_build": "0.7.522",
               "last_run": "20261225-family-holdout-522-522-expert",
               "missing": [],
-              "fingerprint": "45128d415848e7809b586898d83e3f4503411ddfbe8488b1842201df250882b1",
+              "fingerprint": "37773da09b9d961ec08443fe7b189588d9ba093bda19d243747d64789492a7b4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6695,7 +6694,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-skill",
               "missing": [],
-              "fingerprint": "ce7c550aba2db4a955924072017fa97386098cc8a211b044aa725d24217d60c6",
+              "fingerprint": "c8176ebec1233342ef23a364a43cfdc76bf492b86a61ed871effb4a6bf645b75",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6706,7 +6705,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-expert",
               "missing": [],
-              "fingerprint": "a69b7ca4c0bd7b5a7b27e5c0e72073262d303ea6fa5c653b7d84a011e9f87cd9",
+              "fingerprint": "d182e1fe4ec0343e2814ee39c326007d7c748d1bc9ada3182dc07d9ea9cc649f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6730,7 +6729,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-skill",
               "missing": [],
-              "fingerprint": "7747adc2e980556ef9992d1037b4161ab88727c3d4c3bb70a7790fe58a2f409e",
+              "fingerprint": "8df1744b4a10ce86a518f558274cf04f5008c61455b6bf00600ba1163f72c29e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6741,7 +6740,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-expert",
               "missing": [],
-              "fingerprint": "d40234ab569cd268f0d846fd2714b2170fc62621d2a1f8447149594b4f4a1f1d",
+              "fingerprint": "0b7cb6d4f1ba4f48e7e3b22ce5d48646676a7e8ee39df5dfa2c209e514971a95",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6855,7 +6854,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-skill",
               "missing": [],
-              "fingerprint": "e77bf74a05a2ccd4d6dcfaa9b78d91cbf81f834481f2c909d0841c03e3785b05",
+              "fingerprint": "14d55c3135513bf422fba0baba0f2eaef60fe24d78c7cc50eb728a4f0251a09a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6866,7 +6865,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-expert",
               "missing": [],
-              "fingerprint": "ae06a655a2bc5e46aa550be35c6591c0d3c49139ad2e2155efe2d88a7ffa93cf",
+              "fingerprint": "f4190238a768a7d26a49302e897cb579131323de3a182e07340ce461ea77fddb",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6980,7 +6979,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-skill",
               "missing": [],
-              "fingerprint": "e77bf74a05a2ccd4d6dcfaa9b78d91cbf81f834481f2c909d0841c03e3785b05",
+              "fingerprint": "14d55c3135513bf422fba0baba0f2eaef60fe24d78c7cc50eb728a4f0251a09a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -6991,7 +6990,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-expert",
               "missing": [],
-              "fingerprint": "ae06a655a2bc5e46aa550be35c6591c0d3c49139ad2e2155efe2d88a7ffa93cf",
+              "fingerprint": "f4190238a768a7d26a49302e897cb579131323de3a182e07340ce461ea77fddb",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7020,7 +7019,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-527-528-skill",
               "missing": [],
-              "fingerprint": "3a8a7bada0b4cd004bf8a48d17360b0e227d45b01a758a095a22c3b5dcdf603d",
+              "fingerprint": "b7f6c8479cfbd3db2c566e97684be172807a3cea3d64c9206a5a72e8c75f70c6",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7031,7 +7030,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-527-528-expert",
               "missing": [],
-              "fingerprint": "23dd5ab4af8fddb82adbc668dc09fca3b3227c8d9882ec91acba692a378aec24",
+              "fingerprint": "19f1bccde5fa4283f4b394a4c0b70eb1e45e41d66cc771671b761426c98027ae",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7642,7 +7641,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-skill",
               "missing": [],
-              "fingerprint": "9837d4a6f2e7f0892b4f38bdb83d4edb7f7ce1e3b1bfd26ed230fe9784cf6516",
+              "fingerprint": "f277921f8fd3e07f80fb905fd30fe38be742954e1e1871413ba407adfbf00811",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7653,7 +7652,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-expert",
               "missing": [],
-              "fingerprint": "015482eff68c6513016e141cb758e643cb27d594a61dcb3bc9f2a4c1d36dbdd2",
+              "fingerprint": "8ac87c11432204b9e3e91675e6d6d5734e00fccd47f9aef2f12594d92bab8b5c",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7677,7 +7676,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-skill",
               "missing": [],
-              "fingerprint": "dbf83c2107670dc5dab8a68c96aa2c3ebd6221d806e8d68ccdc023b4410451fb",
+              "fingerprint": "b75b05f7cc56bc287d63685b4221745d807a28b0e147b2563ad980383bff9634",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7688,7 +7687,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-expert",
               "missing": [],
-              "fingerprint": "5c87e65838ddfaa3bae658fa268039f0bbaa333c095622030eb626a2b98d2774",
+              "fingerprint": "99c80dd7363d94117d2c640ced75310281e66f1d37d7e3768e20a42e480e320e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7712,7 +7711,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-skill",
               "missing": [],
-              "fingerprint": "e57b57fd9447e2f50e468f25dabd24e2259d8d302d13824f8ba5d51ede071c22",
+              "fingerprint": "4337a864d52e238fd25fc496dcc06b4a679a1ac0247105804270a6a0cd1b4b7d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7723,7 +7722,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-expert",
               "missing": [],
-              "fingerprint": "188aa6225937208b12ced046689f1ee5f6aaf8ca835d954297ab194fce42cfbe",
+              "fingerprint": "906dca9cb43af50885c76874a55421a7e13bf7609f15e23f88fdca6e45e494c9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7750,7 +7749,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-skill",
               "missing": [],
-              "fingerprint": "24b6c42fa1603c1a3f1b006b62e9ba66a363caa9c7acc710f59aedabb66640b4",
+              "fingerprint": "598b18463b294b2b235f07368c873eb5d9df4c8ab0b49243e34bddd97767a147",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7761,7 +7760,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-expert",
               "missing": [],
-              "fingerprint": "71f72845335fd26e9fd4a6b4461dcff1b281e9ab0c1924b89f2c86e6e8a5339a",
+              "fingerprint": "53a6b586c401324f9272faf3d0a4c721bb58df67ed0a14684677a8491271faac",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7904,7 +7903,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-skill",
               "missing": [],
-              "fingerprint": "dbf83c2107670dc5dab8a68c96aa2c3ebd6221d806e8d68ccdc023b4410451fb",
+              "fingerprint": "b75b05f7cc56bc287d63685b4221745d807a28b0e147b2563ad980383bff9634",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -7915,7 +7914,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-expert",
               "missing": [],
-              "fingerprint": "5c87e65838ddfaa3bae658fa268039f0bbaa333c095622030eb626a2b98d2774",
+              "fingerprint": "99c80dd7363d94117d2c640ced75310281e66f1d37d7e3768e20a42e480e320e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -8034,7 +8033,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-skill",
               "missing": [],
-              "fingerprint": "e77bf74a05a2ccd4d6dcfaa9b78d91cbf81f834481f2c909d0841c03e3785b05",
+              "fingerprint": "14d55c3135513bf422fba0baba0f2eaef60fe24d78c7cc50eb728a4f0251a09a",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -8045,7 +8044,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-market-525-528-expert",
               "missing": [],
-              "fingerprint": "ae06a655a2bc5e46aa550be35c6591c0d3c49139ad2e2155efe2d88a7ffa93cf",
+              "fingerprint": "f4190238a768a7d26a49302e897cb579131323de3a182e07340ce461ea77fddb",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -8075,7 +8074,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-526-527-skill",
               "missing": [],
-              "fingerprint": "5541dfb846b5c72014e6e551dc7f8619d594b5c1e067cd762091fe24c2feb021",
+              "fingerprint": "121f51f49045cacb0b461b10a6a69ee0d21a245a10dfbb0642853208232fe903",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -8086,7 +8085,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-526-527-expert",
               "missing": [],
-              "fingerprint": "fe4ca6c46dd2bd450b7062d92113ac115df479f1532f43df4ccd0da2d44e6de8",
+              "fingerprint": "cb9e6414ab6d2bdc279907ac4b3bd994be4f132f920f750ff2c7993e28d154b4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10325,7 +10324,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-g50-526-528-skill",
               "missing": [],
-              "fingerprint": "4e78c57040c41785f773e7cb613a5420cc3472391c6eede0acab23459369f35b",
+              "fingerprint": "c499b8b0e73537c4892fd5de1ec57d04d695de695782e7df6d28fc240bd6d31f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10336,7 +10335,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-g50-526-528-expert",
               "missing": [],
-              "fingerprint": "d2bb14b17ad92c5d872c93465447f75149274d088ace292d39944dc6de839b47",
+              "fingerprint": "eaf148961ec048c3cb86e213407e41b9d2a8c195b88894bcf76a90243f00a508",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10758,7 +10757,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-513-expert",
               "missing": [],
-              "fingerprint": "4afbde21d5d0ad8218d5865b0e976489fb676033278b367750f58caa8ec9b955",
+              "fingerprint": "7d54300b2d0c28568d809dc02391c28caa2fc309dcfbbb8591e166f83e370e16",
               "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
@@ -10769,7 +10768,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-513-skill",
               "missing": [],
-              "fingerprint": "f7e3cb7266c38c8bac07096157af38bbcc5951fe304bc5582fb1d22cdd50f86f",
+              "fingerprint": "d36e6f97bec60068be071c56b9e2d7a6cb643bb9062205aa6588b3cacea40eac",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10790,7 +10789,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-ev-513-skill",
               "missing": [],
-              "fingerprint": "12a02025be6fba6277f7cceee5b97334854d485e7869ee5771f4c161c078cf53",
+              "fingerprint": "a6a84cd698c9b288bde89be9c70311afad56fc98b31918a3bc01aa1c0b5f161d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10801,7 +10800,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-ev-513-expert",
               "missing": [],
-              "fingerprint": "e57deb5e3ce6c07b1a87b98103742f8cdfef4f4d96e15f91e5a7568d10f14887",
+              "fingerprint": "174c356c43eb14257ca5e25f5357e8e29a271edd2d583bf2a5bace1f07c5be31",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -10823,7 +10822,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-offer-513-skill",
               "missing": [],
-              "fingerprint": "25b72098b5b3400cea34cdc1f90ea65b6a4beb656711d3cb0ad6f5e7c014f01e",
+              "fingerprint": "c688dac5f758f04fe42f6bd493cfd002657d3ef02d0dcdc1d912f4ec8a52596f",
               "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
@@ -10834,7 +10833,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-xingguangs-offer-513-expert",
               "missing": [],
-              "fingerprint": "a144b246b307337901de8aafc251086c850eca65e56d8c2c1f372f034a0c4cb9",
+              "fingerprint": "e7e006cef9b635c0658ba4772f0c2c56efcdaaba1cb7d839461d044fadda5f2b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11317,14 +11316,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "eadb58858512da04ff142a0f2d97c7a9c43fceb3fcc21201823e2da725d86838"
+              "fingerprint": "71fcfa4d36e5b30c2fcef929bd6ffc670e05a270cd27911f00a042b57134f8f8"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "92fe16c6e146b9ce9f3f115c64fb4a14d90e983055645f3af38ba351485391e0"
+              "fingerprint": "6377645d49f37fbd8e84a9e9a24a33c270976d405f48356bd113fce6e8fa1e1e"
             }
           },
           "target_trims": [
@@ -11340,14 +11339,14 @@
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "70de3bbc35911d058a2f20b67af6e7c14b195e3ca31c240697baa7d28cbd3289"
+              "fingerprint": "e51dbca1f6ed1022b05ab7447625ce975d3a1d6fa4b0294198c737923f913440"
             },
             "expert": {
               "status": "untested",
               "last_build": null,
               "last_run": null,
               "missing": [],
-              "fingerprint": "7af77e05e9a714474b2c2e82734de1be699533193f9b7cd6e4e4ecc6ddf857df"
+              "fingerprint": "9f7eaff9379ed31bab55d50decd14d79dd81332ed2c6557f316423b8441a487a"
             }
           },
           "parent_case": "shayu",
@@ -11410,7 +11409,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-skill",
               "missing": [],
-              "fingerprint": "9837d4a6f2e7f0892b4f38bdb83d4edb7f7ce1e3b1bfd26ed230fe9784cf6516",
+              "fingerprint": "f277921f8fd3e07f80fb905fd30fe38be742954e1e1871413ba407adfbf00811",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11421,7 +11420,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-seven-transfer-513-expert",
               "missing": [],
-              "fingerprint": "015482eff68c6513016e141cb758e643cb27d594a61dcb3bc9f2a4c1d36dbdd2",
+              "fingerprint": "8ac87c11432204b9e3e91675e6d6d5734e00fccd47f9aef2f12594d92bab8b5c",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11445,7 +11444,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-skill",
               "missing": [],
-              "fingerprint": "5c7095af93c3388ccc6e4bc2a2aedaec40cefe6fd5623fd8de8356ee297092c3",
+              "fingerprint": "e3aa0ef802e3f63b0a872bc001ad2637a8ed7c606a84598747de7f92f76b9bcd",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11456,7 +11455,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-six-transfer-513-expert",
               "missing": [],
-              "fingerprint": "5af42018dc4adb045284450b5c476cd0200e8b193f23c94ff05629cafc219a9c",
+              "fingerprint": "ee275bdb1980512b7609f3bb16d72f891f20017e3eca8e9dc9ccaa3a58408ba2",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11480,7 +11479,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-option-transfer-513-skill",
               "missing": [],
-              "fingerprint": "a09591640b1e196fbde14f351c4d93a27a1f72e4b7f5f1f90cb711bc7937e12e",
+              "fingerprint": "c597c70641804be726beb5d210006a9e7b09feb141360d31190c9e39b9b008de",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11491,7 +11490,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-option-transfer-513-expert",
               "missing": [],
-              "fingerprint": "a6be9da48df19e0d9717d9a7379fc1b25b7e8d2d74ac5e1617116cdcfdd43b41",
+              "fingerprint": "f9c6b41a1afebf8611a6f69eacc34c09c6cdc3fda8c8a21d3794c1398254542b",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11516,7 +11515,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-sunroof-513-expert",
               "missing": [],
-              "fingerprint": "498c69384a786f8013643649c131f7af2bd6e5fb9e4fac5912deb8831695c6f4",
+              "fingerprint": "91f7f976113cd4741e5a0bdc31be349656b546775938d20088e65611cd22d016",
               "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
@@ -11527,7 +11526,7 @@
               "last_build": "0.7.513",
               "last_run": "20261224-family-sunroof-513-skill",
               "missing": [],
-              "fingerprint": "6b4b7f4548923bc1935459c7cebb7269d3101b9def6da2affe0821aabb85b6ec",
+              "fingerprint": "cf56b6a4f079b8b3da2cd8675b54fbe36f831d9693edc1cfd53e476ae38f98ed",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11552,7 +11551,7 @@
               "last_build": "0.7.522",
               "last_run": "20261225-family-holdout-522-522-skill",
               "missing": [],
-              "fingerprint": "1cb6836c9f3c24fcad64822a885d6442a83eff0f654d864135e1b80ec3117255",
+              "fingerprint": "e9cb91a84651f5ba95ada5cc7594c76d2f8fe6fd279c3abaf8ee792e64bbd627",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11563,7 +11562,7 @@
               "last_build": "0.7.522",
               "last_run": "20261225-family-holdout-522-522-expert",
               "missing": [],
-              "fingerprint": "45128d415848e7809b586898d83e3f4503411ddfbe8488b1842201df250882b1",
+              "fingerprint": "37773da09b9d961ec08443fe7b189588d9ba093bda19d243747d64789492a7b4",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11587,7 +11586,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-skill",
               "missing": [],
-              "fingerprint": "ce7c550aba2db4a955924072017fa97386098cc8a211b044aa725d24217d60c6",
+              "fingerprint": "c8176ebec1233342ef23a364a43cfdc76bf492b86a61ed871effb4a6bf645b75",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11598,7 +11597,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-expert",
               "missing": [],
-              "fingerprint": "a69b7ca4c0bd7b5a7b27e5c0e72073262d303ea6fa5c653b7d84a011e9f87cd9",
+              "fingerprint": "d182e1fe4ec0343e2814ee39c326007d7c748d1bc9ada3182dc07d9ea9cc649f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11622,7 +11621,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-skill",
               "missing": [],
-              "fingerprint": "7747adc2e980556ef9992d1037b4161ab88727c3d4c3bb70a7790fe58a2f409e",
+              "fingerprint": "8df1744b4a10ce86a518f558274cf04f5008c61455b6bf00600ba1163f72c29e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11633,7 +11632,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-expert",
               "missing": [],
-              "fingerprint": "d40234ab569cd268f0d846fd2714b2170fc62621d2a1f8447149594b4f4a1f1d",
+              "fingerprint": "0b7cb6d4f1ba4f48e7e3b22ce5d48646676a7e8ee39df5dfa2c209e514971a95",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11658,7 +11657,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-skill",
               "missing": [],
-              "fingerprint": "dbf83c2107670dc5dab8a68c96aa2c3ebd6221d806e8d68ccdc023b4410451fb",
+              "fingerprint": "b75b05f7cc56bc287d63685b4221745d807a28b0e147b2563ad980383bff9634",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11669,7 +11668,7 @@
               "last_build": "0.7.527",
               "last_run": "20261226-family-holdout-524-527-expert",
               "missing": [],
-              "fingerprint": "5c87e65838ddfaa3bae658fa268039f0bbaa333c095622030eb626a2b98d2774",
+              "fingerprint": "99c80dd7363d94117d2c640ced75310281e66f1d37d7e3768e20a42e480e320e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11693,7 +11692,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-skill",
               "missing": [],
-              "fingerprint": "e57b57fd9447e2f50e468f25dabd24e2259d8d302d13824f8ba5d51ede071c22",
+              "fingerprint": "4337a864d52e238fd25fc496dcc06b4a679a1ac0247105804270a6a0cd1b4b7d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11704,7 +11703,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-expert",
               "missing": [],
-              "fingerprint": "188aa6225937208b12ced046689f1ee5f6aaf8ca835d954297ab194fce42cfbe",
+              "fingerprint": "906dca9cb43af50885c76874a55421a7e13bf7609f15e23f88fdca6e45e494c9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11732,7 +11731,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-skill",
               "missing": [],
-              "fingerprint": "24b6c42fa1603c1a3f1b006b62e9ba66a363caa9c7acc710f59aedabb66640b4",
+              "fingerprint": "598b18463b294b2b235f07368c873eb5d9df4c8ab0b49243e34bddd97767a147",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11743,7 +11742,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-expert",
               "missing": [],
-              "fingerprint": "71f72845335fd26e9fd4a6b4461dcff1b281e9ab0c1924b89f2c86e6e8a5339a",
+              "fingerprint": "53a6b586c401324f9272faf3d0a4c721bb58df67ed0a14684677a8491271faac",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11921,7 +11920,7 @@
               "last_build": "0.7.514",
               "last_run": "20261224-family-passenger-514-skill",
               "missing": [],
-              "fingerprint": "219930f20334ed004748351bd875e6dcc79f131707120ae2ba78fb6f3fced5a2",
+              "fingerprint": "884dfc1843687ac1001998bd0ca0843f8f9e0291a4b7ed547104d18a7e88da51",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11932,7 +11931,7 @@
               "last_build": "0.7.514",
               "last_run": "20261224-family-passenger-514-expert",
               "missing": [],
-              "fingerprint": "e477a6a4277dc074cc7a5c2f06e8b63007531c5a539e68f68ec250f0078523c9",
+              "fingerprint": "7116bb0d4e1e308c2e030267677d790fc12176fd648a08cf7f088749083721a3",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11957,7 +11956,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-brakes-517-skill",
               "missing": [],
-              "fingerprint": "56b67fbc2e12f9b4ad059dcf5726d90f46c375f850ce67d529b2fdd1ec47b8dd",
+              "fingerprint": "6c8d3eeac5be1cb1780f7331c7cb16754789fd972821c767d8947afb50772711",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11968,7 +11967,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-brakes-517-expert",
               "missing": [],
-              "fingerprint": "367a53490f2c1a1ada1cb78c42b58663a2ed71175907da1f033a431387df467c",
+              "fingerprint": "3a56fcf137c2f73ba83240fd2334132ad514753bd65a5e704fbbf6cf992b9afd",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -11993,7 +11992,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-acc-517-skill",
               "missing": [],
-              "fingerprint": "2d3d2e841d585e80280085d6a2bd401a1a6236a3be353e16e3ed152367c57c00",
+              "fingerprint": "a0e16344ad8162d6fd1c904598d89a75d23bae0ef6b88d4da8d6676cc33c7963",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12004,7 +12003,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-acc-517-expert",
               "missing": [],
-              "fingerprint": "7f6f88408d76c9da830edd27c4c866580f9608fe8a5178643f3439a440cf1f15",
+              "fingerprint": "ffb704b273adb2011e5602afe0a7449bab2824417e7ee8e0fe678554b622f6ac",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12028,7 +12027,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-emergency-517-skill",
               "missing": [],
-              "fingerprint": "c8a94867575472a052ac7aa32572e0878c64f74b903d6a2142bdfe47996538de",
+              "fingerprint": "56fb2c0d438d397eef72e645a111322217f878fb9fcdb9f7fdb6f37a0d07bf85",
               "prior_outcome": "partial",
               "attempts": 1,
               "first_outcome": "partial",
@@ -12039,7 +12038,7 @@
               "last_build": "0.7.517",
               "last_run": "20261224-family-emergency-517-expert",
               "missing": [],
-              "fingerprint": "aedb267a98634bd1091b8fcb3e5e9985ce1142e447d798bde5cd3753f0f3deb0",
+              "fingerprint": "664789f9b3530ced8c73b207b6e2e297c7142b41d7eb16927fa33f0d2f2f0890",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12063,7 +12062,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-skill",
               "missing": [],
-              "fingerprint": "ce7c550aba2db4a955924072017fa97386098cc8a211b044aa725d24217d60c6",
+              "fingerprint": "c8176ebec1233342ef23a364a43cfdc76bf492b86a61ed871effb4a6bf645b75",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12074,7 +12073,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-holdout-523-525-expert",
               "missing": [],
-              "fingerprint": "a69b7ca4c0bd7b5a7b27e5c0e72073262d303ea6fa5c653b7d84a011e9f87cd9",
+              "fingerprint": "d182e1fe4ec0343e2814ee39c326007d7c748d1bc9ada3182dc07d9ea9cc649f",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12099,7 +12098,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-skill",
               "missing": [],
-              "fingerprint": "7747adc2e980556ef9992d1037b4161ab88727c3d4c3bb70a7790fe58a2f409e",
+              "fingerprint": "8df1744b4a10ce86a518f558274cf04f5008c61455b6bf00600ba1163f72c29e",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12110,7 +12109,7 @@
               "last_build": "0.7.525",
               "last_run": "20261225-family-plus-one-523-525-expert",
               "missing": [],
-              "fingerprint": "d40234ab569cd268f0d846fd2714b2170fc62621d2a1f8447149594b4f4a1f1d",
+              "fingerprint": "0b7cb6d4f1ba4f48e7e3b22ce5d48646676a7e8ee39df5dfa2c209e514971a95",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12136,7 +12135,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-skill",
               "missing": [],
-              "fingerprint": "e57b57fd9447e2f50e468f25dabd24e2259d8d302d13824f8ba5d51ede071c22",
+              "fingerprint": "4337a864d52e238fd25fc496dcc06b4a679a1ac0247105804270a6a0cd1b4b7d",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12147,7 +12146,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-525-528-expert",
               "missing": [],
-              "fingerprint": "188aa6225937208b12ced046689f1ee5f6aaf8ca835d954297ab194fce42cfbe",
+              "fingerprint": "906dca9cb43af50885c76874a55421a7e13bf7609f15e23f88fdca6e45e494c9",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12175,7 +12174,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-skill",
               "missing": [],
-              "fingerprint": "24b6c42fa1603c1a3f1b006b62e9ba66a363caa9c7acc710f59aedabb66640b4",
+              "fingerprint": "598b18463b294b2b235f07368c873eb5d9df4c8ab0b49243e34bddd97767a147",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12186,7 +12185,7 @@
               "last_build": "0.7.528",
               "last_run": "20261226-family-holdout-528-528-expert",
               "missing": [],
-              "fingerprint": "71f72845335fd26e9fd4a6b4461dcff1b281e9ab0c1924b89f2c86e6e8a5339a",
+              "fingerprint": "53a6b586c401324f9272faf3d0a4c721bb58df67ed0a14684677a8491271faac",
               "prior_outcome": "passed",
               "attempts": 1,
               "first_outcome": "passed",
@@ -12319,7 +12318,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-six-528-skill",
           "missing": [],
-          "fingerprint": "21a7753143dcc171f9067f5604346a4525436ce523fd7dfe2a90f3ff661b7f95",
+          "fingerprint": "dba969ddce1eaf8ade664acc35a82e68280b70211741112954392c09d730b02a",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12330,7 +12329,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-six-528-expert",
           "missing": [],
-          "fingerprint": "39c2c592ddb747f0faf69c14acf7f834d12eecf863566d173942299cd9ed1c2c",
+          "fingerprint": "b7f453ede0e680c006c1d58fc0338c962c182d0566e015568ac277b5ffc7a308",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12353,7 +12352,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-exact-528-skill",
           "missing": [],
-          "fingerprint": "b2ceaf80ee844e84e759f4aeb16d760814a6512654106866272785d523e4eef9",
+          "fingerprint": "00b6b3228e7aa37c1fb2a4cbb9c5917cc531c4c48e64a501d3a09a662a04be9e",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12364,7 +12363,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-exact-528-expert",
           "missing": [],
-          "fingerprint": "a8e5faf9456785dfff905b7816ec0cee2c69d1eecf91034bb403f877dcaf34d1",
+          "fingerprint": "ffe1e9b88136b3cdcf98eb982ed89e0f83a57cfce75e8a4b24cefbdc345f3b51",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12388,7 +12387,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-floor-528-skill",
           "missing": [],
-          "fingerprint": "e84472d799242193f01cd433aaa2cb358a1b862caba8267b0ba119f2775d9e51",
+          "fingerprint": "b2f940fa4990bcfe7c4458bb72a0e5a73d480e3887705b4bd5307dfda784abdc",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12399,7 +12398,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-floor-528-expert",
           "missing": [],
-          "fingerprint": "edfc55a8e1670740bc484c3203e7c8b74ecf9e8889f80af5821fb9eb14a12eca",
+          "fingerprint": "671c9b162e609e63f159025f5156682f5d1c628e63f70874093889d378f467f9",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12423,7 +12422,7 @@
           "last_build": "0.7.513",
           "last_run": "20261224-family-seven-transfer-513-skill",
           "missing": [],
-          "fingerprint": "9837d4a6f2e7f0892b4f38bdb83d4edb7f7ce1e3b1bfd26ed230fe9784cf6516",
+          "fingerprint": "f277921f8fd3e07f80fb905fd30fe38be742954e1e1871413ba407adfbf00811",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12434,7 +12433,7 @@
           "last_build": "0.7.513",
           "last_run": "20261224-family-seven-transfer-513-expert",
           "missing": [],
-          "fingerprint": "015482eff68c6513016e141cb758e643cb27d594a61dcb3bc9f2a4c1d36dbdd2",
+          "fingerprint": "8ac87c11432204b9e3e91675e6d6d5734e00fccd47f9aef2f12594d92bab8b5c",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12471,7 +12470,7 @@
           "last_build": "0.7.513",
           "last_run": "20261224-family-six-transfer-513-skill",
           "missing": [],
-          "fingerprint": "5c7095af93c3388ccc6e4bc2a2aedaec40cefe6fd5623fd8de8356ee297092c3",
+          "fingerprint": "e3aa0ef802e3f63b0a872bc001ad2637a8ed7c606a84598747de7f92f76b9bcd",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12482,7 +12481,7 @@
           "last_build": "0.7.513",
           "last_run": "20261224-family-six-transfer-513-expert",
           "missing": [],
-          "fingerprint": "5af42018dc4adb045284450b5c476cd0200e8b193f23c94ff05629cafc219a9c",
+          "fingerprint": "ee275bdb1980512b7609f3bb16d72f891f20017e3eca8e9dc9ccaa3a58408ba2",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12517,7 +12516,7 @@
           "last_build": "0.7.519",
           "last_run": "20261224-q05-compare-519-skill",
           "missing": [],
-          "fingerprint": "6c630b77be5575ad8592f42b8e2032bf7e516c1c48ca7160edb6820d0bfb6032",
+          "fingerprint": "d2fefafb10e2264e466353286877e6aeb6443facf3ede043de73913bea88fb9d",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12528,7 +12527,7 @@
           "last_build": "0.7.519",
           "last_run": "20261224-q05-compare-519-expert",
           "missing": [],
-          "fingerprint": "fdfcea315a60e4f48956f721026fb4c3df531f0667ee3504e79117ae5c2cb6bc",
+          "fingerprint": "d49e7fe847503ff1d09c485111c4705294f63cef750172a269b822b9d2ef57ed",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12565,7 +12564,7 @@
           "last_build": "0.7.522",
           "last_run": "20261225-family-holdout-522-522-skill",
           "missing": [],
-          "fingerprint": "1cb6836c9f3c24fcad64822a885d6442a83eff0f654d864135e1b80ec3117255",
+          "fingerprint": "e9cb91a84651f5ba95ada5cc7594c76d2f8fe6fd279c3abaf8ee792e64bbd627",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12576,7 +12575,7 @@
           "last_build": "0.7.522",
           "last_run": "20261225-family-holdout-522-522-expert",
           "missing": [],
-          "fingerprint": "45128d415848e7809b586898d83e3f4503411ddfbe8488b1842201df250882b1",
+          "fingerprint": "37773da09b9d961ec08443fe7b189588d9ba093bda19d243747d64789492a7b4",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12611,7 +12610,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-family-holdout-523-525-skill",
           "missing": [],
-          "fingerprint": "ce7c550aba2db4a955924072017fa97386098cc8a211b044aa725d24217d60c6",
+          "fingerprint": "c8176ebec1233342ef23a364a43cfdc76bf492b86a61ed871effb4a6bf645b75",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12622,7 +12621,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-family-holdout-523-525-expert",
           "missing": [],
-          "fingerprint": "a69b7ca4c0bd7b5a7b27e5c0e72073262d303ea6fa5c653b7d84a011e9f87cd9",
+          "fingerprint": "d182e1fe4ec0343e2814ee39c326007d7c748d1bc9ada3182dc07d9ea9cc649f",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12664,7 +12663,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-family-plus-one-523-525-skill",
           "missing": [],
-          "fingerprint": "7747adc2e980556ef9992d1037b4161ab88727c3d4c3bb70a7790fe58a2f409e",
+          "fingerprint": "8df1744b4a10ce86a518f558274cf04f5008c61455b6bf00600ba1163f72c29e",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12675,7 +12674,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-family-plus-one-523-525-expert",
           "missing": [],
-          "fingerprint": "d40234ab569cd268f0d846fd2714b2170fc62621d2a1f8447149594b4f4a1f1d",
+          "fingerprint": "0b7cb6d4f1ba4f48e7e3b22ce5d48646676a7e8ee39df5dfa2c209e514971a95",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12718,7 +12717,7 @@
           "last_build": "0.7.527",
           "last_run": "20261226-family-holdout-524-527-skill",
           "missing": [],
-          "fingerprint": "dbf83c2107670dc5dab8a68c96aa2c3ebd6221d806e8d68ccdc023b4410451fb",
+          "fingerprint": "b75b05f7cc56bc287d63685b4221745d807a28b0e147b2563ad980383bff9634",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12729,7 +12728,7 @@
           "last_build": "0.7.527",
           "last_run": "20261226-family-holdout-524-527-expert",
           "missing": [],
-          "fingerprint": "5c87e65838ddfaa3bae658fa268039f0bbaa333c095622030eb626a2b98d2774",
+          "fingerprint": "99c80dd7363d94117d2c640ced75310281e66f1d37d7e3768e20a42e480e320e",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12773,7 +12772,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-525-528-skill",
           "missing": [],
-          "fingerprint": "e57b57fd9447e2f50e468f25dabd24e2259d8d302d13824f8ba5d51ede071c22",
+          "fingerprint": "4337a864d52e238fd25fc496dcc06b4a679a1ac0247105804270a6a0cd1b4b7d",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12784,7 +12783,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-525-528-expert",
           "missing": [],
-          "fingerprint": "188aa6225937208b12ced046689f1ee5f6aaf8ca835d954297ab194fce42cfbe",
+          "fingerprint": "906dca9cb43af50885c76874a55421a7e13bf7609f15e23f88fdca6e45e494c9",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12833,7 +12832,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-market-525-528-skill",
           "missing": [],
-          "fingerprint": "e77bf74a05a2ccd4d6dcfaa9b78d91cbf81f834481f2c909d0841c03e3785b05",
+          "fingerprint": "14d55c3135513bf422fba0baba0f2eaef60fe24d78c7cc50eb728a4f0251a09a",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12844,7 +12843,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-market-525-528-expert",
           "missing": [],
-          "fingerprint": "ae06a655a2bc5e46aa550be35c6591c0d3c49139ad2e2155efe2d88a7ffa93cf",
+          "fingerprint": "f4190238a768a7d26a49302e897cb579131323de3a182e07340ce461ea77fddb",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12895,7 +12894,7 @@
           "last_build": "0.7.527",
           "last_run": "20261226-family-holdout-526-527-skill",
           "missing": [],
-          "fingerprint": "5541dfb846b5c72014e6e551dc7f8619d594b5c1e067cd762091fe24c2feb021",
+          "fingerprint": "121f51f49045cacb0b461b10a6a69ee0d21a245a10dfbb0642853208232fe903",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12906,7 +12905,7 @@
           "last_build": "0.7.527",
           "last_run": "20261226-family-holdout-526-527-expert",
           "missing": [],
-          "fingerprint": "fe4ca6c46dd2bd450b7062d92113ac115df479f1532f43df4ccd0da2d44e6de8",
+          "fingerprint": "cb9e6414ab6d2bdc279907ac4b3bd994be4f132f920f750ff2c7993e28d154b4",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12940,7 +12939,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-g50-526-528-skill",
           "missing": [],
-          "fingerprint": "4e78c57040c41785f773e7cb613a5420cc3472391c6eede0acab23459369f35b",
+          "fingerprint": "c499b8b0e73537c4892fd5de1ec57d04d695de695782e7df6d28fc240bd6d31f",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12951,7 +12950,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-g50-526-528-expert",
           "missing": [],
-          "fingerprint": "d2bb14b17ad92c5d872c93465447f75149274d088ace292d39944dc6de839b47",
+          "fingerprint": "eaf148961ec048c3cb86e213407e41b9d2a8c195b88894bcf76a90243f00a508",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -12990,7 +12989,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-527-528-skill",
           "missing": [],
-          "fingerprint": "3a8a7bada0b4cd004bf8a48d17360b0e227d45b01a758a095a22c3b5dcdf603d",
+          "fingerprint": "b7f6c8479cfbd3db2c566e97684be172807a3cea3d64c9206a5a72e8c75f70c6",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13001,7 +13000,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-527-528-expert",
           "missing": [],
-          "fingerprint": "23dd5ab4af8fddb82adbc668dc09fca3b3227c8d9882ec91acba692a378aec24",
+          "fingerprint": "19f1bccde5fa4283f4b394a4c0b70eb1e45e41d66cc771671b761426c98027ae",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13034,7 +13033,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-528-528-skill",
           "missing": [],
-          "fingerprint": "24b6c42fa1603c1a3f1b006b62e9ba66a363caa9c7acc710f59aedabb66640b4",
+          "fingerprint": "598b18463b294b2b235f07368c873eb5d9df4c8ab0b49243e34bddd97767a147",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13045,7 +13044,7 @@
           "last_build": "0.7.528",
           "last_run": "20261226-family-holdout-528-528-expert",
           "missing": [],
-          "fingerprint": "71f72845335fd26e9fd4a6b4461dcff1b281e9ab0c1924b89f2c86e6e8a5339a",
+          "fingerprint": "53a6b586c401324f9272faf3d0a4c721bb58df67ed0a14684677a8491271faac",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13096,7 +13095,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-unknown-525-skill",
           "missing": [],
-          "fingerprint": "b14a03e502b19178bbc35be2525a6f7464cb384b27e0ea6fc9fb40ad4adf2fab",
+          "fingerprint": "4fab3ee6a83f2a00adebc9822bd794e81baa3aa6f5d47e3f9a1505f024d4a3bc",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13107,7 +13106,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-unknown-525-expert",
           "missing": [],
-          "fingerprint": "5c12276bbf26c1a4ad331cedbb52a27a86cf12804b2d6ccd6ea7b37565d91295",
+          "fingerprint": "99b3c47503ea3a7758dd11a93dc89d2bade15268c158d8231e776648c23e610a",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13127,7 +13126,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-schedule-525-skill",
           "missing": [],
-          "fingerprint": "4bdc26ce7d633a42c3a8c9c61e34c33f1a9ef75afc31cad2c0d85cda3774bdae",
+          "fingerprint": "cf34efb7960705f06574fa8318ee5ea2c1bafe25c252d12ce47cd1f291c1251c",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13138,7 +13137,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-schedule-525-expert",
           "missing": [],
-          "fingerprint": "d087617241fa62546804029a3f6a1331d00b2570742956620da9431e0bd48337",
+          "fingerprint": "77089ccb4e4c886b8d129e29963a66f70f636280a76116ecde593f2f2626cdb5",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13160,7 +13159,7 @@
           "last_build": "0.7.514",
           "last_run": "20261224-quote-delivery-514-skill",
           "missing": [],
-          "fingerprint": "236b13a146e7549ddf7fa7a52f0e8b95db07be46758cba98284c724c90a41cc4",
+          "fingerprint": "c512d2755b8bcf9c48602ae71cec6ee36e78cd1d0216ee57dcda8d80ec528e7d",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13171,7 +13170,7 @@
           "last_build": "0.7.514",
           "last_run": "20261224-quote-delivery-514-expert",
           "missing": [],
-          "fingerprint": "ce1122468b8113f39f6085aaa85b2a872ae4032ac04998c8376c728e60e7b0e7",
+          "fingerprint": "50ff60193d499844fc3ab619c9645cfafa870ad12153b9d5066a2488bd308f3e",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13192,7 +13191,7 @@
           "last_build": "0.7.517",
           "last_run": "20261224-quote-gap-517-skill",
           "missing": [],
-          "fingerprint": "6498811e2548853354c2b10a8882f6a5efce10dcfb052d035efbd5209632a416",
+          "fingerprint": "fb50279d209fe8c5b81e2ae2f64d8df6304f3881dff731b10b1278450d00f9af",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13203,7 +13202,7 @@
           "last_build": "0.7.517",
           "last_run": "20261224-quote-gap-517-expert",
           "missing": [],
-          "fingerprint": "f172e1917fadd89318288347a5202b35a1abdfba183c21564fe37ab34755fca3",
+          "fingerprint": "52475c94cb81d06fdc1443108f5faa907adabc5e3991e05da96b0ef39c57c7f6",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13224,7 +13223,7 @@
           "last_build": "0.7.517",
           "last_run": "20261224-quote-covered-517-skill",
           "missing": [],
-          "fingerprint": "7735798cfcbede2c7cc60cfb468c8f39a0042a8f583368742512442a3166e954",
+          "fingerprint": "ab2d0a620540a7981162752a36e04bf64a0848dae186b915fdf23216a83f847d",
           "prior_outcome": "partial",
           "attempts": 1,
           "first_outcome": "partial",
@@ -13235,7 +13234,7 @@
           "last_build": "0.7.517",
           "last_run": "20261224-quote-covered-517-expert",
           "missing": [],
-          "fingerprint": "fabde59b54ec43d4a2634f23b8754f981fe896d33a4364b25c1883f1c934847a",
+          "fingerprint": "4d317b7aa503189cf1e6cbf4f83f52860a2f4a331711dbfe748ecea744f68feb",
           "prior_outcome": "partial",
           "attempts": 1,
           "first_outcome": "partial",
@@ -13256,7 +13255,7 @@
           "last_build": "0.7.521",
           "last_run": "20261225-quote-equal-totals-521-skill",
           "missing": [],
-          "fingerprint": "34ac46ac15aae67c9603f62baec3f1d308e7f1bda57a67c6ed48c71ec89ceff0",
+          "fingerprint": "66e800f4dffce2c07e1df7001a1c13a9ecb206f81302691d7fa5c2d3944b588f",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13267,7 +13266,7 @@
           "last_build": "0.7.521",
           "last_run": "20261225-quote-equal-totals-521-expert",
           "missing": [],
-          "fingerprint": "69e7c06d01ef06923fe10f24390ddf168434d918234e25ae914ffe6de0b16da0",
+          "fingerprint": "11c7301819e612879056bd94658472f21b159a50c3c8b26a25e65e423d889256",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13288,7 +13287,7 @@
           "last_build": "0.7.519",
           "last_run": "20261224-quote-middle-519-skill",
           "missing": [],
-          "fingerprint": "639a47748fd2fe1b4dcb9976bba710ceb8c9ebdf94189ed59bafbe8220e26cc3",
+          "fingerprint": "7a65688a365b574c23ae34d9698fe4a4c7a0363f9a29755a64ee98d2c96350af",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13299,7 +13298,7 @@
           "last_build": "0.7.519",
           "last_run": "20261224-quote-middle-519-expert",
           "missing": [],
-          "fingerprint": "6c7070992517c71f5aa670833770326ec72d6d702e9c3476df0127ca83269de9",
+          "fingerprint": "5122ea0d7d4251628e4d30e836474fcc0b04e960a7ddca82d9649dd4e99fa91d",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13319,7 +13318,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-tail-525-skill",
           "missing": [],
-          "fingerprint": "2f41855236f4ec0f5f56b30b1bc33fb2e3ecedbf4112913f0036a5c1bf8fabed",
+          "fingerprint": "6cc30bbce51f6d39ae4b8206bf75467da35ac3aef0688a4b8fd7a4b054f71da5",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13330,7 +13329,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-tail-525-expert",
           "missing": [],
-          "fingerprint": "0a0813286299510ab82a53583eed15fcede3e57d3e8ebe31c0ddad2eca8cc0ba",
+          "fingerprint": "bb913889b3841437d1386a2f653a14fe3920a6c6200aa986bd9a816e27ddf1b3",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13351,7 +13350,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-tail-correct-525-skill",
           "missing": [],
-          "fingerprint": "bf8c4305157943660810e3e4657614121849e7f67f9a6c5bc78b4034dd99e604",
+          "fingerprint": "844655a8c22029b1275e9b11e2209b55c9bc45fc54bf6b37ff7b96e08057a68c",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13362,7 +13361,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-tail-correct-525-expert",
           "missing": [],
-          "fingerprint": "0f9fd62d1652a263e4833fa4826c6b322c374d932a5ff76d1f4da9f98aa446a0",
+          "fingerprint": "a0ba7c119a271e779b8fef016b993eef239a08f2232eaef3881174189d9d277c",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13384,7 +13383,7 @@
           "last_build": "0.7.523",
           "last_run": "20261225-quote-independent-521-523-skill",
           "missing": [],
-          "fingerprint": "1f1d9adb887ca6f7a5614bab1739b7b06dc3f9e98c658a428b42805455548ddf",
+          "fingerprint": "fac108ad326f223c78eeef4ca2676ac6ab2f2c19d230ca752a1ad8869ba103ab",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13395,7 +13394,7 @@
           "last_build": "0.7.523",
           "last_run": "20261225-quote-independent-521-523-expert",
           "missing": [],
-          "fingerprint": "2589c3e28ec4a02b8ed40df7fd676a7ada8e863d877917efbc6812600fbe4e3a",
+          "fingerprint": "1f074067e3dc5040bd74bf4bc5b02fcb868985fcc7b9fcf7a406c3d0c13782df",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13418,7 +13417,7 @@
           "last_build": "0.7.523",
           "last_run": "20261225-quote-holdout-522-523-skill",
           "missing": [],
-          "fingerprint": "38459ce77edc82769a0f5554943f521286725f5e42168e525bc67a67f7d30340",
+          "fingerprint": "f387f3d418ea85681e1e6b174d9385d4dc444e94afb7512f6af79bc276e2a74a",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13429,7 +13428,7 @@
           "last_build": "0.7.523",
           "last_run": "20261225-quote-holdout-522-523-expert",
           "missing": [],
-          "fingerprint": "3e1147d2e2f599bd9e649731fe36ec16da80a8677875ddf0363802d5d0a835a9",
+          "fingerprint": "7eef48bb5e9b6e7b7f3a4be00c16b5b452d9c67c39771baf0c9ed57ea33ed8a3",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13452,7 +13451,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-holdout-523-525-skill",
           "missing": [],
-          "fingerprint": "d08e4d6c88da174289cf3d03fa9c42d384df3f8de5ac1ad7366b5cd3c929d851",
+          "fingerprint": "8985c288f1d8cf9b99558711f755784806b29844ad69cedd06d256d6afc6f9fd",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13463,7 +13462,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-holdout-523-525-expert",
           "missing": [],
-          "fingerprint": "e0e0ddeb59940e239fcd5ccf81992377a6ebc6052593f10a182883b859a96d0c",
+          "fingerprint": "78d564ac258851e4d103bd040c27c1828f9ff1857062537228f0fe0aeef45822",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13486,7 +13485,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-holdout-524-525-skill",
           "missing": [],
-          "fingerprint": "9cc654a8fffc229f44fe3581c8c7d0988e39d81df730890f8e4e06ae97dce4cc",
+          "fingerprint": "7e203c579cb4636f0874afe708f355b46e6a8253d9141bf2c9534278d418a155",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13497,7 +13496,7 @@
           "last_build": "0.7.525",
           "last_run": "20261226-quote-holdout-524-525-expert",
           "missing": [],
-          "fingerprint": "6586b208fea4719f7588e7a6d59c1dd9d687595b4df13e420075e70d8eb3de1c",
+          "fingerprint": "6730b7897596432b22518887895d85b034462bc5f37d4c7b36f95114e3cb0938",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13518,7 +13517,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-holdout-525-525-skill",
           "missing": [],
-          "fingerprint": "ceef19616b7b3a425fa0ee52da5ba8e1257909d1f765bff683cdbad2552a2cbc",
+          "fingerprint": "4ea147eb69c68dcba8f423c7043f4ed6dc5ae8c8bd00790c30bfdb4735330d23",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13529,7 +13528,7 @@
           "last_build": "0.7.525",
           "last_run": "20261225-quote-holdout-525-525-expert",
           "missing": [],
-          "fingerprint": "63a214db21363e170b850a2ea6ac11f438909171784c14ec3035cb7fa6e1dd3a",
+          "fingerprint": "df9530a10588af9b7d16892995219f00e963d4706268d9181698535953791793",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13546,23 +13545,23 @@
       "question": "这两份新能源车报价已经确认同车同配。全款交过定金1000，提车再付102000。分期交过定金5000，提车再付40000，之后20次每次3000，没有另外的尾款。两笔定金已经分别抵过了，金额都是元。光按列出的支出算，分期提车当天少付多少，累计也少付吗？",
       "entries": {
         "skill": {
-          "status": "partial",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-deposit-529-530-skill",
+          "status": "passed",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-deposit-529-531-skill",
           "missing": [],
-          "fingerprint": "e115a709486752f6c78165a22beb30759359da6c3d4f4223cb043c46add5fa9f",
+          "fingerprint": "de7d87595af6bef9f24efccfcca7dcf7b327f042d59d7e4f4e41ce9c4005c87c",
           "attempts": 1,
-          "first_outcome": "partial",
+          "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
-          "status": "partial",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-deposit-529-530-expert",
+          "status": "passed",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-deposit-529-531-expert",
           "missing": [],
-          "fingerprint": "779f62d1d90ed7a548537a825df51f77e551158754750984814f39a5cb44b294",
+          "fingerprint": "233ca2a93436d8ceac88f9642a17a9d9781ca0f7fca27368253c8666d633a5e4",
           "attempts": 1,
-          "first_outcome": "partial",
+          "first_outcome": "passed",
           "same_build_conflict": false
         }
       },
@@ -13576,23 +13575,21 @@
       "question": "再算上另返的现金。全款已收到500，还有800没到账。分期已收到1000，还有3000没到账。这些都没抵过价。只减已经到账的，两种各是多少，相差多少？要是剩下的钱都到账呢？",
       "entries": {
         "skill": {
-          "status": "retest",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-rebate-529-530-skill",
+          "status": "passed",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-rebate-529-531-skill",
           "missing": [],
-          "fingerprint": "695f373ea81c07a578f9a1fdbaf14e330069d033c85c4d9960ca873f16c90b7c",
-          "prior_outcome": "partial",
+          "fingerprint": "c6dc5285a772b134e1432190110f05fe37d3755d4213da9ad0b8d67420168c15",
           "attempts": 1,
-          "first_outcome": "partial",
+          "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
-          "status": "retest",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-rebate-529-530-expert",
+          "status": "passed",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-rebate-529-531-expert",
           "missing": [],
-          "fingerprint": "9de4262ac72800d80318b4ec226afcf126d9512f5df26e88cb874c00b41b4075",
-          "prior_outcome": "passed",
+          "fingerprint": "4e012ed4f13bfb14fad17934076808d3b4810cca1d95290cf5341726909dee9a",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -13613,7 +13610,7 @@
           "last_build": "0.7.529",
           "last_run": "20261227-quote-day-529-529-skill",
           "missing": [],
-          "fingerprint": "f82978da64cf5be8017adad14b0b98f5a50f9e766956adc487a7cba42795e4b2",
+          "fingerprint": "a52bcf7f513e73f2603cf4e2b3050808855d1aeb0059ad5f1ad59dbb1db9fe9a",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13624,7 +13621,7 @@
           "last_build": "0.7.529",
           "last_run": "20261227-quote-day-529-529-expert",
           "missing": [],
-          "fingerprint": "d825e4943e16b2545895543be8773a44e613c32aeaf560514c0d1688308404c3",
+          "fingerprint": "ab1aee1558d3a0092f4a647a0f0126f8f83c28ea31a2c0730d9a74f739a4a23d",
           "prior_outcome": "passed",
           "attempts": 1,
           "first_outcome": "passed",
@@ -13642,20 +13639,20 @@
       "entries": {
         "skill": {
           "status": "passed",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-holdout-529-530-skill",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-holdout-529-531-skill",
           "missing": [],
-          "fingerprint": "00dc6d34db70b2fe2fc5eb4af78f5e5f2b129aa610eacb814ae6834435f7075f",
+          "fingerprint": "d99e2d155beaadacd422b131cd0d0655a0ceff0b17932095f44113a320e356cf",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
           "status": "passed",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-holdout-529-530-expert",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-holdout-529-531-expert",
           "missing": [],
-          "fingerprint": "72674aa9aa63cb765ef84b6bbe9f8ddeb7a726055c058c89a25dcc0a9acce8d7",
+          "fingerprint": "3b9c423f60b9c2b0d13de67ce2de3ae92e66edd850a1140dd462902744872135",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
@@ -13671,21 +13668,53 @@
       "question": "买新能源车，帮我对一下两张单。车和配置都一样。全款之前交了2000元，提车再付98500元，另返了400元。贷款之前交了1500元，提车再付29500元，里面的900元手续费我也得掏。提车后每笔2900元还24笔，另有1200元尾款。贷款这边承诺返2000元，还一分没返。就看这些钱，提车日差多少？算上已经返的现在差多少，等返齐了又差多少？",
       "entries": {
         "skill": {
-          "status": "passed",
+          "status": "retest",
           "last_build": "0.7.530",
           "last_run": "20261227-quote-holdout-530-530-skill",
           "missing": [],
-          "fingerprint": "b36d959ee3ff0862d6fc82c79a45ea0e8ef20adf9a3ecedd19cbcf7c98e82c07",
+          "fingerprint": "69973ae72eb6ccf339622ad66ccf2bc310fcc5257d28d4dd17dea0ad0079ba62",
+          "prior_outcome": "passed",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        },
+        "expert": {
+          "status": "retest",
+          "last_build": "0.7.530",
+          "last_run": "20261227-quote-holdout-530-530-expert",
+          "missing": [],
+          "fingerprint": "5f26c5d63a70e0d797610b1de15d421c1d35a7a5a8cc4352d495f267dcc04783",
+          "prior_outcome": "passed",
+          "attempts": 1,
+          "first_outcome": "passed",
+          "same_build_conflict": false
+        }
+      },
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      }
+    },
+    {
+      "id": "quote-holdout-531",
+      "question": "两份新能源车报价，车和配置都相同。全款定金3000元，交车再给95000元。分期定金1500元，交车再给37100元，已含600元服务费。之后每次2450元共24次，不另付尾款。全款已经返了300元，还等着返1600元，分期已返500元，另有200元说是下个月返。都没在车价里减过。提车那天差多少？现在只扣实收的差多少？都收齐了差多少？",
+      "entries": {
+        "skill": {
+          "status": "passed",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-holdout-531-531-skill",
+          "missing": [],
+          "fingerprint": "ff112ff6c82c238cde3051757ff2b4dc031d88236df732e5e56043284a9ef43f",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false
         },
         "expert": {
           "status": "passed",
-          "last_build": "0.7.530",
-          "last_run": "20261227-quote-holdout-530-530-expert",
+          "last_build": "0.7.531",
+          "last_run": "20261227-quote-holdout-531-531-expert",
           "missing": [],
-          "fingerprint": "834c1282bacb8e819711207f12d77aa413262a133fd7b5bbf56d96f07948f1d2",
+          "fingerprint": "7c9f1df74b2238fda57f69d8aa4845dcd3f85991d463f83df5454f6c83000c67",
           "attempts": 1,
           "first_outcome": "passed",
           "same_build_conflict": false

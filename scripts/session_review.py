@@ -652,23 +652,27 @@ def installment_observation(command, output, question):
         if words[:2] == ["-X", "utf8"]:
             words = words[2:]
         adjustments = {}
+        confirmed = words[1:2] == ["--same-configuration"]
+        if confirmed:
+            del words[1]
         if len(words) > 6 and words[1] == "--listed-cost":
             end = 6
             pairs = {"--" + key.replace("_", "-"): key for key in ADJUSTMENTS}
-            while end < len(words) and words[end] in pairs:
+            while end < len(words):
+                if words[end] == "--same-configuration" and not confirmed:
+                    confirmed = True
+                    end += 1
+                    continue
+                if words[end] not in pairs or end + 3 > len(words):
+                    return None
                 key = pairs[words[end]]
-                if key in adjustments or end + 3 > len(words):
+                if key in adjustments:
                     return None
                 adjustments[key] = words[end + 1:end + 3]
                 end += 3
-            words = words[:6] + words[end:]
-        confirmed = "--same-configuration" in words
-        if confirmed:
-            if len(words) != 7 or words.index("--same-configuration") not in (1, 6):
-                return None
-            words.remove("--same-configuration")
-            if words[1] != "--listed-cost":
-                return None
+            words = words[:6]
+        if confirmed and (len(words) != 6 or words[1] != "--listed-cost"):
+            return None
         if len(words) < 2 or (words[1], len(words)) not in (
                 ("--check-installments", 6), ("--compare-payments", 4), ("--listed-cost", 5), ("--listed-cost", 6)):
             return None
@@ -889,6 +893,9 @@ def quote_hints(answer, question, checks, listed=()):
     if re.search(r"全期已列(?:支出|小计|合计|费用|总额)", text):
         hints.append("mixed_full_subtotal")
     prompt = re.sub(r"\s+", "", normalize("NFKC", question))
+    if (not re.search(r"返款|返现|返还|返了|返的|补贴|退款|优惠|返利", prompt)
+            and re.search(r"(?:^|[。;,:|!?]|均|都|双方|两边)(?:没有|无)(?:另(?:收|到账|行到账)?)?(?:返款|返现|返利)", text)):
+        hints.append("unsubstantiated_no_rebate")
     fee = r"(?:金融)?(?:服务费|手续费)"
     requested = re.search(r"(?:不含|剔除|不算|去掉|扣除|不计|减掉).{0,9}" + fee + "|裸车|纯车款", prompt)
     if not requested and re.search(fee, prompt):
@@ -924,7 +931,10 @@ def quote_hints(answer, question, checks, listed=()):
     # Parentheses must enclose the whole equation, never just a factor of an outer sum.
     clauses = re.split(r"[。;!?:|\r\n]|(?<![0-9]),|,(?![0-9])", original)
     if any(_amount_equation_mismatch(c.strip()) or
-           any(_amount_equation_mismatch(part) for part in re.findall(r"\(([^()]{1,220})\)", c) if "=" in part)
+           any(_amount_equation_mismatch(part) or
+               (re.search(r"\d\s*元\s*\(", c) and "元" not in part and "万" not in part
+                and _amount_equation_mismatch(part + "元"))
+               for part in re.findall(r"\(([^()]{1,220})\)", c) if "=" in part)
            for c in clauses if "=" in c):
         hints.append("amount_equation_mismatch")
     if _comparison_mismatch(original):

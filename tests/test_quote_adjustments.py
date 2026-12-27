@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import quote_compare as q
+from session_review import quote_hints
 from session_review import installment_observation
 
 
@@ -56,6 +57,24 @@ class AdjustmentTests(unittest.TestCase):
         self.assertIn("全款已列净支出-0.01元", result)
         self.assertIn("分期已列净支出多10.01元", result)
 
+    def test_unmentioned_rebates_do_not_turn_into_negative_claims(self):
+        args = ("900", "3*100", "0", "1200")
+        for pair in (None, ["?", "?"], ["0", "0"]):
+            text = q.listed_cost(*args, paid_before=["500", "490"], received_rebate=pair, pending_rebate=pair)
+            self.assertIn("分期已列支出少10.00元", text)
+            self.assertNotIn("已列净支出", text)
+            self.assertNotIn("已到账返款0.00元", text)
+            self.assertIn("未提到返款", text)
+            self.assertNotIn("已确认没有返款", text)
+
+    def test_receipt_checks_the_two_net_subtractions(self):
+        msg = q.listed_cost("300", "3*200", "0", "900", paid_before=["100", "220"],
+                            received_rebate=["50", "30"], pending_rebate=["25", "175"])
+        self.assertIn("全款已列净支出950.00元", msg)
+        self.assertIn("1,090.00元 − 950.00元 = 140.00元", msg)
+        self.assertIn("915.00元 − 925.00元 = -10.00元", msg)
+        self.assertNotIn("amount_equation_mismatch", quote_hints(msg, "", []))
+
     def test_bad_pairs_are_not_paid_amounts(self):
         for bad in [[], ["10"], ["1", "2", "3"], [1, 2], ["-1", "2"], ["1", "1.002"], "12"]:
             with self.assertRaises(ValueError):
@@ -76,6 +95,13 @@ class AdjustmentTests(unittest.TestCase):
         self.assertEqual(verified["adjustments"], ["paid_before", "received_rebate"])
         self.assertTrue(verified["same_configuration"])
         self.assertNotIn("641", json.dumps(verified))
+        first = base + " --same-configuration --received-rebate 0 7 --paid-before 3 641"
+        middle = base + " --received-rebate 0 7 --same-configuration --paid-before 3 641"
+        for reordered in (first, middle):
+            self.assertEqual(read(reordered, result), verified)
+            self.assertIsNone(read(reordered, result.replace("641", "642")))
+            self.assertIsNone(read(reordered + " --same-configuration", result))
+        self.assertIsNone(read(base + " --received-rebate 0 --same-configuration 7 --paid-before 3 641", result))
         for command in (base, cmd.replace("641", "642"), cmd + " --paid-before 3 641", cmd + " | head"):
             self.assertIsNone(read(command, result))
         self.assertIsNone(read(cmd, q.listed_cost("100", "1*2", "0", "102", same_configuration=True)))

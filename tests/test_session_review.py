@@ -798,6 +798,22 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("installment_checks", run("合同33期", body=body))
         self.assertNotIn("installment_checks", run("合同33期", at=450))
 
+    def test_unitless_sum_in_parentheses_with_an_explicit_yuan_anchor(self):
+        from session_review import quote_hints
+        flag = "amount_equation_mismatch"
+        self.assertIn(flag, quote_hints("假设到账后少20元（1,200 − 60 − 100 − 1,260 = −20）。", "", []))
+        self.assertNotIn(flag, quote_hints("假设到账后少20元（1,200 − 60 ＋ 100 − 1,260 = −20）。", "", []))
+        self.assertNotIn(flag, quote_hints("年份（2021＋1＝2025）。", "", []))
+        self.assertNotIn(flag, quote_hints("2万元（2＋1＝2）。", "", []))
+
+    def test_unstated_rebate_cannot_be_declared_absent(self):
+        from session_review import quote_hints
+        for text in ("双方均无另到账返款。", "无另收返款。", "没有返现。"):
+            self.assertIn("unsubstantiated_no_rebate", quote_hints(text, "只给两份定金。", []))
+            self.assertNotIn("unsubstantiated_no_rebate", quote_hints(text, "双方都没返现。", []))
+        for text in ("返款未说明。", "不能断言没有返现。", "先核实有无返现。"):
+            self.assertNotIn("unsubstantiated_no_rebate", quote_hints(text, "只有定金。", []))
+
     def test_paid_fee_exclusion_requires_explicit_request(self):
         from session_review import quote_hints
         flag = "excluded_paid_fee"

@@ -493,7 +493,6 @@ def _adjusted_cost(pairs, upfront, today, repayments, details, confirmed):
         return ("多" if value > 0 else "少") + ("付" if payment else "") + yuan(abs(value))
 
     names = ("全款", "分期")
-    gross = [upfront, today + repayments]
     deltas = {}
     inputs = []
     unknown = False
@@ -511,21 +510,40 @@ def _adjusted_cost(pairs, upfront, today, repayments, details, confirmed):
             if not isinstance(value, str) or not re.fullmatch(PLAIN_YUAN, value):
                 raise ValueError(f"{label}请用非负元数，未知填 ?")
             values[i] = int(amount(value) * 100)
-            inputs.append(f"{names[i]}{label}{yuan(values[i])}。")
+            if key == "paid_before" or values[i]:
+                inputs.append(f"{names[i]}{label}{yuan(values[i])}。")
         deltas[key] = values
 
-    gross = [gross[i] + deltas["paid_before"][i] for i in range(2)]
+    gross = [upfront + deltas["paid_before"][0], today + repayments + deltas["paid_before"][1]]
+    # Do not turn an omitted rebate into a confirmed zero or a net-price claim.
+    received = pairs["received_rebate"]
+    show_net = (any(deltas["received_rebate"]) or any(deltas["pending_rebate"])
+                or (received is not None and "?" in received and any(x != "?" for x in received)))
     net = [gross[i] - deltas["received_rebate"][i] for i in range(2)]
     pending = [net[i] - deltas["pending_rebate"][i] for i in range(2)]
     head = (f"提车日分期{difference(today - upfront, True)}。"
-            f"相对全款，分期已列支出{difference(gross[1] - gross[0])}，"
-            f"分期已列净支出{difference(net[1] - net[0])}。")
+            f"相对全款，分期已列支出{difference(gross[1] - gross[0])}。")
+    if show_net:
+        head += f"分期已列净支出{difference(net[1] - net[0])}。"
     lines = [head, f"全款提车日实付{yuan(upfront)}。", *details, "".join(inputs)]
+    def delta_line(label, amounts):
+        # Always compare the two subtotals in the same order, including when
+        # a rebate on the cash side narrows or reverses the difference.
+        lines.append(f"{label}，分期减全款：{signed(amounts[1])} − {signed(amounts[0])} = "
+                     f"{signed(amounts[1] - amounts[0])}。")
+
     for i, name in enumerate(names):
-        lines.append(f"{name}已列支出{yuan(gross[i])}，只扣已到账返款，{name}已列净支出{signed(net[i])}。")
+        lines.append(f"{name}已列支出{yuan(gross[i])}。")
+        if show_net:
+            lines.append(f"只扣已到账返款，{name}已列净支出{signed(net[i])}。")
+    if show_net:
+        delta_line("只扣已收", net)
+    else:
+        lines.append("仅核已列支出。用户未提到返款时，不能推定有无返款，不另报净额。")
     if any(deltas["pending_rebate"]):
         lines.append(f"仅假设所列待到账款全部到账后，全款{signed(pending[0])}，分期{signed(pending[1])}，"
                      f"分期已列净支出{difference(pending[1] - pending[0])}。未到账款未冲减当前支出。")
+        delta_line("仅假设全部到账", pending)
     if unknown:
         lines.append("未传入或填问号的收付不在小计内，不代表已确认没有。")
     lines.append("同车同配已确认。" if confirmed else "同车同配待核。")
