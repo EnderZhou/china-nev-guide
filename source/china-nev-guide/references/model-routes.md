@@ -53,9 +53,11 @@
 
 ## 比亚迪宋Ultra DM-i 与比亚迪宋Ultra EV
 
-比亚迪宋Ultra DM-i、比亚迪宋Ultra EV 的配置、选装、订单、权益和分期，按所问动力运行 `python -X utf8 scripts/byd_order.py 160 "宋Ultra DM-i"` 或 `python -X utf8 scripts/byd_order.py 153 "宋Ultra EV"`。比较两种动力时分别运行，重查[插混订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)和[纯电订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)。
+比亚迪宋Ultra DM-i、比亚迪宋Ultra EV 的配置、选装、订单、权益和分期，按动力运行 `scripts/byd_order.py`，有裸车预算就追加 `--budget 元数`。对比时两条都运行。重查[插混订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)和[纯电订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)。
 
-在各商品内按 attrId 对齐具名版型、选装、列价和供货标记。分别列出不带和带天神之眼 B 的订购行，保留各自的“起”。相减只说明两行列示金额相差多少，单列选装净价另核，不重复加钱。起价超预算回答至少差多少，刚达起价仍核实际订单。no_stock 为 0 不证明本地有现车。追问只改预算也要重查。
+- 插混用 `python -X utf8 scripts/byd_order.py 160 "宋Ultra DM-i"`，纯电用 `python -X utf8 scripts/byd_order.py 153 "宋Ultra EV"`。每轮按新预算重查。只问价格、选装或库存时专答这些问题，不附加无关权益。
+- 按商品、attrId 和版型匹配 price.budget_check.rows 的 label 与 balance。首句就区分“元起”和“元”。不同标记的两行即使数字相同，也要分别写出，正文不能泛称同价、均为起价或都保证能买。带 B 与普通两行的数字差只能比较列价，不能推定独立选装净价或再收一次。no_stock 为 0 不证明有本地现车。
+- 询问活动时回读同一商品的 terms.value.content、权益卡和脚注。核对 terms.invoice_check.excluded。总则排除的礼遇另按自身条件判断。判断交付等待礼先核交车时间和车辆用途，再核系统锁单日、上市日及超期天数。不能仅凭开票或等待天数推定可享。未读到例外标记仍要读原文。
 
 ## 宋 Pro DM-i 飞驰版家充与含 B 订单
 

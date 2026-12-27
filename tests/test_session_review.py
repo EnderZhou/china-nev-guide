@@ -1421,6 +1421,78 @@ class SessionReviewTests(unittest.TestCase):
         payload["answer_checks"]["timing"]["discount"]["result"] = "within"
         self.assertEqual(modely_timing(cmd + dates, payload), "mismatch")
 
+    def test_product_budget_review_recomputes_rows_and_keeps_qualifiers(self):
+        from byd_order import budget_check
+        from session_review import order_budget_review
+        rows = [dict(attrId="x", name="配置", yuan=70800, starting_price=True)]
+        receipt = [dict(value=dict(goodsId="99", name="示例 EV")),
+                   dict(value=rows, budget_check=budget_check(rows, 71000))]
+        cmd = 'python -X utf8 scripts/byd_order.py 99 "示例 EV" --budget 71000'
+        self.assertEqual(order_budget_review(cmd, receipt, 71000), "matched")
+        self.assertEqual(order_budget_review(cmd, receipt, 71001), "mismatch")
+        for wrong in (cmd + " | cat", cmd.replace("99", "98"), cmd + " --budget 71000",
+                      cmd.replace("示例 EV", "示例 DM-i"), cmd.replace("71000", "71001")):
+            self.assertEqual(order_budget_review(wrong, receipt, 71000), "mismatch")
+        receipt[1]["budget_check"]["rows"][0]["balance"] = "余 200 元"
+        self.assertEqual(order_budget_review(cmd, receipt, 71000), "mismatch")
+        del receipt[1]["budget_check"]
+        self.assertEqual(order_budget_review(cmd, receipt, 71000), "missing")
+
+    def test_byd_entry_follows_the_executed_script_only(self):
+        from byd_order import budget_check
+        user, call, result, answer, end = self.events
+        data = json.loads(result["output"]["text"].splitlines()[0][8:])
+        data["model"]["value"]["name"] = "示例 EV"
+        rows = [dict(attrId="x", name="配置", yuan=70800, starting_price=True)]
+        data["price"].update(value=rows, budget_check=budget_check(rows, 71000))
+        reply = dict(result, output={"text": "Stdout: " + json.dumps(data) + "\nExit Code: 0"})
+        cases = [dict(self.cases[0], context=dict(budget_yuan=71000))]
+
+        def orders(command):
+            request = dict(call, arguments=dict(command=command + ' 42 "示例 EV" --budget 71000'))
+            return inspect_turns([user, request, reply, answer, end], cases)[0]["orders"]
+
+        skill = "C:/Example Folder/.workbuddy/skills/china-nev-guide"
+        expert = "/example/china-nev-guide-workbuddy/skills/china-nev-guide"
+        cd = f'cd "{skill}" && '
+        relative = "python -X utf8 scripts/byd_order.py"
+        for cmd, entry in ((cd + relative, "standalone"),
+                           (f'cd "{expert}" && ' + relative, "embedded"),
+                           (f'python "{skill}/scripts/byd_order.py"'.replace("/", "\\"), "standalone"),
+                           (cd + f'python "{expert}/scripts/byd_order.py"', "embedded"),
+                           (relative, "unknown")):
+            with self.subTest(command=cmd):
+                row, = orders(cmd)
+                self.assertEqual((row["directory"], row["budget_check"]), (entry, "matched"))
+                self.assertNotIn("Example Folder", json.dumps(row))
+        for cmd in (cd + "python /other/scripts/byd_order.py",
+                    cd + "python ../scripts/byd_order.py",
+                    cd + "../bin/python scripts/byd_order.py",
+                    f'python "./{expert}/scripts/byd_order.py"',
+                    f'python "/other/../{expert}/scripts/byd_order.py"',
+                    f'python "{skill}-copy/scripts/byd_order.py"',
+                    f'cd "/other/../{expert}" && ' + relative,
+                    cd + "python scripts/not_byd_order.py",
+                    cd + relative + " && " + relative,
+                    cd + relative + "; " + relative,
+                    cd + "echo ok | " + relative,
+                    cd + "echo ok\n" + relative,
+                    cd + 'python "scripts/byd_order.py',
+                    cd + "python $(echo scripts/byd_order.py)"):
+            with self.subTest(command=cmd):
+                self.assertEqual(orders(cmd), [])
+
+    def test_byd_missing_budget_argument_and_receipt_are_visible_only_when_expected(self):
+        user, call, result, answer, end = self.events
+        request = dict(call, arguments=dict(command=call["arguments"]["command"] + ' 42 "示例 EV"'))
+        for budget in (71000, None, 0, True):
+            cases = [dict(self.cases[0], context=dict(budget_yuan=budget))]
+            row, = inspect_turns([user, request, result, answer, end], cases)[0]["orders"]
+            if budget == 71000:
+                self.assertEqual(row["budget_check"], "missing")
+            else:
+                self.assertNotIn("budget_check", row)
+
     def test_invoice_exception_requires_current_order_evidence_and_the_same_turn(self):
         user, call, result, answer, end = self.events
         fields = json.loads(result["output"]["text"].splitlines()[0][8:])

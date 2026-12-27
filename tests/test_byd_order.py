@@ -128,3 +128,49 @@ class OrderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             byd_order.check_order("42&goodsId=77", "示例二代")
         self.request.assert_not_called()
+
+    def cli(self, *flags, status=0):
+        with patch.object(sys, "argv", ["byd_order.py", "42", "示例二代", *flags]):
+            with redirect_stdout(StringIO()) as output:
+                self.assertEqual(byd_order.main(), status)
+        return json.loads(output.getvalue())
+
+    def test_budget_preserves_mixed_minima_and_list_prices_even_for_ties(self):
+        self.listing["data"].append(dict(self.row, attrId="13", name="舒享增强", priceRemark="61,000"))
+        for amount, left, right in [(60999, "至少差 1 元", "差 1 元"),
+                                    (61000, "刚到起价", "刚好达到列价"),
+                                    (61100, "最多余 100 元", "余 100 元")]:
+            result = self.cli("--budget", str(amount))
+            check = result["price"]["budget_check"]
+            self.assertEqual(check["budget_yuan"], amount)
+            a, b = check["rows"]
+            self.assertEqual([a["attrId"], b["attrId"]], ["12", "13"])
+            self.assertEqual([a["label"], b["label"]], ["61,000 元起", "61,000 元"])
+            self.assertEqual([a["balance"], b["balance"]], [left, right])
+            self.assertEqual(result["price"]["sha256"], self.check()["price"]["sha256"])
+
+    def test_budget_does_not_erase_unknown_prices_or_require_stock(self):
+        self.row["no_stock"] = None
+        self.assertIn("budget_check", self.cli("--budget", "1", status=1)["price"])
+        self.row["priceRemarkView"] = "90,000"
+        self.assertNotIn("budget_check", self.cli("--budget", "1", status=1)["price"])
+        self.assertNotIn("budget_check", self.cli(status=1)["price"])
+
+    def test_budget_invalid_amount_never_fetches(self):
+        for invalid in ("-1", "1.50", "12万"):
+            with patch("sys.stderr", StringIO()), self.assertRaises(SystemExit):
+                self.cli("--budget", invalid)
+        self.request.assert_not_called()
+
+    def test_invoice_exception_belongs_to_its_own_goods_and_not_the_general_window(self):
+        rights = self.item["carRights"]
+        rights["content"] = ["除体验礼外，其他权益请在指定日期开票。"]
+        verified = self.check()
+        result = self.cli()
+        self.assertEqual(result["terms"]["invoice_check"]["excluded"], ["体验礼"])
+        self.assertEqual(result["terms"]["sha256"], verified["terms"]["sha256"])
+        self.assertNotIn("invoice_check", verified["terms"])
+        rights["content"] = ["除体验礼外，其他权益另行判断。"]
+        self.assertNotIn("invoice_check", self.cli()["terms"])
+        rights["goodsId"] = "44"
+        self.assertNotIn("invoice_check", self.cli(status=1)["terms"])

@@ -7,6 +7,7 @@ import hashlib
 from http.client import HTTPException
 import json
 import re
+from unicodedata import normalize
 from urllib.request import Request, urlopen
 
 
@@ -132,15 +133,60 @@ def check_order(goods_id, expected_model):
     return result
 
 
+def invoice_exceptions(terms):
+    """Recognize an explicit named exception, never assume a lack of exceptions."""
+    rows = terms.get("content") if isinstance(terms, dict) else None
+    found = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, str):
+                line = re.sub(r"\s+", "", normalize("NFKC", row))
+                found.update(re.findall(r"除([\u4e00-\u9fff]{1,16}礼)外,?其他权益[^。;!?]{0,80}开票", line))
+    return found
+
+
+def budget_check(rows, budget):
+    """Use the qualifier of each order row, including ties across trims."""
+    if type(budget) is not int or budget < 0:
+        raise ValueError("裸车预算须为非负整数元")
+    checked = []
+    for row in rows:
+        amount, minimum = row["yuan"], row["starting_price"]
+        if type(amount) is not int or amount <= 0 or type(minimum) is not bool:
+            raise ValueError("金额或起价标记缺失")
+        delta = budget - amount
+        if delta < 0:
+            balance = ("至少" if minimum else "") + f"差 {-delta:,} 元"
+        elif delta > 0:
+            balance = ("最多" if minimum else "") + f"余 {delta:,} 元"
+        else:
+            balance = "刚到起价" if minimum else "刚好达到列价"
+        checked.append(dict(attrId=row["attrId"], name=row["name"],
+                            label=f"{amount:,} 元" + ("起" if minimum else ""), balance=balance))
+    return dict(budget_yuan=budget, rows=checked,
+                guidance="首句、表格和结尾都按每一行的标价口径。数字相同也可能一行带起、一行不带。"
+                         "余款非零不能说刚好达到。只问预算或库存不附加无关权益。")
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("goods_id", help="官网商品编号")
     parser.add_argument("expected_model", help="官网商品全称，包含年款与代际")
+    parser.add_argument("--budget", type=int, help="裸车预算，单位元。逐行比较起价或列价")
     args = parser.parse_args()
+    if args.budget is not None and args.budget < 0:
+        parser.error("裸车预算须为非负整数元")
     try:
         result = check_order(args.goods_id, args.expected_model)
     except ValueError as exc:
         parser.error(str(exc))
+    # Keep derived advice outside the hashed manufacturer values.
+    if args.budget is not None and result["price"]["status"] == "ok":
+        result["price"]["budget_check"] = budget_check(result["price"]["value"], args.budget)
+    excluded = invoice_exceptions(result["terms"].get("value"))
+    if excluded:
+        result["terms"]["invoice_check"] = dict(
+            excluded=sorted(excluded), guidance="这些礼遇不套用统一开票窗口。只在相关时按各自原文核对交付、锁单等条件。")
     # Keep complete order evidence when a client limits the number of output lines.
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if all(field["status"] == "ok" for field in result.values()) else 1

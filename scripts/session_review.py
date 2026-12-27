@@ -11,6 +11,7 @@ from unicodedata import normalize
 from urllib.parse import urlsplit
 
 from arcfox_lease import URL as T1_URL
+from byd_order import invoice_exceptions
 from modely_offer import DESIGN, L, NAMES, PROMO
 from qq3_config import HOMES, PAGES
 from review_batch import (LEDGER, MARKET_KEYS, PASSENGER_BUDGET, PASSENGER_KEY, WULING,
@@ -657,16 +658,62 @@ def reader_stdout(output):
     return re.split(r"(?m)^(?:Stderr:|Exit Code:)", output.removeprefix("Stdout:"), maxsplit=1)[0]
 
 
-def invoice_exceptions(terms):
-    """Collect named exclusions from an order's invoice clause for this turn only."""
-    rows = terms.get("content") if isinstance(terms, dict) else None
-    found = set()
-    if isinstance(rows, list):
-        for row in rows:
-            if isinstance(row, str):
-                line = re.sub(r"\s+", "", normalize("NFKC", row))
-                found.update(re.findall(r"除([\u4e00-\u9fff]{1,16}礼)外,?其他权益[^。;!?]{0,80}开票", line))
-    return found
+def order_invocation(command):
+    """Resolve the script argument of a single BYD call without using the reviewer's cwd."""
+    if re.search(r"[|;<>$\x60\r\n]", command):
+        return None
+    try:
+        words = shlex.split(command.replace("\\", "/"))
+    except ValueError:
+        return None
+    root = ""
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        if not re.match(r"^(?:[a-zA-Z]:)?/", words[1]) or ".." in words[1].split("/") or "&" in words[1]:
+            return None
+        root = words[1].rstrip("/") + "/"
+        words = words[3:]
+    if (not words or ".." in words[0].split("/") or any("&" in word for word in words)
+            or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I)):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if not words:
+        return None
+    script = words.pop(0)
+    if ".." in script.split("/"):
+        return None
+    if not re.match(r"^(?:[a-zA-Z]:)?/", script):
+        script = script.removeprefix("./")
+        if not root:
+            return ("unknown", words) if script == "scripts/byd_order.py" else None
+        script = root + script
+    for folder, directory in ((".workbuddy", "standalone"), ("china-nev-guide-workbuddy", "embedded")):
+        if script.lower().endswith(f"/{folder}/skills/china-nev-guide/scripts/byd_order.py"):
+            return directory, words
+    return None
+
+
+def order_budget_review(command, fields, budget):
+    """Require the actual command, official product and regenerated rows to agree."""
+    from byd_order import budget_check
+    invocation = order_invocation(command)
+    if not invocation:
+        return "mismatch"
+    _, parts = invocation
+    model, prices = fields[:2]
+    if "budget_check" not in prices:
+        requested = type(budget) is int and budget > 0
+        return "missing" if requested or any(w.partition("=")[0] == "--budget" for w in parts) else None
+    try:
+        identity = model["value"]
+        if parts[:2] != [identity["goodsId"], identity["name"]]:
+            return "mismatch"
+        if parts[2:] not in (["--budget", str(budget)], ["--budget=" + str(budget)]):
+            return "mismatch"
+        expected = budget_check(prices["value"], budget)
+        return "matched" if digest(expected) == digest(prices["budget_check"]) else "mismatch"
+    except (ValueError, KeyError, TypeError, IndexError):
+        return "mismatch"
 
 
 def order_answer_hints(answer, excluded):
@@ -1559,8 +1606,14 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     continue
                 if all(t.tzinfo and earliest - 999 <= t.timestamp() * 1000 <= event["timestamp"] for t in times):
                     group = "orders" if product.isdecimal() else "readers"
-                    record = {"product": product, "at": max(times).isoformat(),
-                              "directory": source_kind(args["command"])}
+                    if product.isdecimal():
+                        invocation = order_invocation(args["command"])
+                        if not invocation or codes != ["0"]:
+                            continue
+                        directory = invocation[0]
+                    else:
+                        directory = source_kind(args["command"])
+                    record = {"product": product, "at": max(times).isoformat(), "directory": directory}
                     if product == "g50.config":
                         summary = fields[0]
                         token = digest([summary["source"], summary["sha256"]])
@@ -1588,6 +1641,9 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                                         eligible_groups.add((int(distance[1]), seats))
                     if product.isdecimal():
                         excluded_from_invoice.update(invoice_exceptions(fields[2].get("value")))
+                        budget_result = order_budget_review(args["command"], fields, trace_budget)
+                        if budget_result:
+                            record["budget_check"] = budget_result
                     if product.isdecimal() and inputs is not None:
                         record["matches_fields"] = {
                             key: (isinstance(field.get("source"), str) and "value" in field
