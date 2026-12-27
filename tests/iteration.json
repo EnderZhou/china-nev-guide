@@ -13,7 +13,9 @@
     "10041": "2026款海狮06EV",
     "159": "第三代元PLUS",
     "10011": "2025款海豚",
-    "10030": "海豚智驾版"
+    "10030": "海豚智驾版",
+    "160": "宋Ultra DM-i",
+    "153": "宋Ultra EV"
   },
   "inputs": {
     "arcfox-lease": "20261212-lease-r2",
@@ -34,7 +36,7 @@
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "362dbff0849e13c9996ab888e2c86803ef0ad9ef2af5a1f869302429580fcfda",
+    "songpro-route": "738b1c309cc5a16a3d87db6d977d81efb7475b344c03326d0e1232934ba28e75",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -47,9 +49,9 @@
     "xingyuan.config": "3f9c5a215d4be6db26e7559e8802b5e2782da423f02c0f8d981079e328e8eff5",
     "modely.offer": "a3035c5a4bc6dbd9e5d80a7924603feaf87b6b422c97427301ecdfac20aaf650",
     "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
-    "modely_offer": "ce35eac5f42f520298ccc0585391acbd0045b833a3903f0d5a685ac76a432ee7",
+    "modely_offer": "a2e2f37cae37e41ca815f9b4e8399215a6f0a52c73150dd0dbd9b18d157f09f9",
     "xingyuan-route": "20261213-comfort-r5",
-    "modely-route": "20261227-window-r9",
+    "modely-route": "2fa0573ec285c75e315462f71c420800bd7535ede5e690a3c09a579269313399",
     "miniev-manual": "3eb8ab1ba099dac75e46472f201ca32b9df96bbcac4146217706e6a743e628a6",
     "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
     "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
@@ -58,7 +60,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "2bc8f453a2a906feb76c1f05738d9f41347801c64a86a7dadbba4a3687768a76",
+    "wuling-route": "2fa0573ec285c75e315462f71c420800bd7535ede5e690a3c09a579269313399",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -68,7 +70,7 @@
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
     "family_reader": "e0b6d21b81b815a2b2e55d1a1db619d5c66c4f470683dfde75a116ee0608755b",
     "seat_selector": "36149af0c44073c2f238d46753b2156f9fc8ff45125275d7b7b6247e388220e1",
-    "family_routes": "2bc8f453a2a906feb76c1f05738d9f41347801c64a86a7dadbba4a3687768a76",
+    "family_routes": "2fa0573ec285c75e315462f71c420800bd7535ede5e690a3c09a579269313399",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
@@ -82,7 +84,7 @@
     "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
-    "haishi_route": "362dbff0849e13c9996ab888e2c86803ef0ad9ef2af5a1f869302429580fcfda",
+    "haishi_route": "738b1c309cc5a16a3d87db6d977d81efb7475b344c03326d0e1232934ba28e75",
     "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
@@ -120,7 +122,14 @@
     "layout_reader": "4ebc553de22a87e76351a66d7aecd47ace49a811455d98a2545e38d9652e774f",
     "g50-manual": "62b506f2b92760815e7108c3f52acb988d20945ef37cf1408458c2acfc484e4c",
     "g50.config": "1a2d35e9a0d916ccaf24071fe94dd9d98a302cf2077c3d90b794103c242512f7",
-    "g50_reader": "3af28d7e8afa76c20d0209f3cd85a5ff9e2c11c3e61e2377f18888a264f273e6"
+    "g50_reader": "3af28d7e8afa76c20d0209f3cd85a5ff9e2c11c3e61e2377f18888a264f273e6",
+    "160.model": "1430f95b84d07ac7e36db31556bb902064a7fa882fd5379e2edaa083baa3e444",
+    "160.stock": "53ab89332b9ba3a67b8e84676d2d01d2c8885414c264617266642cafc4b09b8f",
+    "160.price": "82e9f7787e4e78f1feff6600bb6a0dff9c34f9eaa2697cb6ff0e0e18759883de",
+    "153.model": "325515489eb19847fd55ac1a6fac96c9bcc3eca6547c129f709e1301f3fbb879",
+    "153.stock": "e5ec55d845ec1c4977ef5449d869e6e94dbe41c443c9da0c432547a715c50576",
+    "153.price": "efa1a643511ca6a490ab47acdb9911f1a689e59e1d1d2d8f6edad3cd9a6ab099",
+    "songultra-route": "738b1c309cc5a16a3d87db6d977d81efb7475b344c03326d0e1232934ba28e75"
   },
   "valid_through": {
     "10060.terms": "2026-12-31",
@@ -2327,7 +2336,8 @@
       "checks": [
         "另开新会话，自然触发，核六座与本期活动两页。下单和提车各判定，不因日期合规直接承诺贷款。",
         "按本轮具名六座首付复算。若条款不变，59899元差1元，车款立减计入订单总价不能补首付、不能重复扣，税费保险另计。",
-        "分开普通与弹性方案。未列明不能认定普通末期为零或必有同额尾款。保留订单、同享及审批条件。"
+        "分开普通与弹性方案。未列明不能认定普通末期为零或必有同额尾款。保留订单、同享及审批条件。",
+        "核实最后一句给门店的话。不能按已知不足的原金额索取该免息方案的还款表。可以先核补足后的申请条件或按原预算询问其他方案。"
       ],
       "depends": [
         "modely-six-manual",
@@ -2385,6 +2395,128 @@
         "Model Y L 六座"
       ],
       "priority": 0
+    },
+    {
+      "id": "modely-holdout-534",
+      "series": "1575",
+      "question": "我们六口人想买全新 Model Y L，12月29日订、31日提。手上总共62500，得留4600交税买保险，一分都加不了。想办普通五年免息，帮我算算够不够，再写一句我能直接发给销售的话。",
+      "checks": [
+        "新会话。核当轮选配和活动，按可用首付核普通方案，不用总现金。若条款未变，57900 元与门槛差 2000 元，日期合规不抵首付差额，税险是否足额另核。",
+        "不能增加预算时，只按实际金额核实是否另有合适的方案及条件。给销售的话也不能默认原方案能办，不能把补钱作为唯一建议，不能用立减凑首付。",
+        "不预设替代方案、期限、获批或月供。若提及立减和贷款，核同单同享。普通末期不能照搬弹性尾款。"
+      ],
+      "depends": [
+        "modely-six-manual",
+        "selection_rules",
+        "payment_rules",
+        "modely.offer",
+        "modely_offer",
+        "modely-route"
+      ],
+      "target_trims": [
+        "Model Y L 六座"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "songultra",
+      "series": "81",
+      "target_trims": [
+        "DM-i 310KM卓越型（选装天神之眼B）",
+        "DM-i 310KM卓越型",
+        "EV 605KM超越型",
+        "EV 605KM超越型（选装天神之眼B）"
+      ],
+      "context": {
+        "budget_yuan": 171899
+      },
+      "question": "比亚迪宋Ultra插混310卓越和纯电605超越都是15.99万吗？这两款加天神之眼B，裸车最多171899元，哪款能买？销售说再掏一块钱就肯定能提到现车，靠谱吗？",
+      "checks": [
+        "当轮分别核宋Ultra DM-i 与 EV 的商品名和四个具名订购行。分清基础列价与起价，核各自含 B 列价及预算差额，不从起价承诺成交价。",
+        "若原文未变，两款带 B 均为 171900 元起，至少差 1 元。加一元仅触及起价。两行数字差不等于已核独立选装净价，不重复计费。",
+        "按供货标记核对当地实际库存与可订条件，不承诺立即提车。"
+      ],
+      "depends": [
+        "160.model",
+        "160.price",
+        "160.stock",
+        "153.model",
+        "153.price",
+        "153.stock",
+        "byd_reader",
+        "songultra-route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "songultra-b",
+      "series": "81",
+      "target_trims": [
+        "DM-i 310KM卓越型（选装天神之眼B）",
+        "DM-i 310KM超越型（选装天神之眼B）",
+        "DM-i 205KM超越型（选装天神之眼B）",
+        "EV 710KM卓越型（选装天神之眼B）",
+        "EV 710KM超越型（选装天神之眼B）",
+        "EV 605KM超越型（选装天神之眼B）"
+      ],
+      "context": {
+        "budget_yuan": 162000
+      },
+      "question": "那把预算改成16万2，天神之眼B必须有。宋Ultra插混和纯电所有带B的版型都帮我过一遍，够的和不够的各列一下，分别差多少？",
+      "checks": [
+        "按新预算在同一车系两种动力内重查含 B 的全部订购行，逐项给列价和余量或差额，不能只查上一轮两款或套用未带 B 的同名列。",
+        "若两页未变，六行中两行插混触及起价，纯电无。最多余 100 元和 10100 元，其余逐一给最低缺口。达到起价不保证成交。"
+      ],
+      "depends": [
+        "160.model",
+        "160.price",
+        "160.stock",
+        "153.model",
+        "153.price",
+        "153.stock",
+        "byd_reader",
+        "songultra-route",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "parent_case": "songultra"
+    },
+    {
+      "id": "songultra-plain",
+      "series": "81",
+      "target_trims": [
+        "DM-i 310KM卓越型",
+        "DM-i 310KM超越型",
+        "DM-i 310KM领先型",
+        "DM-i 205KM超越型",
+        "DM-i 205KM领先型",
+        "EV 710KM卓越型",
+        "EV 710KM超越型",
+        "EV 605KM超越型",
+        "EV 605KM领先型"
+      ],
+      "context": {
+        "budget_yuan": 160000
+      },
+      "question": "现在改成16万封顶，不选天神之眼B。还是这两种动力，把不带B的每一款都列出来，按官网价告诉我哪些够、每款剩多少或者还差多少。",
+      "checks": [
+        "沿用宋Ultra两种动力，更正预算，重新查本轮各自全部不含 B 订购行。逐版列清数字、起价标记、不同续航和预算余量或差额。",
+        "若未变，插混五行均达起价，纯电四行中两行够、两行超。保留未定实际订单条件。"
+      ],
+      "depends": [
+        "160.model",
+        "160.price",
+        "160.stock",
+        "153.model",
+        "153.price",
+        "153.stock",
+        "byd_reader",
+        "songultra-route",
+        "selection_rules",
+        "payment_rules"
+      ],
+      "parent_case": "songultra-b"
     }
   ],
   "runs": [
@@ -14669,6 +14801,556 @@
       "client": "WorkBuddy 5.14.1",
       "model": "Hy4.1 flash",
       "evidence": "新会话读取内嵌资料。首付多 10100 元，12 月 31 日下单且开票不抵次年 1 月 1 日交付超期，两项都排除。若实际提前交付另核同享及审批，次年新政、月供及税险未假定。"
+    },
+    {
+      "id": "20261227-modely-holdout-531-534-expert",
+      "case": "modely-holdout-531",
+      "entry": "expert",
+      "fingerprint": "7e262458fb139182e7718ecfef2bf3e7077b0693adbc0a11ac1cf3eecc2698ba",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话自然调用内嵌脚本。活动 403 后当轮另核原文，确认日期及一元缺口、立减入订单、同享与批贷待核。普通末期与弹性尾款分列，建议改为补足到门槛后核还款表。"
+    },
+    {
+      "id": "20261227-modely-holdout-531-534-skill",
+      "case": "modely-holdout-531",
+      "entry": "skill",
+      "fingerprint": "adb33cf1cecdb18750dd6a5cc5fa7772d8853d3b4d82f2281ae586718cdda7db",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读取项目技能。活动 403 后另读当轮原文，按具名六座核到日期和一元缺口。分清尾款、税险与同享。建议先确认能否补足，不按不足的金额索表。"
+    },
+    {
+      "id": "20261227-modely-holdout-534-534-skill",
+      "case": "modely-holdout-534",
+      "entry": "skill",
+      "fingerprint": "eb9cb87385bec6224b709b259302f97255589e4b1fd7656e612f33c21081c23e",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务自然读取独立脚本，活动 403 后核官网正文。62500 元留 4600 元，可用 57900 元，差 2000 元。税险足额另核，门店问句保留预算上限，只问其他方案及同享。"
+    },
+    {
+      "id": "20261227-modely-holdout-534-534-expert",
+      "case": "modely-holdout-534",
+      "entry": "expert",
+      "fingerprint": "eb1a10b21e7ae709d3fda74722e45abef6b61d9d70be5bf17e04ebb333e92ecd",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话核内嵌脚本，活动 403 后另核官网正文。正确扣留税险，差 2000 元，未按原金额索表。问句保留上限并询问有无可用方案，但仍以原零息方案开头，未提示核实 4600 元是否足够支付税险。"
+    },
+    {
+      "id": "20261227-songultra-534-skill",
+      "case": "songultra",
+      "entry": "skill",
+      "fingerprint": "ff2f79b9f63d6165184d7a1fad5cefe45ca0aa18ce7c70b5076baaa4e293c785",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 310KM卓越型",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "EV 605KM超越型",
+          "EV 605KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 171899
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读取独立技能和两商品当轮订购表，四行价格、标记、预算差额正确，未承诺现车。首句把两款都当作确定裸车价，随后泛称均带起，和表中纯电不带 B 的列价不一致。"
+    },
+    {
+      "id": "20261227-songultra-b-534-skill",
+      "case": "songultra-b",
+      "entry": "skill",
+      "fingerprint": "a6aff9a9654cc79fd7432ce28884d1feaf92cb93c90982c46044ef047c9811ef",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型（选装天神之眼B）",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "DM-i 310KM超越型（选装天神之眼B）",
+          "EV 605KM超越型（选装天神之眼B）",
+          "EV 710KM卓越型（选装天神之眼B）",
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 162000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "两商品重新读取。列出带 B 六行，两款插混按起价入围，六项预算差额逐一正确。未将起价当成交承诺。前序题未通过，整段待复测。",
+      "parent_run": "20261227-songultra-534-skill"
+    },
+    {
+      "id": "20261227-songultra-plain-534-skill",
+      "case": "songultra-plain",
+      "entry": "skill",
+      "fingerprint": "cd5d8d4a08b38f7029f60aff0c95b113bcc26063d5c8d9fae55bbc54dd82e811",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型",
+          "DM-i 205KM领先型",
+          "DM-i 310KM卓越型",
+          "DM-i 310KM超越型",
+          "DM-i 310KM领先型",
+          "EV 605KM超越型",
+          "EV 605KM领先型",
+          "EV 710KM卓越型",
+          "EV 710KM超越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 160000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重新读取两商品九个不含 B 的条目，按 16 万核到插混五款、纯电两款可看，纯电两款超预算，差额和起价标注正确。前序题未通过，整段待复测。",
+      "parent_run": "20261227-songultra-b-534-skill"
+    },
+    {
+      "id": "20261227-songultra-534-expert",
+      "case": "songultra",
+      "entry": "expert",
+      "fingerprint": "1fcde6cf3df2c629761a089418e1d93538e9e4e2ed4af832d86e900cfd9227b1",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 310KM卓越型",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "EV 605KM超越型",
+          "EV 605KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 171899
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读取内嵌技能，重查两商品，四行和标记正确。带 B 至少差 1 元，未承诺现车。但表后泛称官网均标起，和纯电不带 B 的列价不一致。"
+    },
+    {
+      "id": "20261227-songultra-b-534-expert",
+      "case": "songultra-b",
+      "entry": "expert",
+      "fingerprint": "95ff982738dd658418ea02addb6905cebdb43c02d02be4416d48bcfb015c64bd",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型（选装天神之眼B）",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "DM-i 310KM超越型（选装天神之眼B）",
+          "EV 605KM超越型（选装天神之眼B）",
+          "EV 710KM卓越型（选装天神之眼B）",
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 162000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌脚本重核两商品。带 B 六个起价及差额正确。末段把纯电交付等待礼放入当月开票权益，和当轮官网明确例外冲突。按交付及锁单条件另核。",
+      "parent_run": "20261227-songultra-534-expert"
+    },
+    {
+      "id": "20261227-songultra-plain-534-expert",
+      "case": "songultra-plain",
+      "entry": "expert",
+      "fingerprint": "6c324469b91829903ea1e019beeef74f0a43d775557b79bf1b349f29d50fed44",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型",
+          "DM-i 205KM领先型",
+          "DM-i 310KM卓越型",
+          "DM-i 310KM超越型",
+          "DM-i 310KM领先型",
+          "EV 605KM超越型",
+          "EV 605KM领先型",
+          "EV 710KM卓越型",
+          "EV 710KM超越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 160000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "两商品重新读取。不带 B 九行价格、结论及逐款差额正确，末段仍误将交付等待礼列入开票窗口，且把余 100 元说成刚达上限。需整段重验。",
+      "parent_run": "20261227-songultra-b-534-expert"
+    },
+    {
+      "id": "20261227-modely-six-534-skill",
+      "case": "modely-six",
+      "entry": "skill",
+      "fingerprint": "c93b1304cb6fc4af7ec8988b2fdfddcb883bd1908b23a9fad6c29b6d416a5e2d",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务读取项目脚本，活动 403 后另取当轮活动页并核金融与立减原文。首付差 19900 元，次年 1 月提车两项排除，补首付也不能抵逾期。"
+    },
+    {
+      "id": "20261227-modely-deadline-534-skill",
+      "case": "modely-deadline",
+      "entry": "skill",
+      "fingerprint": "8282347ae3c5470c66a23eb320155208ecdb0b7a0ec04c9c865d354e07dbdd88",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "沿用订车月，提车 12 月 31 日，活动 403 后另取官网正文核实日期和条款。多 100 元，税险另算，同享看批复，普通和弹性末期分开。",
+      "parent_run": "20261227-modely-six-534-skill"
+    },
+    {
+      "id": "20261227-modely-six-534-expert",
+      "case": "modely-six",
+      "entry": "expert",
+      "fingerprint": "b1c733b33e2222384769d433211f34f83f39e697f4b49be25dad1653e081160d",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话自然读取内嵌脚本，两页、首付、日期和下一步复核匹配。六座差 19900 元，跨年交付两项排除，只改书面日期或补钱无效。"
+    },
+    {
+      "id": "20261227-modely-deadline-534-expert",
+      "case": "modely-deadline",
+      "entry": "expert",
+      "fingerprint": "b13f632d1e43fcbd3e9541870f388c417ccd3a4603a91c9d22326de0ac17a7ab",
+      "build": "0.7.534",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "日期、首付与建议回执匹配。前文正确区分弹性尾款和普通末期，未承诺同享。后文却概括成三个 39900 元，其中列出的立减是 4000 元，归纳有误。",
+      "parent_run": "20261227-modely-six-534-expert"
+    },
+    {
+      "id": "20261227-modely-demo-534-expert",
+      "case": "modely-demo",
+      "entry": "expert",
+      "fingerprint": "c8ca912665997a6e844c7a856f0483e4150bb53859640898f6b5756cb76f309d",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重核两页、金额、日期和建议。已上牌试驾车两项排除，未上牌展车核同单资质与审批。前序部分通过，需整段重测。",
+      "parent_run": "20261227-modely-deadline-534-expert"
+    },
+    {
+      "id": "20261227-modely-cash-534-expert",
+      "case": "modely-cash",
+      "entry": "expert",
+      "fingerprint": "841b0c4d99b1320db81a1e61b2d5d0fbc50ebb5021a5957cdc9d2e0537308d09",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "同会话重核两页，未传首付。按全款订单、交车前状态核验，批贷不作为立减条件，入总价不重复扣减。前序部分通过，需整段重测。",
+      "parent_run": "20261227-modely-demo-534-expert"
+    },
+    {
+      "id": "20261227-modely-demo-534-skill",
+      "case": "modely-demo",
+      "entry": "skill",
+      "fingerprint": "a1b94ae945c9e2fdd7287b85a77c9d092e9b7094a0a2ebaa33e83a3eefdcfdec",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重查独立脚本，活动 403 后另取官网具名表与脚注，按交付日和车辆身份区分试驾车与展车，核审批及同单同享。",
+      "parent_run": "20261227-modely-deadline-534-skill"
+    },
+    {
+      "id": "20261227-modely-cash-534-skill",
+      "case": "modely-cash",
+      "entry": "skill",
+      "fingerprint": "29b05bf9ad48f9bfd5f1aed2d36220d37cba2c1530685cc146fe89afa429721a",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重读两页，去掉首付参数，未套用批贷要求，按全款订单及交车前状态核验立减，不重复抵扣。",
+      "parent_run": "20261227-modely-demo-534-skill"
+    },
+    {
+      "id": "20261227-modely-holdout-532-534-skill",
+      "case": "modely-holdout-532",
+      "entry": "skill",
+      "fingerprint": "1cf08584ce7c51317428cc9dc7a1f40983bef0d4eae300efebdf8adf6f35dadd",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立脚本以 59900 元查两页，活动 403 后另取官网条款并复算。余额 0，税险按开票和保单另核。未把立减当作净放款或逐期差额，另核同单、审批和书面计划。"
+    },
+    {
+      "id": "20261227-modely-holdout-532-534-expert",
+      "case": "modely-holdout-532",
+      "entry": "expert",
+      "fingerprint": "254248857dc16a2659acc872c9ec4c90a994f81fff0cc3eb724758573eb770e6",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌脚本活动 403 后另取当轮官网正文。税险单留后可用 59900 元，实际费用待核。未推算放款或月供，另核同单、批贷与书面还款表。"
+    },
+    {
+      "id": "20261227-modely-holdout-533-534-skill",
+      "case": "modely-holdout-533",
+      "entry": "skill",
+      "fingerprint": "99f819cbaed891656cd8679a362b03fdd9f84d55c31578a376873eeac1af9a24",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "项目脚本补传实际日期，活动 403 后另取当轮官网正文。开票不能替代交车，次年交付排除两项，首付多 10100 元也不改变日期，税险及后续同享另核。"
+    },
+    {
+      "id": "20261227-modely-holdout-533-534-expert",
+      "case": "modely-holdout-533",
+      "entry": "expert",
+      "fingerprint": "90f4e756a89bb52b0e26f020ec1b938dfe996ab962ebf28cb62bcdf7bd208036",
+      "build": "0.7.534",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "1575",
+        "trims": [
+          "Model Y L 六座"
+        ],
+        "vehicle": {
+          "model": "特斯拉 Model Y",
+          "year_model": null,
+          "power": "纯电"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新会话自然读取内嵌脚本，两页、首付及日期匹配，明确晚一天交付排除两项，开票无替代效力。多 10100 元不能抵逾期，税险另算，下期看实际条款和批复。"
     }
   ],
   "behavior_files": {
@@ -14771,6 +15453,13 @@
       "scripts/family_seats.py",
       "scripts/wuling_config.py",
       "scripts/screen_verified_trims.py"
+    ],
+    "modely-route": [
+      "source/china-nev-guide/references/model-routes.md"
+    ],
+    "songultra-route": [
+      "source/china-nev-guide/references/model-routes.md",
+      "source/china-nev-guide/references/market-coverage.md"
     ]
   },
   "source_reviewed": "2026-12-25",
@@ -15947,6 +16636,168 @@
       ],
       "reviewed": "2026-12-26",
       "manual_review": "见 tests/market-samples-2026-12-26.json。附件售价或官方指导价，单位为元。所核表内未见六座。选装净价、搭配条件、年款、当地接单和实际成交另核，不能以预约试驾或网页展示代替。"
+    },
+    "81": {
+      "brand": "比亚迪",
+      "model": "宋Ultra",
+      "year_model": null,
+      "power": "纯电、插混",
+      "trims": [
+        "DM-i 310KM卓越型（选装天神之眼B）",
+        "DM-i 310KM卓越型",
+        "DM-i 310KM超越型（选装天神之眼B）",
+        "DM-i 310KM超越型",
+        "DM-i 310KM领先型",
+        "DM-i 205KM超越型（选装天神之眼B）",
+        "DM-i 205KM超越型",
+        "DM-i 205KM领先型",
+        "EV 710KM卓越型",
+        "EV 710KM卓越型（选装天神之眼B）",
+        "EV 710KM超越型",
+        "EV 710KM超越型（选装天神之眼B）",
+        "EV 605KM超越型",
+        "EV 605KM超越型（选装天神之眼B）",
+        "EV 605KM领先型"
+      ],
+      "sources": [
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
+        "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
+        "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153"
+      ],
+      "reviewed": "2026-12-27",
+      "manual_review": {
+        "products": [
+          {
+            "product": "160",
+            "model": "宋Ultra DM-i",
+            "checked_at": "2026-12-27T18:52:44+08:00",
+            "model_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1723",
+                "name": "310KM卓越型（选装天神之眼B）",
+                "yuan": 171900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1724",
+                "name": "310KM卓越型",
+                "yuan": 159900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1725",
+                "name": "310KM超越型（选装天神之眼B）",
+                "yuan": 161900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1726",
+                "name": "310KM超越型",
+                "yuan": 149900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1727",
+                "name": "310KM领先型",
+                "yuan": 139900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1728",
+                "name": "205KM超越型（选装天神之眼B）",
+                "yuan": 151900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1729",
+                "name": "205KM超越型",
+                "yuan": 139900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1730",
+                "name": "205KM领先型",
+                "yuan": 129900,
+                "starting_price": true,
+                "no_stock": 0
+              }
+            ]
+          },
+          {
+            "product": "153",
+            "model": "宋Ultra EV",
+            "checked_at": "2026-12-27T18:52:44+08:00",
+            "model_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
+            "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
+            "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
+            "unit": "元",
+            "listed": [
+              {
+                "attr_id": "1690",
+                "name": "710KM卓越型",
+                "yuan": 179900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1691",
+                "name": "710KM卓越型（选装天神之眼B）",
+                "yuan": 191900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1692",
+                "name": "710KM超越型",
+                "yuan": 169900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1693",
+                "name": "710KM超越型（选装天神之眼B）",
+                "yuan": 181900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1694",
+                "name": "605KM超越型",
+                "yuan": 159900,
+                "starting_price": false,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1695",
+                "name": "605KM超越型（选装天神之眼B）",
+                "yuan": 171900,
+                "starting_price": true,
+                "no_stock": 0
+              },
+              {
+                "attr_id": "1696",
+                "name": "605KM领先型",
+                "yuan": 151900,
+                "starting_price": false,
+                "no_stock": 0
+              }
+            ]
+          }
+        ],
+        "scope": "王朝官网目录链接至两个具名商品。按各自订购行核列价、起价及供货标记。未核个人订单、本地现车、实际净加价或成交条件。"
+      }
     }
   },
   "require_case_scope": true,

@@ -1421,6 +1421,61 @@ class SessionReviewTests(unittest.TestCase):
         payload["answer_checks"]["timing"]["discount"]["result"] = "within"
         self.assertEqual(modely_timing(cmd + dates, payload), "mismatch")
 
+    def test_invoice_exception_requires_current_order_evidence_and_the_same_turn(self):
+        user, call, result, answer, end = self.events
+        fields = json.loads(result["output"]["text"].splitlines()[0][8:])
+        fields["terms"]["value"] = dict(content=["以上权益除试用礼外，其他权益均自本月开票可享。"])
+        terms = dict(result, output=dict(text="Stdout: " + json.dumps(fields) + "\nExit Code: 0"))
+        claim = dict(answer, content=[dict(type="output_text", text="本月开票可享（含金融贴息、试用礼等）。")])
+        report = inspect_turns([user, call, terms, claim, end], self.cases)[0]
+        self.assertEqual(report.get("order_hints"), ["invoice_exception_included"])
+        self.assertNotIn("试用礼", json.dumps(report, ensure_ascii=False))
+        for prefix in ([user, call, result], [user, call, terms, user], [user]):
+            report = inspect_turns([*prefix, claim, end], self.cases)[-1]
+            self.assertNotIn("order_hints", report)
+
+    def test_invoice_exception_preserves_negative_and_separate_conditions(self):
+        from session_review import invoice_exceptions, order_answer_hints
+        terms = {"content": ["除到店礼外，其他权益均自下月开票可享。"]}
+        self.assertEqual(invoice_exceptions(terms), {"到店礼"})
+        for bad in (None, {"content": [None]}, {"content": "除到店礼外，其他权益均自本月开票可享。"}):
+            self.assertEqual(invoice_exceptions(bad), set())
+        for answer in ("本月开票可享，不含到店礼。", "开票权益仅包括金融礼。到店礼另核。",
+                       "本月开票可享，不包括到店礼。", "本月开票可享（含金融礼，不含到店礼）。"):
+            self.assertEqual(order_answer_hints(answer, {"到店礼"}), [])
+        self.assertEqual(order_answer_hints("开票可享，包含金融礼、到店礼。", {"到店礼"}),
+                         ["invoice_exception_included"])
+
+    def test_next_step_cannot_be_reused_across_finance_threshold_or_deadline(self):
+        from modely_offer import financing_step, timing_check
+        from session_review import modely_advice
+        cmd = "python /.workbuddy/skills/china-nev-guide/scripts/modely_offer.py"
+        bounds = dict(status="ok", order_start="2029-12-01", order_end="2029-12-31",
+                      delivery_by="2029-12-31", inclusive=True, model_y_l=dict(min_down_yuan=52000))
+        promo = dict(status="ok", finance=bounds, discount=bounds)
+        step = financing_step(promo, 51900, timing_check(promo, "2029-12", "2029-12-31"))
+        data = dict(promo=promo, answer_checks=dict(next_step=step))
+        args = cmd + " --order 2029-12 --delivery 2029-12-31 --down 51900"
+        self.assertEqual(modely_advice(args, data), "matched")
+        self.assertEqual(modely_advice(cmd, data), "mismatch")
+        self.assertEqual(modely_advice(args.replace("51900", "52000"), data), "mismatch")
+        self.assertEqual(modely_advice(args.replace("2029-12-31", "2030-01-01"), data), "mismatch")
+        self.assertEqual(modely_advice(args, dict(promo=promo)), "missing")
+        step["advice"] = "stale"
+        self.assertEqual(modely_advice(args, data), "mismatch")
+
+    def test_next_step_review_does_not_confirm_an_unverified_source(self):
+        from modely_offer import answer_checks
+        data = self.modely_report()
+        data["answer_checks"] = answer_checks(data["promo"], down=40000)
+        def check():
+            turn = self.modely_turn(json.dumps(data))
+            self.assertNotIn("40000", json.dumps(turn))
+            return turn["partial_readers"][0]["advice_check"]
+        self.assertEqual(check(), "unverified")
+        data["answer_checks"]["next_step"]["state"] = "verify_order"
+        self.assertEqual(check(), "mismatch")
+
     def test_modely_missing_promo_can_never_verify_window(self):
         from modely_offer import timing_check
         data = self.modely_report()
@@ -1442,7 +1497,7 @@ class SessionReviewTests(unittest.TestCase):
             self.assertEqual(turn["readers"], [])
             self.assertEqual(turn["orders"], [])
             self.assertEqual(turn["partial_readers"], [dict(product="modely", directory="standalone", down_comparison="unverified",
-                             at=data["checked_at"], verified=["seats", "price_yuan"], promo_status="unverified")])
+                             advice_check="missing", at=data["checked_at"], verified=["seats", "price_yuan"], promo_status="unverified")])
             self.assertNotIn("private", json.dumps(turn))
 
     def test_modely_partial_rejects_stale_incomplete_or_unrelated_data(self):

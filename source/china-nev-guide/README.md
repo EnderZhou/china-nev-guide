@@ -5,6 +5,8 @@
 [同名客车版型核对](scripts/wuling_passenger.py)按相同表头列读取乘员数、车价和制动配置。标配和可选分开核对。
 [全款与分期对账](references/quote-comparison.md)分别列出提车当天和全期支出。两单定金分别计入，已收和待收返款分开，扣款日期冲突时保留明确的收付。报价未确认同配或还款计划冲突时只列已知小计，即使还款合计相同也要比较逐期金额、日期与尾款。
 
+首付不足时先核可行方案。宋 Ultra 以两种动力各自的订购行核对选装和裸车预算。详见[按车型查证](references/model-routes.md)。
+
 以下为保留的零跑专项资料。
 
 全系指导价和购车入口见[官网购车目录](references/official-buying-catalog.md)。

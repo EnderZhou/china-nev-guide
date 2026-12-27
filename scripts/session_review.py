@@ -532,6 +532,24 @@ def modely_timing(command, payload):
     return "matched"
 
 
+def modely_advice(command, payload):
+    """Check the receipt independently of the source digest or the rendered reply."""
+    from modely_offer import financing_step, timing_check
+    params = modely_arguments(command)
+    if params is None:
+        return None
+    notes = payload.get("answer_checks", {})
+    if "--down" not in params:
+        return "mismatch" if "next_step" in notes else "not_requested"
+    if "next_step" not in notes:
+        return "missing"
+    timing = timing_check(payload["promo"], params.get("--order"), params.get("--delivery"))
+    expected = financing_step(payload["promo"], int(params["--down"]), timing)
+    if digest(expected) != digest(notes["next_step"]):
+        return "mismatch"
+    return "unverified" if expected["state"] == "unverified" else "matched"
+
+
 def modely_comparison(command, payload):
     """Verify a single invocation separately from the public-page digest."""
     from modely_offer import compare_down
@@ -637,6 +655,34 @@ def unique_fields(pairs):
 
 def reader_stdout(output):
     return re.split(r"(?m)^(?:Stderr:|Exit Code:)", output.removeprefix("Stdout:"), maxsplit=1)[0]
+
+
+def invoice_exceptions(terms):
+    """Collect named exclusions from an order's invoice clause for this turn only."""
+    rows = terms.get("content") if isinstance(terms, dict) else None
+    found = set()
+    if isinstance(rows, list):
+        for row in rows:
+            if isinstance(row, str):
+                line = re.sub(r"\s+", "", normalize("NFKC", row))
+                found.update(re.findall(r"除([\u4e00-\u9fff]{1,16}礼)外,?其他权益[^。;!?]{0,80}开票", line))
+    return found
+
+
+def order_answer_hints(answer, excluded):
+    """Flag a possible exception listed as an example. A human checks its scope."""
+    if not excluded:
+        return []
+    text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
+    for clause in re.split(r"[。;!?]", text):
+        for item in re.finditer(r"开票[^。;!?]{0,25}?(?:包含|包括|含)", clause):
+            tail = clause[item.end():item.end()+60]
+            if re.search(r"(?:不|未|非|并非|不予)(?:包含|包括|含)$", item[0]):
+                continue
+            tail = re.split(r"(?:不|未|非)(?:包含|包括|含)|除外|但|另核|[)]", tail)[0]
+            if any(name in tail for name in excluded):
+                return ["invoice_exception_included"]
+    return []
 
 
 def read_observation(command, output):
@@ -1299,6 +1345,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turns.append(turn)
                 calls = {}
                 gaps, answer = set(), ""
+                excluded_from_invoice = set()
                 calculator_body = False
                 family_counts = []
                 eligible_groups = set()
@@ -1317,6 +1364,10 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
         if kind == "acp-terminal-state":
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
+            if turn["ended"] and answer and excluded_from_invoice:
+                hints = order_answer_hints(answer, excluded_from_invoice)
+                if hints:
+                    turn["order_hints"] = hints
             if turn["ended"] and answer and (
                     "Model Y" in answer or any(x["product"] == "modely" for x in
                                                turn["readers"] + turn.get("partial_readers", []))):
@@ -1491,6 +1542,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         if not comparison:
                             continue
                         timing = modely_timing(args["command"], report)
+                        advice = modely_advice(args["command"], report)
                         observation = modely_partial(report) if partial else live_fields(args["command"], report)
                     elif "0" in codes:
                         observation = read_observation(args["command"], result)
@@ -1534,6 +1586,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                                     distance = re.match(r"([0-9]{2,4})km", trim)
                                     if distance and label == "入围":
                                         eligible_groups.add((int(distance[1]), seats))
+                    if product.isdecimal():
+                        excluded_from_invoice.update(invoice_exceptions(fields[2].get("value")))
                     if product.isdecimal() and inputs is not None:
                         record["matches_fields"] = {
                             key: (isinstance(field.get("source"), str) and "value" in field
@@ -1566,6 +1620,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         record["down_comparison"] = comparison
                         if timing != "not_requested":
                             record["timing_check"] = timing
+                        if advice != "not_requested":
+                            record["advice_check"] = advice
                     if partial:
                         record.update(verified=["seats", "price_yuan"], promo_status="unverified")
                         turn.setdefault("partial_readers", []).append(record)

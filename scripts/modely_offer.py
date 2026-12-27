@@ -476,7 +476,28 @@ def timing_check(promo, order=None, delivery=None):
                 discount=check(promo.get("discount", {})))
 
 
-def answer_checks(promo, order=None, delivery=None):
+def financing_step(promo, down, timing):
+    """Derive a conditional action, independently of the purchase discount."""
+    window = timing["finance"]["result"]
+    if window == "conflict":
+        return dict(state=window, advice="先更正下单和实际提车日期，暂不按本期方案索取还款表。")
+    if window == "excluded":
+        return dict(state=window, advice="本期金融不适用，提高首付也不能改变日期。按真实交付日核其他方案，不能只改书面日期。")
+    if window == "unverified" or promo.get("status") != "ok":
+        return dict(state="unverified", advice=(
+            "先读当轮活动原文，未核实不按选配页申请。另核后仍要按日期、车辆和实际首付决定下一步。"
+            "首付不足时先问补足后能否申请，不加钱就只核其他方案。不要按不足的原金额索取本方案还款表。"))
+    minimum = promo["finance"]["model_y_l"]["min_down_yuan"]
+    if down < minimum:
+        return dict(state="short", advice=(
+            f"原首付不足。日期和车辆符合时，可先问补足至 {minimum:,} 元后能否申请。"
+            "预算不能增加时只问有无其他方案以及各自条件。不要按不足的原金额索取本方案还款表。"))
+    if window == "clarify":
+        return dict(state=window, advice="首付达到列明门槛。先核实影响申请的下单和实际提车日期。")
+    return dict(state="verify_order", advice="首付和日期满足列明条件。另核车辆身份、同一订单及审批，再看贷款方逐期书面还款表。")
+
+
+def answer_checks(promo, order=None, delivery=None, down=None):
     checks = {
         "payment": PAYMENT_SCOPE + "无论脚本或另读官网，普通方案未列弹性尾款时只答“官网未列这笔尾款，"
                    "末期金额须看书面还款表”。不能承诺免尾款、末期为零或推荐普通方案免付。",
@@ -485,8 +506,11 @@ def answer_checks(promo, order=None, delivery=None):
                  "同时问贷款和立减，明确同享须核同一订单及批复。"
                  "引用只用本轮读到正文的官方页面，不引搜索摘要、未读的计算器或第三方解读。",
     }
+    timing = timing_check(promo, order, delivery)
     if order or delivery:
-        checks["timing"] = timing_check(promo, order, delivery)
+        checks["timing"] = timing
+    if down is not None:
+        checks["next_step"] = financing_step(promo, down, timing)
     for key in ("finance", "discount"):
         terms = promo.get(key, {})
         if terms.get("status") == "ok" and terms.get("inclusive") is True:
@@ -529,7 +553,7 @@ def main(argv=None):
         result["interpretation"] += (
             "另读本轮活动原文后逐项核对 design_only.comparison，首问也保留六座两种方案的区别。"
             "两页冲突或活动未核实，不作资格判断。")
-    result["answer_checks"] = answer_checks(result["promo"], args.order, args.delivery)
+    result["answer_checks"] = answer_checks(result["promo"], args.order, args.delivery, args.down)
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return 0 if result["status"] == "ok" else 1
 

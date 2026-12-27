@@ -356,13 +356,46 @@ class ModelYTests(unittest.TestCase):
         self.assertIn("净放款", partial["design_only"]["comparison"])
         self.assertNotIn("minimum_met", partial["design_only"])
 
+    def test_next_step_preserves_the_actual_cash_limit(self):
+        for amount in (0, 52700, 60099, 60100, 60300):
+            notes = self.run_cli(amount, order="2030-11-20", delivery="2030-12-18")["answer_checks"]
+            step = notes["next_step"]
+            if amount < 60100:
+                self.assertEqual(step["state"], "short")
+                self.assertIn("补足", step["advice"])
+                self.assertIn("其他方案", step["advice"])
+                self.assertIn("60,100", step["advice"])
+                self.assertNotIn(f"按{amount:,}元", step["advice"].replace(" ", ""))
+            else:
+                self.assertEqual(step["state"], "verify_order")
+                self.assertIn("审批", step["advice"])
+        self.assertNotIn("next_step", self.run_cli()["answer_checks"])
+
+    def test_excluded_loan_dates_take_precedence_over_correcting_cash(self):
+        self.promo = DISCOUNT + FINANCE.replace("12 月 24 日（含）前提车", "12 月 19 日（含）前提车")
+        def state(order, delivery):
+            return self.run_cli(50000, order=order, delivery=delivery)["answer_checks"]["next_step"]["state"]
+        self.assertEqual(state("2030-11-22", "2030-12-20"), "excluded")
+        self.assertEqual(state("2030-12-20", "2030-12-19"), "conflict")
+        self.assertEqual(state("2030-11-22", "2030-12-19"), "short")
+        self.assertEqual(self.run_cli(60100)["answer_checks"]["next_step"]["state"], "clarify")
+
+    def test_financing_advice_does_not_authorize_a_plan_from_design_only(self):
+        self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
+        for amount in (50000, 70100):
+            step = self.run_cli(amount, 1)["answer_checks"]["next_step"]
+            self.assertEqual(step["state"], "unverified")
+            self.assertNotIn("60,100", step["advice"])
+            for phrase in ("当轮", "原文", "不足", "其他方案"):
+                self.assertIn(phrase, step["advice"])
+
     def test_answer_checks_survive_missing_page_without_reusing_dates(self):
         notes = self.run_cli(40000)["answer_checks"]
         for key in ("finance", "discount"):
             self.assertIn("2030-12-24，均含当天", notes[key])
         self.promo = my.HTTPError(my.PROMO, 403, "DO_NOT_EMIT", {}, None)
         checks = self.run_cli(60000, 1)["answer_checks"]
-        self.assertEqual(set(checks), {"payment", "dates"})
+        self.assertEqual(set(checks), {"payment", "dates", "next_step"})
         self.assertIn("末期金额须看书面还款表", checks["payment"])
         self.assertNotIn("2030", str(checks))
 

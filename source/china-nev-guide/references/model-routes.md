@@ -38,7 +38,7 @@
 
 ## 特斯拉 Model Y 与 Model Y L 六座金融及交付
 
-特斯拉 Model Y 和特斯拉 Model Y L 的配置、订单、权益及分期，每轮在技能目录运行 `python -X utf8 scripts/modely_offer.py`，当轮重开[中国选配页](https://www.tesla.cn/modely/design)和[官方活动原文](https://www.tesla.cn/campaign/sales-promo-overview)。按下文加日期和首付参数。全款去掉首付，立减与分期同享另核订单和审批。
+特斯拉 Model Y 和特斯拉 Model Y L 的配置、订单、权益及分期，每轮在技能目录运行 `python -X utf8 scripts/modely_offer.py`，当轮重开[中国选配页](https://www.tesla.cn/modely/design)和[官方活动原文](https://www.tesla.cn/campaign/sales-promo-overview)。按下文加日期和首付参数。全款去掉首付，立减与分期同享另核订单和审批。末段和给销售的问句也按本轮资格写。首付不足时先问补足后的条件，不能加钱就只核其他方案，不按不足的原金额索取本方案还款表。
 
 - `--order YYYY-MM-DD` 为下单，`--delivery YYYY-MM-DD` 为提车。只知道月份就填 YYYY-MM，未说的日期省略。追问沿用未更正的条件，不能用开票、付款或交车日代填下单日。
 - `--down 元数` 填可用于首付的钱，先扣另留的税险，立减和尾款均不抵首付。改成全款就去掉此参数。
@@ -49,7 +49,13 @@
 
 按五座或六座单独核版本，高性能版须另核，不从车系标题推全系。展车、试驾车和已上牌车辆分别核对 promo.discount.scope 与 promo.finance.scope。首付达标或日期合规不能改变车辆排除条件。
 
-对比首付要算差额，并说明提车税险另计。区分五座首付、六座首付、六座弹性到期尾款，普通方案未列同额尾款时写明末期看贷款方书面表。立减若已计入订单总价不重复扣。**凡同时谈立减和贷款，都要交代同享仍须核对同一订单与审批。** 不从立减推算融资基数、放款、月供或成交价。改问全款则只按立减条款判断，不把审批套给全款。
+按 answer_checks.next_step 核对下一步。脚本未取得活动原文而另读官网时，重判日期、车辆身份和首付。提车超期只能按真实交付日核其他方案，改书面日期或补首付都无效。对比首付要算差额，并说明提车税险另计。区分五座首付、六座首付、六座弹性到期尾款，普通方案未列同额尾款时写明末期看贷款方书面表。立减若已计入订单总价不重复扣。**凡同时谈立减和贷款，都要交代同享仍须核对同一订单与审批。** 不从立减推算融资基数、放款、月供或成交价。改问全款则只按立减条款判断，不把审批套给全款。
+
+## 比亚迪宋Ultra DM-i 与比亚迪宋Ultra EV
+
+比亚迪宋Ultra DM-i、比亚迪宋Ultra EV 的配置、选装、订单、权益和分期，按所问动力运行 `python -X utf8 scripts/byd_order.py 160 "宋Ultra DM-i"` 或 `python -X utf8 scripts/byd_order.py 153 "宋Ultra EV"`。比较两种动力时分别运行，重查[插混订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)和[纯电订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)。
+
+在各商品内按 attrId 对齐具名版型、选装、列价和供货标记。分别列出不带和带天神之眼 B 的订购行，保留各自的“起”。相减只说明两行列示金额相差多少，单列选装净价另核，不重复加钱。起价超预算回答至少差多少，刚达起价仍核实际订单。no_stock 为 0 不证明本地有现车。追问只改预算也要重查。
 
 ## 宋 Pro DM-i 飞驰版家充与含 B 订单
 

@@ -41,6 +41,19 @@ def bind_columns(row):
 
 
 class PackageTests(unittest.TestCase):
+    def test_published_notes_exclude_private_session_references(self):
+        def check(label, text):
+            notes = re.sub(r"https?://[^\s\])）>]+", "", text)
+            for pattern in (r"(?<![0-9a-f])[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?![0-9a-f])",
+                            r"(?:会话|任务|session|task)(?:编号|号|[ _-]?id)?[ ：:#\x60（(]*[0-9a-f]{8}(?![a-z0-9])"):
+                self.assertIsNone(re.search(pattern, notes, re.I), label)
+        check("client history", (ROOT / "tests/client-test-all-models.md").read_text(encoding="utf-8"))
+        for suffix in ("", "-workbuddy-skill", "-workbuddy"):
+            with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package:
+                for file in package.namelist():
+                    if file.endswith((".md", ".json", ".yaml")):
+                        check(file, package.read(file).decode("utf-8"))
+
     def test_store_hotline_conflicts_do_not_distribute_obsolete_contact_numbers(self):
         for suffix, prefix in (("", ""), ("-workbuddy-skill", ""), ("-workbuddy", f"skills/{SKILL}/")):
             with ZipFile(RELEASE / f"{SKILL}{suffix}.zip") as package:
@@ -76,6 +89,9 @@ class PackageTests(unittest.TestCase):
                                              ("吉利星愿", "配置", "xingyuan_config.py"),
                                              ("Model Y L", "分期", "modely_offer.py"),
                                              ("特斯拉Model Y L", "权益", "modely_offer.py"),
+                                             ("比亚迪宋Ultra DM-i", "选装", "byd_order.py"),
+                                             ("宋Ultra", "订单", "byd_order.py"),
+                                             ("比亚迪宋 Ultra EV", "配置", "byd_order.py"),
                                              ("宏光 MINI EV", "配置", "wuling_config.py"),
                                              ("五菱星光S", "订单", "wuling_config.py"),
                                              ("极狐贝塔T1", "权益", "arcfox_lease.py"),
