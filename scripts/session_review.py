@@ -877,7 +877,7 @@ def quote_hints(answer, question, checks, listed=()):
         hints.append("extra_annual_rate")
     limited = (any(item.get("contract_unverified") for item in checks)
                or re.search("合同(?:约定)?期数.{0,6}(?:待核|未确认|未明确|未核)", text))
-    full = (r"全期(?:支出|合计|口径|费用|总额)"
+    full = (r"(?<!不报)(?<!不作)全期(?:支出|合计|口径|费用|总额)"
             r"(?!(?:[与和及、](?:实际节省|能否省钱|付款优劣))?(?:均|仍|都)?(?:待核|待(?:书面)?合同确认|暂不下结论))")
     if ((limited or listed) and any(re.search(full, c) and
             not re.search(r"不能说|无法确定|不代表|不等于|暂不下结论|暂不判断|再比(?:实际)?全期(?:支出|费用|总额)$|"
@@ -889,6 +889,17 @@ def quote_hints(answer, question, checks, listed=()):
     if re.search(r"全期已列(?:支出|小计|合计|费用|总额)", text):
         hints.append("mixed_full_subtotal")
     prompt = re.sub(r"\s+", "", normalize("NFKC", question))
+    fee = r"(?:金融)?(?:服务费|手续费)"
+    requested = re.search(r"(?:不含|剔除|不算|去掉|扣除|不计|减掉).{0,9}" + fee + "|裸车|纯车款", prompt)
+    if not requested and re.search(fee, prompt):
+        # Look at the final comparison even when no helper was triggered.
+        for part in re.split(r"[。;!?,\n]", text):
+            if re.search(r"不(?:能|要|可|再|应|宜|用|需|得|必|会|作|将|把|剔除|减|扣|去掉)|没有|无需|勿|别|并未", part):
+                continue
+            if re.search(r"(?:剔除|扣除|减去|减掉|去掉|不算|不计).{0,14}" + fee
+                         + "|" + fee + r"(?:另行|再)?(?:剔除|扣除|减去|减掉|去掉|不算|不计)", part):
+                hints.append("excluded_paid_fee")
+                break
     if (re.search(r"(?<!有)(?:无|没有|不需(?:要)?)(?:另付|独立|额外|另外的?|单独支付)?"
                   r"(?:[0-9]+(?:\.[0-9]+)?万?元?)?尾款(?![吗么?])", prompt)
             and re.search(r"(?<!无)(?<!没有)(?:另付|独立|额外)尾款(?:[、和与及][^，。；:\n]{1,16})?"

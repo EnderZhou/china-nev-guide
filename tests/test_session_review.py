@@ -798,6 +798,26 @@ class SessionReviewTests(unittest.TestCase):
             self.assertNotIn("installment_checks", run("合同33期", body=body))
         self.assertNotIn("installment_checks", run("合同33期", at=450))
 
+    def test_paid_fee_exclusion_requires_explicit_request(self):
+        from session_review import quote_hints
+        flag = "excluded_paid_fee"
+        prompt = "实际付的金额里含服务费，比较两单实付差多少？"
+        for answer in ("再减去服务费后，更省了。", "把里面的手续费剔除，比全款还少。",
+                       "若不算金融服务费，实付更低。", "若将服务费去掉，差额就为零。"):
+            self.assertIn(flag, quote_hints(answer, prompt, []))
+        for answer in ("不剔除服务费，按实付核算。", "服务费已经算在里面，不再减去服务费。",
+                       "不能把已含服务费剔除。", "手续费只计一次，未另减。"):
+            self.assertNotIn(flag, quote_hints(answer, prompt, []))
+        self.assertNotIn(flag, quote_hints("剔除服务费后。", prompt + "另算不含服务费的裸车差额。", []))
+
+    def test_negated_full_total_does_not_hide_a_later_total(self):
+        from session_review import quote_hints
+        flags = [{"tail": "unknown"}]
+        for text in ("不报全期合计。", "不作全期支出判断。", "只报已列小计，不报全期合计。"):
+            self.assertEqual(quote_hints(text, "", [], flags), [])
+            self.assertIn("full_total_with_unverified_term",
+                          quote_hints(text + "全期合计8万元。", "", [], flags))
+
     def test_final_quote_hints_never_copy_rates_or_intermediate_answers(self):
         user, call, result, answer, end = self.events
         def report(text, question="example", stop="end_turn"):

@@ -530,7 +530,7 @@ def _adjusted_cost(pairs, upfront, today, repayments, details, confirmed):
         lines.append("未传入或填问号的收付不在小计内，不代表已确认没有。")
     lines.append("同车同配已确认。" if confirmed else "同车同配待核。")
     lines.append(CONTEXT_RULE + SUBTOTAL_ONLY + "仅汇总所列项目。核对未说明的净放款、费用和合同扣款安排。")
-    lines.append(DELTA_CHECK + head + "定金与提车日余款各计一次，已抵车价的优惠不当作另到账返款。")
+    lines.append(DELTA_CHECK + head + "定金与提车日余款各计一次，已抵车价的优惠不当作另到账返款。实付包含已付服务费，不能去掉费用另报实付差额。")
     return "\n".join(lines)
 
 

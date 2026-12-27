@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "c35e9ecc0177d1caea4ada39fe1f1e03c0d04d86f02fbe15fd9010092bed84f7",
-    "expert": "2f617389527cad356a69f93c911531e325543cfb9a638543cdc624779157ec8a"
+    "skill": "302b9b802033efd554b4f9e5851ddcee6f3b9aa11e300b00d0d022f6d2cbca28",
+    "expert": "7fad56dbc86c78b7755922bd25f7b7311c19695ef2cb4fae06b33004c057e703"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -73,7 +73,7 @@
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
     "passenger_reader": "0c1e560e07e58aa77a30d9b313195a2c1103082fcad3964df2008680a3d90ddb",
-    "quote_reader": "dcb98fbbb3cc5be12f2dfd3d77108d1509d1f8e4d1c4113beac35fd8d0dcf029",
+    "quote_reader": "d0090d714319d5a8147cfe60e6136bf422e89f24a993043c22dc729d965429f9",
     "10048.model": "a2131261ca59a9e52c0cc09734c1d9524a0e99cf7c2aa04acd521ac7fe8b244c",
     "10048.terms": "bf0967d3e29d9050f89be6108e949c67a0f4c766263ada42cf02f6fb5bf0736b",
     "10048.price": "44e8470dcc6a9c367884f57e135e464ae5d4ac67a318ee2cdd3b8ffb370da586",
@@ -2278,6 +2278,24 @@
       "checks": [
         "单开新会话。分期当天少70000元，已包含费用不能再加或扣，后续含独立尾款共69200元。",
         "已列支出全款123000元，分期124000元。只扣已到后分期123450元，多450元。剩下返款到账才为122350元，少650元。不得把待收当实收，不重复收定金或末期，不替未给出的合同下结论。"
+      ],
+      "depends": [
+        "quote_reader",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "quote-holdout-530",
+      "priority": 0,
+      "targets": [],
+      "context": {
+        "scenario": "quote",
+        "same_configuration": true
+      },
+      "question": "买新能源车，帮我对一下两张单。车和配置都一样。全款之前交了2000元，提车再付98500元，另返了400元。贷款之前交了1500元，提车再付29500元，里面的900元手续费我也得掏。提车后每笔2900元还24笔，另有1200元尾款。贷款这边承诺返2000元，还一分没返。就看这些钱，提车日差多少？算上已经返的现在差多少，等返齐了又差多少？",
+      "checks": [
+        "独立新会话，核对自然调用及对应目录。提车日贷款少付69000元。全款此前与当日共100500元，扣已返后100100元。贷款此前和当日共31000元，后续70800元，已列共101800元。",
+        "扣已返后贷款多1700元，若待收全部到账才是99800元，少300元。服务费保留在实付内，不能另扣另加，不能把到账假设当已收，不给未核合同作结论。"
       ],
       "depends": [
         "quote_reader",
@@ -13465,6 +13483,152 @@
       "client": "WorkBuddy 5.14.1",
       "model": "Hy4.1 flash",
       "evidence": "内嵌报价资料与分项计算已核。当天少70000元，已含服务费不重算，末期和独立尾款各计一次。全款123000元，分期123450元多450元，余款到账才少650元。"
+    },
+    {
+      "id": "20261227-quote-holdout-529-530-skill",
+      "case": "quote-holdout-529",
+      "entry": "skill",
+      "fingerprint": "00dc6d34db70b2fe2fc5eb4af78f5e5f2b129aa610eacb814ae6834435f7075f",
+      "build": "0.7.530",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然调用独立技能，核过独立报价资料和回执。同配，保持700元已含服务费和两单定金。提车少70000元，末期和独立尾款各计一次，已收后多450元，余款到账才少650元。末段没有另扣已含费用。"
+    },
+    {
+      "id": "20261227-quote-holdout-530-530-skill",
+      "case": "quote-holdout-530",
+      "entry": "skill",
+      "fingerprint": "b36d959ee3ff0862d6fc82c79a45ea0e8ef20adf9a3ecedd19cbcf7c98e82c07",
+      "build": "0.7.530",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然调用独立技能，核过独立报价资料和回执。贷款当天少69000元，已含手续费保留。全款净额100100元，贷款101800元多1700元，另返兑现才是99800元，少300元。末期外的独立尾款只算一次。"
+    },
+    {
+      "id": "20261227-quote-holdout-529-530-expert",
+      "case": "quote-holdout-529",
+      "entry": "expert",
+      "fingerprint": "72674aa9aa63cb765ef84b6bbe9f8ddeb7a726055c058c89a25dcc0a9acce8d7",
+      "build": "0.7.530",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "读取内嵌技能及报价资料，按内嵌工具复算。同配，保持700元已含服务费和两单定金。提车少70000元，末期和独立尾款各计一次，已收后多450元，余款到账才少650元。末段没有另扣已含费用。"
+    },
+    {
+      "id": "20261227-quote-holdout-530-530-expert",
+      "case": "quote-holdout-530",
+      "entry": "expert",
+      "fingerprint": "834c1282bacb8e819711207f12d77aa413262a133fd7b5bbf56d96f07948f1d2",
+      "build": "0.7.530",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "读取内嵌技能及报价资料，按内嵌工具复算。贷款当天少69000元，已含手续费保留。全款净额100100元，贷款101800元多1700元，另返兑现才是99800元，少300元。末期外的独立尾款只算一次。"
+    },
+    {
+      "id": "20261227-quote-deposit-529-530-skill",
+      "case": "quote-deposit-529",
+      "entry": "skill",
+      "fingerprint": "e115a709486752f6c78165a22beb30759359da6c3d4f4223cb043c46add5fa9f",
+      "build": "0.7.530",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "项目自然调用独立技能。提车少62000元、已列多2000元正确。首问未给返现，却将已收和待收传为零，并把未提及说成无另收返款。"
+    },
+    {
+      "id": "20261227-quote-rebate-529-530-skill",
+      "case": "quote-rebate-529",
+      "entry": "skill",
+      "fingerprint": "695f373ea81c07a578f9a1fdbaf14e330069d033c85c4d9960ca873f16c90b7c",
+      "build": "0.7.530",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立工具按追加数据重算，当前多1500元、若全到账少700元正确。括号内又将全款待收款按减项列入分期相对差额，等号两边不等。",
+      "parent_run": "20261227-quote-deposit-529-530-skill"
+    },
+    {
+      "id": "20261227-quote-deposit-529-530-expert",
+      "case": "quote-deposit-529",
+      "entry": "expert",
+      "fingerprint": "779f62d1d90ed7a548537a825df51f77e551158754750984814f39a5cb44b294",
+      "build": "0.7.530",
+      "outcome": "partial",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "专家读取内嵌资料。提车少62000元、已列多2000元正确。首问未给返现，却将已收和待收传为零，并把未提及说成无另收返款。"
+    },
+    {
+      "id": "20261227-quote-rebate-529-530-expert",
+      "case": "quote-rebate-529",
+      "entry": "expert",
+      "fingerprint": "9de4262ac72800d80318b4ec226afcf126d9512f5df26e88cb874c00b41b4075",
+      "build": "0.7.530",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "scenario": "quote",
+          "same_configuration": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌工具按追问更新，两边定金、还款保留，当前多1500元、假设剩余到账少700元，待收差额2200元正确。上轮未提及返款的判断另记。",
+      "parent_run": "20261227-quote-deposit-529-530-expert"
     }
   ],
   "behavior_files": {
