@@ -47,7 +47,7 @@ class G50ConfigTests(unittest.TestCase):
         with patch.object(g, "SHEETS", self.sheets), patch.object(g, "fetch", side_effect=self.pages.get):
             return g.check(budget)
 
-    def test_two_live_columns_and_two_separate_sheets(self):
+    def test_two_live_columns_and_two_separate_priced_sheets(self):
         for amount in (136799, 136800, 136801):
             report = self.run_check(amount)
             self.assertEqual(report["status"], "ok")
@@ -59,6 +59,46 @@ class G50ConfigTests(unittest.TestCase):
             self.assertIsNone(row["option_net_yuan"])
             self.assertIsNone(report["rows"][-1]["optional_layout"])
 
+    def test_unknown_units_never_enter_budget_or_create_a_seven_seat_option(self):
+        sample = Path(__file__).with_name("g50-directory-2026-12-28.json")
+        evidence = json.loads(sample.read_text(encoding="utf-8"))
+        expected = {item["trim"]: item for item in evidence["additions"]}
+        self.assertEqual(set(expected), {"奢享版", "舒适版"})
+        for amount in (138000, 155800, 166800, 1668000000):
+            report = self.run_check(amount)
+            self.assertEqual((report["status"], report["pending"]), ("ok", {}))
+            self.assertEqual([x["trim"] for x in report["unpriced"]], list(expected))
+            self.assertFalse(set(expected).intersection(x["trim"] for x in report["rows"]))
+            for row in report["unpriced"]:
+                item = expected[row["trim"]]
+                sheet = g.SHEETS[g.MODEL + row["trim"] + " 配置表"]
+                self.assertEqual(sheet[:2], (item["source"], item["sha256"]))
+                for key in ("source", "position", "price_label", "price_text", "reason", "layout",
+                            "optional_layout", "price_yuan", "option_net_yuan"):
+                    self.assertEqual(row[key], item[key])
+                self.assertEqual((row["seats"], row["optional_seats"]), (7, 5))
+                self.assertEqual(row["optional_layout"], [2, 3])
+                self.assertIsNone(row["balance_yuan"])
+
+    def test_revised_unpriced_pdf_loses_its_seat_reading(self):
+        title = "G50混动舒适版 配置表"
+        self.pages[g.SHEETS[title][0]] = b"revised"
+        report = self.run_check()
+        self.assertEqual(report["status"], "partial")
+        self.assertEqual(list(report["pending"]), [title])
+        self.assertEqual([x["trim"] for x in report["unpriced"]], ["奢享版"])
+        self.assertEqual(len(report["rows"]), 4)
+
+    def test_only_layouts_available_is_still_partial_not_a_budget_decision(self):
+        for url, _, columns in g.SHEETS.values():
+            if columns[0][1] is not None:
+                self.pages[url] = b""
+        report = self.run_check()
+        self.assertEqual(report["status"], "partial")
+        self.assertEqual(len(report["pending"]), 3)
+        self.assertEqual(report["rows"], [])
+        self.assertEqual(len(report["unpriced"]), 2)
+
     def test_unchanged_link_but_new_or_missing_bytes(self):
         for value in (b"", b"revised"):
             self.pages[g.SHEETS["G50混动行政版配置表"][0]] = value
@@ -67,14 +107,54 @@ class G50ConfigTests(unittest.TestCase):
             self.assertEqual(list(result["pending"]), ["G50混动行政版配置表"])
             self.assertEqual(len(result["rows"]), 3)
 
-    def test_directory_change_invalidates_prior_scope(self):
+    def test_unverified_model_or_lead_column_invalidates_entire_scope(self):
         source = self.pages[g.SOURCE].decode()
         for old, new in [("139,800", "139,799"), ("seriesId=82", "seriesId=83"),
-                         ("行政版配置表", "其他配置表"), ("</div>", '<a href="/extra.pdf">新增配置表</a></div>')]:
+                         ("G50混动_测试", "其他车型_测试")]:
             self.pages[g.SOURCE] = source.replace(old, new).encode()
             report = self.run_check()
             self.assertEqual(report["status"], "unverified")
             self.assertFalse(report["rows"])
+            self.assertFalse(report["unpriced"])
+
+    def test_new_unrelated_attachment_keeps_verified_columns_without_extending_scope(self):
+        before = self.run_check()
+        source = self.pages[g.SOURCE]
+        for extra in ('<a href="/extra.pdf">新增配置表</a>', "<a href='/new.PDF?v=2'>新款</a>"):
+            self.pages[g.SOURCE] = source.replace(b"</div>", extra.encode() + b"</div>")
+            report = self.run_check()
+            self.assertEqual(report["status"], "partial")
+            self.assertEqual(list(report["pending"]), ["新增附件"])
+            self.assertEqual(report["rows"], before["rows"])
+            self.assertEqual(report["unpriced"], before["unpriced"])
+            self.assertEqual(report["sources"], before["sources"])
+
+    def test_renamed_missing_relinked_or_duplicate_attachment_never_reuses_that_column(self):
+        source = self.pages[g.SOURCE].decode()
+        label = "G50混动行政版配置表"
+        url = self.sheets[label][0]
+        link = f'<a href="{url}">{label}</a>'
+        for replacement in ("", link.replace(label, "其他配置表"), link.replace(url, "/revised.pdf"),
+                            link * 2, link + '<a href="/new.pdf">G50混动行政版 配置表</a>',
+                            link + link.replace(label, "新增配置表")):
+            with self.subTest(replacement=replacement):
+                self.pages[g.SOURCE] = source.replace(link, replacement).encode()
+                report = self.run_check()
+                self.assertEqual(report["status"], "partial")
+                self.assertEqual(list(report["pending"]), [label])
+                self.assertEqual([x["trim"] for x in report["rows"]], ["领航版", "旗舰版", "臻享版"])
+                self.assertEqual(len(report["unpriced"]), 2)
+
+    def test_swapped_attachments_do_not_inherit_either_price_or_layout(self):
+        left, right = "G50混动行政版配置表", "G50混动舒适版 配置表"
+        one, two = self.sheets[left][0], self.sheets[right][0]
+        source = self.pages[g.SOURCE].decode()
+        self.pages[g.SOURCE] = source.replace(one, "$swap").replace(two, one).replace("$swap", two).encode()
+        report = self.run_check()
+        self.assertEqual(report["status"], "partial")
+        self.assertEqual(set(report["pending"]), {left, right})
+        self.assertEqual([x["trim"] for x in report["rows"]], ["领航版", "旗舰版", "臻享版"])
+        self.assertEqual([x["trim"] for x in report["unpriced"]], ["奢享版"])
 
     def test_online_column_mismatch_only_holds_related_file(self):
         for key, value in [("model_id", 2081), ("model_msrp", "139800起"), ("model_name", "旗舰版"),

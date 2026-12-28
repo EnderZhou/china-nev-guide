@@ -1,4 +1,4 @@
-"""Project-only audit of the public 2026 海狮06EV configuration table. No user profile."""
+"""核对 2026 款海狮 06 EV 的原厂配置表和同版订购行。仅核 605 领航、710 远航。"""
 
 import argparse
 from datetime import datetime, timezone, timedelta
@@ -9,17 +9,24 @@ import subprocess
 from tempfile import TemporaryDirectory
 from unicodedata import normalize
 
+import byd_order
 from q05_config import browser
 
 
-SOURCE = "https://www.byd.com/cn/parameter-comparison?goodsId=10041"
+GOODS_ID = "10041"
+MODEL = "2026款海狮06EV"
+SOURCE = f"https://www.byd.com/cn/parameter-comparison?goodsId={GOODS_ID}"
 PREFIX = "cmp__parameter-comparison"
-TITLE = "2026款海狮06EV配置表及参数表"
+TITLE = MODEL + "配置表及参数表"
 TARGETS = ("605领航版", "710远航版")
 FULL = (*TARGETS, "605旗舰版", "710远航旗舰版")
 FEATURE = "天神之眼B—辅助驾驶激光版(DiPilot300)"
 SCOPE = ("仅核两款的配置表选装与建议零售价，含选装建议价按基础价加一次。"
          "配置表适用月份不能用作上市日，成交净价、接单、交车后能否后装及费用仍待核。")
+GUIDANCE = ("逐款核对普通和含 B 的两行。出厂选装及建议加价仅依据配置表具名列、图例与脚注，"
+            "不能用整车差价推断。含 B 的订购行不再加价。仅有一侧时只说该侧已核内容，"
+            "本轮未读到配置表不能说厂家不提供。金额或口径不符时分列待核。"
+            "成交净价、接单、交车后能否后装及费用须另核。")
 
 
 def render():
@@ -55,6 +62,10 @@ class Element:
         require(not self.hidden)
         return normalize("NFKC", "".join(self.parts)).strip()
 
+    def label(self):
+        require(not self.children)
+        return self.text()
+
     def find(self, cls=None, tag=None):
         result = []
         for node in self.children:
@@ -83,7 +94,8 @@ class Page(HTMLParser):
         self.root = self.roots[0]
 
     def handle_starttag(self, tag, attrs):
-        if tag not in ("div", "span", "svg", "h1", "h2", "h3", "a", "pre", "p"):
+        if tag not in ("div", "span", "svg", "h1", "h2", "h3", "a", "pre", "p",
+                       "sup", "sub", "s", "del", "em", "strong", "b", "small"):
             return
         attrs = dict(attrs)
         if tag == "div" and PREFIX in attrs.get("class", "").split():
@@ -129,14 +141,14 @@ def notes(table):
 
 def parse_config(raw):
     root = Page(raw).root
-    require(root.one(PREFIX + "-title", "h1").text() == TITLE)
+    require(root.one(PREFIX + "-title", "h1").label() == TITLE)
     table = root.one(PREFIX + "-parameters")
     required = {"车型": TITLE, "建议零售价(元)": TITLE, FEATURE: "DiPilot辅助驾驶"}
     rows = {}
     for group in table.find(PREFIX + "-parameters-item"):
-        section = group.one(PREFIX + "-item-header").one("title", "h3").text()
+        section = group.one(PREFIX + "-item-header").one("title", "h3").label()
         for row in group.one(PREFIX + "-item-body").find(PREFIX + "-item-body-item"):
-            key = re.sub(r"\s+", "", row.one("name").text())
+            key = re.sub(r"\s+", "", row.one("name").label())
             if key not in required:
                 require("天神之眼B" not in key and "DiPilot300" not in key)
                 continue
@@ -157,11 +169,11 @@ def parse_config(raw):
     trims = {}
     columns = zip(names, heads, rows["建议零售价(元)"], rows[FEATURE], strict=True)
     for index, (name, head, price, choice) in enumerate(columns, 1):
-        require(head.one(PREFIX + f"-{kind}-title").text() == TITLE)
-        require(head.one(PREFIX + f"-{kind}-subtitle").text() == name)
+        require(head.one(PREFIX + f"-{kind}-title").label() == TITLE)
+        require(head.one(PREFIX + f"-{kind}-subtitle").label() == name)
         require(not price.children and not rows["车型"][index - 1].children)
         require(re.fullmatch("[1-9][0-9]{4,5}", price.text()))
-        require(head.one("price").text() == "价格:¥" + price.text())
+        require(head.one("price").label() == "价格:¥" + price.text())
         require(not choice.text() and choice.children == [choice.one(tag="svg")]
                 and choice.children[0].classes == ["value-item-○"])
         amount = int(price.text())
@@ -184,10 +196,54 @@ def check_config():
     return result
 
 
+def compare_row(rows, name, expected):
+    # Include visually equivalent duplicates in the ambiguity check. Never align by price or position.
+    def key(text):
+        return re.sub(r"\s+", "", normalize("NFKC", text))
+
+    choices = [r for r in rows if key(r["name"]) == key(name)]
+    if not choices:
+        return dict(status="unverified", reason="本轮未取得对应订购行")
+    if len(choices) != 1 or choices[0]["name"] != name:
+        return dict(status="conflict", reason="同名订购行重复或版型名不完全一致")
+    row, = choices
+    ref = dict(attrId=row["attrId"])
+    if expected is None:
+        return dict(ref, status="unverified", reason="配置表待核，单列订购行")
+    if row["starting_price"] is not False:
+        return dict(ref, status="conflict", reason="订购行为起价，不能等同于建议零售价")
+    if type(row["yuan"]) is not int or row["yuan"] != expected:
+        return dict(ref, status="conflict", reason="订购行与本列建议零售价不符")
+    return dict(ref, status="matched")
+
+
+def compare(config, fields):
+    """Compare one fresh check_config() and check_order() without a second request or mutation."""
+    model, price = fields["model"], fields["price"]
+    identity = (model["status"] == "ok" and model.get("value") == {"goodsId": GOODS_ID, "name": MODEL}
+                and model["source"] == f"{byd_order.BASE}getGoodsInfoById?goodsId={GOODS_ID}")
+    priced = (identity and price["status"] == "ok"
+              and price["source"] == f"{byd_order.BASE}getFinanceGoodsAttrListByPid?goodsId={GOODS_ID}")
+    rows = price["value"] if priced else []
+    config_ok = (config["status"] == "ok" and config["source"] == SOURCE and config["title"] == TITLE)
+    comparison = {}
+    for name in TARGETS:
+        spec = config["trims"][name] if config_ok else {}
+        base = compare_row(rows, name, spec.get("retail_yuan"))
+        option = compare_row(rows, name + "（天神之眼B）", spec.get("suggested_with_option_yuan"))
+        statuses = {base["status"], option["status"]}
+        status = "ok" if statuses == {"matched"} else "conflict" if "conflict" in statuses else "unverified"
+        comparison[name] = dict(status=status, base=base, option=option)
+    matched = all(item["status"] == "ok" for item in comparison.values())
+    status = "ok" if matched else "partial" if config_ok or priced else "unverified"
+    return dict(status=status, config=config, order=dict(model=model, price=price),
+                comparison=comparison, scope=GUIDANCE)
+
+
 def main(argv=None):
     argparse.ArgumentParser(description=__doc__, allow_abbrev=False).parse_args(argv)
-    report = check_config()
-    print(json.dumps(report, ensure_ascii=False))
+    report = compare(check_config(), byd_order.check_order(GOODS_ID, MODEL))
+    print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
     return int(report["status"] != "ok")
 
 

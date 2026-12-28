@@ -272,7 +272,7 @@ WorkBuddy v0.7.49 实读全新海狮05 EV 三列、DM-i 五列官方参数，原
 
 ### 海狮06 EV 的订购列价与闪充权益
 
-2026-12-28 核对 2026 款海狮06 EV 商品 10041 的八个整车订购条目。每组带天神之眼 B 的条目单列，整车列价差均为 12,000 元。605 领航的两行编号为 1582 和 1583。[车系介绍](https://www.byd.com/cn/ocean-home/models/haishi/26-haishi-06-ev)与订购行没有给出普通版的单项加价依据。普通版能否单选、净加价和交车后能否加装须分开核对，不能用整车列价差代替。当地接单及成交价看同版书面订单。
+2026-12-28 复核 2026 款海狮06 EV。用 `scripts/review_byd_config.py` 重开[参数表](https://www.byd.com/cn/parameter-comparison?goodsId=10041)与[同商品订购行](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)。核对 605 领航、710 远航的辅助驾驶行、图例及脚注 7。该两列当时可出厂选装天神之眼 B，含 DiLink 150，建议加价 12000 元。带 B 的整车列价已含该项，不再另加。其余版型、实际净价、接单及交付后加装需另核。配置表适用月份不能用作上市日。
 
 | 版型 | 普通版列价（元） | 天神之眼 B 版列价（元） |
 |---|---:|---:|
@@ -1806,7 +1806,7 @@ Q06 接单与权益复核：2026-12-02 渲染的厂家专属车型页有参数�
 
 - **红旗 HS7 PHEV（第 535 名，62 辆）**：2024 年车展报道的 315,800 元起为当时上市口径。购车先从红旗官方入口核同年款的改款或纪念版、两驱或四驱、六座或七座及纯电工况，当前可订、选装、金融和地区权益逐项确认。不能将燃油 HS7 的价格或媒体的异地优惠给当前插混订单。 [红旗官方入口](https://hongqi.faw.cn/) · [历史上市报道](https://auto.cri.cn/chinanews/20240903/c7eae3c7-dd2c-1cb0-5b22-bbb7c8463431.html)
 
-- **上汽大通 G50 插电混动（第 536 名，61 辆）**：厂家车型页有独立 G50 混动入口，展示 139,800 元；臻享版另有官方表，列 198,900 元、七座、CLTC 纯电 115 km、WLTC 纯电 101 km。按具体在售版核座位与开门方式、充电和选装，燃油 G50 或 G50 PLUS 的起价应分开，首购与分期按当期订单。 [G50 混动车型页](https://www.saicmaxus.com/car/g50phev.shtml) · [臻享版配置](https://www.saicmaxus.com/uploads/month_202604/files/5fcc172949afc796e3b439a43a146abb.pdf)
+- **上汽大通 G50 插电混动（第 536 名，61 辆）**。用 `scripts/g50_config.py` 复核[车型页](https://www.saicmaxus.com/car/g50phev.shtml)的当前附件和[在线配置](https://www.saicmaxus.com/configure?seriesId=82)。2026-12-28 见五份附件，共六款。新增[奢享版](https://www.saicmaxus.com/uploads/month_202612/files/75f8c400b5e6fa2b3d2f9ffe99ed009d.pdf)和[舒适版](https://www.saicmaxus.com/uploads/month_202612/files/5e8b7706c38ec48976c8e2ab3970e941.pdf)第 1 页均列七座 2+2+3，可选五座 2+3。前者金额与单位组合异常，后者没写单位，不能折算或用其他版型起价补入。具体年款、选装费和接单另核。
 
 
 - **星途瑶光 C-DM（第 538 名，60 辆）**：厂家现有配置页列寰球版 120 长续航两驱五座，价格栏为 137,900 元，栏名合列统一零售价／预售，亦列该版无 CDC 主动悬挂。旧四驱超长续航 Pro、Max 的 199,900–219,900 元为历史上市区间。按具体年款和驱动重新核售价、悬架、选装、首购与分期。 [厂家逐版配置](https://www.exeedcars.com/xt/yaoguang_c_dm/config/) · [历史四驱上市公告](https://www.exeedcars.com/world/news/602827951546437.html)

@@ -4,7 +4,7 @@
 
 ## 上汽大通 G50 混动
 
-上汽大通 G50 混动配置、七座和选装按实际裸车预算运行 `python -X utf8 scripts/g50_config.py --budget 金额`，金额用整数元。查[厂家车型页](https://www.saicmaxus.com/car/g50phev.shtml)当前车型配置附件及[在线配置详情](https://www.saicmaxus.com/configure?seriesId=82)。在线配置只覆盖其中部分版型。对照各列标配、选配符号，领航和旗舰的可选布局看在线配置详情。只核实当前目录绑定且内容已复核的表。附件有改动，重开最新版逐列核验，旧表及搜索结果不能并入。可选与免费、当地接单是三个问题。未核实订单入口时，建议按完整配置向经销商确认书面订单。
+上汽大通 G50 混动配置、七座和选装按实际裸车预算运行 `python -X utf8 scripts/g50_config.py --budget 金额`，金额用整数元。查[厂家车型页](https://www.saicmaxus.com/car/g50phev.shtml)当前车型配置附件及[在线配置详情](https://www.saicmaxus.com/configure?seriesId=82)。在线配置只覆盖其中部分版型。rows 按同一列价和标配座位计入预算。unpriced 是已核布局、未核价，单列候补。不要补猜单位、纠正小数点或计算差额。可选布局按本列人数重新筛选，不能把五座说成七座，也不能跨版套用。对照各列标配、选配符号，领航和旗舰的可选布局看在线配置详情。只核实当前目录绑定且内容已复核的表。附件有改动，重开最新版逐列核验，旧表及搜索结果不能并入。可选与免费、当地接单是三个问题。未核实订单入口时，建议按完整配置向经销商确认书面订单。
 
 ## 华境 S 与捷途山海 L7 PLUS
 
@@ -56,7 +56,7 @@
 比亚迪宋Ultra DM-i、比亚迪宋Ultra EV 的配置、选装、订单、权益和分期，按动力运行 `scripts/byd_order.py`，有裸车预算就追加 `--budget 元数`。对比时两条都运行。重查[插混订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160)和[纯电订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)。
 
 - 插混用 `python -X utf8 scripts/byd_order.py 160 "宋Ultra DM-i"`，纯电用 `python -X utf8 scripts/byd_order.py 153 "宋Ultra EV"`。每轮按新预算重查。只问价格、选装或库存时专答这些问题，不附加无关权益。
-- 按商品、attrId 和版型匹配 price.budget_check.rows 的 label 与 balance。首句就区分“元起”和“元”。不同标记的两行即使数字相同，也要分别写出，正文不能泛称同价、均为起价或都保证能买。带 B 与普通两行的数字差只能比较列价，不能推定独立选装净价或再收一次。按 stock.scope 查证。供货标记不能证明当地有无现车或厂家是否承诺交期。资料没写明时只说本轮未核到具体交期，向门店要同版型和车色的库存、接单与书面交车日。裸车预算不要称作落地价。
+- 按商品、attrId 和版型匹配 price.budget_check.rows 的 label 与 balance。先把每种动力的版型和 label 逐一写入首句，再照同一行填表。首句就区分“元起”和“元”，不能合写为一个价格再在表格里修正。不同标记的两行即使数字相同，也要分别写出，正文不能泛称同价、均为起价或都保证能买。带 B 与普通两行的数字差只能比较列价，不能推定独立选装净价或再收一次。按 stock.scope 查证。供货标记不能证明当地有无现车或厂家是否承诺交期。资料没写明时只说本轮未核到具体交期，向门店要同版型和车色的库存、接单与书面交车日。裸车预算不要称作落地价。
 - 询问活动时回读同一商品的 terms.value.content、权益卡和脚注。核对 terms.invoice_check.excluded。总则排除的礼遇另按自身条件判断。判断交付等待礼时对照 terms.wait_check 和原文。先核交车窗口和车辆用途，再核起算日。即使已超窗，也要解释普通下订日和口述等待天数不能代替销服系统的订单创建日。按同一商品的条款核对上市日限制和实际交车日。算术结果和是否享受分开说。未读到标记仍要读原文。
 
 ## 宋 Pro DM-i 飞驰版家充与含 B 订单
@@ -74,7 +74,8 @@
 ## 比亚迪海狮06 EV 与海狮06 DM-i
 
 问 2026 款海狮06 价格、配置或权益时，先按动力选本轮商品。有裸车预算时在命令末尾加 `--budget 整数元数`。换动力或追问时重查。
-- 2026 款海狮06 EV 用 `python -X utf8 scripts/byd_order.py 10041 "2026款海狮06EV"`，比对[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)、[对应参数表](https://www.byd.com/cn/parameter-comparison?goodsId=10041)与[权益原文](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。天神之眼 B 若单列，只比较两行整车价和各自预算差额。选择含 B 的条目时按整车价算一次。不能据此肯定或排除普通版可单选、后装，也不能把价差写成净加价。没有同版选装依据就分列待核。
+- 比亚迪海狮06 EV 605 领航、710 远航问配置或选装，先运行 `python -X utf8 scripts/review_byd_config.py`。对照[厂家参数表](https://www.byd.com/cn/parameter-comparison?goodsId=10041)同列的圈号、图例、脚注及 comparison 具名行。匹配时分开答出厂能否选、建议加价与随附配置、交付后改装及费用。后装可行性、费用与成交净价若无原文只说待核。表未渲染时只说本次未读到具体列，不据此否定可选性。
+- 2026 款海狮06 EV 用 `python -X utf8 scripts/byd_order.py 10041 "2026款海狮06EV"`，比对[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)、[对应参数表](https://www.byd.com/cn/parameter-comparison?goodsId=10041)与[权益原文](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。仅有独立订购行时，只比较两行整车价和各自预算差额。选择含 B 的条目时按整车价算一次。不能据此肯定或排除普通版可单选、后装，也不能把价差写成净加价。没有同版选装依据就分列待核。
 - 2026 款海狮06 DM-i 用 `python -X utf8 scripts/byd_order.py 10051 "2026款海狮06DM-i"`，核[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051)和[权益原文](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051)。起价用“最多余”或“至少差”，按同一行读缺货信号。家充单看安装条件、交车起算和期限。按当轮原文点明未列的权益名称，勿从另一种动力移用。
 - 闪充与等待补偿分别对照该商品的开票期、用途、交车窗口及起算日。超窗不按等候天数承诺赠送。次月活动待核。涉及具体日期时按下方等待补偿流程复算。
 
@@ -86,7 +87,7 @@
 
 海狮06、第三代元 PLUS 和宋 Ultra 等有等待补偿的商品，先查当期具名权益、用途及交车窗口，再核日期。说明锁单按系统订单创建日，若早于该车上市则从上市日起算。小程序提交日、开票日、口述等待天数不能代替系统建单日。
 
-已知具体交车日时，沿用本轮商品命令，加 `--delivery YYYY-MM-DD`，对比多天就重复此参数。按已知事实添加 `--locked 系统建单日期`、`--launch 同版已核上市日期`、`--use 非营运` 或 `--use 营运`。日期均用年-月-日，未知就省略，不从月份、活动开始日或网页更新时间推定。核对 terms.wait_check 与 wait_estimate。上市日未核时，分别给出“若建单时已上市”的试算上限和“若上市更晚”的重算条件。规则不完整时回看原文，不套用另一商品门槛。
+已知具体交车日时，沿用本轮商品命令，加 `--delivery YYYY-MM-DD`，对比多天就重复此参数。按已知事实添加 `--locked 系统建单日期`、`--launch 同版已核上市日期`、`--use 非营运` 或 `--use 营运`。日期均用年-月-日，只有当轮厂家原文明确给出这一年款和动力的上市日才能传 `--launch`，否则省略。媒体日期、配置表适用月、活动起点、网页时间和当前可订都不能证明建单时已上市。首句和尾句不得把上限改写成已确认赠送。核对 terms.wait_check 与 wait_estimate。上市日未核时，分别给出“若建单时已上市”的试算上限和“若上市更晚”的重算条件。规则不完整时回看原文，不套用另一商品门槛。
 
 ## 其他车型与问题
 

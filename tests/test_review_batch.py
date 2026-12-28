@@ -265,16 +265,70 @@ class ReviewTests(unittest.TestCase):
                 self.assertIn("每次调用和追问", entry)
 
 
+class HaishiReviewTests(unittest.TestCase):
+    def setUp(self):
+        from test_review_byd_config import fixture, inspect, order, order_rows
+        self.order = order(order_rows())
+        self.config = inspect(fixture())
+        self.wide = inspect(fixture(True))
+
+    def test_live_review_reuses_the_same_named_order(self):
+        from review_batch import refresh_sources
+        data = dict(live_inputs=["haishi.config"], products={"10041": "2026款海狮06EV"},
+                    cases=[], inputs={"haishi.config": "v"})
+        with patch("review_batch.check_haishi_config", return_value=self.config) as browser, patch(
+                "review_batch.check_order", return_value=self.order) as fetch:
+            result = refresh_sources(data)
+        self.assertEqual(result["haishi.config"]["status"], "ok")
+        fetch.assert_called_once_with("10041", "2026款海狮06EV")
+        browser.assert_called_once_with()
+        with self.assertRaises(ValueError):
+            refresh_sources(dict(data, products={}))
+
+    def test_evidence_is_viewport_independent_but_not_price_independent(self):
+        from review_batch import haishi_summary
+        expected = haishi_summary(self.config, self.order)
+        self.assertEqual(expected["status"], "ok")
+        self.assertEqual(haishi_summary(self.wide, self.order)["sha256"], expected["sha256"])
+        for change in ({"symbol": "●"}, {"column": 0}, {"option": "标配"}, {"column": 2}):
+            doc = deepcopy(self.config)
+            doc["trims"]["605领航版"].update(change)
+            self.assertEqual(haishi_summary(doc, self.order)["status"], "unverified")
+        for change in (dict(surcharge_yuan=0), dict(notes={}), dict(applicable_from="2026-13")):
+            self.assertEqual(haishi_summary(dict(self.config, **change), self.order)["status"], "unverified")
+        bad = deepcopy(self.order)
+        bad["price"]["sha256"] = "wrong"
+        self.assertEqual(haishi_summary(self.config, bad)["status"], "unverified")
+        self.assertEqual(haishi_summary(self.config, {})["status"], "unverified")
+
+
 class G50ReviewTests(unittest.TestCase):
     def setUp(self):
-        from g50_config import SOURCE, SOURCES, SHEETS
+        from g50_config import SOURCE, SOURCES, SHEETS, unpriced_row
         rows = [dict(trim=name, power="插混", price_yuan=price, balance_yuan=200000-price,
                      price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
                      layout=[2, 2, 3], seats=7, optional_layout=[2, 3, 2] if option else None,
                      option_net_yuan=None, source=url, position=pos)
-                for url, _, cols in SHEETS.values() for name, price, option, pos, code in cols]
+                for url, _, cols in SHEETS.values() for name, price, option, pos, code in cols if price is not None]
+        unpriced = [unpriced_row(name, url, pos) for url, _, cols in SHEETS.values()
+                    for name, price, _, pos, _ in cols if price is None]
         self.report = dict(status="ok", checked_at="2026-12-26T08:00:23+08:00", sources=SOURCES,
-                           source=SOURCE, budget_yuan=200000, order_status="unverified", pending={}, rows=rows)
+                           source=SOURCE, budget_yuan=200000, order_status="unverified", pending={}, rows=rows,
+                           unpriced=unpriced)
+
+    def test_price_unknown_is_distinct_from_zero_or_a_five_seat_substitution(self):
+        from review_batch import g50_summary
+        summary = g50_summary(self.report)
+        self.assertEqual((summary["trim_count"], summary["priced_count"]), (6, 4))
+        self.assertEqual(set(summary["unpriced_trims"]), {"舒适版", "奢享版"})
+        first, second = self.report["unpriced"]
+        for patch in (dict(price_yuan=0), dict(price_yuan=155800), dict(balance_yuan=0),
+                      dict(optional_layout=[2, 3, 2]), dict(seats=5), dict(optional_seats=7),
+                      dict(source=second["source"]), dict(price_text="155800 元")):
+            item = dict(self.report, unpriced=[dict(first, **patch), second])
+            self.assertEqual(g50_summary(item)["status"], "unverified")
+        for removed in ([], [first], [first, first]):
+            self.assertEqual(g50_summary(dict(self.report, unpriced=removed))["status"], "unverified")
 
     def test_digest_excludes_budget_but_checks_all_row_balances(self):
         from review_batch import g50_summary

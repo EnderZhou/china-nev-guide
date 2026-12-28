@@ -17,9 +17,9 @@ SOURCE = BASE + "/car/g50phev.shtml"
 DETAIL = BASE + "/configure?seriesId=82"
 API = BASE + "/api/queryCarModel"
 MODEL = "G50混动"
-# Visual readings of the 2026-12-26 official files, also documented in
-# tests/market-samples-2026-12-26.json. A URL alone never activates a reading.
-# Columns: name, yuan, optional seven-seat layout, location, comparison-table ID.
+# Visual readings in tests/market-samples-2026-12-26.json and
+# tests/g50-directory-2026-12-28.json. A URL alone never activates a reading.
+# Columns: name, yuan if verified, alternative seven-seat layout, location, comparison-table ID.
 SHEETS = {
     "G50混动配置表": (
         BASE + "/uploads/month_202607/files/608bd87d1914ec10bfd5989837d3159e.png",
@@ -34,6 +34,18 @@ SHEETS = {
         BASE + "/uploads/month_202608/files/0bd3bb4b8e2cde5a2b476385b478e4c2.pdf",
         "98fb3e6bb6cfc839148daa25b00a46be155cf25f34adb7127f95a9bdd5c78054",
         (("臻享版", 198900, False, "臻享版第1页厂商指导价、动力、座位数及第3页座椅配置", None),)),
+    "G50混动奢享版 配置表": (
+        BASE + "/uploads/month_202612/files/75f8c400b5e6fa2b3d2f9ffe99ed009d.pdf",
+        "d9b0abc0ba127e0e35d1d273a6344173c8dfe93458a271d7da424d6b2408d9d2",
+        (("奢享版", None, False, "第 1 页表头下方第 1、2 行", None),)),
+    "G50混动舒适版 配置表": (
+        BASE + "/uploads/month_202612/files/5e8b7706c38ec48976c8e2ab3970e941.pdf",
+        "415f8e7dec1fd6e9f4c8d62bfba9bc1ad6efe3e503a611bb92fa7e31a70f6046",
+        (("舒适版", None, False, "第 1 页表头下方第 1、2 行", None),)),
+}
+UNPRICED = {
+    "奢享版": ("指导价", "166800 万", "单位与数值组合异常，不擅自改为元或推定小数点。"),
+    "舒适版": ("车辆指导价", "155800", "表内该栏未标明货币单位，须另查同版原文。"),
 }
 SOURCES = [SOURCE, *(v[0] for v in SHEETS.values()), DETAIL, API]
 ERRORS = (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError)
@@ -73,10 +85,39 @@ def directory(raw):
     require(re.findall(r"<b>([^<]*)</b>", section) == ["领航版"])
     price, = re.findall(r"<label>官方指导价</label>\s*<span><em>([\d,]+)</em> 元</span>", section)
     require(price == format(SHEETS["G50混动配置表"][2][0][1], ","))
-    links = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', section, re.S)
+    links = [(url, text) for _, url, text in re.findall(
+        r"""<a\b[^>]*?\shref\s*=\s*(["'])([^"']+)\1[^>]*>(.*?)</a>""", section, re.S)]
     require([u for u, label in links if label.startswith("更多配置详情")] == [DETAIL.removeprefix(BASE)])
-    files = [(label.strip(), url) for url, label in links if "配置表" in label or "/uploads/" in url]
-    require(sorted(files) == sorted((label, spec[0]) for label, spec in SHEETS.items()))
+    # A changed title or URL affects its own attachment. A new, unrelated file
+    # must not remove previously checked columns or authorize fetching a new URL.
+    titles = {"".join(label.split()): label for label in SHEETS}
+    owners = {spec[0]: label for label, spec in SHEETS.items()}
+    matched, pending = set(), {}
+    for url, text in links:
+        title = "".join(re.sub(r"<[^>]*>", "", text).split())
+        if ("配置表" not in title and "/uploads/" not in url
+                and not re.search(r"\.(?:pdf|png|jpe?g|xlsx?)(?:[?#]|$)", url, re.I)):
+            continue
+        label, owner = titles.get(title), owners.get(url)
+        if label and owner == label and label not in matched:
+            matched.add(label)
+        elif label or owner:
+            for key in {label, owner} - {None}:
+                pending[key] = "配置表名称或链接已变化或重复，须重核此表。"
+        else:
+            pending["新增附件"] = "目录含未核对的新附件，已核列不代表全部版型。"
+    for label in SHEETS:
+        if label not in matched:
+            pending.setdefault(label, "本轮官网目录未找到对应配置表，旧附件不能沿用。")
+    return pending
+
+
+def unpriced_row(name, url, position):
+    label, text, reason = UNPRICED[name]
+    return dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
+                optional_layout=[2, 3], optional_seats=5, option_net_yuan=None,
+                price_label=label, price_text=text, reason=reason,
+                price_yuan=None, balance_yuan=None, source=url, position=position)
 
 
 def details(pages):
@@ -112,14 +153,14 @@ def details(pages):
 
 def check(budget):
     require(type(budget) is int and budget > 0)
-    rows, pending = [], {}
+    rows, unpriced = [], []
     with ThreadPoolExecutor(max_workers=6) as pool:
         pages = dict(zip(SOURCES, pool.map(fetch, SOURCES)))
         try:
-            directory(pages[SOURCE])
+            pending = directory(pages[SOURCE])
         except ERRORS:
-            pending["车型页"] = "车型、配置表目录或主推列已变化或无法核实，重新核对当前附件。"
-        if not pending:
+            pending = {"车型页": "车型、配置表目录或主推列已变化或无法核实，重新核对当前附件。"}
+        else:
             # Only request the two official JS resources, never execute downloaded code.
             urls = [BASE + x for x in re.findall(
                 r'<script\b[^>]*src="(/pc/static/js/(?:chunk-common|configure)\.js\?v=\d+)"',
@@ -127,6 +168,8 @@ def check(budget):
             if len(urls) == 2:
                 pages.update(zip(urls, pool.map(fetch, urls)))
             for label, (url, expected, columns) in SHEETS.items():
+                if label in pending:
+                    continue
                 if hashlib.sha256(pages[url]).hexdigest() != expected:
                     pending[label] = "附件缺失或内容变化，需重新核对完整原文。"
                     continue
@@ -137,16 +180,20 @@ def check(budget):
                         pending[label] = "主表与在线配置详情的版型、动力、座椅或价格未能相互印证。"
                         continue
                 for name, price, optional, position, code in columns:
+                    if price is None:
+                        unpriced.append(unpriced_row(name, url, position))
+                        continue
                     rows.append(dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
                                      optional_layout=[2, 3, 2] if optional else None, option_net_yuan=None,
                                      price_yuan=price, balance_yuan=budget-price,
                                      price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
                                      source=url, position=position))
-    return dict(status="ok" if not pending else "partial" if rows else "unverified",
+    return dict(status="ok" if not pending else "partial" if rows or unpriced else "unverified",
                 checked_at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
                 source=SOURCE, sources=SOURCES, budget_yuan=budget, order_status="unverified",
-                rows=sorted(rows, key=lambda r: r["price_yuan"]), pending=pending,
-                scope="仅按当前附件和对应配置列核对标配七座。余额按标配，负数为超额。"
+                rows=sorted(rows, key=lambda r: r["price_yuan"]), unpriced=unpriced, pending=pending,
+                scope="ok 仅表示目录、附件及对应配置已核对。只用 rows 按标配七座算预算，负数为超额。"
+                      "unpriced 只核到布局，原始价格单位待核，不折算、不判断是否够买。可选 2+3 为五座，不能当作七座 2+3+2。"
                       "2+3+2可选不等于免费，空值为待核。选装后余额须再减全部净加价。"
                       "只在本列 optional_layout 已核时写可选，空值待核。领航及旗舰的可选布局依据配置详情，内饰搭配另核，不可套用到其他版型。"
                       "年款、地区接单及成交待核。预约试驾或未见订购入口均不能判断可否下单。")

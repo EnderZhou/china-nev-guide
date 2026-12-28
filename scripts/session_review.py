@@ -19,7 +19,7 @@ from review_batch import (LEDGER, MARKET_KEYS, PASSENGER_BUDGET, PASSENGER_KEY, 
 from plan_checks import digest, labels, text as nonempty
 from xingyuan_config import SOURCE as XINGYUAN, TARGETS
 
-READERS = ("byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
+READERS = ("review_byd_config.py", "byd_order.py", "qq3_config.py", "arcfox_lease.py", "xingyuan_config.py",
            "modely_offer.py", "wuling_config.py", "family_seats.py", "wuling_passenger.py",
            "market_seats.py", "g50_config.py", "q05_config.py", "leapmotor_store.py")
 
@@ -66,6 +66,25 @@ def family_filters(command, filters, context, script="family_seats.py", only=Non
         elif series != "all":
             return None
     return accepts if args in (price + layout, layout + price) else None
+
+
+def haishi_observation(command, report):
+    from review_byd_config import compare
+    from review_batch import haishi_summary
+    words = shlex.split(command.replace(chr(92), "/"))
+    if words[:1] == ["cd"] and words[2:3] == ["&&"]:
+        words = words[3:]
+    if not words or not re.fullmatch(r"(?:.*/)?(?:python3?|py)(?:\.exe)?", words.pop(0), re.I):
+        return None
+    if words[:2] == ["-X", "utf8"]:
+        words = words[2:]
+    if len(words) != 1 or words[0].split("/")[-1] != "review_byd_config.py":
+        return None
+    config, order = report["config"], report["order"]
+    core = haishi_summary(config, order)
+    if core["status"] != "ok" or digest(report) != digest(compare(config, order)):
+        return None
+    return "haishi.config", [core, order["model"], order["price"]]
 
 
 def g50_observation(command, report, context):
@@ -1280,6 +1299,39 @@ def shortlist_conflict(answer):
     return False
 
 
+def seat_layout_conflict(answer):
+    """Compare a row sum only with an explicitly attached whole-car capacity."""
+    text = normalize("NFKC", answer).translate(str.maketrans("一二三四五六七八九两", "1234567892"))
+    text = re.sub(r"[*_\x60]", "", text)
+    # Keep a model number or a separate capacity from merging with a row digit.
+    text = re.sub(r"(?<=\d)[ \t]+(?=\d[ \t]*(?:[+加]|座))", ":", text)
+    text = re.sub(r"[ \t]", "", text)
+    text = re.sub(r"(?<=[1-4])加(?=[1-4])", "+", text)
+    rows = r"(?<![\d.+])([1-4](?:\+[1-4]){1,3})(?![\d.+])"
+    layout = r"(?:(?:可选|选装|标准|标配)?(?:座椅|座位)?(?:布局|排布|排列))?"
+    seats = r"([2-9])(?:个座位|人?座(?!椅))"
+    after = (r"\)?的?" + layout + r"(?:对应|属于|等于|即|是|为|:|=|→)?\(?(?:共计|总计|合计|共)?"
+             + rf"(?:{seats}|(?:核载|核定载客|座位数|核定人数)(?:为|是|:)?([2-9])(?:人|座(?!椅)))")
+    before = seats + r"的?" + layout + r"(?:采用|为|是|:|=|\()$"
+    for sentence in re.findall(r"[^。!?;\r\n|]+[!?]?", text):
+        if re.search(r"\?|错误|有误|错了|,错!?$|不对|不成立|不正确|不准确|不属实|[“”「」]|~~", sentence):
+            continue
+        for part in sentence.split(","):
+            # Do not pair one number with a list of layouts or alternatives.
+            found = list(re.finditer(rows, part))
+            if len(found) != 1 or len(re.findall(seats, part)) > 1:
+                continue
+            if re.search(r"分别|依次|销售(?:说|称|介绍)|据说|待核|是否|吗|不能|无法|不代表|"
+                         r"不意味着|不等于|不是|并非|未必|不应|不要|不可|"
+                         r"[2-9]座?[-至/、或和及][2-9]", part):
+                continue
+            item, = found
+            claim = re.match(after, part[item.end():]) or re.search(before, part[:item.start()])
+            if claim and sum(map(int, item[1].split("+"))) != int(claim[claim.lastindex]):
+                return True
+    return False
+
+
 def family_scope_hints(answer):
     """Flag stronger claims than a capacity count or an absent order page can prove."""
     text = re.sub(r"[\s*_]+", "", normalize("NFKC", answer))
@@ -1288,9 +1340,13 @@ def family_scope_hints(answer):
            and not re.search("不能断言|不代表|并非|不一定|不能说|不意味着|未必|等于吗|是否", part)
            for part in re.split(r"[。!?;]", text)):
         hints.append("vacancy_position_assumed")
-    if (re.search("未核到|没看到|未见|未披露|未查到|没查到", text)
-            and re.search(r"(?<!建议)(?:不能|无法)(?:直接|在线)?(?:下单|下订|订购)(?:[。!,;]|$)", text)):
-        hints.append("negative_order_claim")
+    for clause in re.split(r"[。!?;]", text):
+        if (re.search(r"未核到|没看到|未见|未披露|未查到|没查到", clause)
+                and re.search(r"(?<!建议)(?:不能|无法)(?:直接|在线)?(?:下单|下订|订购)(?:[:,]|$)", clause)
+                and not re.search(r"不能断言|并非|不代表|不等于|不能推断|是否|不能认定|不意味着|未必|"
+                                  r"不能据此|不能说|无法判断|不能确定|不表示|不一定|不能确认|无法确认", clause)):
+            hints.append("negative_order_claim")
+            break
     return hints
 
 
@@ -1581,6 +1637,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["budget_hint"] = "zero_balance_discount_required"
             if turn["ended"] and answer:
                 hints = family_advice_hints(answer) if family_counts else []
+                if seat_layout_conflict(answer):
+                    hints.append("seat_layout_count_mismatch")
                 if market_minimum:
                     hints.append("minimum_instead_of_set")
                 if trace_seats:
@@ -1672,7 +1730,13 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     r"""(?:^|[/\\\s"'])modely_offer\.py(?=$|[\s"'])""", args["command"])
                 try:
                     earliest = start
-                    if "g50_config.py" in args["command"]:
+                    if "review_byd_config.py" in args["command"]:
+                        earliest = call.get("timestamp", start)
+                        if codes != ["0"] or not start <= earliest <= event["timestamp"]:
+                            continue
+                        report = json.loads(reader_stdout(result), object_pairs_hook=unique_fields)
+                        observation = haishi_observation(args["command"], report)
+                    elif "g50_config.py" in args["command"]:
                         earliest = call.get("timestamp", start)
                         if codes != ["0"] or not start <= earliest <= event["timestamp"]:
                             continue
@@ -1757,10 +1821,18 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                     else:
                         directory = source_kind(args["command"])
                     record = {"product": product, "at": max(times).isoformat(), "directory": directory}
+                    if product == "haishi.config":
+                        summary = fields[0]
+                        token = digest([summary["source"], summary["sha256"]])
+                        record.update(input_digest=token, surcharge_yuan=summary["surcharge_yuan"],
+                                      trims=sorted(summary["trims"]))
+                        if inputs is not None:
+                            record["matches_input"] = token == inputs.get(product)
                     if product == "g50.config":
                         summary = fields[0]
                         token = digest([summary["source"], summary["sha256"]])
-                        record.update(trim_count=summary["trim_count"], input_digest=token, order_status="unverified")
+                        record.update(trim_count=summary["trim_count"], input_digest=token, order_status="unverified",
+                                      priced_count=summary["priced_count"], unpriced_trims=summary["unpriced_trims"])
                         if inputs is not None:
                             record["matches_input"] = token == inputs.get(product)
                     if product == "market":

@@ -2,6 +2,7 @@
 
 from io import StringIO
 from contextlib import redirect_stdout
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -58,6 +59,29 @@ def inspect(page):
         return config.check_config()
 
 
+def order_rows():
+    def row(number, name, amount):
+        return dict(attrId=number, name=name, price=amount, goodId=10041, type="车型",
+                    priceRemark=str(amount), priceRemarkView=f"{amount:,}", no_stock=0)
+
+    return [row(7, "710远航版（天神之眼B）", 156900), row(3, "605领航版", 137800),
+            row(2, "605旗舰版", 148600), row(5, "710远航版", 148600),
+            row(1, "605领航版（天神之眼B）", 146100), row(9, "605旗舰版（天神之眼B）", 156900)]
+
+
+def supplier(rows, name="2026款海狮06EV"):
+    def fetch(url):
+        info = dict(goodsinfoList=dict(items=[dict(id=10041, name=name)]))
+        data = info if "getGoodsInfoById?" in url else rows
+        return dict(source=url, checked_at="2026-12-28T10:00:00+08:00"), data, None
+    return fetch
+
+
+def order(rows, name="2026款海狮06EV"):
+    with patch.object(config.byd_order, "fetch", side_effect=supplier(rows, name)):
+        return config.byd_order.check_order("10041", "2026款海狮06EV")
+
+
 class ReviewConfigTests(unittest.TestCase):
     def pending(self, page):
         result = inspect(page)
@@ -88,6 +112,8 @@ class ReviewConfigTests(unittest.TestCase):
         page = fixture()
         for old, new in [("605领航版", "710远航版"), ("137800", "137799"),
                          ("建议零售价", "预售价格"), ("710远航版", "710远航旗舰版"),
+                         ("价格：¥137800", "价格：¥137800<sup>起</sup>"),
+                         ("605领航版", "605领航版<span>限定款</span>"),
                          ('>148600</span>', '>148600</span><span class="value-item">111111</span>'),
                          ('class="value-item"', 'class="value-item" hidden')]:
             self.pending(page.replace(old, new, 1))
@@ -136,7 +162,98 @@ class ReviewConfigTests(unittest.TestCase):
 
     def test_unavailable_browser_or_timeout_returns_no_details(self):
         for issue in (OSError("private"), subprocess.TimeoutExpired("private", 2)):
-            with patch.object(config, "render", side_effect=issue), redirect_stdout(StringIO()) as output:
+            with patch.object(config, "render", side_effect=issue), patch.object(
+                    config.byd_order, "fetch", side_effect=supplier(None)), redirect_stdout(StringIO()) as output:
                 self.assertEqual(config.main([]), 1)
                 self.assertEqual(json.loads(output.getvalue())["status"], "unverified")
                 self.assertNotIn("private", output.getvalue())
+
+    def test_reordered_columns_and_equal_prices_are_compared_by_exact_name(self):
+        table, fields = inspect(fixture(wide=True)), order(order_rows())
+        original = deepcopy((table, fields))
+        with patch.object(config, "render", side_effect=AssertionError), patch.object(
+                config.byd_order, "fetch", side_effect=AssertionError):
+            result = config.compare(table, fields)
+        self.assertEqual((table, fields), original)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["config"], table)
+        self.assertEqual(result["order"]["price"], fields["price"])
+        self.assertEqual(set(result["comparison"]), set(config.TARGETS))
+        for name, base, option in [("605领航版", "3", "1"), ("710远航版", "5", "7")]:
+            pair = result["comparison"][name]
+            self.assertEqual(pair["status"], "ok")
+            self.assertEqual(pair["base"], dict(status="matched", attrId=base))
+            self.assertEqual(pair["option"], dict(status="matched", attrId=option))
+
+    def test_no_cross_trim_inference_when_target_row_is_absent_or_ambiguous(self):
+        table = inspect(fixture())
+        rows = order_rows()
+        for other in [None, rows[0]["name"], "710远航版(天神之眼B)", "710 远航版（天神之眼B）"]:
+            changed = rows[1:] if not other else rows + [dict(rows[0], name=other, attrId=10)]
+            result = config.compare(table, order(changed))
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(result["comparison"]["605领航版"]["status"], "ok")
+            pair = result["comparison"]["710远航版"]
+            self.assertEqual(pair["base"]["status"], "matched")
+            self.assertEqual(pair["option"]["status"], "conflict" if other else "unverified")
+            self.assertNotIn("attrId", pair["option"])
+            self.assertEqual(result["config"]["surcharge_yuan"], 8300)
+
+    def test_price_mismatch_or_lower_bound_never_counts_as_exact_match(self):
+        table = inspect(fixture())
+        for index in (0, 3):
+            for delta, marker in ((0, "起"), (1, ""), (-1, "")):
+                rows = order_rows()
+                value = rows[index]["price"] + delta
+                rows[index].update(price=value, priceRemark=str(value), priceRemarkView=f"{value:,}" + marker)
+                result = config.compare(table, order(rows))
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(result["comparison"]["605领航版"]["status"], "ok")
+                pair = result["comparison"]["710远航版"]
+                self.assertEqual(pair["status"], "conflict")
+                self.assertEqual(pair["option" if index == 0 else "base"]["status"], "conflict")
+                self.assertEqual(pair["base" if index == 0 else "option"]["status"], "matched")
+                self.assertEqual(result["config"]["surcharge_yuan"], 8300)
+
+    def test_either_source_alone_is_preserved_but_cannot_verify_the_pair(self):
+        table = inspect(fixture())
+        for source in [order(None), order(order_rows(), "2026款海狮06DM-i")]:
+            result = config.compare(table, source)
+            self.assertEqual(result["status"], "partial")
+            self.assertEqual(result["config"], table)
+            self.assertEqual(result["order"]["price"]["status"], "unverified")
+            self.assertEqual(result["comparison"]["710远航版"]["status"], "unverified")
+        fields = order(order_rows())
+        missing = config.compare(inspect(""), fields)
+        self.assertEqual(missing["status"], "partial")
+        self.assertEqual(missing["order"]["price"], fields["price"])
+        self.assertEqual(missing["comparison"]["710远航版"]["option"]["status"], "unverified")
+        self.assertNotIn("surcharge_yuan", json.dumps(missing))
+        self.assertIn("后装", missing["scope"])
+        self.assertIn("不能用整车差价推断", missing["scope"])
+
+    def test_other_products_and_noncanonical_endpoints_are_never_linked(self):
+        for part, key, value in (("model", "source", "https://invalid.test"),
+                                 ("price", "source", "https://invalid.test"),
+                                 ("model", "value", dict(goodsId="10051", name=config.MODEL))):
+            fields = order(order_rows())
+            fields[part][key] = value
+            result = config.compare(inspect(fixture()), fields)
+            self.assertEqual(result["status"], "partial")
+            self.assertTrue(all(row["status"] == "unverified" for row in result["comparison"].values()))
+
+    def test_cli_reads_each_source_once_per_call_and_never_reuses_success(self):
+        with patch.object(config, "render", side_effect=[fixture(), ""]) as render, patch.object(
+                config.byd_order, "fetch", side_effect=supplier(order_rows())) as fetch:
+            for expected, rc in (("ok", 0), ("partial", 1)):
+                with redirect_stdout(StringIO()) as output:
+                    self.assertEqual(config.main([]), rc)
+                self.assertEqual(len(output.getvalue().splitlines()), 1)
+                result = json.loads(output.getvalue())
+                self.assertEqual(result["status"], expected)
+                self.assertNotIn("private", output.getvalue())
+                self.assertEqual(result["order"]["price"]["status"], "ok")
+        self.assertEqual(render.call_count, 2)
+        self.assertCountEqual([call.args[0] for call in fetch.call_args_list],
+                              [config.byd_order.BASE + api + "?goodsId=10041"
+                               for api in ("getGoodsInfoById", "getFinanceGoodsAttrListByPid")] * 2)

@@ -77,6 +77,7 @@ class PackageTests(unittest.TestCase):
                                              ("长安启源Q05", "配置", "q05_config.py"),
                                              ("海狮05", "权益", "byd_order.py"),
                                              ("大通G50", "配置", "g50_config.py"),
+                                             ("海狮06 EV", "选装", "review_byd_config.py"),
                                              ("华境S", "配置", "market_seats.py"),
                                              ("捷途山海L7 PLUS", "配置", "market_seats.py"),
                                              ("江淮X8", "配置", "family_seats.py"),

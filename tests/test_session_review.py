@@ -50,6 +50,35 @@ class SessionReviewTests(unittest.TestCase):
             item.pop("decision")
         self.assertFalse(self.market_turn(report, options)["readers"][0]["decision_checked"])
 
+    def test_haishi_config_receipt_requires_current_price_source_and_matching_rows(self):
+        from test_review_byd_config import fixture, inspect, order, order_rows
+        from review_byd_config import compare
+        from review_batch import haishi_summary
+        from plan_checks import digest
+        config, fields = inspect(fixture()), order(order_rows())
+        for obj in (config, fields["model"], fields["price"]):
+            obj["checked_at"] = "1970-01-01T00:00:01+00:00"
+        doc = compare(config, fields)
+        inputs = {"haishi.config": digest([config["source"], haishi_summary(config, fields)["sha256"]])}
+
+        def observe(extra=""):
+            user, call, result, answer, end = self.events
+            command = "python -X utf8 /.workbuddy/skills/china-nev-guide/scripts/review_byd_config.py" + extra
+            call = dict(call, arguments=dict(command=command))
+            output = "Stdout: " + json.dumps(doc) + chr(10) + "Exit Code: 0"
+            result = dict(result, output=dict(text=output))
+            return inspect_turns([user, call, result, answer, end], self.cases, inputs=inputs)[0]["readers"]
+
+        row, = observe()
+        self.assertTrue(row["matches_input"])
+        self.assertEqual(row["surcharge_yuan"], 8300)
+        self.assertFalse(observe(" | head"))
+        doc["comparison"]["605领航版"]["option"]["attrId"] = "changed"
+        self.assertFalse(observe())
+        doc = compare(config, fields)
+        doc["order"]["model"]["checked_at"] = "2000-01-01T00:00:01+00:00"
+        self.assertFalse(observe())
+
     def test_g50_budget_must_match_the_question_and_four_verified_rows(self):
         import g50_config as g
         from test_g50_config import fixture
@@ -73,7 +102,8 @@ class SessionReviewTests(unittest.TestCase):
 
             row, = inspect(130001)
             self.assertTrue(row["matches_input"])
-            self.assertEqual((row["trim_count"], row["order_status"]), (4, "unverified"))
+            self.assertEqual((row["trim_count"], row["priced_count"], row["order_status"]), (6, 4, "unverified"))
+            self.assertEqual(set(row["unpriced_trims"]), {"舒适版", "奢享版"})
             self.assertFalse(inspect(130000))
             doc["rows"].pop()
             self.assertFalse(inspect(130001))
@@ -233,6 +263,66 @@ class SessionReviewTests(unittest.TestCase):
         self.assertNotIn("family_hints", self.traced_turns(self.trace_pair(cmd.replace("120000", "119999")))[0])
         other = self.trace_pair(cmd.replace("huajing", "l7"))
         self.assertNotIn("seat_budget_unit_retry", self.traced_turns(bad + other)[0]["family_hints"])
+
+    def test_layout_count_hint_uses_only_the_completed_final_answer(self):
+        user, call, result, answer, end = self.events
+        text = "其 2+3+2 可选布局为五座，不是六座。"
+        mistake = dict(answer, content=[dict(type="output_text", text=text)])
+        corrected = dict(answer, content=[dict(type="output_text", text="2+3+2 是七座。")])
+        for context in ({}, dict(budget_yuan=140000, seats=6)):
+            cases = [dict(self.cases[0], context=context)]
+            turn, = inspect_turns([user, mistake, end], cases)
+            self.assertEqual(turn["family_hints"], ["seat_layout_count_mismatch"])
+            self.assertNotIn(text, json.dumps(turn, ensure_ascii=False))
+            self.assertNotIn("outcome", turn)
+            for events in ([user, mistake, dict(end, stopReason="cancelled")],
+                           [user, mistake, call, result, corrected, end],
+                           [user, mistake, corrected, end]):
+                self.assertNotIn("family_hints", inspect_turns(events, cases)[0])
+
+    def test_layout_count_compares_explicit_capacity_in_both_directions(self):
+        from session_review import seat_layout_conflict
+        for text in ("２　＋　３＋２　可选布局为 **５ 座**。", "二加三加二（五座）。",
+                     "两＋两＋三 座椅布局对应 六 座", "2+3=七座", "2+2+2 共 7 个座位。",
+                     "五座（２＋３＋２）", "七座布局为2+3。", "2+3+2 核载五人。",
+                     "2+3+2 座位数为 5 人。", "2+3+2 布局为六人座。",
+                     "甲 2+3 是五座，乙 2+2+2 是五座。", "| 可选 | 2+3+2（6座） |",
+                     "G50 2+3+2 6座", "2+2+2+3，另有 2+2+2+3（8座）。"):
+            with self.subTest(text=text):
+                self.assertTrue(seat_layout_conflict(text))
+
+    def test_layout_count_does_not_infer_capacity_from_occupancy_prices_or_denial(self):
+        from session_review import seat_layout_conflict
+        for text in ("2+3+2 是 7 座，不是六座。", "选装 2+3（五座），标配 2+2+3（七座）。",
+                     "2+3+2 不是 5 座。", "不能认定 2+3+2 是五座。", "说 2+3+2 是五座有误。",
+                     "五座并非 2+3+2", "销售说2+3+2是5座，对吗？", "“2+3+2是五座”不成立。",
+                     "2+3+2 是五座的说法不正确。", "销售称2+3+2是五座。", "2+3+2是五座，错！",
+                     "2+3+2 五座版与七座版差价 100 元。",
+                     "2+3+2，六个人坐还空一座。", "2+3+2 可以坐六人。", "2+3+2 共 5 人乘车。",
+                     "2+3+2 比五座贵 5000 元。", "2+3+2 可选，五座版 128000 元。",
+                     "2+3=5万元，七座版另算。", "2+3+2=7，5 座椅加热另选。",
+                     "2+3+2 5座椅带加热", "5座可升级为2+3+2。", "5座以上的2+3+2车型。"):
+            with self.subTest(text=text):
+                self.assertFalse(seat_layout_conflict(text))
+
+    def test_layout_count_keeps_lists_other_versions_and_table_cells_separate(self):
+        from session_review import seat_layout_conflict
+        for text in ("2+3 和 2+3+2 分别是五座、七座。", "2+3/2+3+2 是五座和七座。",
+                     "2+3、2+3+2（五座、七座）", "五座、七座分别采用2+3和2+3+2。",
+                     "五座、七座（2+3）另查", "2+3+2 七座可选 2+3 五座", "2+3+2 对应5/7座？",
+                     "2+3+2 可选，另有 5 座。", "七座\n2+3", "| 五座 | 2+3+2 |",
+                     "2+3+2\n5座", "甲 2+3，乙为七座，丙 2+3+2。"):
+            with self.subTest(text=text):
+                self.assertFalse(seat_layout_conflict(text))
+
+    def test_order_claim_before_colon_and_reservations(self):
+        from session_review import family_scope_hints
+        for example in ("目前 **不能直接下单**：官网未见订购入口，当地接单待核。",
+                        "未核到入口，所以无法在线订购。"):
+            self.assertEqual(family_scope_hints(example), ["negative_order_claim"])
+        for example in ("未核到入口，不能断言不能直接下单。", "未见入口不代表无法下单。",
+                        "未见配置表。厂家明示停售，无法下单。", "未核到入口，是否不能下单？"):
+            self.assertFalse(family_scope_hints(example))
 
     def test_third_row_passengers_do_not_imply_a_fixed_vacancy(self):
         from session_review import family_scope_hints

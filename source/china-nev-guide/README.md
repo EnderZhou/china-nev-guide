@@ -2,6 +2,8 @@
 
 面向中国大陆在售新能源汽车的独立导购技能。每次查询重新核对相关车企官网。见[跨品牌资料与覆盖顺序](references/market-coverage.md)。按家庭人数、指定座位和预算比较车型时，参考[跨品牌多座筛选](references/selection-rules.md#按人数和布局跨品牌筛选)。[查询脚本](scripts/family_seats.py)按厂家配置列和必要费用筛选，指定几种座位数时只保留对应布局，入围车系与座位组合分开统计，待核项另列。选装以同版配置为准，未列价格的项目须再核订单。华境 S、捷途山海 L7 PLUS 另用[分入口核价](scripts/market_seats.py)。七座前两排人数可查[同列座位布局](scripts/review_layout.py)，先确认所问版型在支持范围内。大通 G50 混动用[现行附件和在线配置](scripts/g50_config.py)核标配与可选布局，未列选装净价时只报标配余额。
 
+[大通 G50 混动](scripts/g50_config.py)将已核价和仅核实座位的版型分列。[海狮 06 纯电原厂选装](scripts/review_byd_config.py)逐列比对参数表、图例与订购行。需本机可用的 Chrome、Edge 或 Chromium，无法渲染时保留待核。
+
 [同名客车版型核对](scripts/wuling_passenger.py)按相同表头列读取乘员数、车价和制动配置。标配和可选分开核对。
 [全款与分期对账](references/quote-comparison.md)分别列出提车当天和全期支出。两单定金分别计入，已收和待收返款分开，扣款日期冲突时保留明确的收付。报价未确认同配或还款计划冲突时只列已知小计，即使还款合计相同也要比较逐期金额、日期与尾款。
 

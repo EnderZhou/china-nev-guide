@@ -24,7 +24,7 @@ PASSENGER_KEY = "family.passenger"
 PASSENGER_BUDGET = 999_999  # Upper bound of the reader's six-digit yuan field.
 FAMILY_KEYS = {"family.seats", "family.jac", "family.sgmw", PASSENGER_KEY}
 MARKET_KEYS = {"huajing.config": "华境S", "l7.plain": "山海L7 PLUS", "l7.new": "全新一代捷途山海L7 PLUS"}
-LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | set(MARKET_KEYS) | {"g50.config",
+LIVE_KEYS = set(QQ3_TRIMS) | FAMILY_KEYS | set(MARKET_KEYS) | {"g50.config", "haishi.config",
     "arcfox.offer", "xingyuan.config", "modely.offer", "sgmw.launch", "q05.config", "n90.config"} | {
     f"{series}.config" for series in WULING}
 
@@ -304,14 +304,63 @@ def family_summary(report, key, vehicles=None):
         return pending
 
 
+def check_haishi_config():
+    from review_byd_config import check_config
+    return check_config()
+
+
+def haishi_summary(config, order):
+    """Bind the rendered factory option to both named order rows, independent of viewport."""
+    from review_byd_config import SOURCE, TARGETS, FEATURE, compare
+    fail = dict(status="unverified", source=SOURCE, reason="未核全具名列、选装标记、脚注和原厂订购行")
+    try:
+        fail["checked_at"] = config["checked_at"]
+        report = compare(config, order)
+        names = config["trims"]
+        amount = config["surcharge_yuan"]
+        if (report["status"] != "ok" or not datetime.fromisoformat(config["checked_at"]).tzinfo
+                or set(names) != set(TARGETS) or type(amount) is not int or amount <= 0
+                or config["feature"] != FEATURE or config["legend"] != {"○": "可选装"}
+                or config["includes"] != "智能座舱高阶版 DiLink 150"
+                or config["notes"] != {"legend": 1, "option": 7, "applicable_from": 12}
+                or not re.fullmatch(r"20[0-9]{2}-(?:0[1-9]|1[0-2])", config["applicable_from"])
+                or config["columns"] not in (2, 4) or config["section"] != "DiPilot辅助驾驶"):
+            return fail
+        stamps = {}
+        for key in ("model", "price"):
+            item = order[key]
+            if item["sha256"] != digest(item["value"]) or not datetime.fromisoformat(item["checked_at"]).tzinfo:
+                return fail
+            stamps[key] = item["sha256"]
+        positions = set()
+        for row in names.values():
+            n = row["column"]
+            if (type(n) is not int or n in positions or not 1 <= n <= config["columns"]
+                    or row["symbol"] != "○" or row["option"] != "可选装"
+                    or type(row["retail_yuan"]) is not int or row["retail_yuan"] <= amount
+                    or type(row["suggested_with_option_yuan"]) is not int
+                    or row["retail_yuan"] + amount != row["suggested_with_option_yuan"]):
+                return fail
+            positions.add(n)
+        content = {k: config[k] for k in ("source", "title", "section", "feature", "legend", "notes",
+                                           "includes", "surcharge_yuan", "applicable_from")}
+        content["trims"] = {name: {k: v for k, v in row.items() if k != "column"} for name, row in names.items()}
+        return dict(status="ok", source=SOURCE, checked_at=config["checked_at"], trims=names,
+                    comparison=report["comparison"], surcharge_yuan=amount, notes=config["notes"],
+                    includes=config["includes"], applicable_from=config["applicable_from"],
+                    sha256=digest([content, stamps, report["comparison"]]))
+    except (KeyError, ValueError, TypeError, AttributeError, IndexError):
+        return fail
+
+
 def check_g50():
     from g50_config import check
     return check(PASSENGER_BUDGET)
 
 
 def g50_summary(report):
-    """Hash the dated manufacturer evidence separately from the buyer's budget."""
-    from g50_config import SOURCE, SOURCES, SHEETS
+    """Separate the six seat checks from the four prices. Only confirmed prices get a balance."""
+    from g50_config import SOURCE, SOURCES, SHEETS, unpriced_row
     failed = dict(status="unverified", source=SOURCE, reason="本轮大通官网目录或配置附件待核")
     try:
         failed["checked_at"] = report["checked_at"]
@@ -320,26 +369,31 @@ def g50_summary(report):
                 or report["order_status"] != "unverified" or report["pending"] != {}
                 or type(report["budget_yuan"]) is not int or report["budget_yuan"] <= 0):
             return failed
-        expected = {name: (url, price, optional, position)
-                    for url, _, cols in SHEETS.values() for name, price, optional, position, _ in cols}
-        columns = {}
-        for row in report["rows"]:
-            key = row["trim"]
-            url, price, optional, position = expected[key]
-            if (key in columns or row["power"] != "插混" or row["source"] != url or row["position"] != position
-                    or type(row["price_yuan"]) is not int or row["price_yuan"] != price
-                    or type(row["balance_yuan"]) is not int or row["balance_yuan"] != report["budget_yuan"]-price
-                    or row["seats"] != 7 or row["layout"] != [2, 2, 3] or row["option_net_yuan"] is not None
-                    or row["optional_layout"] != ([2, 3, 2] if optional else None)
-                    or row["price_label"] not in ("售价", "官方指导价", "厂商指导价")):
+        expected, unpriced = {}, {}
+        for url, _, cols in SHEETS.values():
+            for name, price, optional, position, code in cols:
+                if name in expected or name in unpriced:
+                    return failed
+                if price is None:
+                    unpriced[name] = unpriced_row(name, url, position)
+                    continue
+                expected[name] = dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
+                                      price_yuan=price, balance_yuan=report["budget_yuan"]-price,
+                                      price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
+                                      optional_layout=[2, 3, 2] if optional else None,
+                                      option_net_yuan=None, source=url, position=position)
+        for key, reference in (("rows", expected), ("unpriced", unpriced)):
+            rows = report[key]
+            if (not isinstance(rows, list) or len(rows) != len(reference)
+                    or digest({row["trim"]: row for row in rows}) != digest(reference)):
                 return failed
-            columns[key] = {k: v for k, v in row.items() if k != "balance_yuan"}
-        if columns.keys() != expected.keys():
-            return failed
+        for item in expected.values():
+            del item["balance_yuan"]
         files = {url: sha for url, sha, _ in SHEETS.values()}
         return dict(status="ok", checked_at=report["checked_at"], source=SOURCE, sources=SOURCES,
-                    attachments=files, trim_count=len(columns), order_status="unverified",
-                    sha256=digest([SOURCES, files, columns]))
+                    attachments=files, trim_count=len(expected)+len(unpriced), priced_count=len(expected),
+                    unpriced_trims=sorted(unpriced), order_status="unverified",
+                    sha256=digest([SOURCES, files, expected, unpriced]))
     except (KeyError, TypeError, AttributeError, ValueError):
         return failed
 
@@ -409,8 +463,11 @@ def refresh_sources(data, *, current_orders=None):
         if product.isdecimal() and (product not in products or field not in ("model", "price", "terms", "stock")):
             raise ValueError(f"未登记商品或字段 {key}")
 
+    if "haishi.config" in live and products.get("10041") != "2026款海狮06EV":
+        raise ValueError("参数表须与同一商品的当轮订购行交叉核对")
     result = {}
-    readers = {"g50": check_g50, "n90": check_n90_config, "q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
+    by_product = {}
+    readers = {"haishi": check_haishi_config, "g50": check_g50, "n90": check_n90_config, "q05": check_q05_config, "qq3": check_configs, "arcfox": check_offer,
                "xingyuan": check_xingyuan_config, "modely": check_modely_offer,
                "sgmw": check_sgmw_launch, "family": check_family_seats, PASSENGER_KEY: check_wuling_passenger}
     readers.update({key: partial(check_wuling_config, key) for key in WULING})
@@ -432,6 +489,7 @@ def refresh_sources(data, *, current_orders=None):
                     fields = task.result()
                 except (OSError, HTTPException, ValueError, KeyError, TypeError):
                     fields = {}
+                by_product[product] = fields
                 if current_orders is not None:
                     current_orders[product] = fields
                 for field in ("model", "price", "terms", "stock"):
@@ -442,7 +500,9 @@ def refresh_sources(data, *, current_orders=None):
                 item = jobs[requested[key]].result()
                 if key in QQ3_TRIMS:
                     item = item.get(QQ3_TRIMS[key]) if isinstance(item, dict) else None
-                if key == "g50.config":
+                if key == "haishi.config":
+                    result[key] = haishi_summary(item, by_product["10041"])
+                elif key == "g50.config":
                     result[key] = g50_summary(item)
                 elif key in MARKET_KEYS:
                     result[key] = market_summary(item, key)
