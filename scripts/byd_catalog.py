@@ -10,7 +10,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
-from byd_order import BASE, check_order
+from byd_order import BASE, check_catalog_order, check_order
 from plan_checks import digest
 
 
@@ -74,7 +74,7 @@ def parse_catalog(html):
                     trials = [b for b in card["btns"] if b.get("btnType") == "test-drive"]
                     if len(trials) == 1:
                         url = urlsplit(trials[0].get("btnLink") or "")
-                        names = parse_qs(url.query).get("car_name", [])
+                        names = parse_qs(url.query, keep_blank_values=True).get("car_name", [])
                         if (not url.netloc and not url.scheme and url.path == "/cn/test-driver"
                                 and len(names) == 1 and names[0].strip() and names[0] != title):
                             products[code]["trial_name"] = names[0]
@@ -139,7 +139,15 @@ def expected_name(card):
     return card["trial_name"] if "detail_check" in card else card["title"]
 
 
-def verified_rows(code, card, result):
+def read_unregistered(code, card):
+    """Use both labels in one lookup only after resolving the linked detail page."""
+    if "detail_check" in card:
+        return check_catalog_order(code, card["trial_name"], title=card["title"],
+                                   detail_link=card["detail_link"])
+    return check_order(code, card["title"])
+
+
+def verified_rows(code, card, result, *, allow_alias=False):
     """A missing stock feed cannot cancel independently verified prices."""
     identity = {"goodsId": code, "name": expected_name(card)}
     fields = {}
@@ -149,10 +157,21 @@ def verified_rows(code, card, result):
         if (field.get("status") == "ok" and field.get("source") == f"{BASE}{method}?goodsId={code}"
                 and field.get("checked_at") and field.get("sha256") == digest(field.get("value"))):
             fields[key] = field
-    if fields.get("model", {}).get("value") != identity:
+    model = fields.get("model", {})
+    if "alias_check" in model:
+        if not allow_alias or "detail_check" not in card:
+            return {}
+        alias = dict(title=card["title"], trial_name=card["trial_name"],
+                     detail_path=urlsplit(card["detail_link"]).path)
+        if model["alias_check"] != alias:
+            return {}
+        identity["name"] = card["title"]
+    if model.get("value") != identity:
         return {}
     detail = {"model": identity["name"], "evidence": {
         k: {name: f[name] for name in ("source", "sha256", "checked_at")} for k, f in fields.items()}}
+    if "alias_check" in model:
+        detail["alias_check"] = model["alias_check"]
     if "price" not in fields:
         return detail
     prices = fields["price"]["value"]
@@ -172,6 +191,7 @@ def verified_rows(code, card, result):
 def audit_catalog(registered, orders, cases, passed):
     """Reuse the current batch's orders. Do not retry incomplete calls in the same round."""
     report = dict(source=HOME, scope="比亚迪中国官网首页王朝、海洋车型导航及对应商品。"
+                  "alias_check 记录同一商品的首页名、试驾名与详情路径，不证明每个版型的配置或已通过实测。"
                   "订购入口仅证页面列示。价格单位为元，starting_price 为起价标志。"
                   "no_stock 为 1 时有缺货信号，0 不保证现车。预售、在售、仅存量、停订及当地可订性仍须另核。",
                   status="unverified")
@@ -191,13 +211,13 @@ def audit_catalog(registered, orders, cases, passed):
                 job.result()
             except ERRORS:
                 cards[code]["detail_pending"] = True
-        extra = {k: pool.submit(check_order, k, expected_name(card))
+        extra = {k: pool.submit(read_unregistered, k, card)
                  for k, card in cards.items() if k not in registered}
         for code, card in cards.items():
             card["sale_status"] = "待核"
             try:
                 result = extra[code].result() if code in extra else orders.get(code, {})
-                card.update(verified_rows(code, card, result))
+                card.update(verified_rows(code, card, result, allow_alias=code in extra))
             except ERRORS:
                 card["pending_reason"] = "商品读取失败或版型字段异常"
             if "model" not in card:
@@ -207,7 +227,7 @@ def audit_catalog(registered, orders, cases, passed):
             # Link exact dependencies. A case about the series is not a test of every SKU.
             related = [c["id"] for c in cases if code + ".model" in c["depends"]]
             card["cases"] = related
-            card["passed_both"] = [case for case in related if "model" in card and all(
+            card["passed_both"] = [case for case in related if "model" in card and "alias_check" not in card and all(
                 (case, entry) in passed for entry in ("skill", "expert"))]
     trims = [t for card in cards.values() for t in card.get("trims", [])]
     report["summary"] = {

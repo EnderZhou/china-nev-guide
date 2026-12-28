@@ -8,6 +8,7 @@ from http.client import HTTPException
 import json
 import re
 from unicodedata import normalize
+from urllib.parse import parse_qs
 from urllib.request import Request, urlopen
 
 
@@ -93,6 +94,30 @@ def stock(row):
 
 
 def check_order(goods_id, expected_model):
+    return _read_order(goods_id, expected_model)
+
+
+def check_catalog_order(goods_id, expected_model, *, title, detail_link):
+    """Catalog only. The caller verified title and both order and configuration IDs on the detail page."""
+    return _read_order(goods_id, expected_model, (title, detail_link))
+
+
+def _catalog_alias(item, trial_name, title, detail_link):
+    """Require independent matches on the same item, never a fuzzy name comparison."""
+    page = item["detailPage"]["_path"]
+    driver = item["testDriver"]["_path"]
+    if (not text(title) or title == trial_name or item["name"] != title or item["car_type"] != trial_name
+            or not text(page) or not re.fullmatch(r"/cn/(?:dynasty|ocean)-home/models/[\w-]+/[\w-]+", page)
+            or detail_link != "https://www.byd.com" + page or not text(driver)
+            or not driver.startswith("/cn/test-driver?") or "#" in driver):
+        raise ValueError
+    names = parse_qs(driver.partition("?")[2], keep_blank_values=True, errors="strict").get("car_name")
+    if names != [trial_name]:
+        raise ValueError
+    return dict(title=title, trial_name=trial_name, detail_path=page)
+
+
+def _read_order(goods_id, expected_model, catalog=None):
     goods_id = str(goods_id)
     if not re.fullmatch("[1-9][0-9]*", goods_id) or not text(expected_model):
         raise ValueError("需要正整数商品编号和官网商品全称")
@@ -107,15 +132,22 @@ def check_order(goods_id, expected_model):
         if not isinstance(items, list) or len(items) != 1:
             raise ValueError
         item = items[0]
-        if str(item["id"]) != goods_id or item["name"] != expected_model:
+        if str(item["id"]) != goods_id:
             raise ValueError
+        alias = None
+        if item["name"] != expected_model:
+            if catalog is None:
+                raise ValueError
+            alias = _catalog_alias(item, expected_model, *catalog)
     except (KeyError, TypeError, ValueError):
         reason = info_error or "商品为空、不唯一或编号及车型全称不匹配"
         return {"model": unknown(info, reason), "terms": unknown(info, reason),
                 "price": unknown(listing, list_error or "车型身份待核"),
                 "stock": unknown(listing, list_error or "车型身份待核")}
 
-    result = {"model": evidence(info, {"goodsId": goods_id, "name": expected_model})}
+    result = {"model": evidence(info, {"goodsId": goods_id, "name": item["name"]})}
+    if alias:
+        result["model"]["alias_check"] = alias
     try:
         result["terms"] = evidence(info, terms(item, goods_id))
     except (KeyError, TypeError, ValueError):
@@ -141,8 +173,52 @@ def invoice_exceptions(terms):
         for row in rows:
             if isinstance(row, str):
                 line = re.sub(r"\s+", "", normalize("NFKC", row))
-                found.update(re.findall(r"除([\u4e00-\u9fff]{1,16}礼)外,?其他权益[^。;!?]{0,80}开票", line))
+                found.update(re.findall(r"除([\u4e00-\u9fff]{1,16}礼)外,?其[他它]权益[^。;!?]{0,80}开票", line))
     return found
+
+
+def waiting_rule(terms):
+    """Expose only an explicit, internally consistent noncommercial delivery rule."""
+    excluded = invoice_exceptions(terms)
+    if not excluded:
+        return None
+    compact = lambda value: re.sub(r"\s+", "", normalize("NFKC", value))
+    clauses = [compact(line) for line in terms["content"] if "锁单" in compact(line)]
+    if len(clauses) != 1:
+        return None
+    clause, = clauses
+    names = [name for name in excluded if name in clause]
+    if len(names) != 1:
+        return None
+    name, = names
+    cards = [compact(line) for card in terms["cards"] for line in card["content"]
+             if (compact(card["title"]) == name or compact(line).startswith(name + ":"))
+             and "锁单" in compact(line)]
+    if len(cards) != 1:
+        return None
+    card, = cards
+    limits = re.findall(r"交车日期-锁单日期-([1-9][0-9]{0,2})天", clause)
+    delay = re.findall(r"自锁单之日起,超过([1-9][0-9]{0,2})天未交车,每延期[1一]天交付,赠送[1一]天免费闪充权益", card)
+    if (len(limits) != 1 or limits != delay
+            or not re.search(r"\((?:不含营运车|限非营运车主)\)$", card)
+            or not re.search(r"锁单日期:以(?:销服系统的)?订单创建日期为准", clause)
+            or not re.search(r"如订单创建日期在上市日之前,?则统一按照上市日期计算", clause)):
+        return None
+    stamp = r"([0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日)\(含\)"
+    periods = re.findall(r"(?:权益|适用)对象:在" + stamp + "~" + stamp +
+                         r"期间交车的用户\((?:不含营运车|非营运)\)", clause)
+    if len(periods) != 1:
+        return None
+    try:
+        start, end = (datetime.strptime(s, "%Y年%m月%d日").date() for s in periods[0])
+    except ValueError:
+        return None
+    if start > end:
+        return None
+    return dict(benefit=name, delivery_inclusive=[start.isoformat(), end.isoformat()],
+                threshold_days=int(limits[0]), use="非营运",
+                guidance="只在询问等待补偿时说明。先按交车窗口和用途判断，不套用开票条件。即使超窗也说明普通下订或口述等待天数不能代替系统锁单。"
+                         "锁单按订单创建日与上市日取较晚者。满足条件才按系统交车日减锁单日再减门槛天数，正数每一天对应一天免费闪充。")
 
 
 def budget_check(rows, budget):
@@ -183,6 +259,11 @@ def main():
     # Keep derived advice outside the hashed manufacturer values.
     if args.budget is not None and result["price"]["status"] == "ok":
         result["price"]["budget_check"] = budget_check(result["price"]["value"], args.budget)
+    result["stock"]["scope"] = ("0 仅表示该行未标缺货，1 仅表示有缺货信号。仅凭标记不能判断当地有无现车、能否接单或厂家是否承诺交期。"
+                               "未核实时只说本轮未核到具体交期，向门店核对同版型车色的库存与书面交车日。")
+    rule = waiting_rule(result["terms"].get("value"))
+    if rule:
+        result["terms"]["wait_check"] = rule
     excluded = invoice_exceptions(result["terms"].get("value"))
     if excluded:
         result["terms"]["invoice_check"] = dict(

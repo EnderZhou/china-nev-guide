@@ -1518,6 +1518,64 @@ class SessionReviewTests(unittest.TestCase):
         self.assertEqual(order_answer_hints("开票可享，包含金融礼、到店礼。", {"到店礼"}),
                          ["invoice_exception_included"])
 
+    def _order_review(self, question, reply, *, has_card=True, has_stock=True, reset=False):
+        user, call, result, answer, end = self.events
+        prompt = user["content"][0]["text"].replace(self.cases[0]["question"], question)
+        user = dict(user, content=[dict(type="input_text", text=prompt)])
+        fields = json.loads(result["output"]["text"].splitlines()[0][8:])
+        fields["stock"]["value"] = [dict(no_stock=0)] if has_stock else []
+        cards = [dict(title="交付等待礼", content=["锁单起算，超期补偿。"])] if has_card else []
+        if has_card == "nested":
+            cards = [dict(title="闪充礼", content=["闪充交付礼：自锁单之日起。"])]
+        fields["terms"]["value"] = dict(content=["除交付等待礼外，其他权益均须当月开票。"], cards=cards)
+        order = dict(result, output=dict(text="Stdout: " + json.dumps(fields) + "\nExit Code: 0"))
+        claim = dict(answer, content=[dict(type="output_text", text=reply)])
+        events = [user, call, order] + ([user] if reset else []) + [claim, end]
+        report = inspect_turns(events, [dict(self.cases[0], question=question)])[-1]
+        self.assertNotIn(question, json.dumps(report, ensure_ascii=False))
+        self.assertNotIn(reply, json.dumps(report, ensure_ascii=False))
+        return report.get("order_hints", [])
+
+    def test_order_flags_manufacturer_delivery_claims_only_after_current_stock_read(self):
+        for reply in ("该款无缺货标记，厂家也不对交付时间作承诺。", "厂商不承诺交期。",
+                      "厂家保证明天提车。", "厂家已承诺交车日期。"):
+            self.assertEqual(self._order_review("有现车吗？", reply, has_card=False),
+                             ["manufacturer_delivery_claim"])
+            self.assertFalse(self._order_review("有现车吗？", reply, has_stock=False))
+            self.assertFalse(self._order_review("有现车吗？", reply, reset=True))
+
+    def test_order_keeps_uncertainty_and_sales_claims_separate(self):
+        for reply in ("该标记不构成交期承诺。", "销售口头保证提车不可靠。", "厂家是否承诺交期仍待核。",
+                      "不能据此断言厂家不承诺交付时间。", "没有缺货标记不代表厂家保证提车。",
+                      "未标缺货，不是当地有现车、门店能接单或厂家承诺交期。",
+                      "未标缺货，不证明当地有现车或厂家承诺交期。",
+                      "销售说厂家保证提车，这点待书面核实。", "请厂家承诺交期并写入合同。"):
+            self.assertFalse(self._order_review("有现车吗？", reply))
+
+    def test_order_wait_requires_requested_compensation_and_current_card(self):
+        question = "等了四十天，能多送几天免费闪充吗？"
+        reply = "超出交车窗口，不能确认额外赠送。"
+        self.assertEqual(self._order_review(question, reply), ["wait_lock_basis_missing"])
+        self.assertFalse(self._order_review(question, reply, has_card=False))
+        self.assertFalse(self._order_review(question, reply, reset=True))
+        for unrelated in ("只看裸车预算，几款入围？", "提车要等几天？", "交车起免费闪充一年吗？",
+                          "有交付等待礼吗？", "等了十天，交车起免费闪充一年吗？"):
+            self.assertFalse(self._order_review(unrelated, reply))
+        self.assertEqual(self._order_review("交付等待礼的天数怎么算？", "当月开票可享，含交付等待礼。"),
+                         ["invoice_exception_included", "wait_lock_basis_missing"])
+
+    def test_nested_charging_card_requires_wait_basis(self):
+        self.assertEqual(self._order_review("闪充交付礼等40天怎么算？", "核对交车窗口。", has_card="nested"),
+                         ["wait_lock_basis_missing"])
+
+    def test_order_wait_looks_for_basis_not_just_the_word_lock(self):
+        question = "迟了35天才交车，能加送5天闪充吗？"
+        self.assertEqual(self._order_review(question, "交车日减锁单日再减约定天数。"),
+                         ["wait_lock_basis_missing"])
+        for reply in ("以销服系统的订单创建日期为准，不是普通下订日。",
+                      "按系统锁单日，普通下单不算。", "锁单按门店核销审核后生成的订单日期算。"):
+            self.assertFalse(self._order_review(question, reply))
+
     def test_next_step_cannot_be_reused_across_finance_threshold_or_deadline(self):
         from modely_offer import financing_step, timing_check
         from session_review import modely_advice

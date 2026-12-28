@@ -174,3 +174,90 @@ class OrderTests(unittest.TestCase):
         self.assertNotIn("invoice_check", self.cli()["terms"])
         rights["goodsId"] = "44"
         self.assertNotIn("invoice_check", self.cli(status=1)["terms"])
+
+    def test_catalog_alias_requires_a_consistent_item_and_a_distinct_trial_name(self):
+        detail = "https://www.byd.com/cn/dynasty-home/models/demo/model-42"
+        trial = "示例二代 EV"
+        self.item.update(car_type=trial, detailPage={"_path": detail.removeprefix("https://www.byd.com")},
+                         testDriver={"_path": "/cn/test-driver?car_id=11&car_name=示例二代%20EV"})
+        self.assert_unknown(byd_order.check_order("42", trial)["model"])
+        report = byd_order.check_catalog_order("42", trial, title="示例二代", detail_link=detail)
+        self.assertEqual(self.request.call_count, 4)
+        self.assertEqual(report["model"]["value"], {"goodsId": "42", "name": "示例二代"})
+        self.assertEqual(report["model"]["alias_check"], dict(title="示例二代", trial_name=trial,
+                                                              detail_path=detail.removeprefix("https://www.byd.com")))
+        self.assertNotIn("alias_check", self.check()["model"])
+        self.assertEqual(report["model"]["sha256"], self.check()["model"]["sha256"])
+
+    def test_catalog_alias_cannot_reuse_a_stale_name_or_ambiguous_link(self):
+        path = "/cn/dynasty-home/models/demo/model-42"
+        target = "https://www.byd.com" + path
+        trial = "示例二代EV"
+        page = "/cn/test-driver?car_name=" + trial
+        self.item.update(car_type=trial, detailPage={"_path": path}, testDriver={"_path": page})
+        for dirty, url in [({"car_type": "另一款"}, target), ({"name": "新款"}, target),
+                           ({"id": "99"}, target), ({"testDriver": None}, target),
+                           ({"detailPage": {"_path": path + "-b"}}, target),
+                           ({"testDriver": {"_path": page + "&car_name="}}, target),
+                           ({"testDriver": {"_path": "https://other.test" + page}}, target),
+                           ({"testDriver": {"_path": page + "错"}}, target),
+                           ({}, "https://other.test" + path), ({}, target + "?q=1")]:
+            with self.subTest(dirty=dirty, url=url), patch.dict(self.item, dirty):
+                report = byd_order.check_catalog_order("42", trial, title="示例二代", detail_link=url)
+                for field in report.values():
+                    self.assert_unknown(field)
+
+    def test_stock_does_not_resolve_local_delivery_commitments(self):
+        for flag in (0, 1, None):
+            self.row["no_stock"] = flag
+            result = self.cli(status=int(flag is None))
+            self.assertIn("是否承诺", result["stock"]["scope"])
+            self.assertIn("当地", result["stock"]["scope"])
+            self.assertEqual(result["stock"].get("sha256"), self.check()["stock"].get("sha256"))
+
+    def waiting_terms(self, nested=False):
+        label = "闪充交付礼" if nested else "交付等待礼"
+        clause = (label + "说明：补偿天数按照“交车日期-锁单日期-18天”计算。"
+                  "锁单日期：以销服系统的订单创建日期为准，如订单创建日期在上市日之前则统一按照上市日期计算。"
+                  "权益对象：在2028年2月29日（含）~2028年4月30日（含）期间交车的用户（不含营运车）。")
+        card = "自锁单之日起，超过18天未交车，每延期1天交付，赠送1天免费闪充权益（限非营运车主）"
+        rights = self.item["carRights"]
+        rights["content"] = [clause, "除" + label + "外，" + ("其它" if nested else "其他") + "权益须开票。"]
+        rights["cards"] = [dict(title="充电礼", content=["赠送一年", label + "：" + card]) if nested
+                           else dict(title=label, content=[card])]
+        return rights
+
+    def test_waiting_rule_uses_the_current_terms_card_and_calendar_dates(self):
+        for nested in (False, True):
+            self.waiting_terms(nested)
+            terms = self.cli()["terms"]
+            rule = terms["wait_check"]
+            self.assertEqual(rule["benefit"], "闪充交付礼" if nested else "交付等待礼")
+            self.assertEqual(rule["delivery_inclusive"], ["2028-02-29", "2028-04-30"])
+            self.assertEqual(rule["threshold_days"], 18)
+            self.assertIn("订单创建", rule["guidance"])
+            self.assertIn("普通下订", rule["guidance"])
+            self.assertEqual(terms["sha256"], self.check()["terms"]["sha256"])
+
+    def test_conflicting_blank_or_changed_waiting_terms_never_generate_a_rule(self):
+        for case in ("renamed", "threshold", "commercial", "reversed", "invalid", "two", "lock", "exception"):
+            rights = self.waiting_terms()
+            lines = rights["content"]
+            if case == "renamed":
+                rights["cards"][0]["title"] = "其他礼"
+            if case == "threshold":
+                lines[0] = lines[0].replace("18天", "16天")
+            if case == "commercial":
+                lines[0] = lines[0].replace("不含营运车", "含营运车")
+            if case == "reversed":
+                lines[0] = lines[0].replace("4月30", "1月30")
+            if case == "invalid":
+                lines[0] = lines[0].replace("2028", "2027")
+            if case == "two":
+                lines.append(lines[0].replace("4月30", "4月28"))
+            if case == "lock":
+                lines[0] = lines[0].replace("订单创建", "提交")
+            if case == "exception":
+                lines.pop()
+            with self.subTest(case=case):
+                self.assertNotIn("wait_check", self.cli()["terms"])

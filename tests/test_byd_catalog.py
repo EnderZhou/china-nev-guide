@@ -54,9 +54,13 @@ class CatalogTests(unittest.TestCase):
         self.data = directory(self.first, self.second)
         http = patch.object(catalog, "urlopen", side_effect=self.page)
         lookup = patch.object(catalog, "check_order", side_effect=order)
+        alternate = patch.object(catalog, "check_catalog_order", autospec=True,
+                                 side_effect=lambda code, name, **kw: order(code, name))
         self.http, self.lookup = http.start(), lookup.start()
+        self.alternate = alternate.start()
         self.addCleanup(http.stop)
         self.addCleanup(lookup.stop)
+        self.addCleanup(alternate.stop)
 
     def page(self, request, timeout):
         self.assertEqual(request.full_url, catalog.HOME)
@@ -81,33 +85,87 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.parse_catalog(complete + complete)
 
-    def test_title_difference_requires_both_links_on_same_model_page(self):
+    def trial_page(self):
         self.first["btns"].append(dict(btnType="test-drive", btnLink="/cn/test-driver?car_name=示例二代EV"))
-        detail = ('<title>示例二代EV</title><a href="/cn/order-optional?goods_id=42">订购</a>'
-                  '<a href="/cn/parameter-comparison?goodsId=42">参数</a>')
+        self.detail = ('<title>示例二代EV</title><a href="/cn/order-optional?goods_id=42">订购</a>'
+                       '<a href="/cn/parameter-comparison?goodsId=42">参数</a>')
+
         def fetch(request, timeout):
             if request.full_url == catalog.HOME:
                 return self.page(request, timeout)
-            response = BytesIO(html.encode("utf8"))
+            response = BytesIO(self.detail.encode("utf8"))
             response.geturl = lambda: request.full_url
             return response
         self.http.side_effect = fetch
+
+    def test_title_difference_requires_both_links_on_same_model_page(self):
+        self.trial_page()
+        detail = self.detail
         for html in (detail, detail.replace("goodsId=42", "goodsId=420"),
                      detail.replace("goods_id=42", "goods_id=420"), detail.replace("EV", "DM-i"),
                      detail + '<a href="/cn/order-optional?goods_id=420">其他车型</a>'):
             with self.subTest(html=html):
+                self.detail = html
                 report = catalog.audit_catalog({}, {}, [], set())
                 card = report["products"]["42"]
                 self.assertEqual("detail_check" in card, html == detail)
                 self.assertEqual(card["model"], "示例二代EV" if html == detail else "示例二代")
                 self.assertEqual(card["sale_status"], "待核")
         # A stale title must not certify a passed case for a different name.
-        html = detail
+        self.detail = detail
         report = catalog.audit_catalog({"42": "示例二代"}, {"42": order("42", "示例二代")},
                                        [{"id": "x", "depends": ["42.model"]}],
                                        {("x", "expert"), ("x", "skill")})
         self.assertNotIn("trims", report["products"]["42"])
         self.assertEqual(report["summary"]["products_with_passed_case"], 0)
+        self.assertEqual(self.alternate.call_count, 1)
+
+    def test_confirmed_catalog_alias_preserves_original_name_and_cannot_certify_a_case(self):
+        self.trial_page()
+        alias = dict(title="示例二代", trial_name="示例二代EV", detail_path=self.first["linkMob"])
+        response = order("42", alias["title"])
+        response["model"]["alias_check"] = alias
+        self.alternate.side_effect = None
+        self.alternate.return_value = response
+        cases = [dict(id="x", depends=["42.model"])]
+        passed = {("x", "expert"), ("x", "skill")}
+        report = catalog.audit_catalog({}, {}, cases, passed)
+        card = report["products"]["42"]
+        self.alternate.assert_called_once_with("42", alias["trial_name"], title=alias["title"],
+                                               detail_link=catalog.ORIGIN + alias["detail_path"])
+        self.lookup.assert_called_once_with("420", "示例纯电")
+        self.assertEqual(card["model"], alias["title"])
+        self.assertEqual(card["alias_check"], alias)
+        self.assertEqual(card["evidence"]["model"]["sha256"], response["model"]["sha256"])
+        self.assertEqual([t["yuan"] for t in card["trims"]], [61000, 75000])
+        self.assertEqual(card["sale_status"], "待核")
+        self.assertEqual(card["passed_both"], [])
+        # Registered cases use only their own exact evidence; never retry an alias.
+        report = catalog.audit_catalog({"42": alias["title"]}, {"42": response}, cases, passed)
+        self.assertEqual(self.alternate.call_count, 1)
+        self.assertNotIn("model", report["products"]["42"])
+        self.assertEqual(report["summary"]["products_with_passed_case"], 0)
+
+    def test_catalog_alias_requires_exact_labels_and_linked_detail(self):
+        self.trial_page()
+        alias = dict(title="示例二代", trial_name="示例二代EV", detail_path=self.first["linkMob"])
+        response = order("42", alias["title"])
+        self.alternate.side_effect = None
+        self.alternate.return_value = response
+        for wrong in (None, {}, dict(alias, title="示例一代"), dict(alias, trial_name="示例二代DM-i"),
+                      dict(alias, detail_path=self.second["linkMob"])):
+            with self.subTest(wrong=wrong):
+                response["model"]["alias_check"] = wrong
+                card = catalog.audit_catalog({}, {}, [], set())["products"]["42"]
+                self.assertNotIn("model", card)
+                self.assertNotIn("trims", card)
+        response["model"]["alias_check"] = alias
+        self.alternate.reset_mock()
+        self.first["btns"][-1]["btnLink"] += "&car_name="
+        card = catalog.audit_catalog({}, {}, [], set())["products"]["42"]
+        self.alternate.assert_not_called()
+        self.assertNotIn("trial_name", card)
+        self.assertEqual(catalog.verified_rows("42", card, response, allow_alias=True), {})
 
     def test_each_order_button_must_match_its_own_product_and_be_unique(self):
         button = self.first["btns"][0]

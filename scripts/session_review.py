@@ -732,6 +732,32 @@ def order_answer_hints(answer, excluded):
     return []
 
 
+def manufacturer_delivery_claim(answer):
+    """A stock flag alone says nothing about promises. Keep reported speech separate."""
+    timing = r"(?:交期|交付|交车|提车)"
+    claim = (r"(?:厂家|厂商|车企|车厂)(?:也|还|已|明确|并)?(?:不|未|没有|不会|从未)?"
+             rf"(?:(?:承诺|保证).{{0,10}}{timing}|对{timing}.{{0,8}}(?:承诺|保证))")
+    for clause in re.split(r"[。;!,\n|]", answer):
+        match = re.search(claim, clause)
+        if not match or re.search(r"\?|待核|尚未核实", clause):
+            continue
+        if not re.search(r"不代表|不证明|不能|无法|未见|没有证据|并非|不等于|不是|是否|销售|若|如果|请|让|要求",
+                         clause[:match.start()]):
+            return True
+    return False
+
+
+def missing_wait_basis(question, answer):
+    """Limit the hint to compensation questions, not ordinary lead times or prices."""
+    question = re.sub(r"\s+", "", normalize("NFKC", question))
+    waiting = re.search(r"(?:等|迟|延|晚|超|锁单).{0,10}(?:天|日|怎么算|如何算)", question)
+    benefit = re.search(r"补偿|[加多再增]送|送.{0,6}天|额外.{0,8}闪充|交付等待礼|闪充交付礼", question)
+    if not (waiting and benefit):
+        return False
+    return not re.search(r"系统.{0,12}(?:锁单|订单创建|生成订单)|锁单.{0,15}(?:核销|系统|普通下[订单])"
+                         r"|订单创建.{0,8}系统", answer)
+
+
 def read_observation(command, output):
     """A client may print navigation or a failed first attempt before the reader."""
     stdout = reader_stdout(output)
@@ -1393,6 +1419,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 calls = {}
                 gaps, answer = set(), ""
                 excluded_from_invoice = set()
+                stock_seen = wait_card_seen = False
                 calculator_body = False
                 family_counts = []
                 eligible_groups = set()
@@ -1411,8 +1438,13 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
         if kind == "acp-terminal-state":
             turn["ended"] = event.get("stopReason") == "end_turn"
             turn["unpaired"] = len(calls)
-            if turn["ended"] and answer and excluded_from_invoice:
+            if turn["ended"] and answer and turn["orders"]:
                 hints = order_answer_hints(answer, excluded_from_invoice)
+                plain = re.sub(r"[ \t*_]+", "", normalize("NFKC", answer))
+                if stock_seen and manufacturer_delivery_claim(plain):
+                    hints.append("manufacturer_delivery_claim")
+                if wait_card_seen and missing_wait_basis(prompts[turn["case"]], plain):
+                    hints.append("wait_lock_basis_missing")
                 if hints:
                     turn["order_hints"] = hints
             if turn["ended"] and answer and (
@@ -1640,7 +1672,23 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                                     if distance and label == "入围":
                                         eligible_groups.add((int(distance[1]), seats))
                     if product.isdecimal():
-                        excluded_from_invoice.update(invoice_exceptions(fields[2].get("value")))
+                        terms = fields[2].get("value")
+                        excluded_from_invoice.update(invoice_exceptions(terms))
+                        cards = terms.get("cards") if isinstance(terms, dict) else None
+                        if isinstance(cards, list):
+                            for card in cards:
+                                if not isinstance(card, dict):
+                                    continue
+                                wait_card_seen |= card.get("title") == "交付等待礼"
+                                body = card.get("content")
+                                if isinstance(body, list):
+                                    wait_card_seen |= any(isinstance(line, str) and
+                                                          re.match(r"闪充交付礼[:：].*锁单", line.strip()) is not None
+                                                          for line in body)
+                        stock = fields[3].get("value")
+                        if isinstance(stock, list):
+                            stock_seen |= any(isinstance(row, dict) and type(row.get("no_stock")) is int
+                                              and row["no_stock"] in (0, 1) for row in stock)
                         budget_result = order_budget_review(args["command"], fields, trace_budget)
                         if budget_result:
                             record["budget_check"] = budget_result
