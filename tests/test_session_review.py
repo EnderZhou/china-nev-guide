@@ -361,6 +361,78 @@ class SessionReviewTests(unittest.TestCase):
             turn, = inspect_turns([user, *seq, *self.events[1:]], self.cases)
             self.assertFalse(turn["ended"] or turn["orders"])
 
+    def project_clock_pair(self):
+        """Substitute only the synthetic boilerplate fingerprint. No real project paths or names."""
+        from session_review import project_shell_digest
+        prompt, clock = self.clock_pair()
+        original = prompt["content"][0]["text"].removeprefix("private")
+        prompt = dict(prompt, content=[dict(type="input_text", text=original)])
+        text = "\n".join([
+            "<system-reminder>", "<current-context>Example wrapper.", "", "<connector-status>",
+            "demo-one alpha beta | sample: connected", "two-two demo: connected",
+            "three-three demo: auth-required", "four demo: connected", "Example connection instructions.",
+            "</connector-status>", "<craft_mode>", "Example mode.", "</craft_mode>", "<project_context>",
+            "<project_layout>", "Synthetic project.", "Project base: Z:/demo/work", "- toy.txt",
+            "- docs/", "  [3 files in subtree: 3 *.md]", "", "Test note.", "Alternative base:", "- Z:/demo/more",
+            "</project_layout>", "</project_context>", "</current-context>", "", "<additional-data>",
+            "<current_time>", "Thursday, January 1, 1970 at 08:00:00 GMT+8",
+            "</current_time>", "</additional-data>", "</system-reminder>"])
+        clock = dict(clock, timestamp=prompt["timestamp"], content=[dict(type="input_text", text=text)])
+        fake = patch("session_review._PROJECT_SHELL", project_shell_digest(text.split("\n")))
+        fake.start()
+        self.addCleanup(fake.stop)
+        return prompt, clock
+
+    def test_paired_project_clock_keeps_one_answer_and_never_exports_context(self):
+        from session_review import conversation_events, linked_clock
+        user, clock = self.project_clock_pair()
+        self.assertTrue(linked_clock(user, clock))
+        events = [user, clock, *self.events[1:]]
+        self.assertEqual(list(conversation_events(events)), [user, *self.events[1:]])
+        report, = inspect_turns(events, self.cases)
+        self.assertTrue(report["ended"] and report["orders"] and report["final_chars"])
+        for marker in ("toy.txt", "Z:/", "demo", "current-context", "Thursday"):
+            self.assertNotIn(marker, json.dumps(report))
+
+    def test_project_clock_rejects_new_questions_extra_text_bad_layout_and_other_tags(self):
+        user, clock = self.project_clock_pair()
+        text = clock["content"][0]["text"]
+        changed = user["content"][0]["text"].replace("example", "change my budget")
+        for altered in (changed, text + changed, changed + text, text + "\nextra", "extra\n" + text,
+                        text.replace("toy.txt", changed), text.replace("toy.txt", "toy.txt\nnew budget"),
+                        text.replace("3 *.md", "3 *.md extra"), text.replace("docs/", "docs"),
+                        text.replace("auth-required", "connected"),
+                        text.replace("Example mode.", "Example mode. Extra text."),
+                        text.replace("<craft_mode>", "<craft_mode><message/>"),
+                        text.replace("Example wrapper.", "Example wrapper.\n" + changed),
+                        text.replace("</project_layout>", "<other/>\n</project_layout>"),
+                        text.replace("Z:/demo/more", "Z:/demo/more<other/>"),
+                        text.replace("Z:/demo/work", "Z:/demo/work\nextra")):
+            bad = dict(clock, content=[dict(type="input_text", text=altered)])
+            report, = inspect_turns([user, bad, *self.events[1:]], self.cases)
+            self.assertFalse(report["ended"] or report["orders"])
+
+    def test_project_clock_requires_precise_parent_link_single_replacement_and_current_time(self):
+        from session_review import linked_clock
+        user, clock = self.project_clock_pair()
+        text = clock["content"][0]["text"]
+        for bad in (dict(clock, parentId=None), dict(clock, parentId="different"),
+                    dict(clock, sessionId="unrelated"), dict(clock, timestamp=499), dict(clock, timestamp=501),
+                    dict(clock, _replacementEnd=""), dict(clock, _replacementBatch=""),
+                    dict(clock, content=clock["content"] * 2)):
+            self.assertFalse(linked_clock(user, bad))
+        for bad in (dict(user, content=[]), dict(user, _replacementBatch=""), dict(user, id=""),
+                    dict(user, content=user["content"] * 2), dict(user, _replacementEnd="not the first")):
+            self.assertFalse(linked_clock(bad, clock))
+        for before, after in (("Thursday", "Wednesday"), ("January 1", "January 32"),
+                              ("08:00:00", "08:00:01"), ("08:00:00", "07:59:45"),
+                              ("08:00:00", "25:00:00"), ("GMT+8", "GMT+7")):
+            stamp = text.replace(before, after)
+            self.assertFalse(linked_clock(user, dict(clock, content=[dict(type="input_text", text=stamp)])))
+        for extras in ([clock, clock], [self.events[1], clock]):
+            report, = inspect_turns([user, *extras, *self.events[1:]], self.cases)
+            self.assertFalse(report["ended"] or report["orders"])
+
     def modely_report(self):
         waiting = {"status": "unverified", "reason": "private"}
         return dict(waiting, source=DESIGN, checked_at="1970-01-01T00:00:01+00:00",
@@ -1493,6 +1565,108 @@ class SessionReviewTests(unittest.TestCase):
             else:
                 self.assertNotIn("budget_check", row)
 
+    def _waiting_order(self):
+        from byd_order import budget_check, parse_order, wait_estimate, waiting_rule
+        content = ["除交付等待礼外，其他权益当月开票。",
+                   "交付等待礼说明：交车日期-锁单日期-15天。锁单日期：以订单创建日期为准，"
+                   "如订单创建日期在上市日之前则统一按照上市日期计算。"
+                   "权益对象：在2028年2月1日（含）~2028年3月31日（含）期间交车的用户（不含营运车）。"]
+        card = dict(title="交付等待礼", content=["自锁单之日起，超过15天未交车，每延期一天交付，赠送一天免费闪充权益（不含营运车）"])
+        terms = dict(content=content, cards=[card])
+        context = dict(budget_yuan=71000, delivery_date="2028-03-01", alternate_delivery="2028-02-29",
+                       system_order_date="2028-02-14", noncommercial=True, submission_date="2028-02-10")
+        args = ["42", "示例", "--delivery=2028-03-01", "--budget", "71000",
+                "--locked", "2028-02-14", "--delivery", "2028-02-29", "--use", "非营运"]
+        opts = parse_order(args)
+        rule = waiting_rule(terms)
+        estimate = wait_estimate(rule, opts.delivery, locked=opts.locked, use=opts.use)
+        response = json.loads(self.events[2]["output"]["text"].splitlines()[0][8:])
+        response["model"]["value"]["name"] = "示例"
+        rows = [dict(attrId="3", name="舒享", yuan=70900, starting_price=True)]
+        response["price"].update(value=rows, budget_check=budget_check(rows, 71000))
+        response["terms"].update(value=terms, wait_check=rule, wait_estimate=estimate)
+        return " ".join(args), response, context
+
+    def _order_row(self, args, payload, context):
+        user, call, result, answer, end = self.events
+        call = dict(call, arguments=dict(command=call["arguments"]["command"] + " " + args))
+        reply = dict(result, output={"text": "Stdout: " + json.dumps(payload) + "\nExit Code: 0"})
+        cases = [dict(self.cases[0], context=context)]
+        report = inspect_turns([user, call, reply, answer, end], cases)[0]
+        self.assertNotIn("2028-", json.dumps(report))
+        return report["orders"][0]
+
+    def test_waiting_order_replays_budget_and_both_dates_independently(self):
+        cmd, data, context = self._waiting_order()
+        row = self._order_row(cmd, data, context)
+        self.assertEqual((row["budget_check"], row["wait_estimate"]), ("matched", "matched"))
+        data["price"]["budget_check"]["rows"][0]["balance"] = "余 100 元"
+        row = self._order_row(cmd, data, context)
+        self.assertEqual((row["budget_check"], row["wait_estimate"]), ("mismatch", "matched"))
+        del data["price"]["budget_check"]
+        del context["budget_yuan"]
+        row = self._order_row(cmd.replace("--budget 71000", ""), data, context)
+        self.assertNotIn("budget_check", row)
+        self.assertEqual(row["wait_estimate"], "matched")
+        from byd_order import calendar_date, wait_estimate
+        context = dict(delivery_date="2028-04-01", noncommercial=True)
+        terms = data["terms"]
+        terms["wait_estimate"] = wait_estimate(terms["wait_check"], [calendar_date("2028-04-01")],
+                                                use="非营运")
+        row = self._order_row("42 示例 --delivery 2028-04-01 --use=非营运", data, context)
+        self.assertEqual(row["wait_estimate"], "matched")
+
+    def test_waiting_order_rejects_wrong_dates_use_identity_and_invented_launch(self):
+        cmd, data, context = self._waiting_order()
+        for other in (cmd.replace("02-14", "02-10"), cmd.replace("非营运", "营运"),
+                      cmd.replace("--delivery 2028-02-29", ""), cmd.replace("42", "43"),
+                      cmd.replace("示例", "旧款"), cmd + " --launch 2028-01-01",
+                      cmd.replace("03-01", "02-29"), cmd + " --delivery 2028-03-02"):
+            with self.subTest(other=other):
+                self.assertEqual(self._order_row(other, data, context)["wait_estimate"], "mismatch")
+        for changes in (dict(noncommercial=False), dict(noncommercial=None), dict(noncommercial=1),
+                        dict(launch_date="2028-02-01"), dict(system_order_date=None),
+                        dict(delivery_date="2028-02-29", alternate_delivery="2028-03-01")):
+            self.assertEqual(self._order_row(cmd, data, dict(context, **changes))["wait_estimate"], "mismatch")
+
+    def test_waiting_order_rejects_replayed_and_malformed_arguments(self):
+        cmd, data, context = self._waiting_order()
+        for extra in ("--locked 2028-02-14", "--budget 71000", "--use 非营运", "--delivery 2028-02-30",
+                      "--launch 2028-02-13 --launch 2028-02-13", "--help", "--bud 71000"):
+            with self.subTest(extra=extra):
+                row = self._order_row(cmd + " " + extra, data, context)
+                self.assertEqual((row["budget_check"], row["wait_estimate"]), ("mismatch", "mismatch"))
+
+    def test_waiting_order_rebuilds_from_raw_terms_and_handles_launch_and_excluded_use(self):
+        from byd_order import calendar_date, wait_estimate
+        cmd, data, context = self._waiting_order()
+        cmd += " --launch 2028-02-15"
+        context["launch_date"] = "2028-02-15"
+        terms = data["terms"]
+        for use in ("营运", "非营运"):
+            context["noncommercial"] = use == "非营运"
+            terms["wait_estimate"] = wait_estimate(terms["wait_check"],
+                list(map(calendar_date, ["2028-03-01", "2028-02-29"])), locked=calendar_date("2028-02-14"),
+                launch=calendar_date("2028-02-15"), use=use)
+            self.assertEqual(self._order_row(cmd.replace("非营运", use), data, context)["wait_estimate"], "matched")
+        terms["wait_estimate"][1]["extra_days"] = 7
+        self.assertEqual(self._order_row(cmd, data, context)["wait_estimate"], "mismatch")
+        terms["wait_estimate"][1]["extra_days"] = 0
+        terms["value"]["content"][1] = terms["value"]["content"][1].replace("-15天", "-18天")
+        self.assertEqual(self._order_row(cmd, data, context)["wait_estimate"], "mismatch")
+
+    def test_waiting_receipt_required_only_for_matching_terms_and_dated_question(self):
+        cmd, data, context = self._waiting_order()
+        del data["terms"]["wait_estimate"]
+        simple = '42 示例 --budget 71000'
+        for request in (simple, cmd):
+            row = self._order_row(request, data, context)
+            self.assertEqual((row["budget_check"], row["wait_estimate"]), ("matched", "missing"))
+        for other in (dict(budget_yuan=71000), dict(delivery_month="2028-02")):
+            self.assertNotIn("wait_estimate", self._order_row(simple, data, other))
+        data["terms"]["value"] = dict(content=["当月开票"], cards=[])
+        self.assertNotIn("wait_estimate", self._order_row(cmd, data, context))
+
     def test_invoice_exception_requires_current_order_evidence_and_the_same_turn(self):
         user, call, result, answer, end = self.events
         fields = json.loads(result["output"]["text"].splitlines()[0][8:])
@@ -1518,7 +1692,7 @@ class SessionReviewTests(unittest.TestCase):
         self.assertEqual(order_answer_hints("开票可享，包含金融礼、到店礼。", {"到店礼"}),
                          ["invoice_exception_included"])
 
-    def _order_review(self, question, reply, *, has_card=True, has_stock=True, reset=False):
+    def _order_review(self, question, reply, *, has_card=True, has_stock=True, reset=False, context=None):
         user, call, result, answer, end = self.events
         prompt = user["content"][0]["text"].replace(self.cases[0]["question"], question)
         user = dict(user, content=[dict(type="input_text", text=prompt)])
@@ -1531,7 +1705,7 @@ class SessionReviewTests(unittest.TestCase):
         order = dict(result, output=dict(text="Stdout: " + json.dumps(fields) + "\nExit Code: 0"))
         claim = dict(answer, content=[dict(type="output_text", text=reply)])
         events = [user, call, order] + ([user] if reset else []) + [claim, end]
-        report = inspect_turns(events, [dict(self.cases[0], question=question)])[-1]
+        report = inspect_turns(events, [dict(self.cases[0], question=question, context=context or {})])[-1]
         self.assertNotIn(question, json.dumps(report, ensure_ascii=False))
         self.assertNotIn(reply, json.dumps(report, ensure_ascii=False))
         return report.get("order_hints", [])
@@ -1575,6 +1749,32 @@ class SessionReviewTests(unittest.TestCase):
         for reply in ("以销服系统的订单创建日期为准，不是普通下订日。",
                       "按系统锁单日，普通下单不算。", "锁单按门店核销审核后生成的订单日期算。"):
             self.assertFalse(self._order_review(question, reply))
+
+    def test_order_rows_do_not_decide_standalone_options(self):
+        question = "这两款怎么选？"
+        for reply in ("增强版在订购表为独立版型列，不是普通版加装的选装项。能否加装另核。",
+                      "官网分行列价，所以普通版不能单独选装。", "两款分别列价，说明能单独加装。",
+                      "增强版独立列价，普通版不支持后装。"):
+            self.assertEqual(self._order_review(question, reply), ["option_from_order_row"])
+        for reply in ("分行列价不能证明能否单独选装。", "独立订购行，普通版能否单独加装仍待核。",
+                      "订购表分列，不代表普通版不能选装。", "单独选装价格待核。",
+                      "订购表分列，不一定可以单独加装。", "需核对独立订购行，不能推断能单独加装。",
+                      "两款分别列价，销售说可以单独加装，仍待核。"):
+            self.assertFalse(self._order_review(question, reply))
+
+    def test_order_wait_with_known_created_date_checks_launch_limit(self):
+        context = dict(system_order_date="2028-02-14")
+        question = "系统2月14日建单，等了20天，能多送5天吗？"
+        reply = "按系统锁单日计算，能多送5天。"
+        self.assertEqual(self._order_review(question, reply, context=context), ["wait_launch_basis_missing"])
+        self.assertEqual(self._order_review("系统2月14日建单，3月5日交车，能多送几天？", reply, context=context),
+                         ["wait_launch_basis_missing"])
+        self.assertFalse(self._order_review(question, reply))
+        self.assertFalse(self._order_review(question, reply, context=context, has_card=False))
+        self.assertFalse(self._order_review("裸车价是多少？", reply, context=context))
+        for line in ("系统订单创建日与上市日取较晚者。", "按系统锁单日算，早于上市的按上市日算。",
+                     "系统锁单日已知，上市日期未核，暂按上限估算。"):
+            self.assertFalse(self._order_review(question, line, context=context))
 
     def test_next_step_cannot_be_reused_across_finance_threshold_or_deadline(self):
         from modely_offer import financing_step, timing_check

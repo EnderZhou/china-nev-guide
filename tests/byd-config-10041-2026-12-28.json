@@ -1,0 +1,54 @@
+{
+  "source": "https://www.byd.com/cn/parameter-comparison?goodsId=10041",
+  "status": "ok",
+  "scope": "仅核两款的配置表选装与建议零售价，含选装建议价按基础价加一次。配置表适用月份不能用作上市日，成交净价、接单、交车后能否后装及费用仍待核。",
+  "title": "2026款海狮06EV配置表及参数表",
+  "columns": 2,
+  "trims": {
+    "605领航版": {
+      "column": 1,
+      "retail_yuan": 159900,
+      "symbol": "○",
+      "option": "可选装",
+      "suggested_with_option_yuan": 171900
+    },
+    "710远航版": {
+      "column": 2,
+      "retail_yuan": 168900,
+      "symbol": "○",
+      "option": "可选装",
+      "suggested_with_option_yuan": 180900
+    }
+  },
+  "section": "DiPilot辅助驾驶",
+  "feature": "天神之眼B—辅助驾驶激光版(DiPilot300)",
+  "legend": {
+    "○": "可选装"
+  },
+  "notes": {
+    "legend": 1,
+    "option": 7,
+    "applicable_from": 12
+  },
+  "includes": "智能座舱高阶版 DiLink 150",
+  "surcharge_yuan": 12000,
+  "applicable_from": "2026-03",
+  "checked_at": "2026-12-28T16:17:12+08:00",
+  "comparison": {
+    "source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
+    "checked_at": "2026-12-28T16:17:12+08:00",
+    "ledger_input": "fc89ff3408611ddef76df3a03205e197fadba2f162fe2d3f4cb67c8f5dc939bc",
+    "rows": [
+      {
+        "trim": "605领航版",
+        "base_attr_id": "1582",
+        "option_attr_id": "1583"
+      },
+      {
+        "trim": "710远航版",
+        "base_attr_id": "1586",
+        "option_attr_id": "1587"
+      }
+    ]
+  }
+}

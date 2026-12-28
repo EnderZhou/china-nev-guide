@@ -138,6 +138,54 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(priorities["yuanup"], 2)
         self.assertEqual(priorities["seagull"], 51)
 
+    def test_deadline_window_includes_next_week_and_inherits_parent_dependencies_once(self):
+        data = dict(entries={"skill": "s", "expert": "e"}, inputs=dict.fromkeys("abcd", "rev"),
+                    valid_through={"a": "2026-12-27", "b": "2026-12-28", "c": "2027-01-04", "d": "2027-01-05"},
+                    cases=[dict(id=name, series=1, question=name, checks=["review"], depends=list(deps),
+                                **({"parent_case": parent} if parent else {}))
+                           for name, deps, parent in [("last", "bd", "second"), ("second", "bc", "first"),
+                                                       ("first", "a", None), ("later", "d", None)]])
+        original = deepcopy(data)
+        result = inspect_batch(data, today=date(2026, 12, 28))
+        self.assertEqual(data, original)
+        review = result["deadline_review"]
+        self.assertEqual((review["date"], review["through"]), ("2026-12-28", "2027-01-04"))
+        fields = review["fields"]
+        self.assertEqual(list(fields), ["a", "b", "c"])
+        self.assertEqual([f["days_left"] for f in fields.values()], [-1, 0, 7])
+        self.assertEqual([f["expired"] for f in fields.values()], [True, False, False])
+        self.assertEqual(fields["a"]["cases"], ["first", "second", "last"])
+        self.assertEqual(fields["b"]["cases"], ["second", "last"])
+        self.assertEqual(fields["c"]["cases"], ["second", "last"])
+        self.assertEqual((review["case_count"], review["cell_count"]), (3, 6))
+        self.assertEqual(set(result["changes"]), {"a"})
+        self.assertEqual(result["plan"], inspect_batch(dict(data, valid_through={"a": "2026-12-27"}),
+                                                      today=date(2026, 12, 28))["plan"])
+
+    def test_deadline_review_does_not_promote_expired_or_unverified_evidence(self):
+        keys = ["42.model", "42.price", "42.terms", "42.stock", "modely.offer", "other"]
+        data = dict(entries={"skill": "s"}, inputs=dict.fromkeys(keys, digest(["url", "v"])),
+                    products={"42": "车系"}, live_inputs=["modely.offer"],
+                    valid_through=dict.fromkeys(keys, "2026-12-31"),
+                    cases=[dict(id="q", series=1, question="q", checks=["test"], depends=keys)])
+        ok = dict(status="ok", source="url", sha256="v")
+        evidence = {"42.model": ok, "42.price": dict(ok, sha256="updated"),
+                    "42.terms": {"status": "unverified"}, "42.stock": dict(ok, sha256="")}
+        with patch("review_batch.refresh_sources", return_value=evidence) as fetch:
+            offline = inspect_batch(data, today=date(2026, 12, 31))["deadline_review"]
+            self.assertEqual(offline["fields"]["modely.offer"]["refresh"], "offline")
+            self.assertEqual(offline["fields"]["other"]["refresh"], "manual")
+            fetch.assert_not_called()
+            result = inspect_batch(data, today=date(2027, 1, 1), refresh=True)
+            fetch.assert_called_once_with(data)
+        fields = result["deadline_review"]["fields"]
+        self.assertEqual([fields[k]["refresh"] for k in keys],
+                         ["matched", "changed", "unverified", "unverified", "unverified", "manual"])
+        self.assertTrue(fields["42.model"]["expired"])
+        self.assertEqual(result["plan"]["counts"], {"blocked": 1})
+        self.assertEqual(result["deadline_review"]["cell_count"], 1)
+        self.assertEqual(inspect_batch(data, today=self.day)["deadline_review"]["fields"], {})
+
     def test_card_and_market_text_are_tracked_but_version_only_changes_are_not(self):
         from review_batch import revision
         for entry, filename in [("skill", "workbuddy-market.json"), ("expert", "expert-config.json")]:

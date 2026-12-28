@@ -87,6 +87,27 @@ class MarketAuditTests(unittest.TestCase):
         updated = audit(self.data, self.board)
         self.assertEqual(updated["summary"]["all_ledger_cells"]["retest"], 2)
 
+    def test_deadline_review_is_bound_to_the_date_ledger_and_source_snapshot(self):
+        self.data["valid_through"] = {"42.price": "2026-12-31"}
+        fields = {"price": {"status": "ok", "source": "link", "sha256": "verified"}}
+        with patch("review_batch.check_order", return_value=fields) as read:
+            result = inspect_batch(self.data, refresh=True, sales=self.board, today=date(2026, 12, 30))
+            saved = from_review(self.data, self.board, result)
+            deadlines = saved["review"]["deadline_review"]
+            self.assertEqual(deadlines, result["deadline_review"])
+            self.assertEqual(deadlines["fields"]["42.price"]["days_left"], 1)
+            self.assertEqual((deadlines["case_count"], deadlines["cell_count"]), (5, 10))
+            stale = dict(result["sources"], **{"42.price": {"status": "unverified"}})
+            for changed in (dict(result, date="2026-12-31"), dict(result, sources=stale),
+                            dict(result, deadline_review=dict(deadlines, case_count=3)),
+                            dict(result, deadline_review=None)):
+                with self.assertRaisesRegex(ValueError, "临期"):
+                    from_review(self.data, self.board, changed)
+            other = dict(self.data, valid_through={"42.price": "2027-01-01"})
+            with self.assertRaisesRegex(ValueError, "临期"):
+                from_review(other, self.board, dict(result, ledger_sha256=digest(other)))
+            read.assert_called_once_with("42", "样例")
+
     def test_quote_only_scenarios_do_not_count_as_market_coverage(self):
         initial = audit(self.data, self.board)
         self.data["cases"].append(dict(id="quote", question="首付还差多少？", targets=[],
@@ -193,6 +214,7 @@ class MarketAuditTests(unittest.TestCase):
                 report = json.loads(out.getvalue())
                 saved = json.loads(output.read_text(encoding="utf-8"))
                 self.assertEqual(saved["review"]["sources"], report["sources"])
+                self.assertEqual(saved["review"]["deadline_review"], report["deadline_review"])
                 self.assertEqual(saved["summary"]["all_ledger_cells"], {"blocked": 10})
                 self.assertEqual(saved["summary"]["all_ledger_cells"], report["plan"]["counts"])
                 self.assertNotIn("private", json.dumps(saved))

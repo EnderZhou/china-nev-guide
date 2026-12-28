@@ -261,3 +261,59 @@ class OrderTests(unittest.TestCase):
                 lines.pop()
             with self.subTest(case=case):
                 self.assertNotIn("wait_check", self.cli()["terms"])
+
+    def test_two_delivery_dates_compare_to_the_later_verified_start(self):
+        self.waiting_terms()
+        result = self.cli("--locked", "2028-02-20", "--launch", "2028-03-01",
+                          "--delivery", "2028-03-20", "--delivery", "2028-03-19",
+                          "--use", "非营运", "--budget", "62000")
+        rows = result["terms"]["wait_estimate"]
+        self.assertEqual([x["start"] for x in rows], ["2028-03-01"] * 2)
+        self.assertEqual([x["elapsed_days"] for x in rows], [19, 18])
+        self.assertEqual([x["extra_days"] for x in rows], [1, 0])
+        self.assertTrue(all(x["status"] == "calculated" for x in rows))
+        self.assertEqual(result["terms"]["sha256"], self.check()["terms"]["sha256"])
+        self.assertIn("budget_check", result["price"])
+
+    def test_calendar_boundaries_and_uncertain_launch_date(self):
+        self.waiting_terms()
+        result = self.cli("--locked", "2028-02-01", "--use", "非营运",
+                          "--delivery", "2028-02-28", "--delivery", "2028-02-29",
+                          "--delivery", "2028-04-30", "--delivery", "2028-05-01")
+        rows = result["terms"]["wait_estimate"]
+        self.assertEqual([x["status"] for x in rows], ["outside_window", "launch_unverified",
+                                                       "launch_unverified", "outside_window"])
+        self.assertTrue(all("extra_days" not in x for x in rows))
+        self.assertEqual([x.get("upper_days") for x in rows], [None, 10, 71, None])
+        self.assertEqual(rows[1]["locked"], "2028-02-01")
+
+    def test_unsupported_conditions_cannot_turn_into_entitlement(self):
+        self.waiting_terms()
+        for flags, expected in [((), "use_unverified"), (("--use", "营运"), "excluded_use"),
+                                (("--use", "非营运"), "lock_unverified"),
+                                (("--locked", "2028-04-01", "--use", "非营运"), "date_conflict"),
+                                (("--launch", "2028-04-01", "--use", "非营运"), "date_conflict")]:
+            with self.subTest(flags=flags):
+                row, = self.cli("--delivery", "2028-03-20", *flags)["terms"]["wait_estimate"]
+                self.assertEqual(row["status"], expected)
+                self.assertNotIn("extra_days", row)
+                self.assertNotIn("upper_days", row)
+        self.item["carRights"]["content"] = ["其他说明"]
+        report = self.cli("--delivery", "2028-03-20")["terms"]
+        self.assertNotIn("wait_estimate", report)
+        self.assertNotIn("wait_check", report)
+
+    def test_bad_date_and_duplicate_inputs_do_not_trigger_fetch(self):
+        for options in [("--locked", "2028-03-10"), ("--delivery", "2028-02-31"),
+                        ("--delivery", "20280229"), ("--use", "家用", "--delivery", "2028-04-30"),
+                        ("--locked", "2028-02-01", "--locked", "2028-03-01", "--delivery", "2028-03-12"),
+                        ("--budget", "3", "--budget", "6")]:
+            with self.subTest(options=options), patch("sys.stderr", StringIO()), self.assertRaises(SystemExit):
+                self.cli(*options)
+        self.request.assert_not_called()
+
+    def test_price_rows_are_not_proof_of_a_separate_option(self):
+        report = self.cli()["price"]
+        self.assertIn("净加价", report["scope"])
+        self.assertIn("后装", report["scope"])
+        self.assertEqual(report["sha256"], self.check()["price"]["sha256"])

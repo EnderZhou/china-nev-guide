@@ -1,0 +1,85 @@
+{
+  "model": "G50混动",
+  "brand": "上汽大通",
+  "region": "中国大陆",
+  "source": "https://www.saicmaxus.com/car/g50phev.shtml",
+  "position": "车型配置",
+  "checked_at": "2026-12-28T19:03:49+08:00",
+  "year_model": null,
+  "scope": "仅供测试侧处理目录变化。厂家未注明有效期，须当轮重核。两份新增配置表未提供可直接用于预算的可信同版金额和单位，不作折算，未计入已核价或双端通过版型。接单、选装费用与成交价待核。",
+  "original": {
+    "unchanged_files": [
+      {
+        "title": "G50混动配置表",
+        "source": "https://www.saicmaxus.com/uploads/month_202607/files/608bd87d1914ec10bfd5989837d3159e.png",
+        "sha256": "35241685a4430863a1d0f5e69240b52fce78c523723934a0068d0068c808f0ec"
+      },
+      {
+        "title": "G50混动行政版配置表",
+        "source": "https://www.saicmaxus.com/uploads/month_202609/files/dd2ea53576dbb698361476a968c3c1ef.pdf",
+        "sha256": "c93079c728b144832c5aade5d0ca0ea8934d6c6842f60e07031f5340b4207522"
+      },
+      {
+        "title": "G50混动臻享版配置表",
+        "source": "https://www.saicmaxus.com/uploads/month_202608/files/0bd3bb4b8e2cde5a2b476385b478e4c2.pdf",
+        "sha256": "98fb3e6bb6cfc839148daa25b00a46be155cf25f34adb7127f95a9bdd5c78054"
+      }
+    ],
+    "details": "https://www.saicmaxus.com/configure?seriesId=82",
+    "columns": [
+      "领航版",
+      "旗舰版"
+    ],
+    "note": "原三份文件摘要未变，配置详情仍只有两列，不能据此判定新增版型的价格。"
+  },
+  "additions": [
+    {
+      "trim": "奢享版",
+      "source": "https://www.saicmaxus.com/uploads/month_202612/files/75f8c400b5e6fa2b3d2f9ffe99ed009d.pdf",
+      "sha256": "d9b0abc0ba127e0e35d1d273a6344173c8dfe93458a271d7da424d6b2408d9d2",
+      "checked_at": "2026-12-28T19:03:49+08:00",
+      "position": "第 1 页表头下方第 1、2 行",
+      "price_label": "指导价",
+      "price_text": "166800 万",
+      "price_yuan": null,
+      "reason": "单位与数值组合异常，不擅自改为元或推定小数点。",
+      "layout": [
+        2,
+        2,
+        3
+      ],
+      "optional_layout": [
+        2,
+        3
+      ],
+      "option_net_yuan": null
+    },
+    {
+      "trim": "舒适版",
+      "source": "https://www.saicmaxus.com/uploads/month_202612/files/5e8b7706c38ec48976c8e2ab3970e941.pdf",
+      "sha256": "415f8e7dec1fd6e9f4c8d62bfba9bc1ad6efe3e503a611bb92fa7e31a70f6046",
+      "checked_at": "2026-12-28T19:03:49+08:00",
+      "position": "第 1 页表头下方第 1、2 行",
+      "price_label": "车辆指导价",
+      "price_text": "155800",
+      "price_yuan": null,
+      "reason": "表内该栏未标明货币单位，须另查同版原文。",
+      "layout": [
+        2,
+        2,
+        3
+      ],
+      "optional_layout": [
+        2,
+        3
+      ],
+      "option_net_yuan": null
+    }
+  ],
+  "affected": [
+    "family-six",
+    "family-exact",
+    "family-floor",
+    "family-g50-526"
+  ]
+}

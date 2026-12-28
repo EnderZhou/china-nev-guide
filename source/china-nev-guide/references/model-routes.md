@@ -71,6 +71,23 @@
 
 极狐贝塔 T1 换电 530 PRO 用 `python -X utf8 scripts/arcfox_lease.py --months 36 --km 5500`。两档先判持平条件，再列出含车款的两档总额与同版限时买断价。回访[官方价格、租用权益和页尾备注](https://www.arcfox.com.cn/T1/index.html)，用[车型配置](https://www.arcfox.com.cn/configura-T1.html)区分换电版和充电版。即使只问哪档租电省，也用一句话给出第三个参照数，注明买断礼遇已含、不得再减。替换为用户月数和每月公里数，核对订单及签约价格、里程额度和周期。畅行不限里程不等于免补能费。另核整车质保和终身免费保养各自的年度里程限制。
 
+## 比亚迪海狮06 EV 与海狮06 DM-i
+
+问 2026 款海狮06 价格、配置或权益时，先按动力选本轮商品。有裸车预算时在命令末尾加 `--budget 整数元数`。换动力或追问时重查。
+- 2026 款海狮06 EV 用 `python -X utf8 scripts/byd_order.py 10041 "2026款海狮06EV"`，比对[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)、[对应参数表](https://www.byd.com/cn/parameter-comparison?goodsId=10041)与[权益原文](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。天神之眼 B 若单列，只比较两行整车价和各自预算差额。选择含 B 的条目时按整车价算一次。不能据此肯定或排除普通版可单选、后装，也不能把价差写成净加价。没有同版选装依据就分列待核。
+- 2026 款海狮06 DM-i 用 `python -X utf8 scripts/byd_order.py 10051 "2026款海狮06DM-i"`，核[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051)和[权益原文](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051)。起价用“最多余”或“至少差”，按同一行读缺货信号。家充单看安装条件、交车起算和期限。按当轮原文点明未列的权益名称，勿从另一种动力移用。
+- 闪充与等待补偿分别对照该商品的开票期、用途、交车窗口及起算日。超窗不按等候天数承诺赠送。次月活动待核。涉及具体日期时按下方等待补偿流程复算。
+
+## 比亚迪第三代元 PLUS
+
+问第三代元 PLUS 版型、选装或等待礼时，运行 `python -X utf8 scripts/byd_order.py 159 "第三代元PLUS"`，裸车预算用 `--budget 整数元数`。比对[订购表](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159)、[权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159)及[车型配置](market-coverage.md#11-月第-14-名第三代元-plus-的选装与订单)。两行同起价不证明套包免费或标配。双色等选装先核适用版型、开票条件和组合，按有依据的金额试算。保留未核净加价和是否同选。按原文分开说明零息与零月供、首付、尾款及同享条件。
+
+## 比亚迪等待补偿
+
+海狮06、第三代元 PLUS 和宋 Ultra 等有等待补偿的商品，先查当期具名权益、用途及交车窗口，再核日期。说明锁单按系统订单创建日，若早于该车上市则从上市日起算。小程序提交日、开票日、口述等待天数不能代替系统建单日。
+
+已知具体交车日时，沿用本轮商品命令，加 `--delivery YYYY-MM-DD`，对比多天就重复此参数。按已知事实添加 `--locked 系统建单日期`、`--launch 同版已核上市日期`、`--use 非营运` 或 `--use 营运`。日期均用年-月-日，未知就省略，不从月份、活动开始日或网页更新时间推定。核对 terms.wait_check 与 wait_estimate。上市日未核时，分别给出“若建单时已上市”的试算上限和“若上市更晚”的重算条件。规则不完整时回看原文，不套用另一商品门槛。
+
 ## 其他车型与问题
 
 元 UP 飞驰版查[官方订单与金融核对方法](market-coverage.md#元-up-飞驰版当期订购与金融)，命令为 `python -X utf8 scripts/byd_order.py 164 "2027款元UP飞驰版"`。本人无旧车时，先按未扣补贴的起价算预算，并明确亲友旧车材料也可申请，是否兑现待核。只有所有适用路径均已排除时才能说不符合资格。零首付与免息分列，能否同享待同一笔书面方案确认。官方未写同享也未写互斥时，避免断言一定可以或一定不行。
@@ -104,8 +121,6 @@
 海豚须分别回访[2025 款参数](https://www.byd.com/cn/parameter-comparison?goodsId=10011)和[智驾版参数](https://www.byd.com/cn/parameter-comparison?goodsId=10030)。参数页只有外壳或无逐列标记时，尝试一次正常渲染；仍缺目标列就把全景影像标为待核，仅给价格筛选，不反复试探接口。两套自由版和时尚版分别保留各自商品标识和价格。
 
 问海豚购车权益或分期时，分别打开[2025 款官方权益数据](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10011)与[智驾版官方权益数据](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10030)中与题目有关的入口。在 data.goodsinfoList.items 中选 id 对应项并复核 carRights.goodsId，从 cards 取活动，从 content 取开票期限和活动总体脚注。打不开正文时，门店宣传仅作线索，省略未证实的金额差、审批顺序及资格结论。仅给起价时，分别查[2025 款订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10011)及[智驾版订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10030)，列同价匹配的具名版型并保留「起」。每份金融卡分别核对零首付方案的最长贷款期和零息方案的首付门槛、期数。按用户所给开票日期核对各自活动窗口，跨期只判本轮条款。缺订单或还款表时，资格、利率、费用和月供均待核。
-
-问海狮06的版型、闪充或金融时，先区分 EV 与 DM-i。2026 款 EV 商品 10041 直接回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041)和[官方权益对象](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041)。并列核对普通版与天神之眼 B 的独立版型。将闪充两项分别列为「一年免费闪充｜按开票日期核对当期窗口｜自交车日起生效」和「延期交付补偿｜按交车日期核对交车窗口｜按官方锁单日至交车日计算超期天数」。每行单独判断日期条件：基础权益的交车起算点与开票资格分列，交付礼只按其独立条款核验。任何一行的日期不符都只影响该行。跨月时只判本轮读到的活动，其他月份的权益另按当月官方正文核实。2026 款 DM-i 商品 10051 单独回访[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051)和[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051)，保留列价的「起」字。先分别核定两项权益的资格，再列各自时长。只有满足本期交付礼适用范围及交车窗口，且官方锁单日至交车日相差 45 天时，才按本期公式计算延期补偿「45−30＝15 天」。跨出交车窗口时，直接说明本期延期礼的日期条件不符合。交车超窗时，正文、表格和购车建议均将本期交付礼判为不适用，省略补偿及合计天数。只有另一期官方活动或厂家书面例外条款可作为单独核对对象；未取得该证据时，只提示到交车月份核对新活动。交车符合本期窗口但发放流程未披露时，可单独标记发放流程待核。不引入官网原文没有的首日计法。DM-i 的家充安装礼按自身条件说明。若本轮商品 10051 的当期官方正文未列免费闪充和延期礼，将「本轮核对的 DM-i 官方权益未列这两项」作为独立完整的一句，表格及结论同样保留来源范围。
 
 宋 Ultra EV 商品 153 的[官方订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153)与[官方权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153)每次回访。天神之眼 B 订购条目保留「起」，以公开最低列价核对必然超预算的情况；报价未定时不得保证预算内。车色按目标条目的 exteriorRemark 核对建议加价与当期免费条件，再核对应权益正文和开票窗口。
 
@@ -147,8 +162,6 @@
 
 问长城 H10 的换新价、轻享贷或低月供时，回访[哈弗官网优惠政策及权益说明](https://www.haval.com.cn/h10/)；摘要抓取漏掉金融礼脚注时，直读完整页面的「每满1年还款」及「年化利率」原文。用[型号与金融核验记录](market-coverage.md#11-月第-16-名长城-h10-的换新价和分期)定位两档零息的贷款本金上限和轻享贷的示例基数。保持同一车价、首付和方案；预算车价减去题设首付及最低月供的差额不能认定为合同尾款或年度还款。将「低至 443 元」保留为部分期款的宣传下限，适用期数待核。年度款出现的期次及是否包含当期月供待核。没有逐期还款表时，只列已核的单项条件，合计和方案排名均待核；把最低月供乘以全部 60 期后再加年度款的算法应明确排除。
 
-问元 PLUS 的选装、权益或分期时，按[元 PLUS 官方入口](market-coverage.md#11-月第-14-名第三代元-plus-的选装与订单)回访第三代商品 159 的车型、配置与订单。天神之眼 B 条目与普通条目若只显示相同起价，预算内候选仍须取得选装行和整车总价；按商品正文区分开票权益与按交车计算的等待礼。与元 UP 对比时分别核对两车。
-
 问海豚时，回访[两套官方商品入口](market-coverage.md#销量第-10-名补查海豚两个官网版本)，把 2025 款 10011 与智驾版 10030 的同名版型、起价、影像和权益分别对应。公开版型数据如有缺货字段，注明该信号，按城市和授权门店确认可订、库存与交期；公开起价用于初筛，成交查整车订单。全景影像是硬条件且本轮未读到对应版型和配置值时，首句和结论都写明符合条件的版型仍待确认；可列本轮起价符合预算的车型供门店核对，表内影像状态统一保留待核。引用历史记录时保留原采集日期，并明确当轮未复核；本轮的价格或库存读取日期不能用于历史影像。
 
 问 firefly 萤火虫买断、BaaS 租电或限量版时，回访[官方车型页](https://www.firefly.com.cn/firefly)及其配置表和订购器，并复查[市场覆盖记录](market-coverage.md)所列当期活动入口。统一版本、电池规格、持有月份后再比较初始车款和电池租金；分别核对金融还款、限量库存、锁单权益和租费优惠。历史发布价和租金保留日期，不套给不同电池。
@@ -158,8 +171,6 @@
 问奇瑞 QQ3 EV 时，分别回访[全新 QQ3 配置](https://qq.chery.cn/vehicles/newqq3/config/)和[摩登版配置](https://qq.chery.cn/vehicles/qq3modern/config/)。逐版区分限时一口价和官方指导价；全景影像标为限时赠送时，按当前订单确认是否随车交付。当前接单、赠送及分期另查[普通款权益](https://qq.chery.cn/vehicles/newqq3/)和[摩登版权益](https://qq.chery.cn/vehicles/qq3modern/)。充电桩、安装、影像赠送及贷款各自核对期限；桩礼注明不含安装时保留该条件。
 
 问小鹏 MONA L05 时，回访[官方配置表](https://www.xiaopeng.com/l05/configuration.html)、[当期预约权益](https://www.xiaopeng.com/appointment.html?carType=l05&reserve_source=JRY01)及[上市稿](https://www.xiaopeng.com/news/company_news/5606.html)。区分 L05 与 L03，按目标版型、颜色和所选 ROAM 核对活动价与定金期限。按上市限时价相加时标明为静态试算；定金付款、交付日期及金融资格分别核对。当期权益未覆盖的下单日期只核下一批条款，不沿用历史优惠。
-
-问第三代元 PLUS 时，回访商品 159 的[订购列价](https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159)及[购车权益](https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159)。逐版保留「起」，同起价的天神之眼 B 选装卡不证明免费。双色按当期选装标价做条件试算，组合净价按订单核对。分别解释 7 万 24 期零息与首付、尾款各 50% 的零月供；实付及能否同享以书面方案为准。
 
 问特斯拉 Model Y 或 Model Y L 时，回访[官方购车优惠](https://www.tesla.cn/campaign/sales-promo-overview)和对应车型的中国官网配置器，核对版本、座位、下单及交付期限。分开列车型卡片价、计入购车优惠后的车款、首付、月供和期末尾款。普通免息与带尾款的分期分别核算，核对车型适用范围、金融审批及优惠叠加条件。普通零息的官方条款若未列弹性方案的特定尾款，在摘要、表格、五座对照及结论统一写「官网未列这笔尾款，实际末期安排以贷款方书面还款表为准」。只有还款表明确末期金额时才确认该金额。弹性方案若只公示尾款金额，照录该金额，付款次数、日期及是否与末期月供合并按书面还款表核对。销售口述与官网有差异时，指出具体差异并核订单适用方案，省略对销售意图或报错原因的推测。
 

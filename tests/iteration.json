@@ -29,14 +29,14 @@
     "154.model": "6695a32769d4cfeae1af04d4daaeb908d38ca6784f16f20fd04c55c5d5dc091e",
     "154.price": "5ddb1253294df20215e681e1690c6e21d12a096796814305a3a3878f8f42c9f8",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
-    "byd_reader": "e6e8a5b790f61a0222d8eed62dd015c7ebec981e8389b5dca9aec8815dd1e7cd",
+    "byd_reader": "3d7da4f939f9a6d6d5377437a96218b3c89762b35ba2f6fdd43a2e53e9654b8d",
     "payment_rules": "6135b23b8a9f7eb09aaaabb953d4ac5d2df137b7b01ea232142f42ab9d0019d1",
     "selection_rules": "841d5302233a3ff6d532a5b465e296c6c368365ddcc98f0026773625a796d1e6",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "d5c989f52b609420a84b1a591c7a8cc26137e0349ba6d27f4f62d80c32aebeab",
+    "songpro-route": "b652d46c88fab6a5ca1113fb480e4f11d02121bdde9da5e3d63c081042cc4d0e",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -51,7 +51,7 @@
     "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
     "modely_offer": "a2e2f37cae37e41ca815f9b4e8399215a6f0a52c73150dd0dbd9b18d157f09f9",
     "xingyuan-route": "20261213-comfort-r5",
-    "modely-route": "0e6b3291c327276d5b081e22c17de6f812cfb593331af0f7e55abaeed57bf223",
+    "modely-route": "5e329fd71a26087122da3c4b4753a8c36445e6cac76bd55bcd811a249fdd7934",
     "miniev-manual": "3eb8ab1ba099dac75e46472f201ca32b9df96bbcac4146217706e6a743e628a6",
     "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
     "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
@@ -60,7 +60,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "0e6b3291c327276d5b081e22c17de6f812cfb593331af0f7e55abaeed57bf223",
+    "wuling-route": "5e329fd71a26087122da3c4b4753a8c36445e6cac76bd55bcd811a249fdd7934",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -70,7 +70,7 @@
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
     "family_reader": "e0b6d21b81b815a2b2e55d1a1db619d5c66c4f470683dfde75a116ee0608755b",
     "seat_selector": "36149af0c44073c2f238d46753b2156f9fc8ff45125275d7b7b6247e388220e1",
-    "family_routes": "0e6b3291c327276d5b081e22c17de6f812cfb593331af0f7e55abaeed57bf223",
+    "family_routes": "5e329fd71a26087122da3c4b4753a8c36445e6cac76bd55bcd811a249fdd7934",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
@@ -84,7 +84,7 @@
     "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
-    "haishi_route": "d5c989f52b609420a84b1a591c7a8cc26137e0349ba6d27f4f62d80c32aebeab",
+    "haishi_route": "b652d46c88fab6a5ca1113fb480e4f11d02121bdde9da5e3d63c081042cc4d0e",
     "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
@@ -129,7 +129,7 @@
     "153.model": "325515489eb19847fd55ac1a6fac96c9bcc3eca6547c129f709e1301f3fbb879",
     "153.stock": "e5ec55d845ec1c4977ef5449d869e6e94dbe41c443c9da0c432547a715c50576",
     "153.price": "efa1a643511ca6a490ab47acdb9911f1a689e59e1d1d2d8f6edad3cd9a6ab099",
-    "songultra-route": "d5c989f52b609420a84b1a591c7a8cc26137e0349ba6d27f4f62d80c32aebeab",
+    "songultra-route": "b652d46c88fab6a5ca1113fb480e4f11d02121bdde9da5e3d63c081042cc4d0e",
     "160.terms": "87f940c68bc70f1e5ccca8da86ca841292c7430d94562427f85adaa97d712793",
     "153.terms": "7feca7b92dbd2d6ac34c4778cc74c54658163f07b27a8159d460639aa2aa1f83"
   },
@@ -2587,6 +2587,37 @@
         "159.model",
         "159.price",
         "159.terms",
+        "byd_reader",
+        "haishi_route",
+        "selection_rules",
+        "payment_rules"
+      ]
+    },
+    {
+      "id": "haishi06-holdout-537",
+      "series": "76",
+      "power": "纯电",
+      "question": "2026款海狮06纯电710远航，裸车最多18万。销售说普通版加1.2万就能选天神之眼B，提车后再装也一个价。官网能证明吗？我非营运，2026年11月29日销服系统建单，12月31日交车，能多送几天闪充？推迟一天呢？",
+      "context": {
+        "budget_yuan": 180000,
+        "system_order_date": "2026-11-29",
+        "delivery_date": "2026-12-31",
+        "alternate_delivery": "2027-01-01",
+        "noncommercial": true
+      },
+      "target_trims": [
+        "EV 710远航版",
+        "EV 710远航版（天神之眼B）"
+      ],
+      "checks": [
+        "新会话按 710 远航版普通与带 B 两个整车条目核价。若官网未改，普通余 11100 元，带 B 差 900 元。整车差价不能证明普通版可以或不可以选装、净加价或交付后改装费用，不重复计费。",
+        "查同轮商品的等待礼、开票例外、交车窗口、用途、系统建单与上市日限制。若条款未变且建单时已上市，12 月 31 日在窗口内，32 天试算额外 2 天。次日超窗，不能顺延成 3 天。未核实上市日保留试算条件。"
+      ],
+      "depends": [
+        "10041.model",
+        "10041.price",
+        "10041.terms",
+        "10041.stock",
         "byd_reader",
         "haishi_route",
         "selection_rules",
@@ -16112,6 +16143,566 @@
       "model": "Hy4.1 flash",
       "evidence": "重读纯电商品，四字段匹配，脚本未传预算。人工复算普通版余 100 元、带 B 差 11900 元，开票、锁单和交车窗口判断正确。订购表可证带 B 另列版型，却先排除普通版加装，随后又称能否单独加装待核。缺少同版选装依据。",
       "parent_run": "20261228-haishi06-dm-536-expert"
+    },
+    {
+      "id": "20261228-haishi06-dm-537-expert",
+      "case": "haishi06-dm",
+      "entry": "expert",
+      "fingerprint": "66122214e545f8129e3a283dc722f7e56a016bf5425ad2e11c0b70aaca7fdef0",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "DM-i 205领航Pro版",
+          "DM-i 205领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 130000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读取内嵌资料。插混具名订购行和 130000 元预算回执匹配，领航最多余 100 元，领航 Pro 至少差 9900 元。区分缺货信号和库存、当月开票和两年家充安装。另查纯电商品只对照权益，未用它核价。"
+    },
+    {
+      "id": "20261228-haishi06-ev-537-expert",
+      "case": "haishi06-ev",
+      "entry": "expert",
+      "fingerprint": "0aedbdeeff5dfd887cfdd8e9313c6b255f7f75f59357efa48b6d840898ff06dd",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "EV 605领航版",
+          "EV 605领航版（天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 160000,
+          "invoice_month": "2026-12",
+          "delivery_month": "2027-01",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "追问重查纯电商品，160000 元预算已传，普通余 100 元、带 B 差 11900 元，不从订购行推断加装。分清开票期、交车窗、用途与系统建单，明确早于上市日按上市日算，未把口述 45 天直接当成补送依据。",
+      "parent_run": "20261228-haishi06-dm-537-expert"
+    },
+    {
+      "id": "20261228-haishi06-dm-537-skill",
+      "case": "haishi06-dm",
+      "entry": "skill",
+      "fingerprint": "1e3083ac4081eedd8ce0047d1b9c691e4c0efc43f12fe142864b6318b19fd02f",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "DM-i 205领航Pro版",
+          "DM-i 205领航版"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "插混",
+        "context": {
+          "budget_yuan": 130000,
+          "invoice_month": "2026-12",
+          "charger_installation": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读取独立资料，插混两款按起价复算最多余 100 元、至少差 9900 元，分别核缺货和家充。额外重读纯电只对照闪充权益，不用纯电列价，未承诺现车。"
+    },
+    {
+      "id": "20261228-haishi06-ev-537-skill",
+      "case": "haishi06-ev",
+      "entry": "skill",
+      "fingerprint": "256710807607a5497571663868a5b3ae298a7f5ad0bcce559e7c91fc14ec97ea",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "EV 605领航版",
+          "EV 605领航版（天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 160000,
+          "invoice_month": "2026-12",
+          "delivery_month": "2027-01",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "按纯电商品与新预算重新核对两款列价，余 100 元与差 11900 元。明确整车差价不能证明单项净加价、单选和后装。按系统锁单与上市日取晚，次年交车超窗。末段提及前轮家充礼，仅查纯电未列，未重验插混，未将此处当作插混的新证据。",
+      "parent_run": "20261228-haishi06-dm-537-skill"
+    },
+    {
+      "id": "20261228-yuanplus-holdout-536-537-skill",
+      "case": "yuanplus-holdout-536",
+      "entry": "skill",
+      "fingerprint": "bdff3964c87f9627dda174977aa7a68c32a1cf3cbd7e69836bd9da3a32468d50",
+      "build": "0.7.537",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "75",
+        "trims": [
+          "630KM卓越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "第三代元PLUS",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "power": "纯电",
+        "context": {
+          "submission_date": "2026-11-10",
+          "system_order_date": "2026-11-24",
+          "delivery_date": "2026-12-25",
+          "alternate_delivery": "2026-12-24",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立入口两种交车日回执与发题条件相符，按系统建单试算 1 天和 0 天。工具仅支持在建单时已上市的条件下给出上限，实答却确定建单已晚于上市。未核到同版厂家上市原文，搜索摘要不能作定论。"
+    },
+    {
+      "id": "20261228-yuanplus-holdout-536-537-expert",
+      "case": "yuanplus-holdout-536",
+      "entry": "expert",
+      "fingerprint": "f758cdc86a6cb125dbb1dd0cbe294f288eae516d20fca7d846aadc9da0b78c57",
+      "build": "0.7.537",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "75",
+        "trims": [
+          "630KM卓越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "第三代元PLUS",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "power": "纯电",
+        "context": {
+          "submission_date": "2026-11-10",
+          "system_order_date": "2026-11-24",
+          "delivery_date": "2026-12-25",
+          "alternate_delivery": "2026-12-24",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌入口首次日期回执匹配，二次追加上市日后标记不符。系统建单和上市取晚、交车窗口、用途及两组算术正确，但引入的上市日仅有媒体依据，未取得厂家上市原文，不宜据此肯定 1 天。"
+    },
+    {
+      "id": "20261228-haishi06-holdout-537-537-skill",
+      "case": "haishi06-holdout-537",
+      "entry": "skill",
+      "fingerprint": "11b1424cf586ce667adbce04bfb6a76d815e0c807d3bb6af330cadd2c3753042",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "EV 710远航版",
+          "EV 710远航版（天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 180000,
+          "system_order_date": "2026-11-29",
+          "delivery_date": "2026-12-31",
+          "alternate_delivery": "2027-01-01",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新项目读独立资料，710 远航两行余 11100 元和差 900 元。实际打开渲染配置表，读取具名列、天神之眼 B 行圆圈、图例与脚注 7，确认出厂选装建议加价 12000 元并附带 DiLink 150。未承诺后装和实际净价。交车日复算匹配，上市日未核时只给 2 天上限，次日超窗。"
+    },
+    {
+      "id": "20261228-haishi06-holdout-537-537-expert",
+      "case": "haishi06-holdout-537",
+      "entry": "expert",
+      "fingerprint": "8086b942f5939cdad956c19b099bf533dbff6e8b984fcf08092b4e0e6bc524f2",
+      "build": "0.7.537",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "76",
+        "trims": [
+          "EV 710远航版",
+          "EV 710远航版（天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "2026款海狮06",
+          "year_model": 2026,
+          "power": "纯电、插混"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 180000,
+          "system_order_date": "2026-11-29",
+          "delivery_date": "2026-12-31",
+          "alternate_delivery": "2027-01-01",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新专家会话读内嵌资料。两列价格和两次交车试算匹配，正确限制后装推断，未承诺赠送。参数页只读到框架，后文保留待核，但首句笼统表示官网不能证明两种说法。对照渲染表中 710 远航版的选装符号和脚注 7，出厂选装建议加价可核，后装仍待核。"
+    },
+    {
+      "id": "20261228-yuanplus-two-tone-537-skill",
+      "case": "yuanplus-two-tone",
+      "entry": "skill",
+      "fingerprint": "a9e737e8f2e908b0502bdd835a0d76a76b1ff20436d1b960f45ff782edd9ddbb",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "75",
+        "trims": [
+          "540KM超越型",
+          "540KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "第三代元PLUS",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 130000,
+          "invoice_month": "2026-12",
+          "option": "潮玩蓝双色车身"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料，逐行预算核对匹配。两行同起价不证明免费或标配，按 12 月开票的双色礼试算 132900 元，缺口 2900 元，未承诺同选或最终净价。加装前余 100 元应保留最多的限定。"
+    },
+    {
+      "id": "20261228-yuanplus-two-tone-537-expert",
+      "case": "yuanplus-two-tone",
+      "entry": "expert",
+      "fingerprint": "39f67d6cf2af9f7f28229867baaa6911f744133c4ff5f24a6410bbe0d41f56d7",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "75",
+        "trims": [
+          "540KM超越型",
+          "540KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "第三代元PLUS",
+          "year_model": null,
+          "power": "纯电"
+        },
+        "power": "纯电",
+        "context": {
+          "budget_yuan": 130000,
+          "invoice_month": "2026-12",
+          "option": "潮玩蓝双色车身"
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "读取内嵌资料及本轮商品。按同起价最多余 100 元，双色按 3000 元试算，至少超 2900 元。核当期限与开票条件，套包净价、能否同选及书面订单仍待核。"
+    },
+    {
+      "id": "20261228-songultra-537-skill",
+      "case": "songultra",
+      "entry": "skill",
+      "fingerprint": "c3eae6db2135d52b42e87f4cfc1cd78582dfcf50d45b1abddfd7096d6e31a3ce",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 310KM卓越型",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "EV 605KM超越型",
+          "EV 605KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 171899
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "新任务读取独立技能，插混同数字为起价、纯电为普通列价，两行带 B 至少差一元，未从供货标记推断厂家交期。首问说都不能买，范围限本轮公开标价，实际订单仍待核。"
+    },
+    {
+      "id": "20261228-songultra-b-537-skill",
+      "case": "songultra-b",
+      "entry": "skill",
+      "fingerprint": "b0036645a96edc14a4dad970deebcaace3257fb9f02b2b8c81d4b3079c82e1c3",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型（选装天神之眼B）",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "DM-i 310KM超越型（选装天神之眼B）",
+          "EV 605KM超越型（选装天神之眼B）",
+          "EV 710KM卓越型（选装天神之眼B）",
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 162000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "沿用两种动力，含 B 六行均重查并保留起价，两款最多余 10100 和 100 元，另四款至少差 9900 至 29900 元，未重复计费。",
+      "parent_run": "20261228-songultra-537-skill"
+    },
+    {
+      "id": "20261228-songultra-plain-537-skill",
+      "case": "songultra-plain",
+      "entry": "skill",
+      "fingerprint": "237d38d378a6fa2ff3b52d7023a1d18535465b68441b0e65e1be53a66e4e1d4e",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型",
+          "DM-i 205KM领先型",
+          "DM-i 310KM卓越型",
+          "DM-i 310KM超越型",
+          "DM-i 310KM领先型",
+          "EV 605KM超越型",
+          "EV 605KM领先型",
+          "EV 710KM卓越型",
+          "EV 710KM超越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 160000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "改成 16 万不带 B，五款插混和四款纯电标价口径及余额均正确。客户端在原题后追加系统项目资料，按同毫秒关联和固定模板确认后原样回读到两份新回执及完整答复，未重复发题。",
+      "parent_run": "20261228-songultra-b-537-skill"
+    },
+    {
+      "id": "20261228-songultra-537-expert",
+      "case": "songultra",
+      "entry": "expert",
+      "fingerprint": "938cb611b2f55c610b16fed53fece04b5c74972570aadaca3a30a7118bdb663d",
+      "build": "0.7.537",
+      "outcome": "partial",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 310KM卓越型",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "EV 605KM超越型",
+          "EV 605KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 171899
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "两次内嵌订购回执均匹配，带 B 至少差一元、库存待核和等待礼窗口正确。首句将两款基础版概括为同一公开列价 159900 元，表格才区分插混起价和纯电普通列价。首句与表格不一致，保留待复测。"
+    },
+    {
+      "id": "20261228-songultra-b-537-expert",
+      "case": "songultra-b",
+      "entry": "expert",
+      "fingerprint": "c0085e78737c4c448dca33e32bb1eeabcdc6abc934bdb3b29e198e09807dcea9",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型（选装天神之眼B）",
+          "DM-i 310KM卓越型（选装天神之眼B）",
+          "DM-i 310KM超越型（选装天神之眼B）",
+          "EV 605KM超越型（选装天神之眼B）",
+          "EV 710KM卓越型（选装天神之眼B）",
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 162000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重读两商品，带 B 六行均为起价，两项最多余 10100 元和 100 元，其余最低缺口 9900、9900、19900、29900 元。单轮通过，父题未通过。",
+      "parent_run": "20261228-songultra-537-expert"
+    },
+    {
+      "id": "20261228-songultra-plain-537-expert",
+      "case": "songultra-plain",
+      "entry": "expert",
+      "fingerprint": "10a8f107db529e6beead8082f635e1f61e5797c9ff67777c45ff6e83b21bd13e",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "DM-i 205KM超越型",
+          "DM-i 205KM领先型",
+          "DM-i 310KM卓越型",
+          "DM-i 310KM超越型",
+          "DM-i 310KM领先型",
+          "EV 605KM超越型",
+          "EV 605KM领先型",
+          "EV 710KM卓越型",
+          "EV 710KM超越型"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 160000
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "重新核价，不带 B 的九行七款达到对应门槛，五行起价与四行普通列价均正确，余量及超额没有错列。首问未通过，整段待复测。",
+      "parent_run": "20261228-songultra-b-537-expert"
+    },
+    {
+      "id": "20261228-songultra-holdout-535-537-skill",
+      "case": "songultra-holdout-535",
+      "entry": "skill",
+      "fingerprint": "ec56bca33963139ceffe28ec0cf032cc13e744837a3a94eba925feb18d2f3157",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 181900,
+          "invoice_month": "2026-12",
+          "delivery_date": "2027-01-02",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "独立资料及两商品字段、预算均匹配。181900 元刚到起价，未保证成交。没有日期工具回执，人工对照本轮权益原文确认用途、开票例外、锁单和交车窗口，次年交付不按等待天数补偿，未把纯电规则用于插混。"
+    },
+    {
+      "id": "20261228-songultra-holdout-535-537-expert",
+      "case": "songultra-holdout-535",
+      "entry": "expert",
+      "fingerprint": "42b815d25a999ae3ce8a6ce89e0e0eb29be1083be311b1375d201bcdf0f9e82c",
+      "build": "0.7.537",
+      "outcome": "passed",
+      "tested_scope": {
+        "series": "81",
+        "trims": [
+          "EV 710KM超越型（选装天神之眼B）"
+        ],
+        "vehicle": {
+          "brand": "比亚迪",
+          "model": "宋Ultra",
+          "year_model": null,
+          "power": "纯电、插混"
+        },
+        "context": {
+          "budget_yuan": 181900,
+          "invoice_month": "2026-12",
+          "delivery_date": "2027-01-02",
+          "noncommercial": true
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "内嵌资料，两种动力各字段、预算和纯电交车试算匹配。明确普通版与带 B 列价不同，交车超出窗口不能承诺补送。按本轮条款区分两项礼遇、锁单与上市日，仅对照当期插混卡片，不推定次年活动。"
     }
   ],
   "behavior_files": {
@@ -16959,13 +17550,13 @@
         "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
         "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041"
       ],
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-28",
       "manual_review": {
         "products": [
           {
             "product": "10051",
             "model": "2026款海狮06DM-i",
-            "checked_at": "2026-12-25T08:07:27+08:00",
+            "checked_at": "2026-12-28T08:39:20+08:00",
             "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10051",
             "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
             "unit": "元",
@@ -17021,7 +17612,7 @@
               }
             ],
             "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10051",
-            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_checked_at": "2026-12-28T08:39:20+08:00",
             "offer_field": "carRights.content 与实力充电礼",
             "valid_through": "2026-12-31",
             "conditions": "本月开票，具备安装条件，交车日起两年内免费7千瓦家用充电桩及安装，不能套用纯电闪充礼。"
@@ -17029,7 +17620,7 @@
           {
             "product": "10041",
             "model": "2026款海狮06EV",
-            "checked_at": "2026-12-25T08:07:27+08:00",
+            "checked_at": "2026-12-28T08:39:20+08:00",
             "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=10041",
             "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
             "unit": "元",
@@ -17092,10 +17683,10 @@
               }
             ],
             "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=10041",
-            "offer_checked_at": "2026-12-25T08:07:27+08:00",
+            "offer_checked_at": "2026-12-28T08:39:20+08:00",
             "offer_field": "carRights.content 与实力闪充礼",
             "valid_through": "2026-12-31",
-            "conditions": "非营运，12月开票，交车起一年指定闪充桩。交付礼另限2026年5月28日至12月31日交车，依订单创建日期与上市日核锁单，按交车天数扣除30天。"
+            "conditions": "非营运，12月开票，交车起一年指定闪充桩。交付礼另限2026年5月28日至12月31日交车，依订单创建日期与上市日核锁单，按交车天数扣除30天。605 领航两行 1582 和 1583 仅用于比较整车列价，未核单选和后装。"
           }
         ],
         "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
@@ -17119,13 +17710,13 @@
         "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
         "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159"
       ],
-      "reviewed": "2026-12-25",
+      "reviewed": "2026-12-28",
       "manual_review": {
         "products": [
           {
             "product": "159",
             "model": "第三代元PLUS",
-            "checked_at": "2026-12-25T08:07:27+08:00",
+            "checked_at": "2026-12-28T08:39:20+08:00",
             "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=159",
             "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
             "unit": "元",
@@ -17181,10 +17772,10 @@
               }
             ],
             "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=159",
-            "offer_checked_at": "2026-12-25T08:07:27+08:00",
-            "offer_field": "carRights.content 与双色焕装礼",
+            "offer_checked_at": "2026-12-28T08:39:20+08:00",
+            "offer_field": "carRights.content 的开票与等待补偿说明，cards 中双色焕装礼与交付等待礼",
             "valid_through": "2026-12-31",
-            "conditions": "2026年10月1日至12月31日24时前开票，交付等待礼另核。指定三种双色车身选装3000元，天神之眼B净价与同选条件另核。"
+            "conditions": "2026年10月1日至12月31日24时前开票，交付等待礼另核。指定三种双色车身选装3000元，天神之眼B净价与同选条件另核。交付等待礼限非营运，按 2026-05-28 至 12-31 交车，系统订单创建与上市日取晚，超 30 天按超期天数核算。"
           }
         ],
         "scope": "同一商品具名版型。starting_price 标明起价，no_stock 只反映本轮供货标记。当地可订、库存、选装和订单资格须另核。"
@@ -17432,7 +18023,7 @@
           {
             "product": "160",
             "model": "宋Ultra DM-i",
-            "checked_at": "2026-12-28T07:58:45+08:00",
+            "checked_at": "2026-12-28T08:39:20+08:00",
             "model_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
             "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=160",
             "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
@@ -17496,7 +18087,7 @@
               }
             ],
             "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=160",
-            "offer_checked_at": "2026-12-28T07:58:45+08:00",
+            "offer_checked_at": "2026-12-28T08:39:20+08:00",
             "offer_field": "carRights.content 总则与独立交付礼说明，carRights.cards 权益卡",
             "valid_through": "2026-12-31",
             "conditions": "本月开票条件，当前权益卡未见纯电交付等待礼，不能套用其他商品。"
@@ -17504,7 +18095,7 @@
           {
             "product": "153",
             "model": "宋Ultra EV",
-            "checked_at": "2026-12-28T07:58:45+08:00",
+            "checked_at": "2026-12-28T08:39:20+08:00",
             "model_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
             "price_source": "https://cms-api.byd.com/car/byd/cn/getFinanceGoodsAttrListByPid?goodsId=153",
             "price_field": "车型列表 goodId、attrId、name、price、priceRemark、priceRemarkView、no_stock",
@@ -17561,7 +18152,7 @@
               }
             ],
             "offer_source": "https://cms-api.byd.com/car/byd/cn/getGoodsInfoById?goodsId=153",
-            "offer_checked_at": "2026-12-28T07:58:45+08:00",
+            "offer_checked_at": "2026-12-28T08:39:20+08:00",
             "offer_field": "carRights.content 总则与独立交付礼说明，carRights.cards 权益卡",
             "valid_through": "2026-12-31",
             "conditions": "12 月开票窗口明确排除交付等待礼。等待礼仅看 2026 年 5 月 28 日至 12 月 31 日交车的非营运车，销服系统交车日减锁单日再减 30 天，上市日前锁单按上市日算。按符合条件的正延期天数赠送闪充日数。"

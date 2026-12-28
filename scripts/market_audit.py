@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from plan_checks import case_targets, digest
-from review_batch import LEDGER, inspect_batch, sales_digest
+from review_batch import LEDGER, deadline_review, inspect_batch, sales_digest
 from sales_rank import rankings
 
 
@@ -49,6 +49,8 @@ def from_review(data, board, review):
                 raise ValueError("比亚迪目录与本轮登记表、回访或复测计划不一致")
     elif "byd_catalog" in review:
         raise ValueError("离线计划不能沿用旧的车企目录回访")
+    if digest(review.get("deadline_review")) != digest(deadline_review(data, review)):
+        raise ValueError("临期清单与核对日期、登记表或来源回访不一致")
 
     # Follow the planner's latest decision, including expired and invalidated runs.
     plan = review["plan"]
@@ -135,7 +137,7 @@ def from_review(data, board, review):
                     "cross_series_cases": len(cross_series), "quote_cases": len(quote_cases),
                     "prior_outcomes": plan["prior_outcomes"], "same_build_conflicts": plan["same_build_conflicts"],
                     "all_ledger_cells": plan["counts"]},
-        "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources")},
+        "review": {k: review[k] for k in ("mode", "changed_entries", "changes", "sources", "deadline_review")},
         **({"byd_catalog": review["byd_catalog"]} if "byd_catalog" in review else {}),
         "series": series, "outside": outside, "cross_series": cross_series, "quote_cases": quote_cases,
     }

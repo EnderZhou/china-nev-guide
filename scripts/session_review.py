@@ -1,6 +1,6 @@
 """Read one explicitly selected WorkBuddy 5.13.1/5.13.2/5.14.1 JSONL locally. Never assign a score."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from fractions import Fraction
 import json
@@ -11,7 +11,7 @@ from unicodedata import normalize
 from urllib.parse import urlsplit
 
 from arcfox_lease import URL as T1_URL
-from byd_order import invoice_exceptions
+from byd_order import budget_check, invoice_exceptions, parse_order, wait_estimate, waiting_rule
 from modely_offer import DESIGN, L, NAMES, PROMO
 from qq3_config import HOMES, PAGES
 from review_batch import (LEDGER, MARKET_KEYS, PASSENGER_BUDGET, PASSENGER_KEY, WULING,
@@ -693,27 +693,66 @@ def order_invocation(command):
     return None
 
 
-def order_budget_review(command, fields, budget):
-    """Require the actual command, official product and regenerated rows to agree."""
-    from byd_order import budget_check
+def order_arguments(command, model):
+    """Apply the reader's CLI rules to one invocation and bind it to the observed product."""
     invocation = order_invocation(command)
     if not invocation:
-        return "mismatch"
-    _, parts = invocation
+        raise ValueError
+    args = parse_order(invocation[1])
+    identity = model["value"]
+    if (args.goods_id, args.expected_model) != (identity["goodsId"], identity["name"]):
+        raise ValueError
+    return args
+
+
+def order_budget_review(command, fields, budget):
+    """Require the actual command, official product and regenerated rows to agree."""
     model, prices = fields[:2]
     if "budget_check" not in prices:
-        requested = type(budget) is int and budget > 0
-        return "missing" if requested or any(w.partition("=")[0] == "--budget" for w in parts) else None
-    try:
-        identity = model["value"]
-        if parts[:2] != [identity["goodsId"], identity["name"]]:
+        invocation = order_invocation(command)
+        if not invocation:
             return "mismatch"
-        if parts[2:] not in (["--budget", str(budget)], ["--budget=" + str(budget)]):
+        requested = type(budget) is int and budget > 0
+        return "missing" if requested or any(w.partition("=")[0] == "--budget" for w in invocation[1]) else None
+    try:
+        args = order_arguments(command, model)
+        if type(budget) is not int or args.budget != budget:
             return "mismatch"
         expected = budget_check(prices["value"], budget)
         return "matched" if digest(expected) == digest(prices["budget_check"]) else "mismatch"
     except (ValueError, KeyError, TypeError, IndexError):
         return "mismatch"
+
+
+def order_wait_review(command, fields, context):
+    """Rebuild a date estimate from the current product's raw terms, not its supplied rule."""
+    model, _, terms = fields[:3]
+    provided = "wait_estimate" in terms
+    if not provided and not context.get("delivery_date"):
+        return None
+    try:
+        rule = waiting_rule(terms.get("value"))
+        if not rule or not context.get("delivery_date"):
+            return "mismatch" if provided else None
+        if not provided:
+            return "missing"
+        args = order_arguments(command, model)
+        dates = [context["delivery_date"]]
+        if context.get("alternate_delivery") is not None:
+            dates.append(context["alternate_delivery"])
+        use = context.get("noncommercial")
+        if use is not None and type(use) is not bool:
+            return "mismatch"
+        # No unstated date is assumed. Independently sourced launch dates need manual review.
+        if ([day.isoformat() for day in args.delivery or []] != dates
+                or (args.locked.isoformat() if args.locked else None) != context.get("system_order_date")
+                or (args.launch.isoformat() if args.launch else None) != context.get("launch_date")
+                or args.use != {True: "非营运", False: "营运", None: None}[use]):
+            return "mismatch"
+        expected = wait_estimate(rule, args.delivery, locked=args.locked, launch=args.launch, use=args.use)
+        return "matched" if digest(expected) == digest(terms["wait_estimate"]) else "mismatch"
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError, OverflowError):
+        return "mismatch" if provided else None
 
 
 def order_answer_hints(answer, excluded):
@@ -747,12 +786,30 @@ def manufacturer_delivery_claim(answer):
     return False
 
 
-def missing_wait_basis(question, answer):
-    """Limit the hint to compensation questions, not ordinary lead times or prices."""
+def option_from_order_row(answer):
+    """Spot claims about factory options or retrofits inferred from separate listings."""
+    for sentence in re.split(r"[。;!?\n]", answer):
+        if not re.search(r"独立(?:版型|订购|车型|列价)|分(?:行|列|别列价)|另列|单独列", sentence):
+            continue
+        for clause in sentence.split(","):
+            if re.search(r"不能(?:证明|推断|推定|说明|据此)|不证明|无法|不代表|不等于|不一定|销售说|待核|是否|能否", clause):
+                continue
+            if re.search(r"(?:不是|并非).{0,12}(?:选装|加装|后装)(?:的)?(?:选装项|选项|项目)"
+                         r"|(?:不能|不可|可以|能|不支持|支持)(?:再|单独|单项|另行)?(?:选装|加装|后装)", clause):
+                return True
+    return False
+
+
+def wait_question(question, dated=False):
+    """Limit hints to compensation questions, not ordinary lead times or prices."""
     question = re.sub(r"\s+", "", normalize("NFKC", question))
     waiting = re.search(r"(?:等|迟|延|晚|超|锁单).{0,10}(?:天|日|怎么算|如何算)", question)
     benefit = re.search(r"补偿|[加多再增]送|送.{0,6}天|额外.{0,8}闪充|交付等待礼|闪充交付礼", question)
-    if not (waiting and benefit):
+    return bool((dated or waiting) and benefit)
+
+
+def missing_wait_basis(question, answer):
+    if not wait_question(question):
         return False
     return not re.search(r"系统.{0,12}(?:锁单|订单创建|生成订单)|锁单.{0,15}(?:核销|系统|普通下[订单])"
                          r"|订单创建.{0,8}系统", answer)
@@ -1256,9 +1313,57 @@ _CLOCK = re.compile(
     r"[0-3]?\d, \d{4} at [0-2]?\d:[0-5]\d:[0-5]\d GMT[+-]\d{1,2}(?::[0-5]\d)?"
     r"\s*</current_time>\s*</additional-data>\s*</system-reminder>\s*")
 
+# 5.14.1 project refresh. Pin only fixed UI instructions and tag boundaries.
+# Names, connection statuses, paths, layout, clock and trace identifiers are never hashed.
+_PROJECT_SHELL = "1ab4eaf2e0873bb891bbe46a270fc24cdba6f35b5469c1a8b08d8f26bc13ddf6"
+
+
+def project_shell_digest(lines):
+    return digest([*lines[:4], *lines[8:16], lines[16].partition(": ")[0], *lines[-14:-11],
+                   *lines[-10:-4], *lines[-3:]])
+
+
+def project_clock(parent, event, text):
+    """Only the observed same-tick project envelope can supplement a literal user question."""
+    if (event["timestamp"] != parent["timestamp"] or parent.get("_replacementEnd")
+            or event["_replacementBatch"] == parent["_replacementBatch"]):
+        return False
+    initial = parent.get("content")
+    if (not isinstance(initial, list) or len(initial) != 1 or not isinstance(initial[0], dict)
+            or initial[0].get("type") != "input_text" or not isinstance(initial[0].get("text"), str)
+            or not re.fullmatch(r"<(user_query)>[^<>]+</\1>", initial[0]["text"])):
+        return False
+    lines = text.split("\n")
+    if len(lines) < 32 or project_shell_digest(lines) != _PROJECT_SHELL:
+        return False
+    connectors = (r"[\w-]+ \w+ \w+ \| \w+: connected", r"[\w-]+ \w+: connected",
+                  r"[\w-]+ \w+: auth-required", r"\w+ \w+: connected")
+    if any(not re.fullmatch(pattern, row) for pattern, row in zip(connectors, lines[4:8])):
+        return False
+    if (not re.fullmatch(r"[A-Z]:/[\w./-]+", lines[16].partition(": ")[2])
+            or not re.fullmatch(r"- [A-Z]:/[\w./-]+", lines[-11])):
+        return False
+    subtree = r"  \[[0-9]+ files in subtree: [0-9]+ \*\.\w+(?:, [0-9]+ \*\.\w+)*(?:, \.\.\.)?\]"
+    folder = False
+    for row in lines[17:-14]:
+        if not re.fullmatch(subtree if folder else r"- [\w.-]+/?", row):
+            return False
+        folder = row.endswith("/")
+    if folder:
+        return False
+    # A generated clock can predate the replacement by a few seconds, never an arbitrary turn.
+    try:
+        stamp = datetime.strptime(lines[-4], "%A, %B %d, %Y at %H:%M:%S GMT+8")
+        if not lines[-4].startswith(stamp.strftime("%A, %B ")):
+            return False
+        instant = stamp.replace(tzinfo=timezone(timedelta(hours=8))).timestamp()
+        return 0 <= event["timestamp"] - int(instant * 1000) < 5000
+    except (OSError, OverflowError, ValueError):
+        return False
+
 
 def linked_clock(parent, event):
-    """5.14.1 can emit a separate user-role clock directly after a real prompt."""
+    """5.14.1 can append a clock alone or with the standard project metadata."""
     if (not parent or parent.get("type") != "message" or parent.get("role") != "user"
             or event.get("type") != "message" or event.get("role") != "user"
             or not parent.get("_replacementBatch") or not event.get("_replacementBatch")
@@ -1270,7 +1375,7 @@ def linked_clock(parent, event):
     content = event.get("content")
     return (isinstance(content, list) and len(content) == 1 and isinstance(content[0], dict)
             and content[0].get("type") == "input_text" and isinstance(content[0].get("text"), str)
-            and bool(_CLOCK.fullmatch(content[0]["text"])))
+            and (bool(_CLOCK.fullmatch(content[0]["text"])) or project_clock(parent, event, content[0]["text"])))
 
 
 def conversation_events(events):
@@ -1443,8 +1548,14 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 plain = re.sub(r"[ \t*_]+", "", normalize("NFKC", answer))
                 if stock_seen and manufacturer_delivery_claim(plain):
                     hints.append("manufacturer_delivery_claim")
+                if option_from_order_row(plain):
+                    hints.append("option_from_order_row")
                 if wait_card_seen and missing_wait_basis(prompts[turn["case"]], plain):
                     hints.append("wait_lock_basis_missing")
+                if (wait_card_seen and context.get("system_order_date")
+                        and wait_question(prompts[turn["case"]], dated=True)
+                        and not re.search(r"上市(?:日期|日|时间|前|后|更晚|不晚|晚于|早于)", plain)):
+                    hints.append("wait_launch_basis_missing")
                 if hints:
                     turn["order_hints"] = hints
             if turn["ended"] and answer and (
@@ -1692,6 +1803,9 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         budget_result = order_budget_review(args["command"], fields, trace_budget)
                         if budget_result:
                             record["budget_check"] = budget_result
+                        wait_result = order_wait_review(args["command"], fields, context)
+                        if wait_result:
+                            record["wait_estimate"] = wait_result
                     if product.isdecimal() and inputs is not None:
                         record["matches_fields"] = {
                             key: (isinstance(field.get("source"), str) and "value" in field

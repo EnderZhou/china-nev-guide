@@ -12,7 +12,7 @@ import re
 from arcfox_lease import check_offer
 from byd_order import check_order
 from n90_review import check_config as check_n90_config
-from plan_checks import case_targets, digest, plan
+from plan_checks import case_targets, digest, ordered_cases, plan, text
 from qq3_config import check_configs
 from sales_rank import rankings
 
@@ -455,6 +455,47 @@ def refresh_sources(data, *, current_orders=None):
     return result
 
 
+def deadline_review(data, report):
+    """Flag lapsed and next-week dependencies without refreshing sources or changing the plan."""
+    today = date.fromisoformat(report["date"])
+    through = today + timedelta(days=7)
+    sources = report["sources"]
+    automatic = set(data.get("live_inputs", []))
+    automatic.update(f"{code}.{field}" for code in data.get("products", {})
+                     for field in ("model", "price", "terms", "stock"))
+
+    def refresh_status(key):
+        if key not in automatic:
+            return "manual"
+        if report["mode"] == "offline":
+            return "offline"
+        item = sources.get(key, {})
+        if item.get("status") != "ok" or not text(item.get("source")) or not text(item.get("sha256")):
+            return "unverified"
+        observed = digest([item["source"], item["sha256"]])
+        return "matched" if observed == data["inputs"][key] else "changed"
+
+    fields = {}
+    dates = sorted((date.fromisoformat(value), key) for key, value in data.get("valid_through", {}).items())
+    for expiry, key in dates:
+        if expiry <= through:
+            fields[key] = dict(valid_through=expiry.isoformat(), days_left=(expiry - today).days,
+                               expired=expiry < today, refresh=refresh_status(key), cases=[])
+    affected = {}
+    for case in ordered_cases(data["cases"]):
+        keys = fields.keys() & set(case["depends"])
+        if "parent_case" in case:
+            keys.update(affected[case["parent_case"]])
+        affected[case["id"]] = keys
+        for key in keys:
+            fields[key]["cases"].append(case["id"])
+    count = sum(bool(keys) for keys in affected.values())
+    return dict(date=report["date"], through=through.isoformat(), mode=report["mode"],
+                ledger_sha256=report["ledger_sha256"], sources_sha256=digest(sources),
+                scope="含已过期及未来七天内到期的登记字段和依赖追问。回访匹配不延长有效期。",
+                fields=fields, case_count=count, cell_count=count * len(data["entries"]))
+
+
 def inspect_batch(data, refresh=False, sales=None, top=20, today=None, *, catalog=False):
     if data.get("catalogs", []) not in ([], ["byd.cn"]):
         raise ValueError("未知的车企目录，不能静默跳过")
@@ -518,6 +559,7 @@ def inspect_batch(data, refresh=False, sales=None, top=20, today=None, *, catalo
             report["changes"][key] = {"previous": before[key], "observed": value,
                                       "review": "待核" if not value else "内容或来源变化，复核原文"}
     report["plan"] = plan(ledger)
+    report["deadline_review"] = deadline_review(data, report)
     if refresh and catalog and "byd.cn" in data.get("catalogs", []):
         from byd_catalog import audit_catalog
         passed = {(cell["case"], cell["entry"]) for cell in report["plan"]["passed"]}

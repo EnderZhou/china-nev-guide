@@ -244,19 +244,82 @@ def budget_check(rows, budget):
                          "余款非零不能说刚好达到。只问预算或库存不附加无关权益。")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+def wait_estimate(rule, deliveries, *, locked=None, launch=None, use=None):
+    """Calculate on stated calendar dates. A missing launch date yields only an upper bound."""
+    start, end = rule["delivery_inclusive"]
+    rows = []
+    for day in deliveries:
+        row = dict(delivery=day.isoformat(), locked=locked.isoformat() if locked else None,
+                   launch=launch.isoformat() if launch else None, use=use)
+        rows.append(row)
+        if (locked and locked > day) or (launch and launch > day):
+            row.update(status="date_conflict", note="交车早于锁单或上市，先核原始日期")
+        elif not start <= row["delivery"] <= end:
+            row.update(status="outside_window", note="交车不在本期窗口内，不用等待天数推算赠送")
+        elif use is None:
+            row.update(status="use_unverified", note="核实是否非营运")
+        elif use != rule["use"]:
+            row.update(status="excluded_use", note="用途不符合本期条款")
+        elif not locked:
+            row.update(status="lock_unverified", note="须核系统订单创建日期，不能用普通下订日代替")
+        else:
+            basis = max(locked, launch) if launch else locked
+            days = (day - basis).days
+            extra = max(0, days - rule["threshold_days"])
+            if launch:
+                row.update(status="calculated", start=basis.isoformat(), elapsed_days=days,
+                           extra_days=extra, note="按所给系统建单与上市日期取较晚日试算，兑现以订单核验为准")
+            else:
+                row.update(status="launch_unverified", upper_days=extra, assumed_elapsed_days=days,
+                           note="只有上市不晚于系统建单时才按建单日起算。若上市更晚，改从上市日起算。此处是上限，不能承诺兑现")
+    return rows
+
+
+def calendar_date(value):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise argparse.ArgumentTypeError("日期用 YYYY-MM-DD，不从月份补造日期")
+    return datetime.strptime(value, "%Y-%m-%d").date()
+
+
+class Once(argparse.Action):
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"{option_string} 不能重复")
+        setattr(namespace, self.dest, values)
+
+
+class OrderParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise ValueError(message)
+
+
+def parse_order(argv=None):
+    # Replayed commands must not print help or exit the reviewing process.
+    parser = OrderParser(description=__doc__, allow_abbrev=False, add_help=argv is None)
     parser.add_argument("goods_id", help="官网商品编号")
     parser.add_argument("expected_model", help="官网商品全称，包含年款与代际")
-    parser.add_argument("--budget", type=int, help="裸车预算，单位元。逐行比较起价或列价")
-    args = parser.parse_args()
+    parser.add_argument("--budget", type=int, action=Once, help="裸车预算，单位元。逐行比较起价或列价")
+    parser.add_argument("--delivery", type=calendar_date, action="append", help="系统交车日期，可重复比较")
+    parser.add_argument("--locked", type=calendar_date, action=Once, help="系统订单创建日期，不用普通下订日")
+    parser.add_argument("--launch", type=calendar_date, action=Once, help="同版已核上市日期，未核则省略")
+    parser.add_argument("--use", choices=("非营运", "营运"), action=Once, help="已确认的车辆用途")
+    args = parser.parse_args(argv)
     if args.budget is not None and args.budget < 0:
         parser.error("裸车预算须为非负整数元")
+    if not args.delivery and (args.locked or args.launch or args.use):
+        parser.error("试算等待补偿须给出具体交车日期")
+    return args
+
+
+def main():
     try:
+        args = parse_order()
         result = check_order(args.goods_id, args.expected_model)
     except ValueError as exc:
-        parser.error(str(exc))
+        raise SystemExit(str(exc)) from exc
     # Keep derived advice outside the hashed manufacturer values.
+    result["price"]["scope"] = ("逐条列价只用于比较整车。分行不能证明可选、不可选、标配或能否后装。"
+                              "同价不证明免费，价差不证明单项净加价。需同版配置器和书面订单另核。")
     if args.budget is not None and result["price"]["status"] == "ok":
         result["price"]["budget_check"] = budget_check(result["price"]["value"], args.budget)
     result["stock"]["scope"] = ("0 仅表示该行未标缺货，1 仅表示有缺货信号。仅凭标记不能判断当地有无现车、能否接单或厂家是否承诺交期。"
@@ -264,6 +327,9 @@ def main():
     rule = waiting_rule(result["terms"].get("value"))
     if rule:
         result["terms"]["wait_check"] = rule
+        if args.delivery:
+            result["terms"]["wait_estimate"] = wait_estimate(
+                rule, args.delivery, locked=args.locked, launch=args.launch, use=args.use)
     excluded = invoice_exceptions(result["terms"].get("value"))
     if excluded:
         result["terms"]["invoice_check"] = dict(
