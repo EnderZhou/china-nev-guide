@@ -36,6 +36,40 @@ class MarketAuditTests(unittest.TestCase):
                     id=cell["case"] + cell["entry"], case=cell["case"], entry=cell["entry"],
                     fingerprint=cell["fingerprint"], outcome="passed", build="old", evidence="private"))
 
+    def test_trim_fields_need_this_refresh_and_a_matching_input(self):
+        from market_audit import trim_evidence
+        data = dict(vehicles={"479": dict(trims=["舒适版"], power="插混")},
+                    inputs={"g50.config": digest(["link", "original"])})
+        column = dict(series="479", trim="舒适版", power="插混", seats=7, price_yuan=None,
+                      price_pending="原文待核")
+        report = dict(mode="live", sources={"g50.config": dict(source="link", status="ok", sha256="original",
+                       checked_at="2026-12-28T10:00:00+08:00", verified_fields=[column])}, changes={})
+        self.assertIsNone(trim_evidence(data, report)["479"]["舒适版"]["price_yuan"])
+        self.assertFalse(trim_evidence(data, dict(report, mode="offline")))
+        self.assertFalse(trim_evidence(data, dict(report, changes={"g50.config": {}})))
+        column["trim"] = "无此配置"
+        with self.assertRaises(ValueError):
+            trim_evidence(data, report)
+        report["sources"]["g50.config"]["sha256"] = "different"
+        self.assertFalse(trim_evidence(data, report))
+
+    def test_order_and_configuration_require_all_current_sources(self):
+        from market_audit import trim_evidence
+        keys = ["haishi.config", "10041.model", "10041.price"]
+        data = dict(vehicles={"76": dict(trims=["EV 样例"], year_model=2026, power="纯电、插混")},
+                    inputs={k: digest([k, k]) for k in keys})
+        report = dict(mode="live", sources={k: dict(source=k, sha256=k, status="ok", checked_at="now")
+                                           for k in keys}, changes={})
+        column = dict(series="76", trim="EV 样例", power="纯电", year_model=2026, price_yuan=138000)
+        report["sources"]["haishi.config"]["verified_fields"] = [column]
+        self.assertEqual(trim_evidence(data, report)["76"]["EV 样例"]["price_yuan"], 138000)
+        column["year_model"] = 2025
+        with self.assertRaises(ValueError):
+            trim_evidence(data, report)
+        column["year_model"] = 2026
+        report["sources"]["10041.price"]["status"] = "unverified"
+        self.assertFalse(trim_evidence(data, report))
+
     def test_full_board_separate_unranked_and_require_all_registered_cases(self):
         original = digest(self.data)
         report = audit(self.data, self.board)

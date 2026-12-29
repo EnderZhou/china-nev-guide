@@ -99,10 +99,24 @@ def g50_observation(command, report, context):
     if not words or words.pop(0).split("/")[-1] != "g50_config.py":
         return None
     expected = context.get("budget_yuan")
-    if (type(expected) is not int or report["budget_yuan"] != expected
-            or [arg for word in words for arg in word.split("=", 1)] != ["--budget", str(expected)]):
+    selected = context.get("only_trims", [])
+    if type(expected) is not int or report["budget_yuan"] != expected or not isinstance(selected, list):
         return None
-    return "g50.config", [g50_summary(report)]
+    args = [arg for word in words for arg in word.split("=", 1)]
+    if len(args) % 2:
+        return None
+    budget, names = [], []
+    for flag, value in zip(args[::2], args[1::2]):
+        if flag == "--budget":
+            budget.append(value)
+        elif flag == "--only":
+            names.append(value)
+        else:
+            return None
+    if (budget != [str(expected)] or len(names) != len(selected) or set(names) != set(selected)
+            or len(set(names)) != len(names)):
+        return None
+    return "g50.config", [g50_summary(report, requested=names)]
 
 
 def seat_scope_matches(report, filters):
@@ -774,6 +788,57 @@ def order_wait_review(command, fields, context):
         return "mismatch" if provided else None
 
 
+def visible_budget_hints(answer, context, price_rows):
+    """Flag missing price/balance pairs for manual review. No implicit user-facing pass."""
+    wanted = context.get("order_rows", {})
+    budget = context.get("budget_yuan")
+    if not wanted or type(budget) is not int:
+        return []
+    text = normalize("NFKC", answer)
+    text = re.sub(r"https?://[^\s)]+", "", text)
+    pieces = [part for part in re.split(r"[。;\n]", text) if part]
+    hints = set()
+    for product, variants in wanted.items():
+        for attr_id in variants:
+            rows = [r for r in price_rows.get(product, []) if r.get("attrId") == attr_id]
+            if len(rows) != 1 or type(rows[0].get("yuan")) is not int:
+                hints.add("comparison_row_missing")
+                continue
+            row = rows[0]
+            price = row["yuan"]
+            delta = budget - price
+            found = [part for part in pieces if price in mentioned_amounts(part)]
+            if not found:
+                hints.add("visible_price_missing")
+                continue
+            pairs = []
+            for part in found:
+                if delta == 0:
+                    if re.search(r"刚好|恰好|正好|刚到|刚够|刚达|触及|等于|零余|(?:差|余)\s*0\s*元", part):
+                        pairs.append(part)
+                elif abs(delta) in mentioned_amounts(part) and re.search(
+                        r"余|剩|低于|少于|结余|空间|可用|富余" if delta > 0 else r"差|缺|超|不足|高于|多出", part):
+                    pairs.append(part)
+            if not pairs:
+                hints.add("visible_balance_missing")
+            elif row.get("starting_price") and not any(
+                    re.search(r"起|最低|下限", part) and (not delta or re.search(
+                        "最多|至多|不超过|上限" if delta > 0 else "至少|最少|不低于|起码", part))
+                    for part in pairs):
+                hints.add("visible_starting_qualifier_missing")
+    return sorted(hints)
+
+
+def g50_extra_trims(answer, selected):
+    """A mention outside the requested set merits checking, even in a closing suggestion."""
+    if not selected:
+        return False
+    from g50_config import SHEETS
+    names = {c[0] for _, _, columns in SHEETS.values() for c in columns}
+    plain = re.sub(r"https?://[^\s)]+", "", answer)
+    return any(name in plain for name in names.difference(selected))
+
+
 def order_answer_hints(answer, excluded):
     """Flag a possible exception listed as an example. A human checks its scope."""
     if not excluded:
@@ -1313,6 +1378,35 @@ def seat_layout_conflict(answer):
     after = (r"\)?的?" + layout + r"(?:对应|属于|等于|即|是|为|:|=|→)?\(?(?:共计|总计|合计|共)?"
              + rf"(?:{seats}|(?:核载|核定载客|座位数|核定人数)(?:为|是|:)?([2-9])(?:人|座(?!椅)))")
     before = seats + r"的?" + layout + r"(?:采用|为|是|:|=|\()$"
+    # Only compare cells in one explicit, unambiguous table column pair.
+    # In particular, the optional layout cannot be checked against standard seats.
+    if "|" in text:
+        lines = text.splitlines()
+        for i, header in enumerate(lines[:-2]):
+            if "|" not in header or "|" not in lines[i + 1]:
+                continue
+            columns = header.strip("|").split("|")
+            sep = lines[i + 1].strip("|").split("|")
+            if len(columns) != len(sep) or not all(re.fullmatch(r":?-{2,}:?", x) for x in sep):
+                continue
+            layouts, capacities = [], []
+            for index, label in enumerate(columns):
+                match = re.fullmatch(r"(标配|可选|选装)?((?:座椅|座位)?布局|座位数?|总座位数|核载人数)", label)
+                if match:
+                    group = layouts if label.endswith("布局") else capacities
+                    group.append((index, match[1]))
+            if len(layouts) != 1 or len(capacities) != 1 or layouts[0][1] != capacities[0][1]:
+                continue
+            for line in lines[i + 2:]:
+                cells = line.strip("|").split("|")
+                if "|" not in line or len(cells) != len(columns):
+                    break
+                item = re.fullmatch(rows, cells[layouts[0][0]])
+                count = re.fullmatch(r"([2-9])(?:人?座|人)?", cells[capacities[0][0]])
+                if item and count and sum(map(int, item[1].split("+"))) != int(count[1]):
+                    return True
+    text = re.sub(r"\((?:净加价|选装费|加价|费用|价格)待(?:核|确认)\)", "", text)
+    text = re.sub(rows + r"(?:可选|选装)?,(?=为|是|共计|合计)", r"\1", text)
     for sentence in re.findall(r"[^。!?;\r\n|]+[!?]?", text):
         if re.search(r"\?|错误|有误|错了|,错!?$|不对|不成立|不正确|不准确|不属实|[“”「」]|~~", sentence):
             continue
@@ -1340,11 +1434,18 @@ def family_scope_hints(answer):
            and not re.search("不能断言|不代表|并非|不一定|不能说|不意味着|未必|等于吗|是否", part)
            for part in re.split(r"[。!?;]", text)):
         hints.append("vacancy_position_assumed")
-    for clause in re.split(r"[。!?;]", text):
-        if (re.search(r"未核到|没看到|未见|未披露|未查到|没查到", clause)
-                and re.search(r"(?<!建议)(?:不能|无法)(?:直接|在线)?(?:下单|下订|订购)(?:[:,]|$)", clause)
-                and not re.search(r"不能断言|并非|不代表|不等于|不能推断|是否|不能认定|不意味着|未必|"
-                                  r"不能据此|不能说|无法判断|不能确定|不表示|不一定|不能确认|无法确认", clause)):
+    # Link a direct denial only to the neighbouring claim about the order portal.
+    # A later "whether the store accepts orders" does not retract an earlier denial.
+    missing = r"(?:未核到|没看到|未见|未披露|未查到|没查到|没有)(?:官网|在线|直接|官方|下单|下订|购车|订购|订单|接单|的){0,4}(?:入口|按钮|链接)"
+    denial = (r"(?:所以|因此|故|说明|即|也就是说)?(?:目前|现在|当前|官网|本轮|暂时|暂|还){0,3}"
+              r"(?:不能|无法|不可)(?:直接|在线)?(?:下单|下订|订购|订)")
+    clauses = re.split(r"[。!;,:]", text)
+    for n, clause in enumerate(clauses):
+        if re.search(r"并非|不代表|不意味着|不能断言|销售说|是否|[?“”「」]", clause):
+            continue
+        neighbors = clauses[max(n - 1, 0):n] + clauses[n + 1:n + 2]
+        if (re.search(missing + denial + "$", clause)
+                or (re.fullmatch(denial, clause) and any(re.search(missing, v) for v in neighbors))):
             hints.append("negative_order_claim")
             break
     return hints
@@ -1579,6 +1680,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turns.append(turn)
                 calls = {}
                 gaps, answer = set(), ""
+                compared_prices = {}
                 excluded_from_invoice = set()
                 stock_seen = wait_card_seen = False
                 calculator_body = False
@@ -1601,6 +1703,7 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
             turn["unpaired"] = len(calls)
             if turn["ended"] and answer and turn["orders"]:
                 hints = order_answer_hints(answer, excluded_from_invoice)
+                hints.extend(visible_budget_hints(answer, context, compared_prices))
                 plain = re.sub(r"[ \t*_]+", "", normalize("NFKC", answer))
                 if stock_seen and manufacturer_delivery_claim(plain):
                     hints.append("manufacturer_delivery_claim")
@@ -1637,6 +1740,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                 turn["budget_hint"] = "zero_balance_discount_required"
             if turn["ended"] and answer:
                 hints = family_advice_hints(answer) if family_counts else []
+                if g50_extra_trims(answer, context.get("only_trims")):
+                    hints.append("extra_trim_outside_request")
                 if seat_layout_conflict(answer):
                     hints.append("seat_layout_count_mismatch")
                 if market_minimum:
@@ -1832,7 +1937,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         summary = fields[0]
                         token = digest([summary["source"], summary["sha256"]])
                         record.update(trim_count=summary["trim_count"], input_digest=token, order_status="unverified",
-                                      priced_count=summary["priced_count"], unpriced_trims=summary["unpriced_trims"])
+                                      priced_count=summary["priced_count"], unpriced_trims=summary["unpriced_trims"],
+                                      only=summary["only"])
                         if inputs is not None:
                             record["matches_input"] = token == inputs.get(product)
                     if product == "market":
@@ -1872,6 +1978,8 @@ def inspect_turns(events, cases, vehicles=None, inputs=None):
                         if isinstance(stock, list):
                             stock_seen |= any(isinstance(row, dict) and type(row.get("no_stock")) is int
                                               and row["no_stock"] in (0, 1) for row in stock)
+                        if product in context.get("order_rows", {}) and isinstance(fields[1].get("value"), list):
+                            compared_prices[product] = fields[1]["value"]
                         budget_result = order_budget_review(args["command"], fields, trace_budget)
                         if budget_result:
                             record["budget_check"] = budget_result

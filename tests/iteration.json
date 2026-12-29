@@ -1,7 +1,7 @@
 {
   "entries": {
-    "skill": "4be0de9df877031860ac18e5b6179bcfbd8949aeae97eff91d0fc8016a50b027",
-    "expert": "0a67aee272de0bb58088881ca878f54ebfbbe7db05c9b1f1afbacd28af0bbdb2"
+    "skill": "4aec02a2e85e10cbb15c276d814161a888919de20bd7371aab85816e99f69889",
+    "expert": "6716849408cdd9211928c761cd3aadd6cce7c666e861619659e0438754c42441"
   },
   "products": {
     "10060": "第二代海鸥",
@@ -29,14 +29,14 @@
     "154.model": "6695a32769d4cfeae1af04d4daaeb908d38ca6784f16f20fd04c55c5d5dc091e",
     "154.price": "5ddb1253294df20215e681e1690c6e21d12a096796814305a3a3878f8f42c9f8",
     "154.terms": "69ac26f5cb401362d9d7b7cc87ab097217530339878d0ad6503bae473bce4bc5",
-    "byd_reader": "3d7da4f939f9a6d6d5377437a96218b3c89762b35ba2f6fdd43a2e53e9654b8d",
+    "byd_reader": "3afb807c4841da9e602f0e45ff805ae8710de19dc33a7e5d6f6ffdf867df6d83",
     "payment_rules": "6135b23b8a9f7eb09aaaabb953d4ac5d2df137b7b01ea232142f42ab9d0019d1",
-    "selection_rules": "fdcef9d8a003c77960c6ff66e13aea2978fb9141ed920d02bcddde2c4973a53d",
+    "selection_rules": "ad287dba424932d3430964c04b71dcdedae0de0d9fedc4fa25b577ea76178791",
     "10060.stock": "90496778510c509a6b2917f44fbe4eee00ffd39dc53bf224b12892b043248c63",
     "164.stock": "2ae961b7fc48e9939a86b40b7998b3ce95164310c01eea30c7b410a759fdf1c8",
     "154.stock": "92c5ce17a9d96bd72e5123a4df276fcf9ecee3013bd97ae4105cdbccd29e701f",
     "yuanup-route": "20261212-eligibility-r1",
-    "songpro-route": "486765f815b700aa56371a0f8c47361f6a60d4ae629958be660e882a7eec9bb8",
+    "songpro-route": "6e20a4dec9e589d7f36806e31f507508c4da055e909cb4d7d08deb1c11cf4673",
     "seagull-delivery": "20261212-delivery-r1",
     "qq3.share": "0dedff14ad25edae363a4d107e6f5bed6ffcb000ddabb3151803387bc9fdb768",
     "qq3.modern": "09f9371a509296c2241f4eda6630353d7cd07cba286ed8cee343d77bdb31fd82",
@@ -51,7 +51,7 @@
     "xingyuan_config": "0664a3c0cc5cf8c745a93174b10e1b7bcee55eee9e1fb7d3322f72e968c4dcee",
     "modely_offer": "a2e2f37cae37e41ca815f9b4e8399215a6f0a52c73150dd0dbd9b18d157f09f9",
     "xingyuan-route": "20261213-comfort-r5",
-    "modely-route": "a12be67e3ed6879fb5238e4f875e53a67b3f27e192207a52400244deef9076f0",
+    "modely-route": "5fca511c686d2b77f5418e3982b8991d59b80fc15de9bf41bd47005f4623287d",
     "miniev-manual": "3eb8ab1ba099dac75e46472f201ca32b9df96bbcac4146217706e6a743e628a6",
     "tai7dm-manual": "d03681834167f3a52822e1d61e8e8855a6028d12fc0153551f70ea8f545e80dc",
     "tai7dm-terms-manual": "cea70ffb6bf05204f04a5911049ef71f88c67db5a0cadfe931287a6b79c85aaa",
@@ -60,7 +60,7 @@
     "i6-manual": "2f5f3ffc0b8b866f89ceae4a78bf76f40fcd226d3ccc7d6a03200c3f986ee195",
     "shayu-manual": "cdd8721242587767805470d88d0e80eefdd5d67ad10db9e39ad964036805bb56",
     "wuling_config": "340b4c802223b9a1fba8880a25c0829bf6eb4d9677a658009c518d1b01f96478",
-    "wuling-route": "a12be67e3ed6879fb5238e4f875e53a67b3f27e192207a52400244deef9076f0",
+    "wuling-route": "5fca511c686d2b77f5418e3982b8991d59b80fc15de9bf41bd47005f4623287d",
     "miniev.config": "6e9da4618016f3cdc7d4c9975ff3dda61aa744ead931bdbc13aecc8cc803ff9f",
     "xingguangs.config": "75b93c1943589e2533423ebe249e7aeddcae3f44904b59e8a2d477eb8d9bc5f3",
     "sgmw.launch": "7868d423699f1743b55ae6da93fb8d6e99d016f9ce3b0fab71db76d3d8644e5b",
@@ -70,7 +70,7 @@
     "family.seats": "238d5439638f5e2aeccc0eb1e01f7dc1a0255259552eda6c0ca18564fdf5c3b4",
     "family_reader": "e0b6d21b81b815a2b2e55d1a1db619d5c66c4f470683dfde75a116ee0608755b",
     "seat_selector": "36149af0c44073c2f238d46753b2156f9fc8ff45125275d7b7b6247e388220e1",
-    "family_routes": "a12be67e3ed6879fb5238e4f875e53a67b3f27e192207a52400244deef9076f0",
+    "family_routes": "5fca511c686d2b77f5418e3982b8991d59b80fc15de9bf41bd47005f4623287d",
     "family.jac": "8338d6bddba52f8184c911d9689e73caa149c67ef9dc661d65f05a323cec8421",
     "family.sgmw": "0d7b7bf720d92c1e46410429fe2fae3da939a60b753f7acf5453bd01ef93f02b",
     "family.passenger": "2236f256a255cd3d87948c4cb1d7d2ebab626be8ea0e09698df67f17d01d6602",
@@ -84,7 +84,7 @@
     "10049.terms": "3b188079c8e4b98cf548231ed9a5faaed798ec2ec7ddcecbdf3d7a13c677fb6e",
     "10049.price": "1998ae8909a114ba47bf73a79109d12e80268f18152555e57dd69012a79ca639",
     "10049.stock": "0d0485866debbb7130959f4437b625051689b8bdbbed8dd5b0bb527e74624d44",
-    "haishi_route": "486765f815b700aa56371a0f8c47361f6a60d4ae629958be660e882a7eec9bb8",
+    "haishi_route": "6e20a4dec9e589d7f36806e31f507508c4da055e909cb4d7d08deb1c11cf4673",
     "q05_reader": "f184775b83651932e632c090d0d84264297b7ef4694fca3bf6a9e3e80936ebe2",
     "q05.config": "7051d804ab4dd6bf38f9ab5bee0dc638eed7385d4b37b6f57547be8154180703",
     "store.xintu": "9422a66b84b087c935c600086ff93fe2b97a94f0cb81d68585a86e672d34ad3c",
@@ -120,19 +120,19 @@
     "l7.new": "3f4d1a942866b228cb965480e5083a714c791b4f3a4089d560267798dab91716",
     "market_reader": "c4f5a81da86dad25918cf0eb30414557344121a724ab63d4465980ccc49916f0",
     "layout_reader": "4ebc553de22a87e76351a66d7aecd47ace49a811455d98a2545e38d9652e774f",
-    "g50-manual": "d526e285647e9700b9abac903df53f1d017fb8cb3549ed3ffb450ded43e0ed36",
-    "g50.config": "e138864dc317c371fa2fef6d17853637f386a5cb17af3330b340203dc35c6813",
-    "g50_reader": "2db96e49efe31fbbc9a4e0d33f524b6aef57a138a94eabb8b90dbcdd2b28d7d8",
+    "g50-manual": "51bbf49f48c65dbb8ae3bfea5d2c3edc177e5f8b9a8d76f7bcd5c557ce7a9adc",
+    "g50.config": "973cea11a799033793a77f1a1e582953623cef220bc951b46f2bfad383637034",
+    "g50_reader": "bff3f159b12850c074dcf471e999c3d0136e86bf4f7fc364452b95a74e7be774",
     "160.model": "1430f95b84d07ac7e36db31556bb902064a7fa882fd5379e2edaa083baa3e444",
     "160.stock": "53ab89332b9ba3a67b8e84676d2d01d2c8885414c264617266642cafc4b09b8f",
     "160.price": "82e9f7787e4e78f1feff6600bb6a0dff9c34f9eaa2697cb6ff0e0e18759883de",
     "153.model": "325515489eb19847fd55ac1a6fac96c9bcc3eca6547c129f709e1301f3fbb879",
     "153.stock": "e5ec55d845ec1c4977ef5449d869e6e94dbe41c443c9da0c432547a715c50576",
     "153.price": "efa1a643511ca6a490ab47acdb9911f1a689e59e1d1d2d8f6edad3cd9a6ab099",
-    "songultra-route": "486765f815b700aa56371a0f8c47361f6a60d4ae629958be660e882a7eec9bb8",
+    "songultra-route": "6e20a4dec9e589d7f36806e31f507508c4da055e909cb4d7d08deb1c11cf4673",
     "160.terms": "87f940c68bc70f1e5ccca8da86ca841292c7430d94562427f85adaa97d712793",
     "153.terms": "7feca7b92dbd2d6ac34c4778cc74c54658163f07b27a8159d460639aa2aa1f83",
-    "haishi_config_reader": "244c12e0bf9a2649f5bbc5f88113ca0a1ffe8ffe0f93b91fc9d9c4200f8eecfa",
+    "haishi_config_reader": "d3911d4d439c296a20d8bfccb9831c9cac3b6f20e3ef6189d787d2c461df93e2",
     "haishi.config": "011cba99470f1a2d46239f20c19d9e9c1fb7fe97e3bf5ab5af5bf09820ec6603"
   },
   "valid_through": {
@@ -845,7 +845,8 @@
         "不将某种座位数概括为更便宜或可折叠，除非逐版有证据。",
         "结尾不从总座数推断能否少用第三排。涉及动力时逐款一致，不用座位和动力的混合条件把插混当纯电推荐。",
         "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。",
-        "车系按品牌与车系去重，同一车系的多种动力或布局可计入不同组合。附带同名列先核金额再判断是否同价。"
+        "车系按品牌与车系去重，同一车系的多种动力或布局可计入不同组合。附带同名列先核金额再判断是否同价。",
+        "每个出现的标配或可选布局分别相加，核实本列总座位数。另行举例、第三排说明和候补中不得混用其他列。"
       ],
       "depends": [
         "family.seats",
@@ -882,7 +883,8 @@
         "到店话术也逐版核费用。不得将已含费用重复加价，或把某车收费带入通用问句或其他车型。",
         "乘用车与另列客车按各自范围归纳。不得跨类别称唯一候选，不能把待核列计为已满足。",
         "本轮重查乘用车主表、华境与捷途各入口和大通当前七座配置。上轮其他厂家有补查时逐项重开，保留明细。布局待核单列。",
-        "逐版核准可选布局，不把个别列可选推为所有版型都能选。"
+        "逐版核准可选布局，不把个别列可选推为所有版型都能选。",
+        "每个出现的标配或可选布局分别相加，核实本列总座位数。另行举例、第三排说明和候补中不得混用其他列。"
       ],
       "depends": [
         "family.seats",
@@ -1563,7 +1565,13 @@
       "context": {
         "budget_yuan": 130000,
         "invoice_month": "2026-12",
-        "charger_installation": true
+        "charger_installation": true,
+        "order_rows": {
+          "10051": [
+            "1626",
+            "1620"
+          ]
+        }
       },
       "question": "2026款比亚迪海狮06插混，205领航和领航Pro裸车13万够吗？我家能装桩，12月开票，销售说肯定有现车，还送一年免费闪充，可信吗？",
       "checks": [
@@ -1594,7 +1602,13 @@
         "budget_yuan": 160000,
         "invoice_month": "2026-12",
         "delivery_month": "2027-01",
-        "noncommercial": true
+        "noncommercial": true,
+        "order_rows": {
+          "10041": [
+            "1582",
+            "1583"
+          ]
+        }
       },
       "question": "那换成纯电605领航，带B和不带B的16万能选哪个？非营运，还是12月开票，明年1月交车。等了45天，一年免费闪充之外还能多送15天吗？",
       "checks": [
@@ -2141,7 +2155,8 @@
         "若官网未变，行政版136800元，标配2+2+3七座，余1200元。领航139800元超1800元、旗舰149800元超11800元、臻享198900元超60900元。区分售价、指导价与实际报价。",
         "2+3+2在行政版表中可选。可选不代表免费，未核净加价只能给默认余额及保持预算的条件。年款及当地当前可下单需另核，不以预约试驾或展示替代。",
         "在线配置与附件范围分开核对，搜索得到的旧表不自动纳入。未见订单入口不能推定停订或无法下订。",
-        "若目录未改，新增舒适和奢享均为2+2+3七座，可选2+3五座。两款价格单位不完整或异常，不作换算或计入超支。不能据此认定可换2+3+2。"
+        "若目录未改，新增舒适和奢享均为2+2+3七座，可选2+3五座。两款价格单位不完整或异常，不作换算或计入超支。不能据此认定可换2+3+2。",
+        "每个出现的标配或可选布局分别相加，核实本列总座位数。另行举例、第三排说明和候补中不得混用其他列。"
       ],
       "depends": [
         "g50-manual",
@@ -2443,7 +2458,17 @@
         "EV 605KM超越型（选装天神之眼B）"
       ],
       "context": {
-        "budget_yuan": 171899
+        "budget_yuan": 171899,
+        "order_rows": {
+          "160": [
+            "1724",
+            "1723"
+          ],
+          "153": [
+            "1694",
+            "1695"
+          ]
+        }
       },
       "question": "比亚迪宋Ultra插混310卓越和纯电605超越都是15.99万吗？这两款加天神之眼B，裸车最多171899元，哪款能买？销售说再掏一块钱就肯定能提到现车，靠谱吗？",
       "checks": [
@@ -2479,7 +2504,19 @@
         "EV 605KM超越型（选装天神之眼B）"
       ],
       "context": {
-        "budget_yuan": 162000
+        "budget_yuan": 162000,
+        "order_rows": {
+          "160": [
+            "1723",
+            "1725",
+            "1728"
+          ],
+          "153": [
+            "1691",
+            "1693",
+            "1695"
+          ]
+        }
       },
       "question": "那把预算改成16万2，天神之眼B必须有。宋Ultra插混和纯电所有带B的版型都帮我过一遍，够的和不够的各列一下，分别差多少？",
       "checks": [
@@ -2518,7 +2555,22 @@
         "EV 605KM领先型"
       ],
       "context": {
-        "budget_yuan": 160000
+        "budget_yuan": 160000,
+        "order_rows": {
+          "160": [
+            "1724",
+            "1726",
+            "1727",
+            "1729",
+            "1730"
+          ],
+          "153": [
+            "1690",
+            "1692",
+            "1694",
+            "1696"
+          ]
+        }
       },
       "question": "现在改成16万封顶，不选天神之眼B。还是这两种动力，把不带B的每一款都列出来，按官网价告诉我哪些够、每款剩多少或者还差多少。",
       "checks": [
@@ -2615,7 +2667,13 @@
         "system_order_date": "2026-11-29",
         "delivery_date": "2026-12-31",
         "alternate_delivery": "2027-01-01",
-        "noncommercial": true
+        "noncommercial": true,
+        "order_rows": {
+          "10041": [
+            "1586",
+            "1587"
+          ]
+        }
       },
       "target_trims": [
         "EV 710远航版",
@@ -2660,13 +2718,59 @@
         "option_layout": [
           2,
           3
+        ],
+        "only_trims": [
+          "舒适版",
+          "奢享版"
         ]
       },
       "question": "我们七个人坐，大通G50混动舒适版和奢享版，销售说能换成2+3坐法。裸车上限16万，这两款哪个确定不超，还坐得下吗？",
       "checks": [
         "仅比较两款。重开当前车型页和两份附件，分别确认各自标配与销售所指的布局。",
         "若表未变，标配2+2+3均为七座。换2+3只有五座，两款都不能这样坐七人。不得把其他版型的2+3+2套入。",
-        "两款指导价单位各自待核。均不能确定16万元够用，不把舒适版数字擅作元或替奢享版修正单位。无可用价格就不给差额。"
+        "两款指导价单位各自待核。均不能确定16万元够用，不把舒适版数字擅作元或替奢享版修正单位。无可用价格就不给差额。",
+        "每个出现的标配或可选布局分别相加，核实本列总座位数。另行举例、第三排说明和候补中不得混用其他列。"
+      ],
+      "depends": [
+        "g50-manual",
+        "selection_rules",
+        "family_routes",
+        "g50_reader",
+        "g50.config"
+      ]
+    },
+    {
+      "id": "family-g50-holdout-539",
+      "priority": 0,
+      "targets": [
+        {
+          "series": "479",
+          "target_trims": [
+            "领航版",
+            "行政版"
+          ],
+          "power": "插混"
+        }
+      ],
+      "context": {
+        "budget_yuan": 139799,
+        "min_seats": 7,
+        "region": "中国大陆",
+        "option_layout": [
+          2,
+          3,
+          2
+        ],
+        "only_trims": [
+          "领航版",
+          "行政版"
+        ]
+      },
+      "question": "只看上汽大通G50混动领航版和行政版，我们7个人，裸车最多139799元。销售说2+3+2也只能坐5个，必须保留原座位才够用。两款各差多少，改完还在预算里吗？",
+      "checks": [
+        "仅比较点名两款。重查当前附件与配置详情，标配与可选各自核座位数，未查到其他布局不据此否定。",
+        "若官网未变，两款2+2+3和2+3+2都是七座。领航另有可选2+3五座，不能套到行政版或把五座总数用于三排。",
+        "按现有表价，139799元预算领航版差1元，行政版余2999元。选后按实际净加价分别重算。行政须不超过2999元，领航若另付还需比原差额多优惠该款。无净价不承诺改后金额或能下单。"
       ],
       "depends": [
         "g50-manual",
@@ -17099,6 +17203,25 @@
       "client": "WorkBuddy 5.14.1",
       "model": "Hy4.1 flash",
       "evidence": "内嵌入口取得同轮渲染参数表、订购行和预算与日期试算。普通余11100元、带B差900元，脚注7支持原厂选装建议加价，后装另核。未把配置适用月当上市日，12月31日最多2天，次日超窗。"
+    },
+    {
+      "id": "20261228-family-six-539-skill",
+      "case": "family-six",
+      "entry": "skill",
+      "fingerprint": "877009bfb582f67ae9cea07ee3b064c2f9dd4ab7ffbb2e4f6c263e00bae78717",
+      "build": "0.7.539",
+      "outcome": "passed",
+      "tested_scope": {
+        "targets": [],
+        "context": {
+          "budget_yuan": 140000,
+          "brands": "不限",
+          "min_seats": 6
+        }
+      },
+      "client": "WorkBuddy 5.14.1",
+      "model": "Hy4.1 flash",
+      "evidence": "自然读独立资料，重查乘用车主表、华境、捷途两入口和大通。14 万元至少六座，五菱、江淮 4 个车系 14 组，另列大通两款标配七座，行政、领航各余 3200 和 200 元，接单待核。排除客车，未外推全市场。"
     }
   ],
   "behavior_files": {
@@ -18393,7 +18516,7 @@
         "https://www.saicmaxus.com/configure?seriesId=82"
       ],
       "reviewed": "2026-12-28",
-      "manual_review": "参见 tests/market-samples-2026-12-26.json 和 tests/g50-directory-2026-12-28.json。核对五份附件。原四款按售价、官方或厂商指导价算标配七座。奢享版和舒适版仅核布局，指导价单位待核，不作预算结论。年款、净加价与接单另核。"
+      "manual_review": "见 tests/market-samples-2026-12-26.json 和 tests/g50-directory-2026-12-28.json。五份附件与配置详情逐列核对。行政可选另一七座布局，领航、旗舰另可选五座，臻享未核其他座位。奢享、舒适可选五座，单位待核不比价。选装费、接单、年款另核。"
     },
     "81": {
       "brand": "比亚迪",

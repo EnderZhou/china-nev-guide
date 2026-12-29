@@ -79,6 +79,60 @@ class SessionReviewTests(unittest.TestCase):
         doc["order"]["model"]["checked_at"] = "2000-01-01T00:00:01+00:00"
         self.assertFalse(observe())
 
+    def test_visible_budget_uses_current_product_and_compares_each_quoted_price(self):
+        from session_review import visible_budget_hints
+        context = dict(budget_yuan=155000, order_rows={"8": ["A", "B"]})
+        rows = {"8": [dict(attrId="A", yuan=145500, starting_price=False),
+                      dict(attrId="B", yuan=155001, starting_price=True)]}
+        a = "普通 14.55 万元，余 9500 元。"
+        b = "选装 155,001 元起，至少差 1 元。"
+        self.assertFalse(visible_budget_hints(a + b, context, rows))
+        self.assertEqual(visible_budget_hints(a + b, context, {"9": rows["8"]}), ["comparison_row_missing"])
+        for bad in ("普通 145500 元。", "普通 145500 元，差 9500 元。", "普通 145500 元，余 9501 元。",
+                    "普通 145500 元。[确认](https://example.com/余9500元)"):
+            self.assertIn("visible_balance_missing", visible_budget_hints(bad + b, context, rows))
+        self.assertEqual(visible_budget_hints(b, context, rows), ["visible_price_missing"])
+        self.assertEqual(visible_budget_hints(a + b.replace("至少", ""), context, rows),
+                         ["visible_starting_qualifier_missing"])
+
+    def test_visible_price_equality_and_unknown_context(self):
+        from session_review import visible_budget_hints
+        context = dict(budget_yuan=169900, order_rows={"A": ["ID"]})
+        rows = {"A": [dict(attrId="ID", yuan=169900, starting_price=True)]}
+        self.assertFalse(visible_budget_hints("16.99万起，刚到起价。", context, rows))
+        self.assertIn("visible_balance_missing", visible_budget_hints("16.99万起。", context, rows))
+        self.assertFalse(visible_budget_hints("", {}, rows))
+
+    def test_selected_g50_scope_also_applies_to_closing_advice(self):
+        from session_review import g50_extra_trims
+        selected = ["舒适版", "奢享版"]
+        self.assertFalse(g50_extra_trims("舒适版、奢享版均待核。", selected))
+        self.assertFalse(g50_extra_trims("领航版也有七座。", []))
+        self.assertTrue(g50_extra_trims("两款价格待核。最后也可看看行政版。", selected))
+
+    def test_g50_selected_trims_must_match_command_context_and_visible_rows(self):
+        import g50_config as g
+        from test_g50_config import fixture
+        from session_review import g50_observation
+        sheets, pages, data = fixture()
+        pages[g.API] = json.dumps(dict(status=1, data=data)).encode()
+        only = ["舒适版", "奢享版"]
+        with patch.object(g, "SHEETS", sheets), patch.object(g, "fetch", side_effect=pages.get):
+            doc = g.check(162001, only=only)
+            ctx = dict(budget_yuan=162001, min_seats=7, only_trims=only[::-1])
+            cmd = "python -X utf8 scripts/g50_config.py --only 舒适版 --budget=162001 --only 奢享版"
+            def valid(command, context=ctx, report=doc):
+                found = g50_observation(command, report, context)
+                return bool(found and found[1][0]["status"] == "ok")
+            self.assertTrue(valid(cmd))
+            self.assertFalse(valid(cmd, dict(budget_yuan=162001)))
+            self.assertFalse(valid(cmd, report=g.check(162001)))
+            self.assertFalse(valid(cmd, report=dict(doc, only=only[::-1])))
+            for command in (cmd + " | tail", cmd + " --budget 162001", cmd + " --only 奢享版",
+                            cmd.replace("162001", "162000"), cmd.replace("舒适版", "领航版"),
+                            cmd.replace("--only 舒适版", ""), cmd.replace("舒适版", "奢享版")):
+                self.assertFalse(valid(command))
+
     def test_g50_budget_must_match_the_question_and_four_verified_rows(self):
         import g50_config as g
         from test_g50_config import fixture

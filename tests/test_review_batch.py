@@ -304,17 +304,41 @@ class HaishiReviewTests(unittest.TestCase):
 
 class G50ReviewTests(unittest.TestCase):
     def setUp(self):
-        from g50_config import SOURCE, SOURCES, SHEETS, unpriced_row
-        rows = [dict(trim=name, power="插混", price_yuan=price, balance_yuan=200000-price,
-                     price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
-                     layout=[2, 2, 3], seats=7, optional_layout=[2, 3, 2] if option else None,
-                     option_net_yuan=None, source=url, position=pos)
+        from g50_config import SOURCE, SOURCES, SHEETS, ORDER_NOTE, unpriced_row, priced_row, full_digest
+        rows = [priced_row(name, url, pos, price, option, code, 200000)
                 for url, _, cols in SHEETS.values() for name, price, option, pos, code in cols if price is not None]
         unpriced = [unpriced_row(name, url, pos) for url, _, cols in SHEETS.values()
                     for name, price, _, pos, _ in cols if price is None]
-        self.report = dict(status="ok", checked_at="2026-12-26T08:00:23+08:00", sources=SOURCES,
+        self.report = dict(status="ok", checked_at="2026-12-28T08:00:23+08:00", sources=SOURCES,
                            source=SOURCE, budget_yuan=200000, order_status="unverified", pending={}, rows=rows,
-                           unpriced=unpriced)
+                           unpriced=unpriced, only=[], order_note=ORDER_NOTE, verified_sha256=full_digest(rows, unpriced))
+
+    def test_selection_keeps_the_full_source_digest_but_checks_only_the_displayed_rows(self):
+        from review_batch import g50_summary
+        scope = ["舒适版", "奢享版"]
+        part = dict(self.report, only=scope, rows=[])
+        full = g50_summary(self.report)
+        checked = g50_summary(part, requested=scope)
+        self.assertEqual(checked["sha256"], full["sha256"])
+        self.assertEqual((checked["trim_count"], checked["priced_count"]), (2, 0))
+        self.assertEqual(len(checked["verified_fields"]), 2)
+        self.assertTrue(all(x["seats"] == 7 and x["price_yuan"] is None for x in checked["verified_fields"]))
+        self.assertEqual(sum(type(x["price_yuan"]) is int for x in full["verified_fields"]), 4)
+        self.assertEqual(g50_summary(part)["status"], "unverified")
+        for override in (dict(verified_sha256="wrong"), dict(order_note="不能直接下单"),
+                         dict(only=scope[:1]), dict(unpriced=[]), dict(rows=self.report["rows"][:1])):
+            self.assertEqual(g50_summary(dict(part, **override), requested=scope)["status"], "unverified")
+
+    def test_wrong_option_total_or_added_trim_is_not_a_receipt_even_with_a_new_digest(self):
+        from g50_config import full_digest
+        from review_batch import g50_summary
+        for field, changed in (("seat_text", "标配 2+2+3（7座），可选 2+3+2（5座）"),
+                               ("options", [{"layout": [2, 3, 2], "seats": 5}]), ("optional_seats", 5)):
+            data = deepcopy(self.report)
+            row = next(x for x in data["rows"] if x["trim"] == "行政版")
+            row[field] = changed
+            data["verified_sha256"] = full_digest(data["rows"], data["unpriced"])
+            self.assertEqual(g50_summary(data)["status"], "unverified")
 
     def test_price_unknown_is_distinct_from_zero_or_a_five_seat_substitution(self):
         from review_batch import g50_summary

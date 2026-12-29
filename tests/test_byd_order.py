@@ -139,6 +139,7 @@ class OrderTests(unittest.TestCase):
         self.listing["data"].append(dict(self.row, attrId="13", name="舒享增强", priceRemark="61,000"))
         for amount, left, right in [(60999, "至少差 1 元", "差 1 元"),
                                     (61000, "刚到起价", "刚好达到列价"),
+                                    (61001, "最多余 1 元", "余 1 元"),
                                     (61100, "最多余 100 元", "余 100 元")]:
             result = self.cli("--budget", str(amount))
             check = result["price"]["budget_check"]
@@ -147,7 +148,32 @@ class OrderTests(unittest.TestCase):
             self.assertEqual([a["attrId"], b["attrId"]], ["12", "13"])
             self.assertEqual([a["label"], b["label"]], ["61,000 元起", "61,000 元"])
             self.assertEqual([a["balance"], b["balance"]], [left, right])
+            self.assertEqual(a["line"], f"舒享 61,000 元起，{left}。")
+            self.assertEqual(b["line"], f"舒享增强 61,000 元，{right}。")
             self.assertEqual(result["price"]["sha256"], self.check()["price"]["sha256"])
+
+    def test_each_named_variant_keeps_its_own_amount_and_balance_in_one_line(self):
+        self.row.update(priceRemark="61,000")
+        self.listing["data"].insert(0, dict(self.row, attrId="13", name="舒享（选装包甲）",
+                                            price=70100, priceRemark="70,100", priceRemarkView="70,100起"))
+        result = self.cli("--budget", "70000")
+        rows = result["price"]["budget_check"]["rows"]
+        self.assertEqual([(r["attrId"], r["line"]) for r in rows],
+                         [("12", "舒享 61,000 元，余 9,000 元。"),
+                          ("13", "舒享（选装包甲） 70,100 元起，至少差 100 元。")])
+        self.assertEqual(result["terms"]["value"]["content"], ["审批条件"])
+        self.assertEqual(len(result["stock"]["value"]), 2)
+
+    def test_derived_budget_sentences_do_not_mutate_the_order_or_its_digest(self):
+        source = self.check()
+        first = self.cli("--budget", "0")
+        second = self.cli("--budget", "71000")
+        self.assertEqual(first["price"]["budget_check"]["rows"][0]["line"], "舒享 61,000 元起，至少差 61,000 元。")
+        self.assertEqual(second["price"]["budget_check"]["rows"][0]["line"], "舒享 61,000 元起，最多余 10,000 元。")
+        for result in (first, second):
+            for field in source:
+                self.assertEqual(result[field]["value"], source[field]["value"])
+                self.assertEqual(result[field]["sha256"], source[field]["sha256"])
 
     def test_budget_does_not_erase_unknown_prices_or_require_stock(self):
         self.row["no_stock"] = None

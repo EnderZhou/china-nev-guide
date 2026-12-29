@@ -345,7 +345,20 @@ def haishi_summary(config, order):
         content = {k: config[k] for k in ("source", "title", "section", "feature", "legend", "notes",
                                            "includes", "surcharge_yuan", "applicable_from")}
         content["trims"] = {name: {k: v for k, v in row.items() if k != "column"} for name, row in names.items()}
+        field_rows = []
+        for name, spec in names.items():
+            for kind, price_field in (("base", "retail_yuan"), ("option", "suggested_with_option_yuan")):
+                selected = kind == "option"
+                field_rows.append(dict(
+                    series="76", trim="EV " + name + ("（天神之眼B）" if selected else ""),
+                    power="纯电", year_model=2026, region="中国大陆",
+                    source=SOURCE, position=f"第{spec['column']}列、辅助驾驶行、脚注7",
+                    price_source=order["price"]["source"],
+                    attrId=report["comparison"][name][kind]["attrId"],
+                    price_yuan=spec[price_field], price_label="整车订购列价",
+                    option=config["feature"], option_selected=selected, order_status="unverified"))
         return dict(status="ok", source=SOURCE, checked_at=config["checked_at"], trims=names,
+                    verified_fields=field_rows,
                     comparison=report["comparison"], surcharge_yuan=amount, notes=config["notes"],
                     includes=config["includes"], applicable_from=config["applicable_from"],
                     sha256=digest([content, stamps, report["comparison"]]))
@@ -358,42 +371,76 @@ def check_g50():
     return check(PASSENGER_BUDGET)
 
 
-def g50_summary(report):
-    """Separate the six seat checks from the four prices. Only confirmed prices get a balance."""
-    from g50_config import SOURCE, SOURCES, SHEETS, unpriced_row
-    failed = dict(status="unverified", source=SOURCE, reason="本轮大通官网目录或配置附件待核")
+def g50_summary(report, *, requested=()):
+    """Recompute the complete source digest and verify exactly the named rows shown."""
+    from g50_config import SOURCE, SOURCES, SHEETS, UNPRICED, ORDER_NOTE, DETAIL
+    failed = dict(status="unverified", source=SOURCE, reason="本轮大通官网目录、版型范围或配置附件待核")
     try:
         failed["checked_at"] = report["checked_at"]
         if (not datetime.fromisoformat(report["checked_at"]).tzinfo or report["status"] != "ok"
                 or report["source"] != SOURCE or report["sources"] != SOURCES
-                or report["order_status"] != "unverified" or report["pending"] != {}
+                or report["order_status"] != "unverified" or report["order_note"] != ORDER_NOTE
+                or report["pending"] != {} or report["only"] != list(requested)
+                or len(set(requested)) != len(requested)
                 or type(report["budget_yuan"]) is not int or report["budget_yuan"] <= 0):
             return failed
         expected, unpriced = {}, {}
+
+        def describe(layout):
+            return "+".join(map(str, layout)) + f"（{sum(layout)}座）"
+
         for url, _, cols in SHEETS.values():
             for name, price, optional, position, code in cols:
                 if name in expected or name in unpriced:
                     return failed
+                layouts = [[2, 3, 2]] if optional else []
+                if code is not None or price is None:
+                    layouts.append([2, 3])
+                choices = [dict(layout=layout, seats=sum(layout)) for layout in layouts]
+                seat_text = "标配 " + describe([2, 2, 3]) + "，"
+                seat_text += ("可选 " + "、".join(map(describe, layouts))) if layouts else "其他布局待核"
+                item = dict(trim=name, power="插混", seats=7, layout=[2, 2, 3], options=choices,
+                            seat_text=seat_text, optional_layout=layouts[0] if layouts else None,
+                            optional_seats=sum(layouts[0]) if layouts else None, option_net_yuan=None,
+                            price_yuan=price, source=url, position=position)
                 if price is None:
-                    unpriced[name] = unpriced_row(name, url, position)
-                    continue
-                expected[name] = dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
-                                      price_yuan=price, balance_yuan=report["budget_yuan"]-price,
-                                      price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
-                                      optional_layout=[2, 3, 2] if optional else None,
-                                      option_net_yuan=None, source=url, position=position)
+                    label, raw, reason = UNPRICED[name]
+                    unpriced[name] = dict(item, price_label=label, price_text=raw, reason=reason, balance_yuan=None)
+                else:
+                    label = "官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价"
+                    expected[name] = dict(item, price_label=label, balance_yuan=report["budget_yuan"]-price)
+        selected = set(requested) or (expected.keys() | unpriced.keys())
+        if selected - expected.keys() - unpriced.keys():
+            return failed
         for key, reference in (("rows", expected), ("unpriced", unpriced)):
             rows = report[key]
-            if (not isinstance(rows, list) or len(rows) != len(reference)
-                    or digest({row["trim"]: row for row in rows}) != digest(reference)):
+            visible = {k: v for k, v in reference.items() if k in selected}
+            if (not isinstance(rows, list) or len(rows) != len(visible)
+                    or digest({row["trim"]: row for row in rows}) != digest(visible)):
                 return failed
         for item in expected.values():
             del item["balance_yuan"]
         files = {url: sha for url, sha, _ in SHEETS.values()}
+        signature = digest([SOURCES, files, expected, unpriced])
+        if signature != report["verified_sha256"]:
+            return failed
+        field_rows = []
+        for name in sorted(selected):
+            column = (expected | unpriced)[name]
+            item = dict(series="479", trim=name, power="插混", year_model=None, region="中国大陆",
+                        source=column["source"], position=column["position"], seats=column["seats"],
+                        layout=column["layout"], optional_layouts=column["options"], order_status="unverified")
+            if name in expected:
+                item.update(price_yuan=column["price_yuan"], price_label=column["price_label"])
+            else:
+                item.update(price_yuan=None, price_pending=column["reason"])
+            if name in ("领航版", "旗舰版"):
+                item.update(option_source=DETAIL)
+            field_rows.append(item)
         return dict(status="ok", checked_at=report["checked_at"], source=SOURCE, sources=SOURCES,
-                    attachments=files, trim_count=len(expected)+len(unpriced), priced_count=len(expected),
-                    unpriced_trims=sorted(unpriced), order_status="unverified",
-                    sha256=digest([SOURCES, files, expected, unpriced]))
+                    verified_fields=field_rows, attachments=files, trim_count=len(selected), priced_count=len(selected & expected.keys()),
+                    unpriced_trims=sorted(selected & unpriced.keys()), order_status="unverified",
+                    only=list(requested), sha256=signature)
     except (KeyError, TypeError, AttributeError, ValueError):
         return failed
 

@@ -49,6 +49,8 @@ UNPRICED = {
 }
 SOURCES = [SOURCE, *(v[0] for v in SHEETS.values()), DETAIL, API]
 ERRORS = (KeyError, TypeError, ValueError, AttributeError, IndexError, RecursionError)
+ORDER_NOTE = ("能否直接下单待确认。预约试驾或没找到订购入口都不足以判断接单状态。"
+              "请让当地门店按本次版型及座位布局书面确认年款、接单、选装净加价和裸车总价。")
 
 
 def require(condition):
@@ -112,12 +114,65 @@ def directory(raw):
     return pending
 
 
+def seating(layout, alternatives):
+    """Keep capacity next to its own row counts, including distinct optional layouts."""
+    def describe(counts):
+        return "+".join(map(str, counts)) + f"（{sum(counts)}座）"
+
+    text = "标配 " + describe(layout)
+    options = [dict(layout=counts, seats=sum(counts)) for counts in alternatives]
+    text += "，可选 " + "、".join(map(describe, alternatives)) if options else "，其他布局待核"
+    # Preserve the original single option for callers comparing a particular layout.
+    first = options[0] if options else {}
+    return dict(layout=layout, seats=sum(layout), options=options, seat_text=text,
+                optional_layout=first.get("layout"), optional_seats=first.get("seats"),
+                option_net_yuan=None)
+
+
+def priced_row(name, url, position, price, optional, code, budget):
+    alternatives = [[2, 3, 2]] if optional else []
+    if code is not None:
+        # Only the two live columns checked by details() establish this extra option.
+        alternatives.append([2, 3])
+    return dict(trim=name, power="插混", **seating([2, 2, 3], alternatives),
+                price_yuan=price, balance_yuan=budget-price,
+                price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
+                source=url, position=position)
+
+
 def unpriced_row(name, url, position):
     label, text, reason = UNPRICED[name]
-    return dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
-                optional_layout=[2, 3], optional_seats=5, option_net_yuan=None,
+    return dict(trim=name, power="插混", **seating([2, 2, 3], [[2, 3]]),
                 price_label=label, price_text=text, reason=reason,
                 price_yuan=None, balance_yuan=None, source=url, position=position)
+
+
+def full_digest(rows, unpriced):
+    """Summarize all checked evidence before restricting the printed selection."""
+    attachments = {url: sha for url, sha, _ in SHEETS.values()}
+    prices = {row["trim"]: {k: v for k, v in row.items() if k != "balance_yuan"} for row in rows}
+    layouts = {row["trim"]: row for row in unpriced}
+    raw = json.dumps([SOURCES, attachments, prices, layouts],
+                     ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def selected_pending(pending, only):
+    """Explain missing requested columns without naming other trims in error messages."""
+    owners = {name: key for key, (_, _, cols) in SHEETS.items() for name, *_ in cols}
+    selected = {}
+    relevant = set()
+    for name in only:
+        if name not in owners:
+            selected[name] = "未核到该完整名称，请确认版型全称。"
+        elif owners[name] in pending:
+            selected[name] = pending[owners[name]]
+            relevant.add(owners[name])
+    if "车型页" in pending:
+        selected["车型页"] = pending["车型页"]
+    elif pending.keys() - relevant:
+        selected["目录"] = "部分配置表或目录待核。仅采用本次点名且已核实的列。"
+    return selected
 
 
 def details(pages):
@@ -151,8 +206,12 @@ def details(pages):
         require(seats == {"2+3 五座（檀木黑）": "○", "2+2+3 七座（星空黑）": "●", "2+3+2 七座（檀木黑）": "○"})
 
 
-def check(budget):
+def check(budget, only=None):
     require(type(budget) is int and budget > 0)
+    if only is None:
+        only = []
+    require(isinstance(only, (list, tuple)) and all(isinstance(name, str) and name.strip() for name in only))
+    only = list(dict.fromkeys(only))
     rows, unpriced = [], []
     with ThreadPoolExecutor(max_workers=6) as pool:
         pages = dict(zip(SOURCES, pool.map(fetch, SOURCES)))
@@ -183,28 +242,38 @@ def check(budget):
                     if price is None:
                         unpriced.append(unpriced_row(name, url, position))
                         continue
-                    rows.append(dict(trim=name, power="插混", seats=7, layout=[2, 2, 3],
-                                     optional_layout=[2, 3, 2] if optional else None, option_net_yuan=None,
-                                     price_yuan=price, balance_yuan=budget-price,
-                                     price_label="官方指导价" if code else "厂商指导价" if name == "臻享版" else "售价",
-                                     source=url, position=position))
+                    rows.append(priced_row(name, url, position, price, optional, code, budget))
+    if only:
+        pending = selected_pending(pending, only)
+    receipt = {} if pending else {"verified_sha256": full_digest(rows, unpriced)}
+    if only:
+        rows = [row for row in rows if row["trim"] in only]
+        unpriced = [row for row in unpriced if row["trim"] in only]
     return dict(status="ok" if not pending else "partial" if rows or unpriced else "unverified",
                 checked_at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"),
-                source=SOURCE, sources=SOURCES, budget_yuan=budget, order_status="unverified",
+                source=SOURCE, sources=SOURCES, budget_yuan=budget, only=only, **receipt,
+                order_status="unverified", order_note=ORDER_NOTE,
                 rows=sorted(rows, key=lambda r: r["price_yuan"]), unpriced=unpriced, pending=pending,
-                scope="ok 仅表示目录、附件及对应配置已核对。只用 rows 按标配七座算预算，负数为超额。"
-                      "unpriced 只核到布局，原始价格单位待核，不折算、不判断是否够买。可选 2+3 为五座，不能当作七座 2+3+2。"
-                      "2+3+2可选不等于免费，空值为待核。选装后余额须再减全部净加价。"
-                      "只在本列 optional_layout 已核时写可选，空值待核。领航及旗舰的可选布局依据配置详情，内饰搭配另核，不可套用到其他版型。"
-                      "年款、地区接单及成交待核。预约试驾或未见订购入口均不能判断可否下单。")
+                scope=("只比较 only 所列版型，建议也限于这些版型。" if only else "")
+                      + "ok 仅表示目录、附件及对应配置已核对。座位按本行 seat_text 逐项引用，改布局按对应选项的 seats 重新筛选。"
+                        "只用 rows 按标配算预算，负数为超额。unpriced 只核到布局，原始价格单位待核，不折算、不判断是否够买。"
+                        "可选不等于免费。搭配条件另核，选装后余额须再减全部净加价。")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--budget", type=int, required=True)
+    parser.add_argument("--only", action="append", default=[], metavar="版型全称",
+                        help="只列点名版型，每款使用一次 --only，须与厂家完整名称一致。")
+    args = parser.parse_args(argv)
+    if args.budget <= 0:
+        parser.error("预算必须为正整数元")
+    if any(not name.strip() for name in args.only):
+        parser.error("版型全称不能为空")
+    report = check(args.budget, args.only)
+    print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
+    return 0 if report["status"] == "ok" or report["rows"] else 1
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--budget", type=int, required=True)
-    args = parser.parse_args()
-    if args.budget <= 0:
-        parser.error("预算必须为正整数元")
-    report = check(args.budget)
-    print(json.dumps(report, ensure_ascii=False, separators=(",", ":")))
-    raise SystemExit(0 if report["rows"] else 1)
+    raise SystemExit(main())

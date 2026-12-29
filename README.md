@@ -1,5 +1,9 @@
 # 中国新能源汽车导购专家
 
+**[v0.7.539 公开迭代版](https://github.com/EnderZhou/china-nev-guide/releases/tag/v0.7.539)** · [选择安装包](#下载与使用) · [查看实测进度](tests/client-test-all-models.md)
+
+本版仍在进行 WorkBuddy 双入口验收。GitHub 的 Latest 表示最新公开下载版本。
+
 面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见[车型资料建设](source/china-nev-guide/references/market-coverage.md)。
 
 ## 按需查证与迭代
@@ -12,15 +16,15 @@
 
 ## 下载与使用
 
-迭代候选 v0.7.538。大通 G50 混动按版型区分已核价和仅核座位。海狮 06 纯电 605 领航、710 远航可核原厂选装与建议加价，不把整车差额当后装费用。需系统安装 Chrome、Edge 或 Chromium 才能读取动态配置表。未核实上市日时只试算等待补偿上限。双入口按场景复验中，尚未通过稳定版验收。
+v0.7.539 仍处于候选阶段。大通 G50 混动可按用户点名的版型比较，逐项列出标配、可选布局与核载总数，价格单位待核时保留布局。比亚迪按相同预算逐行列出基础款与含选装款的余缺，保留“元起”。海狮 06 纯电参数表需要系统安装 Chrome、Edge 或 Chromium 才能渲染。尚未通过稳定版验收。
 
 当前版本的客户端用例、已验证结果和待核事项见[全车型客户端验收](tests/client-test-all-models.md)。
 
 | 安装目标 | 文件 |
 |---|---|
-| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.538/china-nev-guide.zip) |
-| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.538/china-nev-guide-workbuddy-skill.zip) |
-| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.538/china-nev-guide-workbuddy.zip) |
+| 标准 Agent Skill | [下载技能 ZIP](packages/v0.7.539/china-nev-guide.zip) |
+| WorkBuddy 技能 | [下载技能格式 ZIP](packages/v0.7.539/china-nev-guide-workbuddy-skill.zip) |
+| WorkBuddy 单专家 | [下载含提示词、资料和头像的专家 ZIP](packages/v0.7.539/china-nev-guide-workbuddy.zip) |
 
 在 WorkBuddy 的“我的专家”中搜索“中国新能源汽车导购专家”。技能标识为 `china-nev-guide`，WorkBuddy 专家标识为 `china-nev-guide-workbuddy`。如已安装早期零跑专项版，本包会以独立条目显示。所有发行包可按 [SHA256SUMS.txt](SHA256SUMS.txt) 核验。
 
@@ -92,7 +96,7 @@ v0.5.0 起，质保与订车部分**部分补齐**：C11 的《车主基础服�
 |---|---|
 | 事实与派生视图 | 261 条事实、17 版、3 组冲突、16 个预算用例、3 个分期算例通过校验 |
 | 旧版回归 | 25 个自测场景、83 条断言通过，12 个反例被拦截 |
-| v0.7.538 离线回归 | 631 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、报价、车型目录及跨版错列检查 |
+| v0.7.539 离线回归 | 654 个单元测试通过，包含三种 ZIP 回读、包内脚本复算、报价、车型目录及跨版错列检查 |
 | 历史资料回查 | [来源目录](source/china-nev-guide/references/sources.json) |
 | WorkBuddy | [客户端实答与待验项目](tests/client-test-all-models.md) |
 
@@ -114,7 +118,7 @@ python -X utf8 scripts/check_candidate.py
 ## 项目结构
 
 - `source/china-nev-guide/` 为技能入口及车系、订购和报价参考材料。
-- `packages/v0.7.538/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
+- `packages/v0.7.539/` 包含当前三种格式和回读摘要。旧版产物按版本保存。
 - `scripts/facts.py` 校验事实、预算与分期并生成视图。`scripts/build_packages.py` 从源码生成三包，使用 Python 标准库。
 - `test-cases.md`：80 题验收测试集（60 回归 + 20 购车场景）+ K 组 A01–A14 确定性反例。
 - `tests/`：预期答案与资料审查、客户端实测清单、独立复核工作表、历史离线回归记录（已标注撤回）。

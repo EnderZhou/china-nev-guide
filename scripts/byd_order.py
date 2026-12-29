@@ -237,11 +237,12 @@ def budget_check(rows, budget):
             balance = ("最多" if minimum else "") + f"余 {delta:,} 元"
         else:
             balance = "刚到起价" if minimum else "刚好达到列价"
-        checked.append(dict(attrId=row["attrId"], name=row["name"],
-                            label=f"{amount:,} 元" + ("起" if minimum else ""), balance=balance))
+        label = f"{amount:,} 元" + ("起" if minimum else "")
+        checked.append(dict(attrId=row["attrId"], name=row["name"], label=label, balance=balance,
+                            line=f"{row['name']} {label}，{balance}。"))
     return dict(budget_yuan=budget, rows=checked,
-                guidance="首句、表格和结尾都按每一行的标价口径。数字相同也可能一行带起、一行不带。"
-                         "余款非零不能说刚好达到。只问预算或库存不附加无关权益。")
+                guidance="首句、表格和结尾沿用同一行的 line。比较时逐款列出价格和差额，普通版也要写。"
+                         "同金额不合并起价和列价。只问预算或库存不附加无关权益。")
 
 
 def wait_estimate(rule, deliveries, *, locked=None, launch=None, use=None):

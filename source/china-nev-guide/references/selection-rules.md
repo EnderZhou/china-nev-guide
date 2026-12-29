@@ -56,7 +56,7 @@
 
 华境 S 与捷途山海 L7 PLUS 用 scripts/market_seats.py，传 --budget 金额和上述座位参数。单查华境加 --series huajing，单查捷途加 --series l7。两代捷途分别取 decision.conclusion。全表座位分布取 seat_counts，符合预算的行只取 eligible_columns（从 1 起）。最低同座价取 lowest_columns，超价、座位不符与 pending 各自分列。逐版说明后不追加泛化判断，若称某续航或座位全部超预算，先确认每个入口该类入围为零且证据完整。
 
-上汽大通 G50 混动用 scripts/g50_config.py --budget 金额，按厂家当前附件与在线配置查标配七座。只算 rows 中同列核实价格且符合用户座位条件的行。unpriced 座位可查、金额待核，不算入围、不判超支。换布局先相加核实新座位数，再算净费用。按每行 optional_layout 说明选装，空值只说该版未核到，不把其他版型的可选布局或内饰套给它。表中未见六座仅限本次范围。来源不足时不补入旧版型。换布局按标配余额减全部净加价，未知时给出预算条件。订单入口未核就说当地接单待确认，不能断言能订或不能订。
+上汽大通 G50 混动用 `scripts/g50_config.py --budget 金额`。只问点名版型，每款追加一次 `--only "版型全称"`，不加车系名。按本行 seat_text 逐字核对每种布局及总座数，标配看 layout 和 seats，选装逐项看 options。只筛人数时按标配，省略无关的改座举例。问改座时先核该布局能否坐下，再按标配余额减全部净加价。rows 有价，unpriced 仅核座位，不据缺失或异常单位推定金额。若 order_status 为 unverified，首句和建议均按 order_note 说接单待确认。
 
 问星光 730、宏光纯电版、江淮 X8 E 家的七座前两排或第三排时，运行 scripts/review_layout.py，匹配同版型且行状态为 ok。六人出行按 third_row_min_for_six 与 third_row_max_for_six 报第三排可坐人数区间。front_vacancy_example_for_six 给出前两排留空的例子，不指定唯一空位。layout 为空只说前两排合计。
 

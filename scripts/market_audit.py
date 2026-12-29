@@ -11,6 +11,36 @@ from review_batch import LEDGER, deadline_review, inspect_batch, sales_digest
 from sales_rank import rankings
 
 
+def trim_evidence(data, review):
+    """Only expose fields this refresh matched, never promote a registration to a sale."""
+    result = {}
+    if review["mode"] != "live":
+        return result
+
+    def matched(key):
+        snapshot = review["sources"].get(key, {})
+        return (snapshot.get("status") == "ok" and key not in review["changes"]
+                and snapshot.get("source") and snapshot.get("sha256")
+                and digest([snapshot["source"], snapshot["sha256"]]) == data["inputs"].get(key))
+
+    for key in ("g50.config", "haishi.config"):
+        if not matched(key):
+            continue
+        record = review["sources"][key]
+        if key == "haishi.config" and not all(matched("10041." + name) for name in ("model", "price")):
+            continue
+        for row in record.get("verified_fields", []):
+            series, name = row["series"], row["trim"]
+            vehicle = data.get("vehicles", {}).get(series, {})
+            if (name not in vehicle.get("trims", []) or name in result.get(series, {})
+                    or row["power"] not in vehicle.get("power", "")
+                    or (vehicle.get("year_model") and row.get("year_model") != vehicle["year_model"])):
+                raise ValueError("配置字段与登记车系、版型、年款或动力不一致")
+            fields = {k: v for k, v in row.items() if k not in ("series", "trim")}
+            result.setdefault(series, {})[name] = dict(fields, checked_at=record["checked_at"], input=key)
+    return result
+
+
 def audit(data, board, refresh=False, today=None):
     review = inspect_batch(data, refresh=refresh, sales=board, today=today, catalog=True)
     return from_review(data, board, review)
@@ -87,6 +117,8 @@ def from_review(data, board, review):
                 local["target_trims"] = trims
             cases[series_id].append(local)
 
+    evidence = trim_evidence(data, review)
+
     def detail(key):
         questions = cases.get(key, [])
         status = "unregistered"
@@ -96,6 +128,8 @@ def from_review(data, board, review):
         item = {"coverage": status, "cases": questions}
         if key in vehicles:
             item["vehicle"] = vehicles[key]
+            if key in evidence:
+                item["verified_trim_fields"] = evidence[key]
             trims = vehicles[key].get("trims", [])
             if (not isinstance(trims, list) or any(not isinstance(t, str) or not t.strip() for t in trims)
                     or len(trims) != len(set(trims))):
@@ -130,10 +164,17 @@ def from_review(data, board, review):
     pending = sum(bool(row["pending_entries"]) for row in targets)
     trims = {"listed": len(targets) + missing, "without_targeted_case": missing,
              "pending": pending, "targeted_cases_passed": len(targets) - pending}
+    fields = [v for by_trim in evidence.values() for v in by_trim.values()]
+    field_counts = dict(series_with_vehicle_data=len(known), series_with_live_trim_fields=len(evidence),
+                        trims_with_live_fields=len(fields),
+                        seats=sum("seats" in x for x in fields),
+                        price_yuan=sum(type(x.get("price_yuan")) is int for x in fields),
+                        price_pending=sum("price_pending" in x for x in fields),
+                        scope="逐版自动取证目前只统计大通 G50 和海狮 06 纯电两种具名配置及其选装行。核价不证明接单、净加价或双端验收。")
     return {
         "scope": "按月榜新能源标记车系及登记题统计，车企目录单列。销量不证明在售，登记题通过不代表全系验收。未指定版型的提问不算逐版覆盖。",
         "date": review["date"], "sales": sales, "ledger_sha256": ledger_sha256,
-        "summary": {"ranked_series": counts, "outside": len(outside), "ledger_trims": trims,
+        "summary": {"trim_field_review": field_counts, "ranked_series": counts, "outside": len(outside), "ledger_trims": trims,
                     "cross_series_cases": len(cross_series), "quote_cases": len(quote_cases),
                     "prior_outcomes": plan["prior_outcomes"], "same_build_conflicts": plan["same_build_conflicts"],
                     "all_ledger_cells": plan["counts"]},
