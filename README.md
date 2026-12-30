@@ -1,5 +1,7 @@
 # 中国新能源汽车导购专家
 
+从旧仓库 `leapmotor-car-expert` 来的用户，请先看[零跑专项版迁移说明](MIGRATION.md)。
+
 **[v0.7.539 公开迭代版](https://github.com/EnderZhou/china-nev-guide/releases/tag/v0.7.539)** · [选择安装包](#下载与使用) · [查看实测进度](tests/client-test-all-models.md)
 
 本版仍在进行 WorkBuddy 双入口验收。GitHub 的 Latest 表示最新公开下载版本。
