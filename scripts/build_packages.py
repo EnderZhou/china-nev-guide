@@ -64,7 +64,7 @@ def build(output=None):
     skill = "china-nev-guide"
     src = ROOT / "source" / skill
     version = cfg["version"]
-    inputs = [src / name for name in ("SKILL.md", "README.md", "avatar.png", "LICENSE")]
+    inputs = [src / name for name in ("SKILL.md", "README.md", "avatar.png", "LICENSE", "NOTICE.txt")]
     for pattern in ("*.md", "*.json"):
         inputs.extend(sorted((src / "references").glob(pattern)))
     standard = {
