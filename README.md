@@ -8,6 +8,11 @@
 
 面向中国大陆在售新能源汽车的独立导购专家与技能。每次查询重新核对相关车企官网。跨品牌资料按销量榜推进，见[车型资料建设](source/china-nev-guide/references/market-coverage.md)。
 
+## 各平台入口
+
+- WorkBuddy 专家 · [中国新能源汽车导购专家](https://www.workbuddy.cn/share/asset?shareCode=9BDN3cujNoeP0UlyAEOWNj&sig=ogEZTLcZdGYi-w0P)
+- 技能平台 · [SkillHub](https://skillhub.cn/skills/indiv-enderzhou/china-nev-guide) · [ClawHub](https://clawhub.ai/enderzhou/china-nev-guide) · [魔搭 ModelScope](https://www.modelscope.cn/skills/zptxwd/china-nev-guide) · [技能派](https://skillpie.cn/skills?skill=china-nev-guide) · [虾评（试用版）](https://xiaping.coze.com/skill/817127bc-b909-4971-b64c-a1956d338539)
+
 ## 按需查证与迭代
 
 普通购车问题从[技能入口](source/china-nev-guide/SKILL.md)按车型和问题查资料。定位脚本只返回线索，逐次对照所问车企的官方页面。当前回归表跟踪比亚迪 12 个公开商品。另按[官网目录与月榜审计](tests/market-audit-2026-11.json)排查未登记商品和版型，区分厂家列价、起价、缺货信号与实际接单。
